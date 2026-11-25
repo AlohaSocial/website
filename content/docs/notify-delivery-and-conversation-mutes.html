@@ -1,0 +1,21 @@
+---
+title: "Delivery and conversation mutes"
+description: "When policy holds an incoming notification, it is not raised in Activities and does not generate a Nextcloud bell, push or email notification. Requests can be reviewed separately.…"
+group: "notifications"
+groupTitle: "Notifications"
+anchor: "delivery-and-conversation-mutes"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Notification-Policy.md"
+toc: []
+prev: {"path":"/docs/notify-reader-controls","title":"Reader controls"}
+next: {"path":"/docs/notify-api-surface","title":"API surface"}
+---
+
+<p>When policy holds an incoming notification, it is not raised in Activities and
+does not generate a Nextcloud bell, push or email notification. Requests can be
+reviewed separately. Accepting releases eligible waiting notifications without
+raising them as new alerts; dismissing discards them. Muting a conversation
+suppresses notifications in that thread while leaving its posts in timelines.
+Unmuting allows later notifications again.</p>
+<p>The same policy rules are applied when the server builds notification pages,
+counts unread items and decides whether to emit a Nextcloud notification. A
+Mastodon <code>muted</code> status field reflects the reader&#39;s actual conversation state.</p>

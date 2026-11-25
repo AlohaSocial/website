@@ -1,0 +1,26 @@
+---
+title: "Deliberate limits"
+description: "Optional native AT Protocol hosting alongside ActivityPub, including supported records, setup and operational boundaries."
+group: "atproto"
+groupTitle: "Bluesky / AT Protocol"
+anchor: "deliberate-limits"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
+toc: []
+prev: {"path":"/docs/atproto-how-posting-works","title":"How posting works"}
+next: {"path":"/docs/atproto-operations-and-verification","title":"Operations and verification"}
+---
+
+<ul>
+<li>Aloha Social does not accept arbitrary Lexicon records for arbitrary apps.
+It stores a defined set of social records and proxies selected service APIs.</li>
+<li>Native Bluesky draft synchronization, arbitrary application data storage,
+Live Now profile controls, full starter-pack editing, and a hosted custom-feed
+generator are not represented as complete features here.</li>
+<li>Bluesky account activation/deactivation, deletion, email and password
+management are not a replacement for Nextcloud account administration.</li>
+<li>A Bluesky app can use supported APIs while a local web feature is absent; API
+proxy availability and a first-party user interface are different capabilities.</li>
+<li>A public profile or post can be fetched locally while it is still absent from
+an AppView or search index. This is an indexing/availability distinction, not
+proof that an XRPC route is missing.</li>
+</ul>

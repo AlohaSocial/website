@@ -1,0 +1,155 @@
+---
+title: "Counts where a post lives"
+description: "CountService::seen() is called with what a page serves — a status (StatusApiController::statusGet()), a conversation (StreamService::getContextByNid()) and every timeline page a client…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "counts-where-a-post-lives"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: [{"id":"a-local-posts-counts-on-bluesky","text":"A local post's counts on Bluesky","level":2}]
+prev: {"path":"/docs/architecture-who-follows-an-account-and-whom-it-follows","title":"Who follows an account, and whom it follows"}
+next: {"path":"/docs/architecture-hashtags-and-searches-beyond-this-server","title":"Hashtags and searches beyond this server"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>A post from elsewhere arrives with the likes, boosts and replies it had at
+that moment, and nothing tells this server when they change: a <code>Like</code> of a
+remote post travels to that post&#39;s server, and a Bluesky post read off a
+feed is stored once and never re-read. So the counts of the remote posts
+people look at are asked for again, one concept with a source per network
+(<code>Service\Counts\CountSource</code>):</p>
+<ul>
+<li><code>ActivityPubCountSource</code> reads the post&#39;s document at its <code>id</code> and takes
+the <code>totalItems</code> of its <code>likes</code>, <code>shares</code> and <code>replies</code> collections
+(<code>Stream::statedCount()</code>), twenty documents a round. If an origin gives a
+collection URL without an inline total, those collection URLs are fetched
+together in a second round. Mastodon&#39;s <code>quoteCount</code> extension is retained as
+the quote total. Requests to origins have a five-second timeout; an answer
+naming some other document, or none — a post deleted at its source among
+them — leaves what is stored. An answer with no usable counter is not
+treated as fresh during an interactive read, so the background path can retry;</li>
+<li><code>Atproto\Reader\BlueskyCountSource</code> asks the AppView&#39;s <code>getPosts</code>, 25
+posts a call (<code>PostStore::postViews()</code>), for <code>likeCount</code>, <code>repostCount</code>,
+<code>replyCount</code> and <code>quoteCount</code>; a post is deleted as <code>DeletionSweep</code> deletes
+it only when the AppView explicitly returns <code>notFound</code>. Every requested URI
+must occur exactly once in the response; a missing, duplicate or malformed
+entry leaves the whole batch untouched and keeps the deletion cursor in
+place for another attempt. A blocked placeholder is kept;</li>
+<li><code>Atproto\Reader\BlueskyPublishedCountSource</code> does the same for a post of
+this server&#39;s own that is also a record on Bluesky (see <strong>A local post&#39;s
+counts on Bluesky</strong> below).</li>
+</ul>
+<p><code>CountService::seen()</code> is called with what a page serves — a status
+(<code>StatusApiController::statusGet()</code>), a conversation
+(<code>StreamService::getContextByNid()</code>) and every timeline page a client reads
+(<code>StreamService::getTimeline()</code> in the local format, <code>visiblePosts()</code>, the
+list timeline) — and queues background reads. <code>seen()</code> keeps reporting a page as filling while any count remains due, even when the durable queue has already deduplicated that request. Timeline, profile and list responses carry <code>X-Social-Filling</code> during that period; the web app re-requests the page with a fresh URL so an ETag cannot turn the count refresh into a <code>304</code>, and stops polling when the worker stamps the new counts. Opening a post also attempts a
+per-post locked refresh with a three-second network budget; concurrent viewers
+reuse that attempt, and an unavailable or incomplete answer falls back to the
+background queue without marking unknown numbers fresh. A status response that
+reports <code>X-Social-Filling</code> is read again with bounded exponential backoff, at
+most ten times, so a background result that lands after the initial request is
+merged into the open post. Timeline pages use the same filling signal with bounded backoff and
+a cache-busting query value, so unchanged ETags cannot hide newly stored counts.
+A boost stands for the post it boosts, direct messages are skipped,
+and so is a local post unless a source
+supports it (one that goes to Bluesky, <code>Publisher::goesToBluesky()</code>), and a
+post is due when its <code>counts_at</code> is older than a quarter of an hour while the post
+is less than a day old, six hours after that. The due ones are handed to
+<code>RemoteFetchQueue::refreshCounts()</code>, which stamps each post in the durable
+cache for its interval (so a post is queued at most once per interval
+however many pages show it), takes at most twenty a call and queues
+<code>Cron\RefreshCounts</code> jobs with the ids. The job re-reads each post, skips
+the ones no longer due and hands the rest to the network each lives on
+(<code>CountService::refreshPosts()</code>); a post no source answers for is stamped
+all the same. The cron&#39;s pass over the posts nobody looked at
+(<code>RemoteCountService</code>, every two hours, fifty a pass) goes through the same
+<code>refreshPosts()</code>, so a Bluesky post there is asked of the AppView rather
+than fetched as an ActivityPub document from bsky.app. It takes the remote
+posts of the last seven days (<code>PUBLISHED_WINDOW</code>, which MySQL and PostgreSQL
+find through the <code>published_time</code> index) that are due, never asked first and then the one asked longest ago
+(<code>StreamRequest::getRemoteStreamsDueForCounts()</code>); a boost is left out, as it
+has no counts of its own. An older post is asked about when somebody looks at
+it, and <code>occ social:counts:refresh --force</code> asks about every remote post. A post
+whose server answers 404 or 410 is stamped thirty days ahead
+(<code>CountWriter::stampGone()</code>, <code>GONE_FOR</code>), so neither the pass nor a reader
+opening it asks again before then; <code>CurlService::retrieveObjectsMany()</code> reports
+each answer&#39;s status beside the documents for that. The same pass takes
+up to fifty more of this server&#39;s own posts of the last seven days that have
+a Bluesky record (<code>StreamRequest::getPublishedStreamsDueForCounts()</code>, a join
+on <code>social_atproto_record</code>); an older one is asked about when somebody looks
+at it.</p>
+<p>Posts opened in their detail view have a faster path:
+<code>TimelineList</code> refreshes up to four visible non-direct posts on entry, scroll
+and every five seconds, rotating through the visible posts when there are more
+than four. This includes local posts mirrored to Bluesky; the backend chooses
+the source that supports each post. <code>TimelineSinglePost</code> also asks for the
+status again when opened, even if a copy is already in the timeline.
+<code>StatusApiController::statusGet()</code> asks the matching ActivityPub or Bluesky
+count source directly when <code>counts_at</code> is at least five seconds old, with a
+three-second network timeout and a per-post lock, then reads the updated row
+for the response. A failed or timed-out read leaves stored counts untouched
+and queues the normal background retry; the follow-up status read is
+read-only, so it cannot start another slow request. This keeps reader-facing
+counts independent of Nextcloud&#39;s cron cadence; posts outside the viewport
+still use the queued background path above. Bluesky thread reads use the same
+three-second timeout and per-post lock, and failed reads remain eligible for
+the background thread queue. When a response says counts or a conversation are
+still being filled, the client checks again after three seconds while the
+reader stays on the page.</p>
+<p><code>CountWriter</code> stores an answer: the origin&#39;s total less what is counted here
+into <code>remote_likes</code>, <code>remote_boosts</code> and <code>remote_replies</code> — only those keys,
+by the compare-and-swap <code>StreamRequest::changeDetails()</code>, so an edit&#39;s
+mentions or a refused quote stored meanwhile stay — <code>counts_at</code> set, then
+<code>StreamRequest::recount()</code> for the columns (see <strong>The counters are
+columns</strong> below), so every reader — the client and Mastodon APIs alike —
+sees the new numbers. No notification is made and no action is touched.
+The last-asked time is the <code>counts_at</code> column the cron&#39;s pass already kept,
+not a new table; <code>Stream::getCountsAt()</code> carries it to <code>seen()</code> with the row.</p>
+<h2 id="a-local-posts-counts-on-bluesky">A local post&#39;s counts on Bluesky</h2>
+<p>A post of this server&#39;s own that went to Bluesky is a record in its
+author&#39;s repository, and a like, repost, reply or quote of it there is a
+record in somebody else&#39;s. A PDS is never told of those; this server hears
+of them only through the author&#39;s notifications (<code>NotificationPoller</code>), and
+one that poll misses — downtime, a gap longer than its page, the request
+ceiling — is never counted. So <code>BlueskyPublishedCountSource</code> reads the
+record&#39;s <code>likeCount</code>, <code>repostCount</code>, <code>replyCount</code> and <code>quoteCount</code> from
+<code>getPosts</code>, 25 records a call, and keeps only what the AppView counts that
+this server does not hold.</p>
+<p>The AppView&#39;s totals overlap what is held here, and only part of it.
+<code>AtprotoRepoRequest::countHeldOnBluesky()</code> counts that part in one query:
+the likes and boosts in <code>social_action</code> whose actor is a bsky.app account
+(what <code>NotificationPoller</code> took in), the replies and quotes in
+<code>social_stream</code> whose id is a bsky.app post, and the likes, boosts, replies
+and quotes of local accounts that have a record in their repository here
+(<code>local_id_prim</code> = the action&#39;s or post&#39;s <code>id_prim</code>, the collection matching
+— <code>InteractionPublisher</code> writes a like or boost there, <code>Publisher</code> a reply
+or quote). A like from the Fediverse, or by a local account not on Bluesky,
+is in neither. <code>CountWriter::writeBeyond()</code> stores <code>max(stated − that part, 0)</code> as <code>remote_likes</code>, <code>remote_boosts</code>, <code>remote_replies</code> and
+<code>remote_quotes</code>, and <code>recount()</code> adds everything held here, as for any
+post. A post whose notifications all arrived therefore has nothing beyond,
+and shows exactly what it showed before; one the poll missed a like of shows
+it one higher, in the columns, in the <code>details</code> copy the Mastodon and
+client APIs read and on the statistics page, which sums those. The floor at
+zero takes care of a like the AppView has not indexed yet, and of a like
+undone on Bluesky that is still held here. A count the AppView does not
+state keeps the half already stored. No <code>atproto</code> block is written on a
+local post, and nothing is notified: the people behind those likes are
+unknown here.</p>
+<p>An author whose presence on Bluesky is switched off
+(<code>IdentityService::activeForActor()</code> is null), or whose identity is not the
+repository the record is in, is not asked about; the post is stamped and
+keeps what it has. So is a post without a record, or one the AppView does
+not return.</p>
+<p>Quotes are a fifth counter beside the four: <code>count_quotes</code>, recounted
+(<code>StreamRequest::recountQuotes()</code>) where a reply&#39;s parent is — a quoting post
+saved, synced or deleted — from the posts held here that quote it, found by
+<code>quote_prim</code>, the indexed hash of what a post quotes (<code>quote</code> is TEXT, which
+no index covers); <code>remote_quotes</code> is the origin&#39;s half, which Bluesky&#39;s
+<code>quoteCount</code> fills. The status entity carries it as Mastodon 4.5&#39;s
+<code>quotes_count</code>, hidden with the other numbers for a reader who hides them.</p>
+<p>A page that queued a refresh says so: <code>GET /api/v1/statuses/{nid}</code> with
+<code>X-Social-Filling</code>, a conversation with the <code>X-Social-Thread-Filling</code> its
+background read already uses. The web app reads the post, or the
+conversation, once more six seconds later (<code>fetchStatus()</code>,
+<code>refetchThreadLater()</code>), so the new numbers appear without a reload; a
+timeline page is not read again, and shows them when it is next loaded.</p>

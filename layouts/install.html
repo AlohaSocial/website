@@ -1,0 +1,210 @@
+{{ define "main" }}
+{{ $toc := slice
+  (dict "id" "requirements" "label" "Requirements")
+  (dict "id" "app-store" "label" "App Store listing")
+  (dict "id" "source" "label" "From source")
+  (dict "id" "enable" "label" "Enable and verify")
+  (dict "id" "web-server" "label" "Web server")
+  (dict "id" "background" "label" "Background jobs")
+  (dict "id" "webfinger" "label" "WebFinger troubleshooting")
+  (dict "id" "release" "label" "Building a release")
+}}
+<div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+  <a href="/get-started" class="link-quiet inline-flex items-center gap-1.5 text-sm font-medium">
+    {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
+    Back to getting started
+  </a>
+
+  <header class="mt-8 max-w-3xl">
+    <span class="eyebrow">Installation</span>
+    <h1 class="mt-5 text-4xl font-medium tracking-[-0.035em] sm:text-[3rem] sm:leading-[1.08]">Install and configure Aloha Social.</h1>
+    <p class="mt-5 text-[17px] leading-relaxed text-muted">
+      Aloha Social installs on Aloha 34 to 36 with PHP 8.3 to 8.5, from
+      the App Store or built from source. Set the public URL, run the
+      federation checks and it is ready — your server becomes a social
+      network.
+    </p>
+  </header>
+
+  <div class="mt-8 rounded-2xl border border-line bg-surface p-6">
+    <p class="eyebrow">Your installation progress</p>
+    <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+      {{ $steps := slice
+        (dict "label" "Check requirements and versions" "href" "#requirements" "description" "Confirm platform, PHP and server compatibility, and verify HTTPS.")
+        (dict "label" "Choose an installation method and install the app" "href" "#app-store" "description" "Install from the App Store or prepare a build from source.")
+        (dict "label" "Enable the app and verify the installation" "href" "#enable" "description" "Verify the setup with occ social:check:install.")
+        (dict "label" "Confirm the public address and WebFinger" "href" "#webfinger" "description" "Check that the server address matches the IDs and that WebFinger is reachable.")
+        (dict "label" "Configure client routes on the web server" "href" "#web-server" "description" "Map /api and /oauth routes for Mastodon-compatible apps.")
+        (dict "label" "Configure and test background jobs" "href" "#background" "description" "Start cron or a worker and verify delivery.")
+        (dict "label" "Test federation before launch" "href" "#enable" "description" "Complete the checks before inviting people to join.")
+      }}
+      {{ range $i, $step := $steps }}
+      <li>
+        <a href="{{ $step.href }}" class="flex gap-3 rounded-xl px-2 py-2 transition hover:bg-surface-2">
+          <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-[10px] text-muted">{{ add $i 1 }}</span>
+          <span>
+            <span class="block text-[14.5px] font-semibold text-ink-strong">{{ $step.label }}</span>
+            <span class="mt-0.5 block text-[13px] leading-relaxed text-muted">{{ $step.description }}</span>
+          </span>
+        </a>
+      </li>
+      {{ end }}
+    </ol>
+  </div>
+
+  <div class="mt-8 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface-2 px-5 py-4">
+    <span class="text-[13px] font-semibold tracking-[0.1em] text-muted uppercase">Other clients</span>
+    <div class="segmented">
+      <a href="/clients#platform-web">Web app</a>
+      <a href="/clients#platform-android">Android</a>
+      <a href="/clients#platform-ios">Apple</a>
+    </div>
+  </div>
+
+  <div class="mt-14 grid gap-12 lg:grid-cols-[1fr_220px] lg:gap-16">
+    <div class="min-w-0 max-w-3xl">
+      <h2 id="requirements" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em] first:mt-0">Requirements</h2>
+      <div class="mt-5 rounded-xl border border-coral/35 bg-coral-soft/50 p-5 text-[15px] leading-relaxed text-ink">
+        <p class="font-semibold text-ink-strong">Supported versions</p>
+        <p class="mt-1.5">Aloha Social runs on Aloha 34 to 36 with PHP 8.3 to 8.5. The release in the App Store matches those versions; check your server before installing.</p>
+        <a href="{{ site.Params.appStore }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1.5 font-semibold text-coral underline underline-offset-4">Open the app store listing {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
+      </div>
+      {{ partial "checklist.html" (dict "class" "mt-5" "items" (slice
+        "Aloha 34 to 36 with PHP 8.3 to 8.5, reachable over HTTPS."
+        "Permission to install apps — the App Store route, or a shell on the server for the source route."
+        "The PHP extensions required by the server, plus Composer when building from source."
+        "A configured memory cache and scheduled background jobs."
+        "Optionally ffmpeg, for transcoding some uploaded videos; effective upload limits also depend on PHP and the web server.")) }}
+
+      <h2 id="app-store" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Install from the App Store</h2>
+      <p class="mt-5 text-[15.5px] leading-relaxed text-muted">
+        Open the Apps section, search for Aloha Social and install it. It
+        appears in the app grid as soon as it is enabled, and every existing
+        account — including SSO and two-factor logins — gains a social identity
+        with no new password.
+      </p>
+      <a href="{{ site.Params.appStore }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline mt-5">Open the App Store listing {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
+
+      <h2 id="source" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Build from source</h2>
+      <p class="mt-5 text-[15.5px] leading-relaxed text-muted">
+        For maintainers who are familiar with deploying apps themselves.
+        Building Aloha Social from source does not by itself provide a signed
+        production release or compatibility guarantee. Use the exact branch or
+        tag you intend to deploy and review its migration requirements.
+      </p>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="prompt">$ </span>cd /path/to/aloha/apps/social
+<span class="prompt">$ </span>composer install     <span class="comment"># PHP dependencies</span>
+<span class="prompt">$ </span>npm ci
+<span class="prompt">$ </span>npm run build        <span class="comment"># production bundle into js/</span></code></pre>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        While working on the UI, use <code class="font-mono">npm run dev</code> for a
+        development build or <code class="font-mono">npm run watch</code> to rebuild on
+        change. The <code class="font-mono">Makefile</code> wraps the same scripts.
+      </p>
+
+      <h2 id="enable" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Enable and verify</h2>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="prompt">$ </span>occ app:enable social
+<span class="prompt">$ </span>occ social:check:install</code></pre>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        <code class="font-mono">occ social:check:install</code> runs the WebFinger,
+        address, delivery-job, queue and client-API checks and exits non-zero on
+        an error, so a deployment script can ask.
+      </p>
+      <div class="mt-5 flex gap-4 rounded-2xl border border-line bg-surface-2 p-5 text-[15px] leading-relaxed">
+        {{ partial "icon.html" (dict "name" "info" "class" "mt-0.5 size-5 shrink-0 text-coral" "stroke" 1.75) }}
+        <div>
+          <p class="font-semibold">The setup checks are in the GUI too</p>
+          <p class="mt-1.5 text-muted">Administration → Overview reports WebFinger, the address the ids are built from, the delivery job, the outbound queue, whether Mastodon apps can reach the API, and whether a memory cache is present — without anybody having to open Aloha Social.</p>
+        </div>
+      </div>
+
+      <h2 id="web-server" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Web server: the Mastodon apps</h2>
+      <p class="mt-5 text-[15.5px] leading-relaxed text-muted">
+        Every route is served under <code class="font-mono">/apps/social/</code>, but a
+        Mastodon app given your domain looks for <code class="font-mono">/api/v1/…</code>
+        at its root. Your web server has to map <code class="font-mono">/api</code> and
+        <code class="font-mono">/oauth</code> onto the app. It is a web-server change,
+        not an app setting.
+      </p>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="comment"># rules for Apache and nginx ship in contrib/webserver/</span>
+<span class="comment"># explained in docs/Admin.md → Mastodon apps cannot connect</span></code></pre>
+      <div class="mt-5 flex gap-4 rounded-2xl border border-line bg-surface-2 p-5 text-[15px] leading-relaxed">
+        {{ partial "icon.html" (dict "name" "info" "class" "mt-0.5 size-5 shrink-0 text-coral" "stroke" 1.75) }}
+        <div>
+          <p class="font-semibold">Administration → Overview says whether they are in place</p>
+          <p class="mt-1.5 text-muted">If the banner is up, the mapping is missing. Until it is, the official Mastodon apps and anything else speaking the client API will not connect — the web client works regardless.</p>
+        </div>
+      </div>
+
+      <h2 id="background" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Background jobs</h2>
+      <p class="mt-5 text-[15.5px] leading-relaxed text-muted">
+        Outbound delivery and the stream queue are both drained by the Aloha’s
+        background jobs. For continuous delivery — rather than the roughly a
+        thousand deliveries an hour cron manages — run one or more workers:
+      </p>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="prompt">$ </span>occ social:worker
+<span class="prompt">$ </span>occ social:queue:status
+<span class="prompt">$ </span>occ social:queue:retry --instance HOST</code></pre>
+
+      <h2 id="webfinger" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">“.well-known/webfinger isn’t properly set up!”</h2>
+      <p class="mt-5 text-[15.5px] leading-relaxed text-muted">That banner has two quite different causes, and the app tells them apart.</p>
+      <div class="mt-5 flex gap-4 rounded-2xl border border-line bg-surface-2 p-5 text-[15px] leading-relaxed">
+        {{ partial "icon.html" (dict "name" "info" "class" "mt-0.5 size-5 shrink-0 text-coral" "stroke" 1.75) }}
+        <div>
+          <p class="font-semibold">One: the server does not answer /.well-known/webfinger</p>
+          <p class="mt-1.5 text-muted">Follow the documented redirects in the administration manual for setting up well-known URLs.</p>
+        </div>
+      </div>
+      <div class="mt-5 flex gap-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-[15px] leading-relaxed">
+        {{ partial "icon.html" (dict "name" "info" "class" "mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" "stroke" 1.75) }}
+        <div>
+          <p class="font-semibold">Two: the address has changed since first use</p>
+          <p class="mt-1.5 text-muted">Aloha Social reads <code class="font-mono">overwrite.cli.url</code> once, the first time the app is opened, and builds every account id, post id and WebFinger answer from that stored copy. Change the server’s URL afterwards and the two drift apart in silence.</p>
+        </div>
+      </div>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="prompt">$ </span>occ config:app:get social cloud_url
+<span class="prompt">$ </span>occ config:system:get overwrite.cli.url
+<span class="comment"># either point overwrite.cli.url back, or accept the rename and:</span>
+<span class="prompt">$ </span>occ social:reset --uri=&lt;new address&gt;</code></pre>
+      <p class="mt-4 text-[15.5px] leading-relaxed text-muted">
+        <code class="font-mono">occ social:reset</code> deletes everything Aloha Social
+        holds and asks twice. Add <code class="font-mono">--force</code> to run it from
+        a script; without it, <code class="font-mono">--no-interaction</code> refuses
+        rather than quietly doing nothing.
+      </p>
+
+      <h2 id="release" class="mt-14 scroll-mt-28 border-b border-line pb-3 text-2xl font-medium tracking-[-0.03em]">Building a release archive</h2>
+      <pre class="code mt-5 overflow-x-auto rounded-2xl border border-line bg-surface p-5"><code><span class="prompt">$ </span>make appstore     <span class="comment"># or ./build-package.sh</span>
+<span class="comment"># → build/artifacts/social.tar.gz</span></code></pre>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        It installs from the lock files, builds the frontend, stages the app
+        without its development files and writes the archive. It refuses to
+        package when <code class="font-mono">js/.htaccess</code> is missing — that is
+        a committed file rather than webpack output.
+      </p>
+
+      <div class="mt-14 grid gap-4 border-t border-line pt-8 sm:grid-cols-3">
+        {{ $links := slice
+          (dict "label" "Admin guide" "href" site.Params.docsAdmin)
+          (dict "label" "User guide" "href" site.Params.docsUser)
+          (dict "label" "OCC commands" "href" site.Params.docsOcc)
+        }}
+        {{ range $links }}
+        <a href="{{ .href }}" class="card card-hover flex items-center justify-between gap-2 p-4 text-sm font-medium">{{ .label }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4 text-muted") }}</a>
+        {{ end }}
+      </div>
+    </div>
+
+    <aside class="hidden lg:block">
+      <nav class="sticky top-28">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">On this page</p>
+        <ul class="mt-4 space-y-2.5 border-l border-line pl-4">
+          {{ range $toc }}
+          <li><a href="#{{ .id }}" class="link-quiet -ml-4 border-l border-transparent pl-4 text-sm transition hover:border-coral">{{ .label }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</div>
+{{ end }}

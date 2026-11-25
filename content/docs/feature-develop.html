@@ -1,0 +1,27 @@
+---
+title: "Develop"
+description: "Integration and browser tests require a running Nextcloud instance; see tests/Integration/README.md and tests/e2e/. To build a release archive, run make appstore."
+group: "features"
+groupTitle: "Everything it does"
+anchor: "develop"
+source: "https://github.com/AlohaSocial/social/blob/master/README.md"
+toc: []
+prev: {"path":"/docs/feature-install","title":"Install"}
+next: {"path":"/docs/feature-license","title":"License"}
+---
+
+<pre><code class="language-sh">composer install
+npm ci
+npm run build
+</code></pre>
+<p>Enable the app in a development Nextcloud instance. Frontend watch mode is
+<code>npm run watch</code>. Useful checks are:</p>
+<pre><code class="language-sh">composer run test:unit
+npm test
+npm run lint
+npm run stylelint
+npm run typecheck
+</code></pre>
+<p>Integration and browser tests require a running Nextcloud instance; see
+<a href="/docs/feature"><code>tests/Integration/README.md</code></a> and
+<a href="https://github.com/AlohaSocial/social/blob/master/tests/e2e/"><code>tests/e2e/</code></a>. To build a release archive, run <code>make appstore</code>.</p>

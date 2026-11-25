@@ -1,0 +1,21 @@
+---
+title: "Releasing Aloha Social"
+description: "How a version of this app gets from main to the Nextcloud App Store, and what has to be in place before the first time. Everything here is run by a person; the workflows do the building…"
+group: "releasing"
+groupTitle: "Releasing"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Releasing.md"
+sections: [{"path":"/docs/releasing-once-before-the-first-release","title":"Once, before the first release","description":"Versioning, build, signing and App Store release workflow.","children":[]},{"path":"/docs/releasing-every-release","title":"Every release","description":"Versioning, build, signing and App Store release workflow.","children":[]},{"path":"/docs/releasing-what-the-release-changes-elsewhere","title":"What the release changes elsewhere","description":"Versioning, build, signing and App Store release workflow.","children":[]},{"path":"/docs/releasing-when-it-goes-wrong","title":"When it goes wrong","description":"Versioning, build, signing and App Store release workflow.","children":[]}]
+toc: []
+next: {"path":"/docs/releasing-once-before-the-first-release","title":"Once, before the first release"}
+---
+
+<p>How a version of this app gets from <code>main</code> to the Nextcloud App Store, and
+what has to be in place before the first time. Everything here is run by a
+person; the workflows do the building, signing and uploading, and one of them
+waits for that person&#39;s approval before anything leaves GitHub.</p>
+<p><strong>Where the version lives.</strong> <code>appinfo/info.xml</code> is the release version. The
+same number has to be in <code>package.json</code>, <code>package-lock.json</code>, <code>composer.json</code>
+and the &quot;App version&quot; line of <a href="/docs/architecture">Architecture.md</a>;
+<code>tests/DocumentationTest.php</code> fails when they disagree, and so does the
+release workflow. Releases are tagged <code>vX.Y.Z</code>; the App Store takes the
+number without the <code>v</code>.</p>

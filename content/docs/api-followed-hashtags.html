@@ -1,0 +1,28 @@
+---
+title: "Followed hashtags"
+description: "Auth: public, no-csrf (viewer required, read:follows or read scope) · Parameters: limit (20, capped at 50), max_id (0), min_id (0)"
+group: "api"
+groupTitle: "API reference"
+anchor: "followed-hashtags"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-api-v1-followed-tags","text":"GET /api/v1/followed_tags","level":2},{"id":"get-api-v1-tags-hashtag","text":"GET /api/v1/tags/{hashtag}","level":2},{"id":"post-api-v1-tags-hashtag-follow","text":"POST /api/v1/tags/{hashtag}/follow","level":2},{"id":"post-api-v1-tags-hashtag-unfollow","text":"POST /api/v1/tags/{hashtag}/unfollow","level":2}]
+prev: {"path":"/docs/api-timelines-and-notifications","title":"Timelines and notifications"}
+next: {"path":"/docs/api-for-you","title":"For you"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="get-api-v1-followed-tags">GET /api/v1/followed_tags</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read:follows</code> or <code>read</code> scope) · <strong>Parameters: </strong><code>limit</code> (20, capped at 50), <code>max_id</code> (0), <code>min_id</code> (0)</p>
+<p>The hashtags the viewer follows, as Mastodon <code>Tag</code> entities with <code>following: true</code>. Newest follow first. Sends a <code>Link</code> header whose cursor is the <code>social_followed_tag</code> row id, not the tag: a tag can be unfollowed and followed again, so its name does not move in one direction and cannot page.</p>
+<h2 id="get-api-v1-tags-hashtag">GET /api/v1/tags/{hashtag}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read:follows</code>, <code>read:statuses</code> or <code>read</code> scope) · <strong>Parameters: </strong>—</p>
+<p>One <code>Tag</code> entity — <code>name</code>, <code>url</code>, <code>history</code>, <code>following</code> — for <code>{hashtag}</code>, with or without its leading <code>#</code>. A tag nobody has posted is not a 404: it is a real tag with an empty <code>history</code> and <code>following: false</code>.</p>
+<h2 id="post-api-v1-tags-hashtag-follow">POST /api/v1/tags/{hashtag}/follow</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:follows</code>, <code>write</code> or <code>follow</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Follows the hashtag and returns the <code>Tag</code> with <code>following: true</code>. Following one that is already followed is not an error, so a client that lost the answer and retried gets the same tag back. From then on the hashtag&#39;s new posts beyond this server are read in the background every quarter of an hour (<code>Cron\FillFollowedTags</code>, at most 20 a network, none older than two days) and reach the home timeline like any public post carrying it.</p>
+<h2 id="post-api-v1-tags-hashtag-unfollow">POST /api/v1/tags/{hashtag}/unfollow</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:follows</code>, <code>write</code> or <code>follow</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Unfollows it and returns the <code>Tag</code> with <code>following: false</code>. Unfollowing what was never followed is not an error either.</p>
+<p>Following a hashtag is what puts its <strong>public</strong> posts into the viewer&#39;s home timeline, as if their authors were followed — that is the whole of the feature, and the rest of it is how a client says which tags.</p>
+<p>A hashtag is stored and compared in one form: the tag with no leading <code>#</code>, trimmed, lowercased, and cut to the 127 characters <code>social_stream_tag.hashtag</code> holds (<code>FollowedTagsRequest::normalise()</code>). So <code>#NextCloud</code> and <code>nextcloud</code> are one tag to follow, one tag to look up and one tag to unfollow. A post&#39;s tags are stored in the same form, so <code>/api/v1/timelines/tag/{hashtag}</code> normalises <code>{hashtag}</code> the same way and compares it with the stored tag exactly, which the <code>social_st_ht</code> index can answer. Something that normalises to nothing — <code>#</code>, or spaces — is a <strong>422</strong>, not a stored row that no post could ever match.</p>
+<p>The <code>history</code> of a <code>Tag</code> from any of these routes is the one the trends endpoint sends: a single bucket for the default window (<code>1d</code>), <code>uses</code> from the counts the cron keeps, and <code>accounts</code> always <code>0</code> because this instance counts uses rather than distinct accounts. A hashtag nobody has posted has an empty <code>history</code> rather than a zeroed bucket, because a zero would be a claim about a day. <code>following</code> is present on every <code>Tag</code> these routes return and absent from <code>/api/v1/trends/tags</code>, which is a public route with no viewer to answer it for.</p>

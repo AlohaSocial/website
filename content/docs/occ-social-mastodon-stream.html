@@ -1,0 +1,40 @@
+---
+title: "social:mastodon:stream"
+description: "Serve Mastodon's authenticated user and public WebSocket and SSE streams."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-mastodon-stream"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-listen","title":"social:atproto:listen"}
+next: {"path":"/docs/occ-social-atproto-identities","title":"social:atproto:identities"}
+parent: "occ-queue-management"
+---
+
+<p>Serve Mastodon&#39;s authenticated user and public WebSocket and SSE streams.</p>
+<pre><code>php occ social:mastodon:stream [--bind ADDRESS:PORT] [--max-seconds SECONDS]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--bind</code></td>
+<td>string (127.0.0.1:8788)</td>
+<td>Where to listen; the shipped root proxy rules send <code>/api/v1/streaming</code>, <code>/api/v1/streaming/user</code>, <code>/api/v1/streaming/user/notification</code>, <code>/api/v1/streaming/direct</code>, <code>/api/v1/streaming/list</code>, <code>/api/v1/streaming/public</code>, <code>/api/v1/streaming/public/local</code>, <code>/api/v1/streaming/public/remote</code>, <code>/api/v1/streaming/hashtag</code>, <code>/api/v1/streaming/hashtag/local</code> and <code>/api/v1/streaming/health</code> here</td>
+</tr>
+<tr>
+<td><code>--max-seconds</code></td>
+<td>int (0)</td>
+<td>Stop after this long, so a supervisor can restart it; <code>0</code> runs until stopped</td>
+</tr>
+</tbody></table></div>
+<p>The daemon requires a user access token with <code>read</code> or both <code>read:statuses</code> and
+<code>read:notifications</code> for user streams. Direct and list streams require
+<code>read:statuses</code>; a list stream also requires a list owned by that account. It
+polls the same filtered timelines used by the REST API once per second. Run it under a process supervisor; the
+streaming health path returns <code>OK</code> while the process is accepting requests.</p>

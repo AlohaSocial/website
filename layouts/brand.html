@@ -1,0 +1,177 @@
+{{ define "main" }}
+{{ $reasons := hugo.Data.reasons }}
+{{ partial "page-header.html" (dict
+  "eyebrow" "Brand & logos"
+  "title" "Marks, colours and the type they are set in."
+  "lede" "Everything here comes from the AlohaSocial/Logos repository. Use it as it is — the whole point of a published brand is that the logo looks the same wherever it appears."
+  "actions" (printf `<a href="%s" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Logos repository</a><a href="/brand/screenshot.png" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Social preview</a>` site.Params.logos)) }}
+
+<section class="py-16 sm:py-20">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">Colour</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">Three colours, published as they are.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">Coral is the action, deep sea is the voice, sand is the room. These are Aloha Social’s published brand colours; other colours in the interface belong to Aloha or to the website theme.</p>
+    </div>
+    {{ $colors := slice
+      (dict "name" "Coral" "hex" "#E8604C" "text" "#FFFFFF" "use" "The mark, actions and accents. What says “press me”.")
+      (dict "name" "Deep sea" "hex" "#0F4C5C" "text" "#FBF4EA" "use" "The wordmark, headings and anything that has to be read at length.")
+      (dict "name" "Sand" "hex" "#FBF4EA" "text" "#0F4C5C" "use" "Backgrounds, the reverse wordmark and breathing room.")
+    }}
+    <div class="mt-10 grid gap-5 sm:grid-cols-3" data-stagger>
+      {{ range $colors }}
+      <div class="card overflow-hidden">
+        <div class="flex h-40 items-end p-5" style="background: {{ .hex }}; color: {{ .text }};">
+          <span class="font-mono text-[13px] tracking-wide opacity-90">{{ .hex }}</span>
+        </div>
+        <div class="p-6">
+          <h3 class="text-[1.35rem] leading-tight text-ink-strong">{{ .name }}</h3>
+          <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{{ .use }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="sand border-y border-line py-16 sm:py-20">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">Logos</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">Four files, two backgrounds.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">Each one is a vector, downloadable as served from this site. The dark variant is the same drawing with a sand wordmark — nothing else changes.</p>
+    </div>
+    {{ $assets := slice
+      (dict "name" "Horizontal" "file" "logo-horizontal.svg" "note" "The mark beside the wordmark. The default — use this unless you have a reason not to." "dark" false)
+      (dict "name" "Horizontal, on dark" "file" "logo-horizontal-on-dark.svg" "note" "Identical geometry, sand wordmark for backgrounds deep enough to need it." "dark" true)
+      (dict "name" "Stacked" "file" "logo-stacked.svg" "note" "Mark above wordmark, for a square or narrow space." "dark" false)
+      (dict "name" "The mark" "file" "mark.svg" "note" "The @ stamen hibiscus on its own. Legible at 16 px — it is the favicon." "dark" false)
+    }}
+    <div class="mt-10 grid gap-5 sm:grid-cols-2" data-stagger>
+      {{ range $assets }}
+      <div class="card overflow-hidden">
+        <div class="grid h-44 place-items-center p-8" style="background: {{ if .dark }}#0F4C5C{{ else }}#FFFFFF{{ end }};">
+          <img src="/brand/{{ .file }}" alt="Aloha Social {{ .name }} logo" class="{{ if eq .name "The mark" }}h-24{{ else }}h-20{{ end }} w-auto" />
+        </div>
+        <div class="flex items-start justify-between gap-4 p-6">
+          <div>
+            <h3 class="text-[1.2rem] leading-tight text-ink-strong">{{ .name }}</h3>
+            <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{{ .note }}</p>
+          </div>
+          <a href="/brand/{{ .file }}" download class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-line-strong bg-surface/60 px-3.5 text-[13.5px] font-semibold text-ink transition hover:border-coral hover:text-coral">SVG</a>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-3" data-stagger>
+      {{ $raster := slice
+        (dict "title" "Mark as an image" "file" "mark-512.png" "note" "Raster, for places that cannot use SVG.")
+        (dict "title" "App icon" "file" "app-icon-512.png" "note" "The 512 px square icon.")
+        (dict "title" "Touch icon" "file" "apple-touch-icon-180.png" "note" "180 px, for a home screen.")
+      }}
+      {{ range $raster }}
+      <a href="/brand/{{ .file }}" download class="card card-hover group flex items-center gap-4 p-5">
+        <span>
+          <span class="block font-mono text-[13px] text-ink-strong">{{ .title }}</span>
+          <span class="mt-1 block text-[13.5px] text-muted">{{ .note }}</span>
+        </span>
+        {{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "ml-auto size-4 shrink-0 text-muted transition group-hover:text-coral") }}
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20">
+  <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:px-12">
+    <div data-reveal="">
+      <span class="eyebrow">Wordmark</span>
+      <h2 class="mt-4 text-[2.1rem] leading-[1.14] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">Set in Fredoka, because that is what it is.</h2>
+      <p class="mt-5 text-[16.5px] leading-relaxed text-muted">
+        The official wordmark is drawn in <strong class="font-semibold text-ink">Fredoka</strong>, an
+        open typeface under the SIL Open Font License. This site uses the
+        same face for headings, so a heading and the logo are cut from the
+        same material. Body text is Public Sans; counters and labels are
+        IBM Plex Mono.
+      </p>
+      <div class="mt-7 grid gap-4 sm:grid-cols-3">
+        {{ $fonts := slice
+          (dict "face" "Fredoka" "role" "Wordmark, headings" "range" "300–700")
+          (dict "face" "Public Sans" "role" "Body copy" "range" "100–900")
+          (dict "face" "IBM Plex Mono" "role" "Labels, code" "range" "400–600")
+        }}
+        {{ range $fonts }}
+        <div class="card p-5">
+          <span class="font-mono text-[11.5px] tracking-widest text-coral uppercase">{{ .range }}</span>
+          <p class="mt-2 text-[1.05rem] text-ink-strong">{{ .face }}</p>
+          <p class="mt-1 text-[13.5px] text-muted">{{ .role }}</p>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div data-reveal="">
+      <span class="eyebrow">Rules</span>
+      <h2 class="mt-4 text-[2.1rem] leading-[1.14] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">Four do’s, three don’t.</h2>
+      <ul class="mt-6 space-y-3">
+        {{ $rules := slice
+          (dict "ok" true "text" "Keep clear space around the logo equal to the height of the @ symbol.")
+          (dict "ok" true "text" "Use the mark on coral, sand, deep sea or a plain light background.")
+          (dict "ok" true "text" "Scale it down as far as you like — it is vector and it holds.")
+          (dict "ok" false "text" "Recolour the mark, or swap the coral for something adjacent.")
+          (dict "ok" false "text" "Stretch it, rotate it, add a shadow or a second outline.")
+          (dict "ok" false "text" "Put it on a busy photograph, or inside somebody else's frame.")
+        }}
+        {{ range $rules }}
+        <li class="flex items-start gap-3 rounded-xl border border-line bg-surface px-5 py-4 text-[15px] leading-relaxed">
+          <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[13px] font-bold {{ if .ok }}bg-sea-soft text-sea{{ else }}bg-coral-soft text-coral{{ end }}" aria-hidden="true">{{ if .ok }}✓{{ else }}✕{{ end }}</span>
+          <span>{{ .text }}</span>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sand border-y border-line py-16 sm:py-20" aria-labelledby="press-heading">
+  <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:items-start lg:px-12">
+    <div data-reveal="">
+      <span class="eyebrow">Press</span>
+      <h2 id="press-heading" class="mt-4 text-[2.1rem] leading-[1.14] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">Short boilerplate.</h2>
+      <p class="mt-5 text-[16.5px] leading-relaxed text-ink">{{ $reasons.boilerplate.intro }}</p>
+      <ul class="mt-5 space-y-3 border-t border-line pt-5">
+        {{ range $reasons.boilerplate.bullets }}
+        <li class="flex gap-3 text-[15px] leading-relaxed text-muted">
+          <span class="mt-[9px] size-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true"></span>
+          <span>{{ . }}</span>
+        </li>
+        {{ end }}
+      </ul>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/why" class="btn btn-primary">30 reasons it is special {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+        <a href="{{ site.Params.server }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source code {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
+      </div>
+    </div>
+
+    <div data-reveal="">
+      <span class="eyebrow">One line</span>
+      <blockquote class="mt-4 rounded-2xl border border-line bg-surface p-6 text-[17px] leading-relaxed text-ink-strong">{{ $reasons.pitch }}</blockquote>
+      <dl class="mt-6 border-t border-line">
+        {{ range first 6 $reasons.proofPoints }}
+        <div class="grid gap-1 border-b border-line py-3.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-5">
+          <dt class="text-[13.5px] font-semibold text-ink-strong">{{ .fact }}</dt>
+          <dd class="font-mono text-[13px] leading-relaxed text-muted">{{ .value }}</dd>
+        </div>
+        {{ end }}
+      </dl>
+      <a href="/why#proof" class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral">All proof points {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    </div>
+  </div>
+</section>
+
+{{ partial "cta-band.html" (dict
+  "title" "Found what you need?"
+  "body" "The repository carries every file in its original form, including the ones this page does not show."
+  "primary" (dict "label" "Logos repository" "href" site.Params.logos "external" true)
+  "secondary" (dict "label" "Back to features" "href" "/features")) }}
+{{ end }}

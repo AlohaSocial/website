@@ -1,0 +1,74 @@
+---
+title: "Finding and following people"
+description: "Everything a person with an account does in Aloha Social — posting, reading, following, filtering and looking after the account."
+group: "user"
+groupTitle: "User guide"
+anchor: "finding-and-following-people"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/User-Guide.md"
+toc: []
+prev: {"path":"/docs/user-getting-an-account","title":"Getting an account"}
+next: {"path":"/docs/user-writing-a-post","title":"Writing a post"}
+---
+
+<ul>
+<li><strong>Search.</strong> The search box at the top of the sidebar looks through the
+people, hashtags and posts this server knows. Somebody this server has never
+met is found by their full handle, <code>@someone@example.org</code> — or, where this
+server is connected to Bluesky, <code>@someone.example.com</code> — or a profile or post
+link: press <strong>Enter</strong>, or <strong>Look up</strong> under the heading, and their own server
+is asked. While you type, only this server is searched. When nobody is
+there, the page says so.</li>
+<li><strong>Discover</strong> (in the sidebar) has five tabs: <strong>People</strong> (suggestions, with
+the people who share your Nextcloud and have said where they are on the
+fediverse listed first under <em>On your Nextcloud</em>), <strong>Starter packs</strong>,
+<strong>Pictures</strong> and <strong>Videos</strong> being looked at, and <strong>Hashtags</strong> that are
+trending, ranked over a window you pick.</li>
+<li><strong>Your island and its neighbours</strong> opens the People tab: a map of the
+fediverse as islands. Your own server is in the middle, with your picture on
+it. Around it is an island for each server you follow people on (up to
+eight, larger where you follow more people), each joined to yours by a canoe
+route, and the sentence under the map says how many there are.</li>
+<li><strong>Find people across the fediverse</strong> comes next on the People tab. Type a
+name, a handle or a subject and this server asks several directories at once —
+its own first, then the ones its administrator configured — and offers a
+<strong>Follow</strong> on every row. Pick one directory with the buttons under the box to
+ask only that one. Servers that did not answer are named under the results, so
+a short list is never mistaken for an empty fediverse. Somebody this server
+already knows opens here; a stranger opens on their own server. Somebody who
+is in none of these directories is found by their full handle in the search
+at the top of the sidebar.</li>
+<li><strong>Look at who they follow</strong>, on the People tab, suggests the people the
+people you follow follow. Once it has answered, <strong>Constellation</strong> shows the
+same suggestions as a small sky: you in the middle, the people you follow who
+led somewhere around you, and the suggestions at the edge, tied to whoever
+they came through. It settles by itself; drag a star anywhere and it stays
+there, and press one to follow. <strong>List</strong> puts it back. Every star is a
+button that says who it is and why, so a keyboard gets there too.</li>
+<li><strong>Starter packs</strong> are named handfuls of accounts. Open one to see who is in
+it: everybody you do not follow yet has a <strong>Follow</strong> of their own, and one
+button follows them all, counting as it goes, asking first when that is more
+than ten people, and saying how many could not be followed. Once you follow
+everybody it says so. Two ship with the app — the projects behind the
+network, and photography — and an administrator can curate more. The
+collections curators publish on Mastodon and the starter packs Bluesky
+suggests are starter packs here too, and open the same way: they say who
+curated them, link to where they live, and are read again every day. An
+opened pack shows the people this server already knows; anybody it has not
+met yet is looked up in the background and is there the next time you open
+the pack, and following everybody follows them either way. Accounts your
+administrator has blocked or limited are never offered.</li>
+<li><strong>Follow</strong> on a profile, in search results or on a Discover card sends a
+follow request. On an open account it is accepted at once; on a locked
+account the button reads <strong>Requested</strong> until the owner answers. <strong>Unfollow</strong>
+asks you to confirm, because on a locked account you would have to ask
+again.</li>
+<li><strong>Followed hashtags.</strong> A hashtag timeline (<code>#tag</code> in a post, or a trending
+tag) has a follow button; following a tag puts the <em>public</em> posts carrying
+it into your home feed. It is not a relationship with anybody, and the tags
+you follow are listed above any hashtag timeline.</li>
+<li><strong>Coming from another server?</strong> Every Mastodon-like server exports the
+people you follow as <code>following_accounts.csv</code>, and Pixelfed as
+<code>pixelfed-following.json</code>. Upload it in the first-run
+introduction or on the <strong>Migration</strong> page and each account is followed
+again from here.</li>
+</ul>

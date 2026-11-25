@@ -1,0 +1,27 @@
+---
+title: "Places"
+description: "Where a post was taken. Nothing here geocodes anything — no call goes to Nominatim, Google or anyone else. Sending somebody's location to a third party at the moment they are deciding…"
+group: "api"
+groupTitle: "API reference"
+anchor: "places"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-api-v1-places-search","text":"GET /api/v1/places/search","level":2},{"id":"get-api-v1-places-id","text":"GET /api/v1/places/{id}","level":2},{"id":"get-api-v1-places-id-statuses","text":"GET /api/v1/places/{id}/statuses","level":2}]
+prev: {"path":"/docs/api-collections","title":"Collections"}
+next: {"path":"/docs/api-stories","title":"Stories"}
+parent: "api-mastodon-compatible-api"
+---
+
+<p>Where a post was taken. <strong>Nothing here geocodes anything</strong> — no call goes to Nominatim, Google or anyone else. Sending somebody&#39;s location to a third party at the moment they are deciding whether to publish it is the same failure the Exif stripping exists to prevent, and doing it deliberately would be worse than doing it by accident.</p>
+<p>A place is therefore either one this instance has already seen, or one the client names outright with coordinates it already had. The search is over <code>social_place</code>, which holds one row per distinct place anyone here has posted from.</p>
+<h2 id="get-api-v1-places-search">GET /api/v1/places/search</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read</code> scope) · <strong>Parameters: </strong><code>q</code> (required), <code>limit</code> (20, max 20)</p>
+<p>Places whose name <strong>begins with</strong> <code>q</code>. A prefix match, not a substring one: <code>LIKE &#39;%term%&#39;</code> cannot use an index and this is called on every keystroke. A viewer is required because the set of places an instance knows is a rough map of where its people go.</p>
+<h2 id="get-api-v1-places-id">GET /api/v1/places/{id}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read</code> scope) · <strong>Parameters: </strong>—</p>
+<p>One place.</p>
+<h2 id="get-api-v1-places-id-statuses">GET /api/v1/places/{id}/statuses</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong><code>limit</code> (20, max 40), <code>max_id</code></p>
+<p>The <strong>public</strong> posts taken at a place, newest first, keyset-paged on the post id — what the place&#39;s page draws. Public only whoever asks: the page is a public page, and a followers-only post&#39;s location is as private as the post. Replies are left out, being fragments of somebody else&#39;s thread rather than pictures of the place. An unknown place is a <strong>404</strong> before any post is read. A viewer is optional and only marks the reader&#39;s own bookmarks and favourites on the posts.</p>
+<p>A post carries one by sending either <code>place_id</code> (from the search route) or <code>place_name</code> with optional <code>place_country</code>, <code>place_lat</code> and <code>place_long</code> to <code>POST /api/v1/statuses</code>. A <code>place_id</code> that no longer exists means &quot;nowhere&quot; rather than an error — a post is worth more than its location, and refusing to publish over a stale id is the wrong trade. Coordinates outside ±90/±180 are dropped, and a <code>place_country</code> that is not two letters is dropped, because a country column holding &quot;United Kingdom&quot; in one row and &quot;GB&quot; in another cannot group anything.</p>
+<p>The <code>Status</code> entity gains <code>place</code>, which is <code>null</code> for almost every post: a place is never inferred, only stated. It is filled in one query per page, like the link preview card, rather than joined into every timeline query — almost no post has one, and the join would cost every page regardless.</p>
+<p>Places are local and are not federated: a peer sees the post, not where it was taken.</p>

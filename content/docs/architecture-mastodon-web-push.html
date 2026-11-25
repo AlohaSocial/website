@@ -1,0 +1,14 @@
+---
+title: "Mastodon Web Push"
+description: "VapidService creates one stable instance key pair and seals the private key with PrivateKeyCipher; PushSubscriptionService keeps each access token, endpoint and browser key pair in an…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "mastodon-web-push"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-system","title":"System"}
+next: {"path":"/docs/architecture-mastodon-websocket-and-sse-streaming","title":"Mastodon WebSocket and SSE streaming"}
+parent: "architecture-key-services"
+---
+
+<p><code>VapidService</code> creates one stable instance key pair and seals the private key with <code>PrivateKeyCipher</code>; <code>PushSubscriptionService</code> keeps each access token, endpoint and browser key pair in an encrypted per-user config value, indexed by the token digest. <code>NotificationService::emit()</code> queues <code>Cron\MastodonPushNotification</code> only for a locally deliverable notification that passes the notification policy and muted-thread checks. The job rechecks the recipient, applies each subscription&#39;s alert switches and followed/follower policy, and sends a 140-character plain-text content warning or post excerpt (or the followed account&#39;s profile description when no status is attached). It encrypts with the negotiated <code>aes128gcm</code> or legacy <code>aesgcm</code> format and sends through <code>SafeWebPushClient</code>, which delegates to <code>CurlService</code>&#39;s pinned public-address request path without redirects. Expired 404/410 endpoints are removed; transient failures retry per subscription, so a retry does not resend to endpoints that already accepted the notification. The payload contains the bearer token only inside Web Push encryption; queued arguments and logs contain no bearer, endpoint or push keys.</p>

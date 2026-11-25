@@ -1,0 +1,30 @@
+---
+title: "What a move is, on the fediverse"
+description: "A move carries followers, never posts. Your old server tells every server that knows you to follow your new account instead; your posts stay where they were written, under the old server's…"
+group: "moving"
+groupTitle: "Moving an account"
+anchor: "what-a-move-is-on-the-fediverse"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Moving.md"
+toc: []
+prev: {"path":"/docs/moving","title":"Moving to Aloha Social, and moving away"}
+next: {"path":"/docs/moving-moving-to-aloha-social","title":"Moving to Aloha Social"}
+---
+
+<p>A move carries <strong>followers</strong>, never posts. Your old server tells every server
+that knows you to follow your new account instead; your posts stay where they
+were written, under the old server&#39;s addresses. That is how Mastodon does it
+too, and it is the right design: a post is signed by the server it was written
+on, and nobody else can re-issue it.</p>
+<p>Two things follow from that. Your new account can <strong>copy</strong> your old posts, as
+new posts of its own, so your profile here is not empty — but they are copies,
+nothing is sent to anybody, and the replies and boosts on the originals stay on
+the originals. And the old server has to be <strong>running</strong> for any of this: it
+sends the move, and it serves your posts and the people you follow. An account
+on a server that is gone cannot be moved; only a follows file exported in time
+survives it.</p>
+<p>The same happens in the other direction when somebody <em>you</em> follow moves:
+their old server sends the move here, this server checks that the new account
+names the old one, follows the new account on your behalf, and shows the
+redirect on the old account&#39;s profile from then on. Their old posts stay on
+the old account, where their old server can still edit or delete them. If you
+already followed the new account too, you keep that one follow.</p>

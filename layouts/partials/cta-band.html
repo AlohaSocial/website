@@ -1,0 +1,14 @@
+<section class="border-t border-line bg-deepsea" data-reveal="">
+  <div class="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+    <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl text-sand">
+        <h2 class="text-[2.1rem] leading-[1.14] tracking-[-0.03em] sm:text-[2.5rem]">{{ .title }}</h2>
+        <p class="mt-4 text-[16.5px] leading-relaxed text-sand/75">{{ .body }}</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        <a href="{{ .primary.href }}" class="btn btn-primary"{{ if .primary.external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .primary.label }}</a>
+        {{ with .secondary }}<a href="{{ .href }}" class="btn border border-sand/45 text-sand hover:border-sand hover:bg-white/10"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>{{ end }}
+      </div>
+    </div>
+  </div>
+</section>

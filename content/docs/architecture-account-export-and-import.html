@@ -1,0 +1,148 @@
+---
+title: "Account export and import"
+description: "lib/UserMigration/SocialMigrator.php implements the server's OCP\\UserMigration\\IMigrator (and ISizeEstimationMigrator), registered in Application::register(). It is what makes a user's…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "account-export-and-import"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: [{"id":"social-actor-json","text":"social/actor.json","level":2},{"id":"social-following-accounts-csv","text":"social/following_accounts.csv","level":2},{"id":"social-followers-csv","text":"social/followers.csv","level":2},{"id":"social-blocked-accounts-csv","text":"social/blocked_accounts.csv","level":2},{"id":"social-muted-accounts-csv","text":"social/muted_accounts.csv","level":2},{"id":"social-bookmarks-csv","text":"social/bookmarks.csv","level":2},{"id":"social-likes-csv","text":"social/likes.csv","level":2},{"id":"social-interests-json","text":"social/interests.json","level":2},{"id":"social-outbox-json","text":"social/outbox.json","level":2},{"id":"social-media-attachments-files-id-original-ext","text":"social/media_attachments/files/<id>/original.<ext>","level":2},{"id":"social-media-attachments-header-ext-avatar-ext","text":"social/media_attachments/header.<ext>, avatar.<ext>","level":2},{"id":"what-deliberately-does-not-travel","text":"What deliberately does not travel","level":2},{"id":"what-an-import-does","text":"What an import does","level":2}]
+prev: {"path":"/docs/architecture-events-this-app-publishes","title":"Events this app publishes"}
+next: {"path":"/docs/architecture-external-users","title":"External users"}
+---
+
+<p><code>lib/UserMigration/SocialMigrator.php</code> implements the server&#39;s
+<code>OCP\UserMigration\IMigrator</code> (and <code>ISizeEstimationMigrator</code>), registered in
+<code>Application::register()</code>. It is what makes a user&#39;s Fediverse identity part of
+<code>occ user:export</code> / <code>occ user:import</code> and of the account-transfer UI; before it
+existed, an exported account carried nothing of this app at all.</p>
+<p>The migrator id is <code>social</code> and the export format version is <code>1</code>. Everything it
+writes lives under <code>social/</code> in the archive:</p>
+<h2 id="social-actor-json">social/actor.json</h2>
+<p>The actor: id, handle, display name, bio, profile fields, <code>locked</code>, <code>discoverable</code>, <code>indexable</code>, <code>bot</code>, <code>sensitive</code>, default privacy, language, avatar and header URLs, <code>alsoKnownAs</code>, <code>movedTo</code>, the <strong>public</strong> key and the creation date</p>
+<h2 id="social-following-accounts-csv">social/following_accounts.csv</h2>
+<p>Who the account follows, in Mastodon&#39;s <code>following_accounts.csv</code> shape (<code>Account address,Show boosts,Notify on new posts,Languages</code>) — written by <code>MigrationService::exportFollowsCsv()</code>, read by <code>MigrationService::parseFollowsCsv()</code>, and accepted by Mastodon&#39;s own &quot;Import follows&quot;</p>
+<h2 id="social-followers-csv">social/followers.csv</h2>
+<p>Who follows the account, same shape. A record for the user; nothing imports it, because a follower is somebody else&#39;s decision</p>
+<h2 id="social-blocked-accounts-csv">social/blocked_accounts.csv</h2>
+<p>Blocked handles, one per line (the shape Mastodon exports)</p>
+<h2 id="social-muted-accounts-csv">social/muted_accounts.csv</h2>
+<p>Muted handles with the <code>Hide notifications</code> column</p>
+<h2 id="social-bookmarks-csv">social/bookmarks.csv</h2>
+<p>The URLs of the bookmarked posts</p>
+<h2 id="social-likes-csv">social/likes.csv</h2>
+<p>The URLs of the favourited posts</p>
+<h2 id="social-interests-json">social/interests.json</h2>
+<p>For you as <code>InterestService::export()</code> writes them: every row (tag, score, <code>scored_at</code>, manual, position) and the reader&#39;s learning switch, languages and reading pace. Imported rows keep their times, so decay carries on rather than restarting; out-of-range values are clamped and a row that is not a hashtag is left out. The posts hidden with &quot;less like this&quot; do not travel: they name posts on this server</p>
+<h2 id="social-outbox-json">social/outbox.json</h2>
+<p>The user&#39;s own posts as an ActivityPub <code>OrderedCollection</code>, written a page at a time through a temporary file so that an account with years of posts never has to fit in memory</p>
+<h2 id="social-media-attachments-files-id-original-ext">social/media_attachments/files/&lt;id&gt;/original.&lt;ext&gt;</h2>
+<p>The file of one attachment of one of those posts, in the layout Mastodon&#39;s own export uses. <code>&lt;id&gt;</code> is the attachment id the post carries</p>
+<h2 id="social-media-attachments-header-ext-avatar-ext">social/media_attachments/header.&lt;ext&gt;, avatar.&lt;ext&gt;</h2>
+<p>The profile banner, and a profile picture where this app has one of its own. Named in <code>actor.json</code> as <code>headerFile</code> and <code>avatarFile</code></p>
+<p>Reads are paged everywhere (<code>SocialMigrator::PAGE</code>, 50 rows); the block and mute
+lists come from one capped query (<code>RELATIONS_LIMIT</code>, 5000), and reaching the cap
+is reported on the console rather than silently truncating. A follow whose
+account this server never cached is left out of the CSV instead of being written
+as a bare actor URL, which no reader of the format accepts.</p>
+<p><strong>The files travel with the posts.</strong> As the outbox is walked, each attachment
+that names a copy this instance stored is copied into the archive and its <code>url</code>
+is rewritten to that path — relative, because an absolute one names the server
+the archive is leaving. The address it had here is kept beside it as
+<code>originalUrl</code>, so nothing the archive knew is lost and a reader that cannot use
+the copy still knows where the picture was served from. The bytes go through
+<code>IExportDestination::addFileAsStream()</code> from the stored copy&#39;s own stream: a
+two-gigabyte video costs the export no more memory than a sentence does. An
+attachment this instance has no bytes of — a streamed PeerTube video, a copy a
+retention sweep removed — keeps the URL it had, which is all there ever was of
+it. The size estimate (<code>ISizeEstimationMigrator</code>) counts the media too, per kind
+(<code>SIZE_IMAGE</code>/<code>SIZE_AUDIO</code>/<code>SIZE_VIDEO</code>, from one grouped count in
+<code>CacheDocumentsRequest::countLocalCopiesByType()</code>): the table stores no file
+size, and an estimate that left the files out was wrong by orders of magnitude
+for any account with a video on it.</p>
+<h2 id="what-deliberately-does-not-travel">What deliberately does not travel</h2>
+<ul>
+<li><strong>The actor&#39;s private key.</strong> It is the only secret that lets anything speak as
+that account, ActivityPub has no revocation for it, and the app encrypts it at
+rest (<code>PrivateKeyCipher</code>, see Security above) precisely so that a copy of the
+database is not enough to impersonate a local actor. An export archive is an
+ordinary file the user downloads and keeps, so a plaintext key in it would
+undo that — and for nothing: an account imported elsewhere is a <em>new</em> actor
+with a new id, and <code>AccountService::createActor()</code> gives it a fresh pair.
+Identity continuity is carried by <code>alsoKnownAs</code> plus a <code>Move</code> from the old
+server (<code>MigrationService::move()</code>), which is why the import records the old
+actor id as an alias. The public key is exported, because it is public and
+says which actor this was.</li>
+<li><strong>Other people&#39;s posts.</strong> The local copies of remote statuses are a cache of
+somebody else&#39;s content, re-fetched wherever they are needed.</li>
+<li><strong>Moderation decisions taken against the account</strong>, and reports. A suspension
+deliberately outlives even the deletion of an actor (<code>PersonInterface::delete()</code>),
+so it must not be something a user can shed by exporting and re-importing.</li>
+<li><strong>Tokens, OAuth clients and client secrets</strong>, and the outbound request queue.
+A credential that survived a move would be one nobody can revoke.</li>
+<li><strong>Other people&#39;s media.</strong> Only the files of the user&#39;s own posts are copied,
+and only where this instance stored them. A streamed video is deliberately
+never mirrored here (<code>Document::COPY_STREAMED</code>) and there is nothing to put in
+the archive; the Nextcloud account&#39;s avatar is the account&#39;s rather than this
+app&#39;s, and core&#39;s own migrator carries it.</li>
+</ul>
+<h2 id="what-an-import-does">What an import does</h2>
+<p>An import is safe on a server where the account already exists: the actor is
+taken as found and only created when there is none
+(<code>AccountService::getActorFromUserId($uid, create: true)</code>), every write is
+idempotent, and nothing is ever deleted. A missing file is not a failure — an
+archive from an older version, or one assembled by hand, imports whatever it
+does carry, and an archive with no version for this migrator is skipped
+entirely (the migrator is not mandatory). An archive that carries a version but
+none of the files above — the export of a user who never used this app — creates
+no account either: a Fediverse identity is something a user asks for.</p>
+<ul>
+<li>the profile — <code>locked</code>, <code>discoverable</code>/<code>indexable</code>, the fields and the bio —
+goes back through <code>AccountService</code>, the same path the API uses. The <strong>display
+name</strong> does not: it belongs to the Nextcloud account, the core <code>account</code>
+migrator carries it, and <code>AccountService</code> re-derives the actor&#39;s name from it.</li>
+<li>the old actor id is recorded in <code>alsoKnownAs</code>, so a <code>Move</code> from the old
+account is accepted here. <code>movedTo</code> is <strong>not</strong> imported: it would point the
+new account&#39;s own followers somewhere else.</li>
+<li>the follows are re-created through the ordinary follow path
+(<code>MigrationService::importFollows()</code>), one handle at a time, and a handle whose
+server is unreachable is reported without stopping the rest.</li>
+<li>blocks and mutes are written straight to the relation table. Resolving a
+handle may fetch the remote actor (a signed GET), but no <code>Block</code> is federated:
+the account on the other end was already blocked, and was never told about the
+move.</li>
+<li>bookmarks and favourites are re-marked on the posts this server already has
+and the account may read (looked up as the account). A post nobody here has
+seen is skipped rather than fetched from its origin, and a favourite is not
+re-federated as a <code>Like</code>.</li>
+<li>the posts in <code>outbox.json</code> are <strong>not</strong> replayed into the timeline. Their ids
+belong to the server they were written on, the threads around them are not
+here, and minting new ids would either publish years of posts to the Fediverse
+again or fill the timeline with statuses no remote server can resolve.
+Mastodon&#39;s own import does not restore statuses either.</li>
+<li>their <strong>files</strong> are, onto the posts this server does have: an attachment whose
+URL names a <code>media_attachments/…</code> path in the archive is stored through
+<code>DocumentService::storeLocalAttachment()</code> — which is the path the composer&#39;s
+own upload takes, so the type is sniffed from the bytes, anything
+<code>filterMimeTypes()</code> refuses is refused here too, and the metadata is stripped —
+and the post&#39;s stored copy of its attachments is re-pointed at it. Nothing is
+transcoded: the file in the archive is the one that was stored here, already
+converted and resized when it was first uploaded. Where the post&#39;s picture is
+still here nothing happens; where the post itself is not here the file stays in
+the archive rather than becoming a row nothing can show; and where the archive
+names a file it does not hold, the attachment keeps the address it had, which
+is what <code>originalUrl</code> is for. This is the case of an archive read back after
+the files were lost and the rows were not.</li>
+<li>the <strong>banner</strong> goes back through <code>BannerService::setFromTempFile()</code>, the path
+that owns it, so the actor cache and the followers are told exactly as they are
+when it is set by hand. The <strong>avatar</strong> is the Nextcloud account&#39;s, so
+<code>AvatarService::restoreFromArchive()</code> decides: a picture the account already
+has is never written over, and only an account still showing its generated
+initials gets the one out of the archive — the order the migrators of an
+account import run in is not this app&#39;s to depend on.</li>
+</ul>
+<p>So the only thing an import sends to other servers is a <code>Follow</code> per followed
+account — which is the only way a follow can exist at all — plus the single
+<code>Update{Person}</code> that any bio change sends to the account&#39;s followers, of which
+a freshly imported account has none. No <code>Delete</code>, no <code>Move</code>, no <code>Like</code>, no
+<code>Block</code>.</p>
+<hr>

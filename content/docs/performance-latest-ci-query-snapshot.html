@@ -1,0 +1,71 @@
+---
+title: "Latest CI query snapshot"
+description: "All populated probes returned the requested 20 rows and stayed under their configured guardrails in that run. The direct-message probe returned zero rows in both databases, so its timing…"
+group: "performance"
+groupTitle: "Documentation"
+anchor: "latest-ci-query-snapshot"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Performance.md"
+toc: []
+prev: {"path":"/docs/performance","title":"Performance and scalability"}
+next: {"path":"/docs/performance-what-the-benchmark-covers","title":"What the benchmark covers"}
+---
+
+<p>The workflow seeded 100,000 public posts from 2,000 actors, with 300 followed
+accounts, enabled the search index and recipient <code>nid</code> backfill, then took the
+median of five runs. It used PHP 8.3.36, PostgreSQL 14 and MySQL 8.4 on GitHub
+Actions. Values are milliseconds for a page of 20 records:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th align="right">MySQL 8.4</th>
+<th align="right">PostgreSQL 14</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Home timeline</td>
+<td align="right">27.96</td>
+<td align="right">57.80</td>
+</tr>
+<tr>
+<td>Public timeline</td>
+<td align="right">8.74</td>
+<td align="right">12.07</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td align="right">14.88</td>
+<td align="right">88.98</td>
+</tr>
+<tr>
+<td>Photos</td>
+<td align="right">11.33</td>
+<td align="right">45.54</td>
+</tr>
+<tr>
+<td>Videos</td>
+<td align="right">16.24</td>
+<td align="right">52.28</td>
+</tr>
+<tr>
+<td>Hashtag</td>
+<td align="right">21.59</td>
+<td align="right">58.91</td>
+</tr>
+<tr>
+<td>Account posts</td>
+<td align="right">10.08</td>
+<td align="right">42.32</td>
+</tr>
+<tr>
+<td>Search</td>
+<td align="right">35.37</td>
+<td align="right">80.77</td>
+</tr>
+</tbody></table></div>
+<p>All populated probes returned the requested 20 rows and stayed under their
+configured guardrails in that run. The direct-message probe returned <strong>zero
+rows</strong> in both databases, so its timing is not evidence about a populated
+inbox. Page-size-50 timings and row counts are in the run artifacts. The run
+checks query behavior on a synthetic fixture; it does not represent the spread
+of real media, follow graphs, blocks, retention or database hardware.</p>

@@ -1,0 +1,32 @@
+---
+title: "The address Aloha Social is set up for"
+description: "Aloha Social builds every id from its stored cloud_url and the server now reports something else. Accounts here cannot be found under the address the server advertises, and every new post…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "the-address-aloha-social-is-set-up-for"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-webfinger-does-not-answer","title":"WebFinger does not answer"}
+next: {"path":"/docs/admin-the-delivery-job-has-not-run","title":"The delivery job has not run"}
+parent: "admin-the-setup-checks"
+---
+
+<p>Aloha Social builds every id from its stored <code>cloud_url</code> and the server now reports
+something else. Accounts here cannot be found under the address the server
+advertises, and every new post carries an id that resolves nowhere.</p>
+<p>To see the two values:</p>
+<pre><code class="language-bash">occ config:app:get social cloud_url
+occ config:system:get overwrite.cli.url
+</code></pre>
+<p>The same check compares the scheme, host and port of <code>social_url</code> — the base
+the ids are actually minted from — with <code>cloud_url</code>. They can only disagree on
+an instance set up by an earlier version, which took <code>social_url</code> from the
+first request that opened the app: an internal hostname, or <code>http</code> behind a
+proxy that does not pass the scheme on. If nothing has federated yet,
+<code>occ config:app:delete social social_url</code> and it is derived from <code>cloud_url</code>
+the next time the app is opened; otherwise <code>occ social:reset --uri=&lt;address&gt;</code>
+moves both.</p>
+<p>Aloha Social reports the mismatch and will not correct it, because the stored address
+is inside every id already written. Either point <code>overwrite.cli.url</code> back at
+the address Aloha Social knows, or accept the rename and run <code>occ social:reset --uri=&lt;new address&gt;</code>, <strong>which deletes everything Aloha Social holds</strong> — every post,
+follow and cached account, local and remote alike.</p>

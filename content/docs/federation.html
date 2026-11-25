@@ -1,0 +1,14 @@
+---
+title: "Remote profiles and content compatibility"
+description: "This inventory describes the implemented code paths, not a claim that every public server has been tested. ActivityPub and ATProto use their own identity, authentication and transport…"
+group: "federation"
+groupTitle: "Federation compatibility"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Federation-Compatibility.md"
+sections: [{"path":"/docs/federation-activitypub-profiles","title":"ActivityPub profiles","description":"Profiles are resolved through WebFinger and the actor document. The actor cache supports Person, Group, Service, Organization and Application actors. This covers people, community/channel…","children":[]},{"path":"/docs/federation-bluesky-client-writes","title":"Bluesky client writes","description":"The existing PDS surface already supports sessions, OAuth, repository writes, identity resolution, custom handles, blob uploads, preferences and AppView/Chat proxying. See ATProto…","children":[]},{"path":"/docs/federation-confirmed-remaining-gaps","title":"Confirmed remaining gaps","description":"These gaps are distinct from an implemented endpoint returning a remote-service error. PDS, AppView, Chat, ActivityPub delivery and background jobs require their own failure evidence when…","children":[]},{"path":"/docs/federation-post-detail-presentation","title":"Post detail presentation","description":"Author-only local view counts are text metadata on the post detail page, not an eye icon in the floating interaction menu. Background thread polls that still have no ancestors do not…","children":[]}]
+toc: []
+next: {"path":"/docs/federation-activitypub-profiles","title":"ActivityPub profiles"}
+---
+
+<p>This inventory describes the implemented code paths, not a claim that every
+public server has been tested. ActivityPub and ATProto use their own identity,
+authentication and transport; they meet in Social&#39;s local profile and status API.</p>

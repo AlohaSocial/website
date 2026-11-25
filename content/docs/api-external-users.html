@@ -1,0 +1,70 @@
+---
+title: "External users"
+description: "Self-registered external users: people without a Nextcloud account who create one that reaches the Aloha Social app only. See the \"External users\" section of docs/Architecture.md for how…"
+group: "api"
+groupTitle: "API reference"
+anchor: "external-users"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-signup","text":"GET /signup","level":2},{"id":"post-signup","text":"POST /signup","level":2},{"id":"get-signup-verify-token","text":"GET /signup/verify/{token}","level":2},{"id":"get-admin-external","text":"GET /admin/external","level":2},{"id":"post-admin-external","text":"POST /admin/external","level":2},{"id":"post-admin-external-restriction","text":"POST /admin/external/restriction","level":2},{"id":"post-admin-external-two-factor","text":"POST /admin/external/two-factor","level":2},{"id":"get-admin-external-users","text":"GET /admin/external/users","level":2},{"id":"post-admin-external-users-uid-promote","text":"POST /admin/external/users/{uid}/promote","level":2},{"id":"post-admin-external-users-uid-enabled","text":"POST /admin/external/users/{uid}/enabled","level":2},{"id":"delete-admin-external-users-uid","text":"DELETE /admin/external/users/{uid}","level":2},{"id":"post-admin-external-requests-id","text":"POST /admin/external/requests/{id}","level":2},{"id":"delete-admin-external-requests-id","text":"DELETE /admin/external/requests/{id}","level":2},{"id":"post-admin-external-invites","text":"POST /admin/external/invites","level":2},{"id":"delete-admin-external-invites-id","text":"DELETE /admin/external/invites/{id}","level":2},{"id":"get-invites","text":"GET /invites","level":2},{"id":"post-invites","text":"POST /invites","level":2},{"id":"delete-invites-id","text":"DELETE /invites/{id}","level":2}]
+prev: {"path":"/docs/api-moderation-moderators-only","title":"Moderation (moderators only)"}
+next: {"path":"/docs/api-oauth","title":"OAuth"}
+parent: "api-custom-local-api"
+---
+
+<p>Self-registered external users: people without a Nextcloud account who create one that reaches the Aloha Social app only. See the &quot;External users&quot; section of <code>docs/Architecture.md</code> for how the accounts work; these are the routes of the registration page, of the settings page&#39;s External users cards, and of the invitations people may send.</p>
+<p>The registration routes are public and refuse a visitor who is logged in. The administration routes carry none of the relaxing attributes: they are dispatched for an administrator with a session and a CSRF token and for nobody else, not for a group the Aloha Social section was delegated to. The ones marked <strong>password</strong> also need a recent password confirmation, which the page asks for.</p>
+<h2 id="get-signup">GET /signup</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong><code>invite</code></p>
+<p>The registration landing page and form, drawn in the guest layout like the login page. Initial state <code>signup</code> includes <code>open</code>, <code>reason</code>, mode, email confirmation, minimum age, server rules, privacy and legal links, the instance&#39;s plain-text <code>signupNotice</code>, and <code>bluesky</code> (<code>enabled</code>, <code>host</code>: whether an account made here gets a Bluesky handle and the host it is issued under, for the page to preview it). An <code>invite</code> token that is valid opens registration in every mode. A logged-in visitor is sent to Aloha Social.</p>
+<h2 id="post-signup">POST /signup</h2>
+<p><strong>Auth: </strong>public, csrf · <strong>Parameters: </strong><code>handle</code>, <code>email</code>, <code>password</code>, <code>rules</code> (false), <code>age</code> (false), <code>invite</code>, <code>website</code></p>
+<p>A registration. Answers <code>{&quot;state&quot;, &quot;handle&quot;}</code>: <code>verify</code> (a confirmation email was sent), <code>approval</code> (it waits for an administrator) or <code>created</code> (the account exists, the person may log in). A refusal is a <strong>422</strong> with <code>{&quot;message&quot;, &quot;field&quot;}</code>, the message translated and fit to show. <code>website</code> is a honeypot no person fills in; a registration that fills it is answered as if it had worked and nothing is stored. Rate limited to 10 an hour per address, and 5 an hour per address across all registrations.</p>
+<h2 id="get-signup-verify-token">GET /signup/verify/{token}</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong><code>token</code></p>
+<p>The link from the confirmation email. Draws the registration page with a <code>result</code>: <code>approval</code>, <code>created</code>, or <code>error</code> with a <code>message</code>. A link is good for 24 hours and once.</p>
+<h2 id="get-admin-external">GET /admin/external</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong>—</p>
+<p>Everything the External users cards show: <code>{&quot;settings&quot;, &quot;twoFactor&quot;, &quot;requests&quot;, &quot;invites&quot;, &quot;users&quot;}</code>. Settings include the instance&#39;s plain-text <code>signupNotice</code>. The same shape every administration route below answers with after a change.</p>
+<h2 id="post-admin-external">POST /admin/external</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>enabled</code> (false), <code>max</code> (100), <code>quota</code> (1024), <code>mode</code> (<code>approval</code>), <code>verifyEmail</code> (true), <code>minAge</code> (16), <code>reserved</code> (<code>[]</code>), <code>userInvites</code> (false), <code>signupNotice</code> (empty)</p>
+<p>Writes the settings, all or none, and answers with <code>settings</code>. <code>max</code> is 0 to 1000000 accounts, <code>quota</code> the megabytes of media each may upload (0 is no quota), <code>mode</code> is <code>open</code>, <code>invite</code> or <code>approval</code>, <code>minAge</code> 0 to 99 (0 asks nothing), <code>reserved</code> the handles nobody may register. <code>signupNotice</code> is plain text up to 4000 characters and is shown before registration. A value out of range is a <strong>422</strong> naming it. Switching the feature on where Aloha Social is restricted to groups adds the externals&#39; group to them.</p>
+<h2 id="post-admin-external-restriction">POST /admin/external/restriction</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong>—</p>
+<p>Adds the externals&#39; group, <code>social-external</code>, to the groups Aloha Social is restricted to. Answers with <code>settings</code>.</p>
+<h2 id="post-admin-external-two-factor">POST /admin/external/two-factor</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf, <strong>password</strong> · <strong>Parameters: </strong><code>enforced</code> (false)</p>
+<p>Requires two-factor authentication of external users, or stops requiring it, by changing core&#39;s mandatory two-factor setting for their group. Answers <code>{&quot;enforced&quot;, &quot;everybody&quot;}</code>; <code>everybody</code> is true when core enforces it for everybody, externals included unless excluded.</p>
+<h2 id="get-admin-external-users">GET /admin/external/users</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>search</code>, <code>offset</code> (0)</p>
+<p>A page of 50 external accounts: <code>uid</code>, <code>displayName</code>, <code>email</code>, <code>created</code>, <code>lastLogin</code>, <code>enabled</code>, <code>mediaBytes</code>, <code>origin</code>.</p>
+<h2 id="post-admin-external-users-uid-promote">POST /admin/external/users/{uid}/promote</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf, <strong>password</strong> · <strong>Parameters: </strong><code>uid</code></p>
+<p>Makes the external user an ordinary local user, keeping the user id, the password, two-factor and the Aloha Social account. A <strong>422</strong> when it is not an external user or cannot be promoted.</p>
+<h2 id="post-admin-external-users-uid-enabled">POST /admin/external/users/{uid}/enabled</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>uid</code>, <code>enabled</code> (true)</p>
+<p>Disables the account, or enables it again. Answers <code>{&quot;uid&quot;, &quot;enabled&quot;}</code>; <strong>404</strong> for somebody who is not an external user.</p>
+<h2 id="delete-admin-external-users-uid">DELETE /admin/external/users/{uid}</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf, <strong>password</strong> · <strong>Parameters: </strong><code>uid</code></p>
+<p>Deletes the account, and with it the Aloha Social account and everything it posted, the way deleting any Nextcloud user does. <strong>404</strong> for somebody who is not an external user.</p>
+<h2 id="post-admin-external-requests-id">POST /admin/external/requests/{id}</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>id</code></p>
+<p>Admits a registration that is waiting for approval: the account is created and the person is emailed. A <strong>422</strong> when there is no such registration or the account cannot be created, the server being full among the reasons.</p>
+<h2 id="delete-admin-external-requests-id">DELETE /admin/external/requests/{id}</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>id</code>, <code>reason</code></p>
+<p>Turns a registration down and forgets it. The person is emailed, with <code>reason</code> when there is one. <strong>404</strong> for an unknown id.</p>
+<h2 id="post-admin-external-invites">POST /admin/external/invites</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>note</code>, <code>maxUses</code> (1), <code>days</code> (7)</p>
+<p>An invitation link. <code>maxUses</code> 0 admits any number of registrations and <code>days</code> 0 never expires. Answers with the invitation: <code>{&quot;id&quot;, &quot;url&quot;, &quot;creator&quot;, &quot;note&quot;, &quot;maxUses&quot;, &quot;uses&quot;, &quot;expires&quot;, &quot;created&quot;}</code>.</p>
+<h2 id="delete-admin-external-invites-id">DELETE /admin/external/invites/{id}</h2>
+<p><strong>Auth: </strong><strong>administrator</strong>, csrf · <strong>Parameters: </strong><code>id</code></p>
+<p>Withdraws anybody&#39;s invitation. <strong>404</strong> for an unknown id.</p>
+<h2 id="get-invites">GET /invites</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong>—</p>
+<p>Whether this person may send invitations (<code>allowed</code>, which the administrator switches on) and the ones they sent (<code>invites</code>).</p>
+<h2 id="post-invites">POST /invites</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong><code>note</code></p>
+<p>An invitation from this person: single-use, valid for 7 days, at most 10 open at a time. A <strong>422</strong> when invitations are off or the limit is reached. Rate limited to 20 an hour.</p>
+<h2 id="delete-invites-id">DELETE /invites/{id}</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong><code>id</code></p>
+<p>Withdraws one of this person&#39;s own invitations. <strong>404</strong> for anybody else&#39;s.</p>
+<hr>

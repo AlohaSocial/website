@@ -1,0 +1,51 @@
+---
+title: "Mastodon clients"
+description: "The client API supports common account and profile operations, timelines, publishing, media uploads, replies, polls, likes, boosts, notifications, lists, search, moderation and OAuth. An…"
+group: "mastodon"
+groupTitle: "Mastodon compatibility"
+anchor: "mastodon-clients"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Mastodon-Compatibility.md"
+toc: [{"id":"streaming","text":"Streaming","level":2},{"id":"intentional-differences","text":"Intentional differences","level":2}]
+prev: {"path":"/docs/mastodon","title":"Mastodon client and federation compatibility"}
+next: {"path":"/docs/mastodon-activitypub-federation","title":"ActivityPub federation"}
+---
+
+<p>The client API supports common account and profile operations, timelines,
+publishing, media uploads, replies, polls, likes, boosts, notifications, lists,
+search, moderation and OAuth. An optional streaming daemon serves supported
+WebSocket and SSE streams. Consult the API tables for exact methods, scopes,
+request shapes and any endpoint that is partial or unavailable.</p>
+<p>Most Mastodon clients assume the API is at the domain root:</p>
+<ul>
+<li><code>/api/...</code> must reach Social&#39;s client API;</li>
+<li><code>/oauth/...</code> must reach Social&#39;s OAuth endpoints;</li>
+<li><code>/xrpc/...</code> must reach the Bluesky service when that integration is enabled.</li>
+</ul>
+<p>The app is mounted inside Nextcloud, so a web-server rule is required for those
+root paths. The Apache/nginx examples and setup check are in
+<a href="https://github.com/AlohaSocial/social/blob/master/contrib/webserver/"><code>contrib/webserver/</code></a> and
+<a href="/docs/admin-mastodon-apps-cannot-connect#mastodon-apps-cannot-connect">Admin.md — Mastodon apps cannot connect</a>.
+Browser-based clients also depend on the documented CORS behavior.</p>
+<h2 id="streaming">Streaming</h2>
+<p>Streaming is optional and separate from ordinary REST requests. The
+administrator must run <code>occ social:mastodon:stream</code> as a managed service and
+proxy the streaming route as a WebSocket where applicable. Supported WebSocket
+and SSE streams, health checks and authorization are documented in <a href="/docs/api">API.md —
+Streaming</a>. If the daemon or proxy is unavailable, clients
+should use REST polling; a successful REST request does not prove that the
+stream is connected.</p>
+<p>Mastodon Web Push subscription endpoints are part of the API, but delivery also
+depends on client subscription, VAPID configuration, outbound connectivity and
+the push provider. Nextcloud&#39;s own notification channel is a separate feature.</p>
+<h2 id="intentional-differences">Intentional differences</h2>
+<ul>
+<li>Registration and core account credentials belong to Nextcloud. Social does
+not replace Mastodon&#39;s full sign-up, email or password-management system.</li>
+<li>Mastodon-specific endpoints may be absent or return a documented partial
+result. <code>API.md</code> is the source of truth for the current route surface; a
+route being registered does not guarantee identical Mastodon semantics.</li>
+<li>Some Aloha features have no Mastodon equivalent, and some Mastodon client
+features have no Aloha web interface.</li>
+<li>Public client API compatibility does not imply that Aloha can take over an
+existing Mastodon server&#39;s actor IDs, keys, host domain or followers in place.</li>
+</ul>

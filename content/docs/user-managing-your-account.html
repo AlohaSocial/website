@@ -1,0 +1,256 @@
+---
+title: "Managing your account"
+description: "(in the account menu at the foot of the sidebar) has six groups: Profile and privacy, Reading, Notifications, Your posts, Apps and account and Help. Pick a group on the left (at the top on…"
+group: "user"
+groupTitle: "User guide"
+anchor: "managing-your-account"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/User-Guide.md"
+sections: [{"path":"/docs/user-bluesky","title":"Bluesky","description":"If the administrator has switched Bluesky on, your account is a Bluesky account too, hosted here: your handle there is yourname.<this server>, and anybody on Bluesky who looks it up sees…","children":[]}]
+toc: [{"id":"settings","text":"Settings","level":2},{"id":"pronouns-and-a-support-link","text":"Pronouns and a support link","level":2},{"id":"likes-and-followers","text":"Likes and followers","level":2},{"id":"sound-and-touch","text":"Sound and touch","level":2},{"id":"profile","text":"Profile","level":2},{"id":"your-nextcloud-profile-page","text":"Your Nextcloud profile page","level":2},{"id":"missing-pictures-on-older-remote-posts","text":"Missing pictures on older remote posts","level":2},{"id":"verified-links","text":"Verified links","level":2},{"id":"featured-hashtags","text":"Featured hashtags","level":2},{"id":"blocking-and-muting","text":"Blocking and muting","level":2},{"id":"follow-requests","text":"Follow requests","level":2},{"id":"reporting","text":"Reporting","level":2},{"id":"your-year","text":"Your year","level":2},{"id":"who-may-quote-your-post","text":"Who may quote your post","level":2},{"id":"authorized-apps","text":"Authorized apps","level":2},{"id":"export-and-migration","text":"Export and migration","level":2},{"id":"one-list-at-a-time-out","text":"One list at a time, out","level":2},{"id":"blocks-mutes-lists-bookmarks-and-blocked-domains-in","text":"Blocks, mutes, lists, bookmarks and blocked domains, in","level":2},{"id":"moving-in-from-another-server","text":"Moving in from another server","level":2},{"id":"naming-your-old-account","text":"Naming your old account","level":2},{"id":"moving-away","text":"Moving away","level":2},{"id":"bringing-your-posts","text":"Bringing your posts","level":2},{"id":"coming-from-instagram","text":"Coming from Instagram","level":2},{"id":"leaving","text":"Leaving","level":2}]
+prev: {"path":"/docs/user-filtering-out-words","title":"Filtering out words"}
+next: {"path":"/docs/user-bluesky","title":"Bluesky"}
+---
+
+<h2 id="settings">Settings</h2>
+<p> (in the account menu at the foot of the sidebar) has six groups:
+<strong>Profile and privacy</strong>, <strong>Reading</strong>, <strong>Notifications</strong>, <strong>Your posts</strong>, <strong>Apps
+and account</strong> and <strong>Help</strong>. Pick a group on the left (at the top on a phone) to
+see its settings, or type into <strong>Find a setting</strong> to search all of them at once.
+Every change is saved as you make it; there is no Save button to forget, except
+in a form you fill in, such as the portfolio.</p>
+<h2 id="pronouns-and-a-support-link">Pronouns and a support link</h2>
+<p> Two of the four profile fields on <strong>Edit
+profile</strong> have boxes of their own, because this app draws them differently: the
+pronouns appear beside your name rather than in the table at the bottom, and a
+support address (<code>https://…</code>) becomes a button on your profile. They are still
+ordinary profile fields underneath, so Mastodon and the rest show them in their
+table as they always did — and if you already wrote a row called &quot;Pronouns&quot; by
+hand, it is picked up as one.</p>
+<h2 id="likes-and-followers">Likes and followers</h2>
+<p> You are not shown how many likes, dislikes, boosts
+or replies anything has, or how many times a video was watched — not on your
+posts, not on anybody else&#39;s — and
+other people&#39;s profiles show <strong>Followers</strong> without a number. A number next
+to a post is a score, and a score is pressure.
+<strong>Settings → Reading → Likes and followers → Show the numbers</strong> brings them back. It
+belongs to your account, so your phone apps follow it too: they are sent
+zero for each of a post&#39;s numbers while they are hidden. Who liked or boosted a
+post is still there to look at, and so is every reply; your own follower
+count, following and post counts are not hidden — your profile, Statistics
+and your phone apps all tell you how many people follow you.</p>
+<h2 id="sound-and-touch">Sound and touch</h2>
+<p> <strong>Settings → Reading → Sound and touch</strong> has three switches:
+<strong>Play sounds</strong> (a tick on a like, a breath of air when a post goes out, a
+chime when a direct message arrives; off until you turn it on, with
+<strong>Listen</strong> to hear them first), <strong>Vibrate</strong> (a short tap on a phone; on
+unless you turn it off, and off whenever your system asks for less motion)
+and <strong>Start videos with sound</strong> (Shorts; on unless you turn it
+off). All three belong to the device you are on, not to your account.</p>
+<h2 id="profile">Profile</h2>
+<p> <strong>My profile</strong> (behind your portrait at the bottom of the
+sidebar) → <strong>Edit profile</strong>: a banner (upload one or give the address of
+one), a bio, and up to four name/value fields shown under it — your website,
+your pronouns, where you work. All of it is shared with other servers. The
+pronouns and the support link are two of those four, and the editor shows
+how many are used (&quot;2 of 4 fields used&quot;): <strong>Add field</strong> goes away when
+there is no room left, and a fifth field is refused with a message rather
+than dropped. A row with only one half filled in is dropped;
+emptying the table and saving removes it from your profile everywhere.</p>
+<h2 id="your-nextcloud-profile-page">Your Nextcloud profile page</h2>
+<p> The native <code>/u/username</code> page shows your
+custom Aloha Social banner across the profile header, behind your profile picture,
+and your posts below. The banner starts at the top of the native profile
+content and meets the profile details without an extra coloured strip.
+Without a native profile header, the banner appears at
+the top of the Aloha Social section. Its <strong>Posts</strong>, <strong>My Feed</strong>, <strong>Local</strong> and
+<strong>Global</strong> tabs read Aloha Social&#39;s feeds; <strong>My Feed</strong> is available only on your
+own profile. This page is for reading. To publish, open the Aloha Social app.</p>
+<h2 id="missing-pictures-on-older-remote-posts">Missing pictures on older remote posts</h2>
+<p> If a federated post shows its text
+but none of its pictures, an administrator can run
+<code>occ social:media:recover --dry-run</code> to list posts whose stored ActivityPub
+original still names attachments. Run <code>occ social:media:recover</code> to fetch
+those attachments and restore the post&#39;s media and Photos index. The command
+only examines remote posts with an empty attachment list; posts with no
+attachment in their original are left alone. <code>--limit=N</code> bounds how many
+posts are examined in one run. A failed download is reported and can be
+retried by running the command again.</p>
+<h2 id="verified-links">Verified links</h2>
+<p> A field whose value is a full web address — written out,
+starting with <code>http://</code> or <code>https://</code> — can carry a <strong>verified tick</strong>, and
+the editor shows where each of yours stands: verified and when it was
+proved, not verified yet, or, for a bare <code>example.org</code>, that nothing written
+that way can be verified at all.</p>
+<p>To earn one, put a link back to your profile on that page:
+<code>&lt;a rel=&quot;me&quot; href=&quot;https://your-server/@you&quot;&gt;…&lt;/a&gt;</code> anywhere in its HTML, or
+<code>&lt;link rel=&quot;me&quot; href=&quot;…&quot;&gt;</code> in its <code>&lt;head&gt;</code>. <code>me</code> only has to be one of the
+<code>rel</code> words, and a trailing slash or a <code>#fragment</code> on the address makes no
+difference. The editor shows the exact line to paste, with a copy button, as
+soon as a value looks like an address.</p>
+<p>This server fetches the page itself, in the background, at most once a day
+per account and only over http or https, and marks the field when it finds
+the link back. A page it cannot reach is left unverified and asked again
+later; a page that stops linking back loses the tick. Editing a field&#39;s value
+drops that field&#39;s tick straight away — the tick belongs to the address, not
+to the row — and it returns once the page at the new address has been
+checked. Your other fields keep theirs.</p>
+<h2 id="featured-hashtags">Featured hashtags</h2>
+<p> <strong>Settings → Profile and privacy → Featured hashtags</strong> decides which tags sit under
+your bio — up to ten, and anybody reading your profile can click one to see what you
+posted under it. It opens with the hashtags you post with most and have not featured
+yet, so you pick from your own writing rather than guessing; anything else goes in
+the box beside them, with or without the <code>#</code>. The <strong>×</strong> on a row stops featuring that
+tag and does nothing else — your posts keep their hashtags. Your own profile links
+here from where the tags are shown, whether you feature any or not.</p>
+<h2 id="blocking-and-muting">Blocking and muting</h2>
+<p> Both are in the menu on an account&#39;s profile.
+<strong>Block</strong> severs the relationship in both directions, hides the account
+everywhere, and tells the other server (unless the administrator turned
+that off). <strong>Mute</strong> hides the account from your timelines and notifications
+without it ever knowing. <strong>Blocking</strong>, under <strong>Settings</strong>
+in the sidebar, lists both with unblock and unmute inline.</p>
+<h2 id="follow-requests">Follow requests</h2>
+<p> When your account is locked, people asking to follow
+you appear under <strong>Follow requests</strong> in the sidebar — <strong>Accept</strong> or
+<strong>Reject</strong> — and on the Nextcloud bell. Locking the account itself is the
+<strong>Approve who follows you</strong> switch under <strong>Settings → Profile and privacy</strong>, which
+is <code>locked</code> on <code>PATCH /api/v1/accounts/update_credentials</code> underneath.</p>
+<h2 id="reporting">Reporting</h2>
+<p> <strong>Report</strong> in a post&#39;s menu sends the post, with an optional
+note, to the moderators of this instance. From the web client it is never
+sent to the reported account or their server.</p>
+<h2 id="your-year">Your year</h2>
+<p> <code>GET /api/v1/annual_reports</code> serves what Mastodon calls
+<code>#Wrapstodon</code>: one report per year you wrote anything in, with twelve months
+of what you posted and who arrived, the hashtags you used most, your three
+posts that travelled furthest, and a word for how you use the account. It is
+worked out from the posts already here whenever it is asked for, so there is
+nothing to wait for and nothing to go stale. The web client has no page for
+it yet; a phone client that has the feature shows it.</p>
+<h2 id="who-may-quote-your-post">Who may quote your post</h2>
+<p> A post&#39;s menu has <strong>Quotes of this post</strong> on
+your own posts. The top half is who may quote it from now on — anybody, the
+people who follow you, or nobody but you — and the bottom half is who already
+has, with a button that detaches one. The two are separate on purpose:
+changing the setting does not take back a quote somebody has already posted
+and other people have read. Detaching tells the other server, which then
+shows the quote as withdrawn; the post itself is theirs and stays where it is.</p>
+<h2 id="authorized-apps">Authorized apps</h2>
+<p> <strong>Settings → Apps and account → Authorized apps</strong> lists every app you have
+signed in to with this account — a phone client, a cross-poster, anything
+that asked — with what it may do, when you granted it and when it was last
+used. <strong>Sign this app out</strong> takes the key back, and the app asks you to sign
+in again the next time you open it. It is the page to open after losing a
+phone, and the only page where signing an app out does not depend on still
+having the app.</p>
+<h2 id="export-and-migration">Export and migration</h2>
+<p> The whole move, in order, is one page:
+<a href="/docs/moving">Moving.md</a>. <strong>Migration</strong> (in the account menu at the foot of
+the sidebar, a page of its own) has these sections.
+<strong>Export</strong> downloads a zip of your profile, follows, followers, blocks,
+mutes, lists, blocked domains, bookmarks, likes and every post you wrote — your private key is
+deliberately not in it. <strong>Import</strong> reads such an archive (or a Nextcloud
+account export) back in without deleting anything; posts in it are listed,
+not published again. The third section imports the follows from another
+network&#39;s export — a <code>following_accounts.csv</code>, or Pixelfed&#39;s
+<code>pixelfed-following.json</code>.</p>
+<h2 id="one-list-at-a-time-out">One list at a time, out</h2>
+<p> Under the Export button, <strong>Or one list at a
+time</strong> downloads your follows, your followers, your blocks, your mutes,
+your lists, your bookmarks or your blocked domains as a single CSV, each
+written the way Mastodon writes it. It is
+the same content as the files inside the zip, for when the other end wants
+one file rather than an archive. The followers file is a record rather than
+something an import can re-create: a follower follows you again, or their
+server is told by the move.</p>
+<h2 id="blocks-mutes-lists-bookmarks-and-blocked-domains-in">Blocks, mutes, lists, bookmarks and blocked domains, in</h2>
+<p> <strong>Bring your
+blocks, mutes, lists, bookmarks and blocked domains</strong> reads the other files
+from the same export. Bookmarks are the addresses of posts: each is fetched
+from the server it lives on and marked here, for you alone — if it is a
+post you may read; the others are listed as not imported. A blocked
+domain hides a whole server from you, as it did there. Blocks and mutes are decisions
+your account makes on its own, so they apply as soon as the file is read —
+and a block federates, exactly as blocking somebody from here does. Do the
+follows first and the lists after: a list here can only hold accounts you
+follow, as on Mastodon, so anybody you have not followed again yet is counted
+as skipped rather than followed by a button that says lists. A list you
+already have is filled rather than made a second time, and a list that
+follows a Nextcloud group is left alone — its members are the group&#39;s.</p>
+<h2 id="moving-in-from-another-server">Moving in from another server</h2>
+<p> The quickest way in is the first thing
+on the <strong>Migration</strong> page: type the handle of your old account
+(<code>@you@mastodon.example</code>) and press <strong>Look it up</strong>. You are shown who that
+is, how many accounts it follows and how many posts it has, and whether its
+server lets those be read — Mastodon hides them if you turned on <em>Hide your
+social graph</em>, and Pixelfed always does; the file imports below are for
+that case. Press <strong>Move here</strong> and this account is marked as also being
+that one, and in the background everyone the old account follows is followed
+from here and its public posts are written here as yours, dated when you
+wrote them. The list at the top of the page shows where it has got to, and
+once it is done, <strong>Copy newer posts</strong> under it runs the copy again for
+whatever you wrote on the old account since — only what is new is written.
+Nothing is sent to anybody; your followers stay where they are until the
+last step, which is done on the old server and which the page tells you
+about when the run is done: on Mastodon, <em>Preferences → Account → Move to a
+different account</em>, and enter your handle here. If the old server is Aloha
+Social too, the page offers <strong>Finish the move from here</strong> instead: you are
+sent to your old Nextcloud to log in and agree, and your followers are moved
+without a visit to its settings.</p>
+<h2 id="naming-your-old-account">Naming your old account</h2>
+<p> Your old server will not send your followers
+here until this account says it is also you. <strong>Migration →
+Accounts you also answer to</strong> is where you say it: type the old account&#39;s
+handle (<code>@you@pixelfed.social</code>) and press Add. Nothing is sent to anybody — it is a note this server keeps about an
+account it owns — and you can take it off again whenever you like. The
+wizard above sets it for you.</p>
+<h2 id="moving-away">Moving away</h2>
+<p> The last section of the <strong>Migration</strong> page moves this
+account to another server. First, on the new account, name this one as an
+account you also answer to — on Mastodon, <em>Preferences → Account → Moving
+from a different account</em> — then type the new account&#39;s handle here, type
+your own handle to confirm, and give your password when asked. Every server
+that knows you is told to follow the new account instead, and this one is
+marked as moved: it shows where you went, you cannot post or follow from it
+while it stays moved, and your posts stay where they are, because a move
+carries the followers and never the content. You can move again after
+thirty days. <strong>Undo the move</strong> takes the redirect off and lets you post and
+follow from here again; your followers do not come back by themselves,
+because their servers acted on the move when it arrived.</p>
+<h2 id="bringing-your-posts">Bringing your posts</h2>
+<p> The fourth section of the <strong>Migration</strong> page reads
+the export from your old server — this app&#39;s own archive, Mastodon&#39;s or
+GoToSocial&#39;s <code>outbox.json</code>, or Pixelfed&#39;s <code>pixelfed-statuses.json</code> — and
+writes the posts in it here as yours, dated when you wrote them, with their
+pictures. Nothing is sent to anybody: none of it is published again, so the
+people who follow you do not receive years of posts in one afternoon. Boosts
+and direct messages are left out, and a reply keeps the post it answers when
+the file holds both. A picture the export names only by its address is
+fetched from the old server, which has to still be running; the switch above
+the button turns that off. At most 2000 posts a run — upload the same file
+again to carry on — and an archive too large for a browser can be imported by
+an administrator with <code>occ social:account:import-posts</code>.</p>
+<h2 id="coming-from-instagram">Coming from Instagram</h2>
+<p> The same button reads an Instagram archive. Ask
+Instagram to download your information and <strong>choose JSON</strong>: the HTML download
+is a set of web pages with the posts taken out, and this says so rather than
+failing quietly. Your posts and reels arrive with their pictures, their
+captions and the hashtags you wrote in them. Two things are worth knowing
+before you press it. An Instagram post does not record who could see it, so
+every one of them is posted here with <strong>your own default visibility</strong> — set
+that first, in <strong>Settings → Profile and privacy</strong>, if you would rather they were not
+public. And <strong>what Instagram showed for only a day, your archived posts and
+anything you deleted are not imported</strong>: you put those away on purpose.</p>
+<h2 id="leaving">Leaving</h2>
+<p> <strong>Settings → Apps and account → Delete your Aloha Social account</strong> deletes your fediverse
+account and keeps your Nextcloud one. Everything you posted goes, your
+followers and the people you follow are let go, and every server that knew
+the account is told it is gone — a post already on somebody else&#39;s server is
+deleted by asking that server to delete it, which almost all of them do and
+none of them can be made to. You are asked to type your handle first, because
+it cannot be undone; take an archive from <strong>Migration → Export</strong>
+first if you might want one. Afterwards you are back at the setup screen and
+can make a new account straight away, under a different handle: the old one
+is held for an hour so that nobody can take it the moment you let it go.
+Deleting the Nextcloud user does the same thing to the Aloha Social account along
+the way.</p>

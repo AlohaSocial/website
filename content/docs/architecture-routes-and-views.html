@@ -1,0 +1,168 @@
+---
+title: "Routes and views"
+description: "profile.followers and profile.following render the same ProfileFollowers component; it decides what to load from the route."
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "routes-and-views"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-store","title":"Store"}
+next: {"path":"/docs/architecture-components","title":"Components"}
+parent: "architecture-frontend-architecture"
+---
+
+<p><code>src/router.js</code> declares:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Route name</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>— (redirects to <code>timeline</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/timeline/:type?</code></td>
+<td><code>timeline</code></td>
+<td>Timeline</td>
+</tr>
+<tr>
+<td><code>/timeline/:type?/tags/:tag</code></td>
+<td><code>tags</code></td>
+<td>Timeline</td>
+</tr>
+<tr>
+<td><code>/timeline/:type?/list/:id</code></td>
+<td><code>list</code></td>
+<td>Timeline</td>
+</tr>
+<tr>
+<td><code>/@:account</code></td>
+<td><code>profile</code></td>
+<td>Profile + ProfileTimeline</td>
+</tr>
+<tr>
+<td><code>/@:account/followers</code></td>
+<td><code>profile.followers</code></td>
+<td>Profile + ProfileFollowers</td>
+</tr>
+<tr>
+<td><code>/@:account/following</code></td>
+<td><code>profile.following</code></td>
+<td>Profile + ProfileFollowers</td>
+</tr>
+<tr>
+<td><code>/@:account/portfolio</code></td>
+<td><code>profile.portfolio</code></td>
+<td>Profile + Portfolio</td>
+</tr>
+<tr>
+<td><code>/@:account/tagged</code></td>
+<td><code>profile.tagged</code></td>
+<td>Profile + ProfileTagged</td>
+</tr>
+<tr>
+<td><code>/@:account/collections</code></td>
+<td><code>profile.collections</code></td>
+<td>Profile + ProfileCollections</td>
+</tr>
+<tr>
+<td><code>/collections/:id</code></td>
+<td><code>collection</code></td>
+<td>CollectionPage</td>
+</tr>
+<tr>
+<td><code>/places/:id</code></td>
+<td><code>place</code></td>
+<td>PlacePage</td>
+</tr>
+<tr>
+<td><code>/discover</code></td>
+<td><code>discover</code></td>
+<td>Discover</td>
+</tr>
+<tr>
+<td><code>/follow_requests</code></td>
+<td><code>follow-requests</code></td>
+<td>FollowRequests</td>
+</tr>
+<tr>
+<td><code>/blocked</code></td>
+<td><code>blocked-accounts</code></td>
+<td>BlockedAccounts</td>
+</tr>
+<tr>
+<td><code>/filtered</code></td>
+<td>— (redirects to <code>blocked-accounts</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/migration</code></td>
+<td><code>migration</code></td>
+<td>Migration</td>
+</tr>
+<tr>
+<td><code>/settings</code></td>
+<td><code>settings</code></td>
+<td>Settings</td>
+</tr>
+<tr>
+<td><code>/shorts</code></td>
+<td><code>shorts</code></td>
+<td>VideoShorts</td>
+</tr>
+<tr>
+<td><code>/reels</code></td>
+<td>— (redirects to <code>shorts</code>, keeping the query)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>/switch</code></td>
+<td><code>switch</code></td>
+<td>SwitchWizard</td>
+</tr>
+<tr>
+<td><code>/statistics</code></td>
+<td><code>statistics</code></td>
+<td>Statistics</td>
+</tr>
+<tr>
+<td><code>/search/:term?</code></td>
+<td><code>search</code></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><code>/@:account/:id</code></td>
+<td><code>single-post</code></td>
+<td>TimelineSinglePost</td>
+</tr>
+<tr>
+<td><code>/ostatus/follow</code></td>
+<td>—</td>
+<td>Profile + ProfileTimeline</td>
+</tr>
+</tbody></table></div>
+<p><code>profile.followers</code> and <code>profile.following</code> render the same <code>ProfileFollowers</code> component; it decides what to load from the route.</p>
+<p>Views outside the router: <code>AccountSetup.vue</code> (rendered by <code>App.vue</code> while the reader has no local account: a branded welcome and a collapsible fediverse explanation precede the choice between creating an account here and publishing an existing external handle on the Nextcloud profile. Creating is selected by default, and only the selected form is shown; the creation form is <code>src/components/AccountSetupForm.vue</code>, which the sign-in page an app opens uses as well. The suggested username, live address preview, permanence warning and optional Bluesky address appear before explicit submission; the Bluesky address is computed by <code>src/utils/blueskyHandle.js</code>, a port of <code>HandleMapper::label()</code> that <code>tests/Atproto/Identity/fixtures/handle-labels.json</code> pins to the PHP from both sides, and the number the server adds to a taken label is only announced, since the page cannot know it. Linking creates no local account and does not enable posting through the external one: the screen ends on a done view with a link back to Nextcloud and a way to the creation form, and a later visit notes the <code>linkedHandle</code> above the two answers), <code>Dashboard.vue</code> (mounted by the dashboard entry), <code>OAuth2Authorize.vue</code> (mounted by the OAuth entry on <code>#social-oauth2</code>; for somebody without an account it asks for the username first, without the linking answer, which gives an app nothing to sign in to, and reloads into the consent once the account exists), <code>ProfilePageIntegration.vue</code> (registered by the profile entry as the <code>social-profile-section</code> custom element), and <code>OStatus.vue</code> (unreachable, per the table above).</p>
+<p>The Nextcloud Profile page&#39;s classic script queue runs Aloha Social&#39;s <code>profile.js</code>
+before the Profile app&#39;s module entry. The latter creates
+<code>OCA.Profile.ProfileSections</code> and immediately reads the registry while mounting
+the page. Registering from Aloha Social with optional chaining silently skipped the
+section because the registry did not exist yet; deferring to a timer or
+<code>DOMContentLoaded</code> runs too late, after the Profile page has already taken its
+initial section snapshot. <code>services/profileSections.js</code> intercepts the
+registry&#39;s first assignment and registers synchronously during that assignment,
+then restores the ordinary data property. The profile custom element also owns
+a separate Vue app, so it installs Aloha Social&#39;s normal Nextcloud globals (<code>t</code>, <code>n</code>,
+<code>OC</code> and <code>OCA</code>) before rendering; without them, the section mounted but its
+first translated label threw during render. It renders in the light DOM so the
+Profile page&#39;s theme and Aloha Social&#39;s shared timeline component styles apply; a
+shadow root isolated those styles and left posts as unformatted list items.
+Profile posts use the same <code>account</code> entry type as Aloha Social&#39;s own profile view,
+and account counts use compact theme-aware metric chips. Tests cover delayed
+and immediate registry creation, the custom element&#39;s app setup, and profile
+timeline data passed to Aloha Social&#39;s shared entry component.</p>

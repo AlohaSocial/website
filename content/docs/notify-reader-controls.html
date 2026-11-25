@@ -1,0 +1,35 @@
+---
+title: "Reader controls"
+description: "The web interface does not offer drop. Mastodon-compatible API clients may set it; it is treated as a permanently discarded notification. Readers can also review held senders, accept a…"
+group: "notifications"
+groupTitle: "Notifications"
+anchor: "reader-controls"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Notification-Policy.md"
+toc: []
+prev: {"path":"/docs/notify","title":"Notification policy and conversation muting"}
+next: {"path":"/docs/notify-delivery-and-conversation-mutes","title":"Delivery and conversation mutes"}
+---
+
+<p>Under <strong>Settings → Notifications</strong>, readers can choose <strong>Allow</strong> or <strong>Hold for
+review</strong> for five cases:</p>
+<ul>
+<li>accounts they do not follow;</li>
+<li>accounts that do not follow them;</li>
+<li>accounts less than 30 days old;</li>
+<li>unsolicited private mentions/direct messages;</li>
+<li>accounts limited by the instance.</li>
+</ul>
+<p>The web interface does not offer <code>drop</code>. Mastodon-compatible API clients may
+set it; it is treated as a permanently discarded notification. Readers can
+also review held senders, accept a sender as always allowed, dismiss a sender,
+or remove a sender from the always-allowed list. A waiting indicator appears
+in Activities and contributes to its navigation count.</p>
+<p>New accounts start with a calm policy unless the administrator changes the
+defaults. Existing accounts without a stored policy continue to accept
+notifications as before. The administrator defaults are available through the
+admin notification-policy API; there is not currently a dedicated admin UI
+card for them.</p>
+<p>The direct-message audience control is shared with the Bluesky chat declaration
+when that integration is enabled. Its choices are Everyone, People you follow,
+and Nobody. Notification policy acceptance can allow a sender through the
+review filter, but it does not create a follow relationship.</p>

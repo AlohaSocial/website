@@ -1,0 +1,17 @@
+---
+title: "Performance and scalability"
+description: "Reviewed against: Aloha Social 0.26.279 on 2026-10-27; source branch main at 33935993. The latest successful repeatable benchmark available that day is the Nightly performance run…"
+group: "performance"
+groupTitle: "Documentation"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Performance.md"
+sections: [{"path":"/docs/performance-latest-ci-query-snapshot","title":"Latest CI query snapshot","description":"All populated probes returned the requested 20 rows and stayed under their configured guardrails in that run. The direct-message probe returned zero rows in both databases, so its timing…","children":[]},{"path":"/docs/performance-what-the-benchmark-covers","title":"What the benchmark covers","description":"occ social:benchmark seeds plausible actors, posts, recipients, hashtags, notifications and search terms, runs an ANALYZE, then times the query and hydration path for each probe. The…","children":[]},{"path":"/docs/performance-running-a-comparable-local-benchmark","title":"Running a comparable local benchmark","description":"Use a disposable development Nextcloud database: seeding writes 100,000 rows and is not suitable for a production instance. The command and cleanup options are documented in OCC-Commands.md.","children":[]},{"path":"/docs/performance-current-performance-risks-to-investigate","title":"Current performance risks to investigate","description":"For schema and data-flow context, see Architecture.md. For operator checks and queue health, see Admin.md.","children":[]}]
+toc: []
+next: {"path":"/docs/performance-latest-ci-query-snapshot","title":"Latest CI query snapshot"}
+---
+
+<p><strong>Reviewed against:</strong> Aloha Social <strong>0.26.279</strong> on <strong>2026-10-27</strong>; source
+branch <code>main</code> at <code>33935993</code>. The latest successful repeatable benchmark
+available that day is the <a href="https://github.com/AlohaSocial/social/actions/runs/40426921866">Nightly performance run 40426921866</a>.
+It ran the benchmark from <code>main</code> commit <code>2ab03f1</code> (app <strong>0.26.278</strong>), so it is
+one patch behind this checkout. No benchmark of 0.26.279 itself was available
+at review time.</p>

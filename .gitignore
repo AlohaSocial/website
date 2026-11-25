@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/public/
+/assets/css/site.css
+/data/generated-content.json
+/.hugo_build.lock

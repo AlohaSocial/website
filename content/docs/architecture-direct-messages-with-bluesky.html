@@ -1,0 +1,62 @@
+---
+title: "Direct messages with Bluesky"
+description: "A conversation with somebody on Bluesky is a conversation in Messages like any other. Bluesky keeps direct messages on its chat service, not in repositories, so Atproto\\Chat\\ChatPoller (a…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "direct-messages-with-bluesky"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-bookmarks-here-and-on-bluesky","title":"Bookmarks, here and on Bluesky"}
+next: {"path":"/docs/architecture-lists-here-and-on-bluesky","title":"Lists, here and on Bluesky"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>A conversation with somebody on Bluesky is a conversation in Messages like
+any other. Bluesky keeps direct messages on its chat service, not in
+repositories, so <code>Atproto\Chat\ChatPoller</code> (a step of <code>Cron\AtprotoSync</code>)
+reads each account&#39;s chat log as the account (<code>AppViewClient::chatAs()</code>,
+cursor in <code>social_atproto_chat_cursor</code>), and <code>ChatStore</code> stores each message
+somebody else sent as a direct <code>Note</code> from them to the account, naming it,
+through <code>PostStore::storeMessage()</code> — the import path every post takes, so
+the dest rows, the notification, push and the unread count follow as for
+a Fediverse message. Each message answers the newest one of its Bluesky
+conversation, received or sent from here (kept with
+<code>DurableCache::setShared()</code>), so <code>ConversationService</code>, which groups direct
+messages by the thread they are in, shows one conversation. A direct
+message written here is queued by <code>AtprotoPostListener</code> as an
+<code>AtprotoPublish</code> <code>message</code>, and <code>ChatSender</code> sends it to its recipients on
+Bluesky in their conversation (<code>getConvoForMembers</code>, <code>sendMessage</code>), while
+the Fediverse recipients get it over ActivityPub as before. The attempt is
+recorded before it is sent, and a retry of the job looks for the message
+among the conversation&#39;s 100 newest (<code>getMessages</code>) before sending it
+again, as its first attempt may have sent it without recording it. Opening
+Messages wakes the account&#39;s next read (<code>ConversationService::getPage()</code>).</p>
+<p>What the account writes in a Bluesky app arrives in the same log and is
+stored as its own direct message to the conversation&#39;s other members, saved
+with <code>StreamRequest::save()</code> alone — the stream row and its recipient rows,
+no <code>PostService</code>, no <code>PostPublishedEvent</code>, not <code>local</code> — so nothing
+delivers it again. <code>ChatSender</code> remembers the Bluesky id <code>sendMessage</code>
+answered with (<code>ChatStore::sent()</code>), so the log&#39;s copy of a message sent
+from here is recognised, and which Bluesky conversation a message here is
+in (<code>ChatStore::convoOf()</code>: in the id of one from Bluesky, remembered for
+one sent from here). With that, <code>ConversationService::markRead()</code>,
+<code>markAllRead()</code> and <code>remove()</code> tell <code>Chat\ChatState</code> (resolved from the
+container), which queues an <code>AtprotoPublish</code> <code>chat</code> job: <code>updateRead</code>,
+<code>updateAllRead</code>, or <code>leaveConvo</code> for a conversation that is still a
+request. The other way, a <code>logReadConvo</code> in the log marks the conversation
+read here up to that message (<code>ConversationService::markReadUpTo()</code>). A
+conversation that is a request on Bluesky is accepted when it is answered
+from here (<code>ChatSender</code>) or its sender is accepted from the requests, and
+left when the sender is dismissed there (<code>NotificationPolicyService</code>
+<code>accept()</code>, <code>dismiss()</code>).</p>
+<p>Who may send the person direct messages is one setting for both networks,
+kept by <code>NotificationPolicyService</code> (<code>directMessagesFrom()</code>): it is the
+policy&#39;s <code>for_private_mentions</code> read the other way round (accepted:
+everybody; held: people followed), plus the user value
+<code>direct_messages_nobody</code> for nobody, which holds direct messages from people
+followed as well. A change, from the settings page
+(<code>DirectMessagesSettings.vue</code>, <code>PATCH /api/v1/social/direct_messages</code>) or
+from the policy, is written to the person&#39;s repository as
+<code>chat.bsky.actor.declaration</code> (<code>Chat\ChatDeclaration</code>,
+<code>Publisher::writeSelfRecord()</code>), which Bluesky&#39;s chat service goes by; one
+a Bluesky app writes through <code>WriteService</code> becomes the setting here.</p>

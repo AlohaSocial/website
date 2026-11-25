@@ -1,0 +1,39 @@
+---
+title: "Reading a timeline"
+description: "The first decides which posts belong in the page: it carries all the joins and filters (recipients, follows, hidden actors, duplicate suppression) but projects a single column, s.nid. The…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "reading-a-timeline"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-discovery","title":"Discovery"}
+next: {"path":"/docs/architecture-frontend-architecture","title":"Frontend Architecture"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>A timeline is read in two queries rather than one.</p>
+<p>The first decides <em>which</em> posts belong in the page: it carries all the joins
+and filters (recipients, follows, hidden actors, duplicate suppression) but
+projects a single column, <code>s.nid</code>. The second fetches the rows for exactly
+those ids, joining only what is needed to render them.</p>
+<p>The reason is <code>SELECT DISTINCT</code>. Joining the recipients and follows tables can
+return a stream more than once, so the query has always been <code>DISTINCT</code> — over
+eighty columns, several of them TEXT. A database cannot deduplicate that
+without building and sorting the entire matching set first, which is why a
+timeline used to cost the same whether twenty rows were asked for or a hundred.
+Deduplicating one integer is cheap; the wide read is then a primary-key lookup
+of twenty rows.</p>
+<p>Measured with <code>occ social:benchmark</code> on 20 000 notes: the home timeline went
+from 219 ms to 89 ms and the public timeline from 121 ms to 29 ms, returning
+the same rows in the same order.</p>
+<p>The status a row <em>points at</em> — the post a boost repeats, the post a notification
+is about — is joined by <code>SocialCrossQueryBuilder::leftJoinObjectStatus()</code>, and
+that join carries the viewer bound of its own: addressed to the public
+collection, written by the viewer, addressed to the viewer, or written by
+somebody the viewer follows, as correlated <code>EXISTS</code> clauses rather than as
+further joins (a second FROM entry for the dest or follow table is a cartesian
+product). A boost carries the audience of the <em>booster</em>, not of the post, so
+without this a remote <code>Announce</code> of a followers-only status handed that status,
+in full, to everyone the booster reaches. When the viewer is not entitled to the
+object the joined columns come back empty, which reads downstream as &quot;no
+object&quot;: the row stays, its content does not.</p>

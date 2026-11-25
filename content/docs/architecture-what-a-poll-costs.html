@@ -1,0 +1,398 @@
+---
+title: "What a poll costs"
+description: "A client asks for the home timeline and the unread count every thirty seconds, and the answer is almost always the one it already holds. Both carry an ETag built from the newest id the…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "what-a-poll-costs"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+sections: [{"path":"/docs/architecture-quote-posts","title":"Quote posts","description":"A quote is a post that embeds another post rather than linking to it, and the part that needs agreeing on is not the embedding — it is consent. FEP-044f, and Mastodon 4.5 with it, treats a…","children":[{"path":"/docs/architecture-whole-conversations","title":"Whole conversations"},{"path":"/docs/architecture-who-liked-boosted-or-quoted","title":"Who liked, boosted or quoted"},{"path":"/docs/architecture-who-follows-an-account-and-whom-it-follows","title":"Who follows an account, and whom it follows"},{"path":"/docs/architecture-counts-where-a-post-lives","title":"Counts where a post lives"},{"path":"/docs/architecture-hashtags-and-searches-beyond-this-server","title":"Hashtags and searches beyond this server"},{"path":"/docs/architecture-hidden-replies","title":"Hidden replies"},{"path":"/docs/architecture-who-may-reply","title":"Who may reply"},{"path":"/docs/architecture-bluesky-custom-feeds-and-lists","title":"Bluesky custom feeds and lists"},{"path":"/docs/architecture-bookmarks-here-and-on-bluesky","title":"Bookmarks, here and on Bluesky"},{"path":"/docs/architecture-direct-messages-with-bluesky","title":"Direct messages with Bluesky"},{"path":"/docs/architecture-lists-here-and-on-bluesky","title":"Lists, here and on Bluesky"},{"path":"/docs/architecture-switching-off-bluesky","title":"Switching off Bluesky"},{"path":"/docs/architecture-shared-lists-to-mute-or-block","title":"Shared lists to mute or block"},{"path":"/docs/architecture-accounts-this-instance-verified","title":"Accounts this instance verified"},{"path":"/docs/architecture-discovery","title":"Discovery"},{"path":"/docs/architecture-reading-a-timeline","title":"Reading a timeline"}]}]
+toc: [{"id":"a-ladder-of-sizes","text":"A ladder of sizes","level":2},{"id":"how-much-video-one-account-may-keep","text":"How much video one account may keep","level":2},{"id":"what-happens-to-a-post-somebody-marked-sensitive","text":"What happens to a post somebody marked sensitive","level":2},{"id":"videos-can-be-held-for-a-moderator","text":"Videos can be held for a moderator","level":2},{"id":"a-forwarded-report-names-the-posts-by-the-address-the-receiving-server-k","text":"A forwarded report names the posts by the address the receiving server knows them by","level":2},{"id":"bringing-a-channel-over","text":"Bringing a channel over","level":2},{"id":"one-video-by-its-address","text":"One video by its address","level":2},{"id":"peertubes-own-client-api","text":"PeerTube's own client API","level":2},{"id":"-oauth-clients-local","text":"/oauth-clients/local","level":2},{"id":"playlists","text":"Playlists","level":2},{"id":"the-video-is-referenced-not-mirrored","text":"The video is referenced, not mirrored","level":2},{"id":"publishing-one","text":"Publishing one","level":2}]
+prev: {"path":"/docs/architecture-delivering-at-scale","title":"Delivering at scale"}
+next: {"path":"/docs/architecture-quote-posts","title":"Quote posts"}
+---
+
+<p>A client asks for the home timeline and the unread count every thirty seconds,
+and the answer is almost always the one it already holds. Both carry an <code>ETag</code>
+built from the newest id the viewer can see (<code>NotificationInboxService::unreadTag()</code>
+for both unread counts, v1 and v2) — which changes exactly when the
+answer does and costs an index-only read of the recipient rows: for the unread
+count one descending range of the viewer&#39;s own, for the home timeline the same
+windowed read the page makes, with a limit of one — so a poll that has not
+changed is answered <code>304</code>. The sidebar&#39;s other two counts are tagged the same
+way: the held requests (the policy&#39;s <code>summary</code>, <code>pendingTag()</code>: the newest
+notification, the revision, the policy, the muted threads, the silenced accounts
+and the day, since an account stops being new on its own) and the unread
+conversations (<code>ConversationService::unreadTag()</code>: the newest direct message, the
+revision, and a per-account number moved whenever a conversation is marked read
+or dismissed). A newest id alone misses a row: a nid orders by its second first
+and by chance within it, so a second notification or message in the same second
+can sort below the first. So every row the three counts count moves a number of
+its account&#39;s as it is written, in the same transaction (<code>StreamDestRequest</code>,
+<code>TimelineRevisionService::NOTIFICATIONS</code> and <code>CONVERSATIONS</code>), and their tags
+carry it. The home timeline&#39;s tag does not: its rows are a write per follower,
+which is the fan-out it exists to avoid. What the held count reads when it does change is not the
+notifications but who sent each (<code>StreamRequest::getNotificationSenders()</code>), over
+the same lookback and judged by the same rules (<code>NotificationPolicyService::heldOf()</code>)
+as the requests inbox, which lists what it counts. The web app&#39;s own polls — the timeline every thirty
+seconds, the sidebar&#39;s three badge counts (unread activities, unread
+conversations, held requests; there is no combined route) every minute — only
+run while the tab is visible: a hidden tab asks once when it is returned to,
+and a server that keeps failing is asked less and less often, down to once in
+five minutes, until it answers. Media carries the stored
+file&#39;s own tag, which matters because a timeline is forty to sixty pictures a
+screen and each was a full Nextcloud boot.</p>
+<p>The tag carries a second number: the reader&#39;s <strong>timeline revision</strong>
+(<code>TimelineRevisionService</code>), one integer per account in its user config. The
+newest id answers &quot;has anything arrived&quot;; everything else that decides what the
+page holds is a decision the reader made — following or unfollowing an account,
+blocking or muting one, adding a keyword filter, following a hashtag — and none
+of those moves an id. Without it, a reader who unfollows a noisy account is
+answered <code>304</code> on every poll and goes on seeing it until somebody else happens
+to post: the page they are looking at is the one they just asked to change. The
+number is incremented where those rows are written, so it moves whether the
+change came from the web app, a Mastodon client or the inbox. What it
+deliberately does not cover is somebody else deleting a post further down a page
+the reader already holds — making that reach every follower&#39;s tag is a write per
+follower, which is the fan-out this design exists to avoid, and the page is
+revalidated when anything else changes.</p>
+<p>The two json routes hand back a <strong><code>JSONResponse</code> rather than a <code>DataResponse</code></strong>,
+and that is what makes any of it work. A returned <code>DataResponse</code> is rebuilt by
+Nextcloud&#39;s default json responder, which merges the <em>fresh</em> response&#39;s headers
+over the controller&#39;s — and every response&#39;s defaults include <code>Cache-Control: no-cache, no-store, must-revalidate</code>. The header the route set was therefore
+replaced on the way out, and <code>no-store</code> forbids the browser to keep the body at
+all: it never sends <code>If-None-Match</code>, so the <code>304</code> was never asked for and the
+whole thing was decoration, as the wire showed — our <code>ETag</code> and Nextcloud&#39;s
+<code>no-store</code> side by side. The dispatcher rebuilds only a <code>DataResponse</code>, so a
+route that builds the <code>JSONResponse</code> itself reaches the wire as it is.
+<code>tests/Controller/PollCacheHeaderTest</code> pins both halves against the real
+framework class. The media routes were never affected: a <code>FileDisplayResponse</code>
+does not go through the responder.</p>
+<p>The routes the sidebar reads on every page load — <code>/api/v1/custom_emojis</code>,
+<code>/api/v1/trends/tags</code>, <code>/api/v1/instance</code>, <code>/api/v2/instance</code>, <code>/api/v1/lists</code>
+and <code>/api/v1/followed_tags</code> — have no cheap version number to tag, and are
+cheap to build, so they are tagged by what they say (<code>Revalidation::byContent()</code>,
+a hash of the body and the paging <code>Link</code>) and go out the same way, as a
+<code>JSONResponse</code> with <code>private, no-cache</code>. The server still builds the answer; the
+body is not sent again and the browser keeps the copy it has.</p>
+<p>With <code>notify_push</code> installed the client is told instead of asking, and the poll
+interval drops from thirty seconds to five minutes; that is the single largest
+reduction available to an administrator and it is one app install.</p>
+<p>The page also carries <strong>the first screenful of the home timeline</strong> in its
+initial state. Without it the first screen is a staircase: fetch the bundle,
+mount, and only then ask the server — a second round trip and a full boot before
+anything a person came to read is on screen. It is consumed once, and only by
+the list it was rendered for. It goes through <code>FilterService::apply()</code> exactly
+as the API route&#39;s page does, which is both what keeps a muted word — and, for
+a reader who asked, a post made with AI (<code>AiContentService</code>) — out of the one
+screenful nobody asked the server for and what makes the seeded page byte for
+byte what <code>/api/v1/timelines/home</code> would have answered.</p>
+<h2 id="a-ladder-of-sizes">A ladder of sizes</h2>
+<p> is <code>social_video_rendition</code>. A stored video used to be one
+file at whatever height it was uploaded at, so a reader on a phone on a train
+downloaded the 1080p of it or nothing; a ladder is the same video written two or
+three more times, smaller, plus a playlist that lets the player move between
+them as the connection changes. It is also the shape PeerTube publishes, so a
+laddered video reaches a PeerTube reader the way a native one does.</p>
+<p>A rung is <strong>one row and one file</strong>. HLS normally means a directory of a few
+hundred segments, which would be a few hundred rows and a few hundred objects in
+the store; <code>-hls_flags single_file</code> writes each rung as a single fragmented MP4
+and the playlist addresses each segment as a byte range into it, so a
+forty-minute video is three files rather than a thousand — which is, not by
+coincidence, exactly the shape PeerTube&#39;s own fMP4 output has. The playlist, a
+couple of kilobytes of text, is kept in the row beside it with the media
+filename replaced by a placeholder: the URI it has to carry is a route on this
+server, which is not known when ffmpeg writes the file and changes if the
+instance is moved.</p>
+<p>Three things it is careful about. <strong>Keyframes are forced onto the segment
+boundary at every rung, with the same period</strong> — without that ffmpeg cuts at the
+next keyframe it happens to find, the rungs end up with different boundaries,
+and a player switching between them stalls or skips. <strong>It never upscales</strong>: a
+rung at or above the source&#39;s height is dropped rather than encoded, because a
+480p video written out at 1080p is a bigger file of the same picture. <strong>A
+half-built ladder is torn down rather than published</strong>, since a master playlist
+advertising a rung whose file is missing is a player that stalls rather than one
+that picks another; nothing is ever <em>replaced</em>, so the failure mode of every
+step is &quot;no ladder yet&quot; and never &quot;a video that 404s&quot;.</p>
+<p>Off unless an administrator turns it on (<code>video_ladder</code>, with
+<code>video_ladder_heights</code> for which sizes), because it is several ffmpeg encodes
+per video on somebody&#39;s server. <code>Cron\Ladder</code> does one video every half-hour —
+its own job rather than a step of <code>Cron\Transcode</code>, because a transcode is one
+encode and a ladder is three, and a job that did both would have an
+unpredictable cost per run with the transcoder waiting behind it. Ladders are
+built from <code>video/mp4</code> only: a <code>.mov</code> goes through the transcoder first, and on
+an instance with the transcoder off it gets no ladder, which is the honest
+answer — there is no ladder to build from a file this server has decided not to
+touch. A transcode voids whatever ladder was built from the old bytes, so
+<code>replaceVideo()</code> resets the flag and the job rebuilds it.</p>
+<p>It is served by uuid, never by row id: a ladder is the same video as the file,
+so it must be no easier to reach than the file, and a route keyed on a small
+integer would make a followers-only post&#39;s video findable by counting. Clients
+see it as <code>hls_url</code> on the attachment — not one of Mastodon&#39;s keys, so a client
+that does not know it plays <code>url</code>, which is the same video at one size — and
+PeerTube sees it as a streaming-playlist <code>Link</code> with a <code>Link</code> tag per rung,
+because PeerTube takes the resolutions from the tags rather than by fetching the
+playlist and a link with no tags is one it accepts and then has no files for.</p>
+<h2 id="how-much-video-one-account-may-keep">How much video one account may keep</h2>
+<p> is <code>video_quota</code>, off by default. There
+was a ceiling on how big one <em>file</em> could be and none at all on how many of
+them one account could upload, so the only real limit was the disk — and the
+administrator found out about it from the disk. It is checked once, in
+<code>CacheDocumentService::saveFromTempToCache()</code>, which is the one place both an
+upload and a fetched remote attachment pass through; a <strong>fetched</strong> one is
+exempt, because charging somebody&#39;s quota for a video this instance chose to
+cache on their behalf would be a limit nobody could explain. The <strong>ladders are
+exempt too</strong>: they are made because an administrator asked for them, are
+several times the size of the upload, and would turn a quota somebody was told
+about into one several times smaller than the number they were given — but they
+<em>are</em> counted in what an administrator is shown, because they are real disk.</p>
+<p>Counted from the stored <code>size</code> rather than by walking the files, since this is
+asked on every video upload. Rows written before that column existed carry <code>0</code>,
+so <code>MediaUsageService</code> — already doing a <code>stat</code> per stored file on the daily
+cron — writes the answer down as it passes, and the quota becomes accurate
+after one pass rather than never. Who is holding what is a single grouped query
+on the Storage card. <strong>Where the files are is not a setting</strong>: Nextcloud has no
+per-app object store, and an app that offered one would be offering something
+it cannot deliver; the card says whether the instance-wide <code>objectstore</code> in
+<code>config.php</code> is in force, which is the supported way to put this elsewhere and
+covers Aloha Social&#39;s appdata along with everything else&#39;s.</p>
+<h2 id="what-happens-to-a-post-somebody-marked-sensitive">What happens to a post somebody marked sensitive</h2>
+<p> is <code>SensitiveMediaService</code>.
+PeerTube gives an instance three NSFW policies and lets a person override the
+one their instance chose; this app had one, hard-coded. The three are the same
+three, under <strong>Mastodon&#39;s</strong> names rather than PeerTube&#39;s — <code>show_all</code>,
+<code>default</code>, <code>hide_all</code> — because Mastodon already has a field for exactly this
+(<code>reading:expand:media</code>), every client that speaks this API reads it, and a
+fourth vocabulary for the same three states would be one no client could act
+on. <code>show_all</code> is PeerTube&#39;s <em>display</em>, <code>default</code> its <em>blur</em> (covered, the
+blurhash showing, one press away — what this app has always done, and the
+default so an upgrade changes nothing), <code>hide_all</code> its <em>hide</em> (not drawn, and
+no button to draw it: opening the post is what it takes).</p>
+<p>A <strong>content warning is not subject to it</strong>: the policy is about media somebody
+marked sensitive, and a warning is an author saying something about the whole
+post in their own words — a reader who asked to see sensitive media has not
+asked to be shown past every warning anybody writes. An account&#39;s choice is
+stored against its Nextcloud user rather than its actor, because it is a fact
+about a person reading and not an identity other servers see, and <strong>&quot;follow the
+instance&quot; stays a state of its own</strong>: it looks the same as choosing what the
+instance currently does until an administrator changes the default, at which
+point a settings page that could not tell them apart would have silently pinned
+everybody to the old one. The effective policy travels in the page&#39;s own
+initial state rather than behind a request, because it decides what the first
+screenful looks like and a timeline that uncovered itself a moment after it
+drew would be worse than either policy.</p>
+<h2 id="videos-can-be-held-for-a-moderator">Videos can be held for a moderator</h2>
+<p> with <code>review_videos</code>, the third rule of
+the review queue beside a new account&#39;s first post and the spam rules. Unlike
+the other two it is <strong>not about the account</strong>: a trusted account with a
+thousand posts behind it is held by it too, every time, because what it is
+about is the video — so it is asked before the &quot;a moderator has already decided
+about this account&quot; gate that stops the others. A moderator&#39;s own video is not
+held, for the same reason their first post is not.</p>
+<h2 id="a-forwarded-report-names-the-posts-by-the-address-the-receiving-server-k">A forwarded report names the posts by the address the receiving server knows them by</h2>
+<p> A client reports a post by the id <em>this</em> API gave it — a snowflake
+nid — and those were going into the <code>Flag</code> as they arrived. No other server has
+ever seen them, so every forwarded report named one account the receiving
+moderators could find and a list of numbers they could not: a report about an
+account read as a complaint with no evidence, and a report about a <strong>video</strong>,
+where the video is the entire complaint, carried nothing at all — PeerTube
+resolves an abuse by the video&#39;s own address and would have found nothing every
+time. <code>ReportForwardService</code> resolves each one through <code>social_stream</code> now, and
+leaves out anything local: the statuses in a report about a remote account are
+that account&#39;s posts, and one of ours in the list is a reply somebody picked up
+by mistake.</p>
+<h2 id="bringing-a-channel-over">Bringing a channel over</h2>
+<p> is <code>PostImportService</code>, which already read four
+networks&#39; archives and now reads PeerTube&#39;s. Their export carries two halves of
+the same data: <code>activity-pub/outbox.json</code>, whose <code>Video</code> objects name each
+file by its address on the <strong>old server</strong>, and <code>peertube/videos.json</code>, whose
+<code>archiveFiles</code> name the copy <strong>inside the archive</strong>. The second is the one read,
+because an import that needs the server somebody is leaving to still be running
+is one that stops working exactly when it is needed — and it states the privacy
+as a number rather than leaving it to be read out of an audience, and carries
+the title, the tags, the category and the licence, which is most of what a video
+is.</p>
+<p>Three kinds are refused rather than translated. A <strong>private, internal or
+password-protected</strong> video is one its author decided not to publish, and there
+is no audience here that means &quot;the people who had the password&quot;. A <strong>live</strong> has
+no recording to bring over; a saved replay is a video of its own and is exported
+as one. A video with <strong>no file in the archive</strong> would be a page with nothing to
+play — and an export taken without its video files is refused by name, because
+the JSON alone is a catalogue and the run would otherwise report &quot;nothing
+imported&quot; about a perfectly valid archive that was simply not the one to ask
+for. The old instance&#39;s <strong>view, like and dislike counts are not carried over</strong>:
+they are numbers about its readers, and a post here claiming four thousand
+people had watched it on this server would be false.</p>
+<h2 id="one-video-by-its-address">One video by its address</h2>
+<p> is the other half, as PeerTube has it: an export is
+a heavy tool for a single video, and somebody who has lost their account on the
+old server cannot take one at all while the video is still there to be fetched.
+The fetched document has to be a <code>Video</code> that <strong>names the address it was fetched
+from</strong>, which is the same evidence <code>SearchService::resolveStatus()</code> requires and
+is what stops a redirect substituting one video for another; the tallest
+playable file link is stored, and an HLS playlist is passed over, since storing a
+list of segments on somebody else&#39;s server and calling it a video is not an
+import. A video <strong>already on this server</strong> is refused — bringing a neighbour&#39;s
+post over as your own is not an import, and it is the one case the server can
+actually tell. What it cannot check is whether the video is <em>yours</em>: neither can
+PeerTube&#39;s own importer, nor the archive import, which reads a file somebody
+uploaded. What stands in for it is the same thing in both places — one
+deliberate act, rate-limited, producing an ordinary post of the account that
+asked for it, which moderation and reporting reach like any other.</p>
+<h2 id="peertubes-own-client-api">PeerTube&#39;s own client API</h2>
+<p> is <code>PeerTubeApiController</code> and
+<code>PeerTubeApiService</code> — the same move the Pixelfed routes are, and for the same
+reason: the official PeerTube app, Tubelab and Fedilab all exist and are good,
+and a client somebody already has is worth more than one nobody has written.
+PeerTube&#39;s API is not Mastodon&#39;s, so this is a <strong>translation and not an alias</strong>;
+the shapes live in the service so that what one client is promised can be read
+in one place.</p>
+<p>Two things decide how to judge it. It is <strong>read-only</strong>: PeerTube&#39;s upload is a
+resumable protocol with a transcoding state machine behind it, and a half-built
+one that took somebody&#39;s file and lost it would be worse than none — comments
+are read and not posted for the same reason the Pixelfed routes do not post,
+that a client posting through them would go round the review queue the composer
+goes through. And it is <strong>gated on the domain root</strong>: no PeerTube client will
+ask under <code>/apps/social/</code>, because they all build <code>https://&lt;host&gt;/api/v1/…</code>
+from the address a person types. Every route is correct and none is reachable
+by a real client until this instance answers at its own root — item 1 of the
+Mastodon compatibility list, a decision for whoever runs the server rather than
+something this app can do to a Nextcloud.</p>
+<p>Three translations are worth stating because each could have been faked. A
+video&#39;s <strong>uuid is the one this app already publishes on the wire</strong>, so a video
+seen through this API and the same video seen over ActivityPub carry one uuid
+rather than two nothing can tell apart — and because that uuid is a one-way hash
+of the post&#39;s address, a video is addressable here by its numeric id only, which
+a client that lists before it fetches already has. A category, licence or
+language is <code>{id: 0, label}</code>: PeerTube&#39;s ids are indexes into its own lists,
+which this app does not have and must not guess at, and a wrong id is a client
+showing the wrong category with confidence. And <code>total</code> on every list is the
+size of <strong>that page</strong>, because these timelines are keyed on a cursor and have no
+count to give — a number invented for the shape&#39;s sake is one a client would
+draw a pager from.</p>
+<h2 id="-oauth-clients-local">/oauth-clients/local</h2>
+<p> is the one place the two designs genuinely disagree.
+PeerTube hands out one pair per instance, the same to everybody for ever; this
+app mints a pair per client and hashes the secret, deliberately, so there is no
+stored plaintext to hand back twice. A fresh registration is answered instead,
+which is what the route is actually for — a client fetches a pair immediately
+before logging in and uses it at once — and is exactly what a Mastodon client
+does through <code>/api/v1/apps</code>.</p>
+<h2 id="playlists">Playlists</h2>
+<p> are collections. PeerTube&#39;s <code>Playlist</code> is an ordered set of a
+channel&#39;s videos with a title, a description and a visibility, which is what
+this app already calls a collection — so it is stored as one rather than given
+a table of its own, and appears as a tab on the channel&#39;s profile. <strong>Read-only
+and rebuilt</strong>: it is somebody else&#39;s document and the document is the whole
+truth about it, so what arrives replaces what was there — which is the only way
+a video <em>removed</em> from a playlist can leave this copy. Only videos this
+instance already holds go in one: a playlist naming forty videos nobody here
+has seen is not a reason to fetch forty videos, and it fills in as the rest
+arrives by following the channel. A playlist of nothing we hold is not stored
+at all, because an empty page with a title on it is worse than nothing.
+The playlist&#39;s owner (<code>attributedTo</code>) decides whose collection it is rebuilt
+into, so it is held to the actor that sent it: the owner has to be that actor,
+or a channel on the actor&#39;s server that names the actor in its own
+<code>attributedTo</code> — which is how PeerTube publishes one, from the account and
+attributed to the channel. An owner that is a local account, or is not known
+here, is refused (<code>PlaylistService::checkOwner()</code>).</p>
+<p>A document arriving a <strong>second</strong> time — a redelivery, an <code>Update</code> of the post it
+hangs off — describes a file on somebody else&#39;s server and knows nothing about
+the copy this instance made of it. Written as it arrived it <em>cleared</em>
+<code>local_copy</code> and <code>resized_copy</code>, orphaning the cached file and breaking every
+post that showed the picture until the caching cron happened to fetch it again;
+<code>DocumentInterface::keepWhatOnlyTheRowKnows()</code> moves the stored copies and the
+row&#39;s key onto the incoming document first. That is a bug older than video —
+every re-delivered Mastodon picture hit it — but a streamed row depends on it
+twice over, since the key is what the media proxy is addressed by.</p>
+<p>A picture the inbox could not fetch is stored with an empty <code>local_copy</code>, and
+the post&#39;s own copy of its attachments (the <code>attachments</code> column, the client
+format keyed by the document&#39;s nid) says so. When the caching cron or
+<code>occ social:media:retry</code> fetches it later, <code>StreamRequest::updateAttachments()</code>
+rebuilds that one entry from the document and leaves the post&#39;s other entries
+as they were stored. The inbox holds the download to the federation timeout,
+ten seconds for the whole transfer (the server&#39;s HTTP client is curl, and its
+timeout ends a download that is still arriving), so a large original from a
+slow origin is left to the caching run. The caching run and the retry command
+allow the download <code>DocumentService::BACKGROUND_FETCH_TIMEOUT</code> (120 seconds),
+which stays below the five minutes after which another run would start the
+same download again; reaching the origin keeps the ten-second limit.</p>
+<p>When a remote image is refused permanently, the post still arrives with an
+image placeholder. The local attachment response now carries <code>cache_error</code>:
+<code>1</code> is over the size limit, <code>2</code> is an unsupported type, <code>3</code> could not be read
+from the origin, and <code>4</code> could not be decoded. The placeholder exposes that
+reason to assistive technology and on hover. Aloha Social does not load the origin
+directly in a reader&#39;s browser, because that would bypass the instance&#39;s media
+type and size checks. Permanent failures are intentionally skipped by the
+regular cache cron; <code>occ social:media:retry &lt;remote_url&gt;</code> clears the marker for
+one uncached remote row and tries it again through the same checks. The
+administrator can use that after changing a limit or when the origin recovers,
+without causing every rejected attachment to be fetched on every cron run.</p>
+<h2 id="the-video-is-referenced-not-mirrored">The video is referenced, not mirrored</h2>
+<p> Every other attachment is copied into
+this instance&#39;s storage on the way in; a two-hour talk is not, and the row that
+represents it carries <code>Document::COPY_STREAMED</code> in <code>local_copy</code> instead of a
+uuid. That sentinel does two jobs: <code>DocumentInterface::save()</code> skips the fetch,
+and the caching cron never picks the row up, because
+<code>getNotCachedDocuments()</code> only looks at rows whose <code>local_copy</code> is empty. The
+<strong>thumbnail</strong> is a second, ordinary document row — it is a few dozen kilobytes
+and it is mirrored, which is what lets a video timeline be scrolled without
+touching another server. Two rows rather than one: hanging the still off the
+video row&#39;s <code>resized_copy</code> would have put one uuid on two rows, and
+<code>getByCopy()</code> would answer with whichever the database felt like.</p>
+<p>The attachment&#39;s url is rebuilt for the instance a reader is actually on, the
+way the uuid links are (<code>MediaAttachment::onThisInstance()</code>): it names a cache
+row rather than a copy, but it was written under whichever <code>overwrite.cli.url</code>
+the inbox request ran under, which on many instances is not the address anybody
+browses.</p>
+<p>Playing it goes through <strong><code>GET /media/stream/{nid}</code></strong> (<code>MediaApiController::mediaStream()</code>),
+which opens the origin and copies it to the reader a chunk at a time, storing
+nothing. It exists because the page cannot point a <code>&lt;video&gt;</code> at the origin
+directly — Nextcloud&#39;s content security policy says <code>media-src &#39;self&#39;</code> — and
+because widening that policy would also mean every reader who pressed play
+announcing themselves to a server they never chose to talk to. The cost is that
+this instance carries the bandwidth. What keeps the route from being an open
+proxy is that it takes a <strong>row id, not a url</strong>: only a <code>social_cache_doc</code> row
+this app itself wrote as streamed answers, and the request still goes out
+through <code>CurlService</code>, so the domain access list and the local-address refusal
+apply as they do to every other outbound request. The reader&#39;s <code>Range</code> header is
+forwarded and the origin&#39;s <code>206</code> comes back untouched, which is what makes
+seeking in a long video cost nothing.</p>
+<h2 id="publishing-one">Publishing one</h2>
+<p> The other direction is the same shape written rather than
+read, and it lives in the same class so the two halves cannot drift:
+<code>PeerTubeService::asVideo()</code>. A <strong>local</strong> post whose attachments are exactly one
+video is serialised as a <code>Video</code> — <code>name</code> (a title, derived; see below),
+<code>duration</code> in the xsd form, <code>icon</code> for the poster, and <code>url</code> as the link list
+with the web page and the file. Only the serialisation changes; the row stays a
+<code>Note</code>, exactly as an incoming <code>Video</code> is stored as one.</p>
+<p>Three things about it worth knowing:</p>
+<ul>
+<li><strong><code>attachment</code> is published as well.</strong> A <code>Video</code> carries its file in <code>url</code> and
+has no need of it, but every Mastodon-family server reads <code>attachment</code> and
+nothing else, and these posts rendered there with an inline player before any
+of this existed. Publishing both costs a few hundred bytes and is the
+difference between gaining PeerTube and trading Mastodon for it.</li>
+<li><strong>The title is derived</strong>, because a <code>Note</code> has none and this app does not ask
+for one: the first line of the post, then the video&#39;s alt text, then the word
+<code>Video</code>. (<code>name</code> on a Note means the option a poll vote chose — see
+<code>PollService::handleIncomingVote</code> — so nothing reads <em>that</em>.) An explicit
+title field is the obvious next step and is not here yet.</li>
+<li><strong>There is one file rendition</strong>: the stored file — the upload itself, or
+where the server has ffmpeg the H.264 MP4 the transcoder replaced it with —
+rather than one file per resolution. A shorter list than PeerTube publishes,
+the same shape, and a reader takes the best playable link it finds.</li>
+</ul>
+<p>It is on by default and an admin can turn it off with
+<code>occ config:app:set social publish_video_objects --value 0</code>. The switch exists
+because the one thing that cannot be proven from here is whether a
+Mastodon-family server renders a <code>Video</code> as well as it rendered the <code>Note</code>; what
+<em>is</em> proven is the round trip — everything published goes back through the
+reader in the same class, in <code>PeerTubePublishTest</code>.</p>
+<p>What is <strong>not</strong> done: <code>Audio</code> (Funkwhale), <code>Article</code>, <code>Page</code> and <code>Event</code> are
+still read by <code>fillNoteLikeContent()</code> alone — title and link, no media. The
+link includes a <code>Link</code> attachment&#39;s <code>href</code>, which is where a Lemmy link post
+keeps the one thing it is about (it has no <code>url</code>); it is appended to the content
+unless the content already links it, and the link preview is made from it. Nor are
+there channels: a <code>Video</code> is attributed to the author&#39;s <code>Person</code>, where PeerTube
+sends the <code>[Person, Group]</code> pair. Both are valid ActivityPub; only the second is
+what PeerTube itself would send.</p>

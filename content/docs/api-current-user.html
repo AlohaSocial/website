@@ -1,0 +1,46 @@
+---
+title: "Current user"
+description: "Saves the personal account's public profile presentation. Defaults: posts, all five tabs. The default can be posts, photos or videos and must remain visible; Posts cannot be hidden.…"
+group: "api"
+groupTitle: "API reference"
+anchor: "current-user"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"put-api-v1-account-profile-layout","text":"PUT /api/v1/account/profile-layout","level":2},{"id":"put-api-v1-account-fields","text":"PUT /api/v1/account/fields","level":2},{"id":"put-api-v1-current-follow","text":"PUT /api/v1/current/follow","level":2},{"id":"post-api-v1-account-create","text":"POST /api/v1/account/create","level":2},{"id":"post-api-v1-account-link","text":"POST /api/v1/account/link","level":2},{"id":"post-api-v1-account-delete","text":"POST /api/v1/account/delete","level":2},{"id":"post-api-v1-introduction-dismiss","text":"POST /api/v1/introduction/dismiss","level":2},{"id":"delete-api-v1-current-follow","text":"DELETE /api/v1/current/follow","level":2},{"id":"get-api-v1-social-moderation-lists","text":"GET /api/v1/social/moderation_lists","level":2},{"id":"post-api-v1-social-moderation-lists","text":"POST /api/v1/social/moderation_lists","level":2},{"id":"delete-api-v1-social-moderation-lists","text":"DELETE /api/v1/social/moderation_lists","level":2}]
+prev: {"path":"/docs/api-posts","title":"Posts"}
+next: {"path":"/docs/api-account-info","title":"Account info"}
+parent: "api-custom-local-api"
+---
+
+<h2 id="put-api-v1-account-profile-layout">PUT /api/v1/account/profile-layout</h2>
+<p><strong>Auth: </strong>user, CSRF · <strong>Parameters: </strong><code>layout</code>: <code>{default_tab, tabs}</code></p>
+<p>Saves the personal account&#39;s public profile presentation. Defaults: <code>posts</code>, all five tabs. The default can be <code>posts</code>, <code>photos</code> or <code>videos</code> and must remain visible; Posts cannot be hidden. Invalid values are rejected. Returns <code>{&quot;status&quot;: 1, &quot;result&quot;: {&quot;layout&quot;: {...}}}</code>. Does not change post audiences or grant access.</p>
+<h2 id="put-api-v1-account-fields">PUT /api/v1/account/fields</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>fields</code> (list of <code>{name, value}</code>)</p>
+<p>Replaces the profile metadata fields (at most four name/value pairs; entries with an empty half are dropped, names capped at 255 and values at 500 characters). Federated as <code>PropertyValue</code> attachments on the actor. A verified link keeps its tick across the save; only a value that actually changed loses one, and it is checked again on the next cron pass rather than a day later. <code>{&quot;result&quot;: {&quot;account&quot;: &lt;Person&gt;}, &quot;status&quot;: 1}</code>.</p>
+<h2 id="put-api-v1-current-follow">PUT /api/v1/current/follow</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>account</code> (required)</p>
+<p>Follows an account; <code>{&quot;result&quot;: [], &quot;status&quot;: 1}</code>.</p>
+<h2 id="post-api-v1-account-create">POST /api/v1/account/create</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>username</code> (the handle; empty takes the one derived from the user id)</p>
+<p>Creates the reader&#39;s account — the one place an actor is made for a logged-in person; the page no longer creates one on its first load. The handle has to be theirs to take (<code>AccountService::assertHandleAvailable()</code>: the pattern, not another Nextcloud user&#39;s id, not a handle an actor holds); a refused handle is a <strong>422</strong> whose <code>error</code> says why. <code>{&quot;result&quot;: {&quot;account&quot;: &lt;Account&gt;}, &quot;status&quot;: 1}</code>.</p>
+<h2 id="post-api-v1-account-link">POST /api/v1/account/link</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>handle</code> (<code>user@server.example</code>, a leading <code>@</code> is fine)</p>
+<p>Writes an account the reader already has elsewhere into the <code>fediverse</code> field of their Nextcloud profile, where Discover&#39;s colleague suggestions read it, and creates nothing here. An address on this server, or anything that is not <code>user@host</code>, is a <strong>422</strong> with the reason. <code>{&quot;result&quot;: {&quot;handle&quot;: &quot;…&quot;}, &quot;status&quot;: 1}</code>.</p>
+<h2 id="post-api-v1-account-delete">POST /api/v1/account/delete</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>confirm</code> (required: the handle being deleted, with or without a leading <code>@</code>, either <code>name</code> or <code>name@host</code>, case-insensitive)</p>
+<p><strong>Deletes the caller&#39;s own Aloha Social account</strong>, and only theirs. The same deletion <code>occ social:account:delete</code> performs: the posts go, the follows go, and a <code>Delete</code> federates to every server that knew the account. The Nextcloud user is untouched — this is for somebody who wants their fediverse presence gone and their Nextcloud account kept, which until now meant asking an administrator. The typed handle is the whole of the guard and is deliberately <strong>not</strong> a password: an account signed in through SSO has none to give. A confirmation that does not name this account is a <strong>422</strong> whose message says what to type. The handle is held for the retention hour (<code>AccountService::TIME_RETENTION</code>) so nobody else can take it at once; a new account under a different handle can be created straight away, because <code>ActorsRequest::getFromUserId()</code> skips deleted rows. Every app signed in to the account is signed out with it, because <code>verify_credentials</code> creates an actor for a user who has none and a phone left running would otherwise re-make the account a minute later. <strong>It cannot be undone.</strong> Rate-limited to 3 an hour. The channels the account runs are deleted with it, each as an account of its own.</p>
+<h2 id="post-api-v1-introduction-dismiss">POST /api/v1/introduction/dismiss</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong>—</p>
+<p>Records that the signed-in reader has completed or skipped the first-run introduction.</p>
+<h2 id="delete-api-v1-current-follow">DELETE /api/v1/current/follow</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>account</code> (required)</p>
+<p>Unfollows an account; <code>{&quot;result&quot;: [], &quot;status&quot;: 1}</code>.</p>
+<h2 id="get-api-v1-social-moderation-lists">GET /api/v1/social/moderation_lists</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong>—</p>
+<p>The shared lists of accounts to mute or block that the viewer subscribes to, each <code>uri</code>, <code>name</code>, <code>kind</code> (<code>mute</code> or <code>block</code>) and <code>accounts</code>: how many accounts the list mutes or blocks here, not counting the ones the viewer had muted or blocked already. Today these are Bluesky&#39;s moderation lists, the one network that publishes them; a subscriber reads one list whichever network its members are on.</p>
+<h2 id="post-api-v1-social-moderation-lists">POST /api/v1/social/moderation_lists</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong><code>url</code> (required: the list&#39;s bsky.app link, <code>https://bsky.app/profile/&lt;handle or did&gt;/lists/&lt;rkey&gt;</code>, or its <code>at://</code> URI), <code>kind</code> (<code>mute</code>, the default, or <code>block</code>)</p>
+<p>Subscribes: everybody on the list (up to 1,000) is muted or blocked here at once, and again every six hours as the list changes (<code>Cron\ModerationLists</code>). A mute list is also muted at the AppView (<code>app.bsky.graph.muteActorList</code>), so a Bluesky app signed in here hides the same accounts. A block list is published as an <code>app.bsky.graph.listblock</code> record only when the viewer publishes their blocks, as a Bluesky block is public. Answers the subscription in the shape above. A list nobody here can read, an unknown <code>kind</code> or a 21st list is a <strong>422</strong>.</p>
+<h2 id="delete-api-v1-social-moderation-lists">DELETE /api/v1/social/moderation_lists</h2>
+<p><strong>Auth: </strong>user, csrf · <strong>Parameters: </strong><code>uri</code> (required)</p>
+<p>Ends a subscription and takes back only the mutes or blocks the list made: an account the viewer had muted or blocked themselves stays so. The AppView mute or the <code>listblock</code> record goes too. Answers the remaining lists.</p>

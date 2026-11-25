@@ -1,0 +1,64 @@
+---
+title: "External Users"
+description: "Self-registered external users: list them, add one without the registration form, or promote one to an ordinary local user."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "external-users"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: [{"id":"social-external","text":"social:external","level":2}]
+prev: {"path":"/docs/occ-federation","title":"Federation"}
+next: {"path":"/docs/occ-installation-and-maintenance","title":"Installation & Maintenance"}
+---
+
+<h2 id="social-external"><code>social:external</code></h2>
+<p>Self-registered external users: list them, add one without the registration
+form, or promote one to an ordinary local user.</p>
+<pre><code>php occ social:external list
+OC_PASS=... php occ social:external add &lt;handle&gt; --email EMAIL --password-from-env
+php occ social:external promote &lt;handle&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>action</code></td>
+<td>Yes</td>
+<td><code>list</code>, <code>add</code> or <code>promote</code></td>
+</tr>
+<tr>
+<td><code>handle</code></td>
+<td>No</td>
+<td>The user id, which is also the Aloha Social handle; needed by <code>add</code> and <code>promote</code></td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--email</code></td>
+<td>required</td>
+<td>The email address of a new external user, for <code>add</code></td>
+</tr>
+<tr>
+<td><code>--password-from-env</code></td>
+<td>none</td>
+<td>Read the password of a new external user from the <code>OC_PASS</code> environment variable, for <code>add</code></td>
+</tr>
+</tbody></table></div>
+<p><code>add</code> checks the handle, the email address and the room left under the
+maximum the same way the registration page does, and needs external users to
+be switched on. It skips email confirmation and approval. <code>promote</code> moves the
+user to Nextcloud&#39;s database backend with the same user id and password hash;
+from then on the normal app and group rules apply to them. A refusal prints
+the reason and exits with 1.</p>
+<hr>

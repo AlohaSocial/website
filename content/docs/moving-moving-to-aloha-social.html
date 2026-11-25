@@ -1,0 +1,53 @@
+---
+title: "Moving to Aloha Social"
+description: "Pixelfed cannot do step 3: it has no account migration. Your follows and your posts come over; your followers have to follow you again."
+group: "moving"
+groupTitle: "Moving an account"
+anchor: "moving-to-aloha-social"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Moving.md"
+toc: []
+prev: {"path":"/docs/moving-what-a-move-is-on-the-fediverse","title":"What a move is, on the fediverse"}
+next: {"path":"/docs/moving-moving-away","title":"Moving away"}
+---
+
+<p>Three steps, two of them here.</p>
+<ol>
+<li><p><strong>Make your account here</strong>, on the setup screen. On its third step,
+<em>Already somewhere else?</em>, type the handle of your old account —
+<code>@you@mastodon.example</code> — and press <strong>Move here</strong>. You can do the same
+later, at the top of the <strong>Migration</strong> page, where you are first shown
+who that account is and what its server lets us read.</p>
+<p>What happens: this account is marked as also being the old one (the
+<code>alsoKnownAs</code> the old server will ask for), and in the background everyone
+the old account follows is followed from here and its public posts are
+written here as yours, dated when you wrote them, with their pictures.
+Nothing is sent to anybody. The list on the Migration page shows where the
+run has got to. Posts you write on the old account after that are not
+picked up by anything: <strong>Copy newer posts</strong>, under the finished run, runs
+the copy again and brings over only what is new.</p>
+</li>
+<li><p><strong>If the old server hides your follows or your posts</strong> — Mastodon does
+when you turned on <em>Hide your social graph</em>, Pixelfed always does — the
+page says so, and the file imports further down are for that: upload the
+old server&#39;s <code>following_accounts.csv</code> (Pixelfed: <code>pixelfed-following.json</code>)
+and, for the posts, its archive. Blocks, mutes, lists, bookmarks and blocked
+domains come the same way.
+Every upload runs in the background too.</p>
+</li>
+<li><p><strong>On the old server, move your followers here.</strong> On Mastodon that is
+<em>Preferences → Account → Move to a different account</em>; enter your handle
+here. The Migration page shows it once the run is done. Your old server
+then tells every server that knows you to follow this account instead, and
+you are moved.</p>
+</li>
+</ol>
+<p>Pixelfed cannot do step 3: it has no account migration. Your follows and your
+posts come over; your followers have to follow you again.</p>
+<p><strong>From another Aloha Social server, step 3 is here too.</strong> Mastodon has no way
+to ask for a move from outside, which is why the last step is always done on
+the old server. Another Aloha Social does: once the run is through, the
+Migration page offers <strong>Finish the move from here</strong>. You are sent to your old
+Nextcloud to log in and to agree — the only permission asked for is to move
+the account, nothing else — and the old server moves your followers here.
+It checks, as it would for its own button, that this account names the old
+one; the thirty days between moves apply there as everywhere.</p>

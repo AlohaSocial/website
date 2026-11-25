@@ -1,0 +1,41 @@
+---
+title: "social:atproto:keys:reseal"
+description: "Every Bluesky key — the instance rotation keys, the retired ones included, the service key and each account's signing key — sealed again under the instance secret in use, for after…"
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-keys-reseal"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-rotate-key","title":"social:atproto:rotate-key"}
+next: {"path":"/docs/occ-social-queue-process","title":"social:queue:process"}
+parent: "occ-queue-management"
+---
+
+<p>Every Bluesky key — the instance rotation keys, the retired ones included, the
+service key and each account&#39;s signing key — sealed again under the instance
+secret in use, for after <code>config.php</code>&#39;s <code>secret</code> changed.</p>
+<pre><code>php occ social:atproto:keys:reseal
+OC_OLD_SECRET=... php occ social:atproto:keys:reseal --old-secret-from-env
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--old-secret-from-env</code></td>
+<td>none</td>
+<td>Read the previous instance secret from the <code>OC_OLD_SECRET</code> environment variable</td>
+</tr>
+</tbody></table></div>
+<p>Without the option it counts the keys that do not open with the current secret
+and exits 1 when there are any; the Bluesky card and the setup check report the
+same count. With it, each key that does not open is opened with the previous
+secret and stored sealed with the current one — the same key, so every DID stays
+as it is — and a key neither secret opens is counted as failed and left alone.
+The previous secret is read from the environment only, never from the command
+line, so it stays out of the shell history and the process list. Keys of
+tombstoned and moved-away identities sign nothing any more and are not touched.</p>

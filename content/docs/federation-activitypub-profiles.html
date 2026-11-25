@@ -1,0 +1,74 @@
+---
+title: "ActivityPub profiles"
+description: "Profiles are resolved through WebFinger and the actor document. The actor cache supports Person, Group, Service, Organization and Application actors. This covers people, community/channel…"
+group: "federation"
+groupTitle: "Federation compatibility"
+anchor: "activitypub-profiles"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Federation-Compatibility.md"
+toc: []
+prev: {"path":"/docs/federation","title":"Remote profiles and content compatibility"}
+next: {"path":"/docs/federation-bluesky-client-writes","title":"Bluesky client writes"}
+---
+
+<p>Profiles are resolved through WebFinger and the actor document. The actor cache
+supports Person, Group, Service, Organization and Application actors. This covers
+people, community/channel accounts and automated accounts without treating every
+profile as a Mastodon user.</p>
+<p>Opening a remote profile while signed in queues a bounded outbox import. The API
+returns cached posts immediately and reports a pending import through
+<code>X-Social-Remote-Profile-Filling</code>. The web timeline polls for up to five minutes;
+older profile pages can resume the saved outbox continuation. The Nextcloud
+background jobs and media worker must run for these jobs to finish. Anonymous
+profile reads serve the cache and do not start arbitrary remote imports.</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Outbox content</th>
+<th>Import behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Note</code>, including image posts</td>
+<td>Text, warning, language, tags, mentions, reply/quote metadata and attachment metadata use the inbox parser. Image bytes are cached separately.</td>
+</tr>
+<tr>
+<td><code>Question</code></td>
+<td>Poll choices, vote totals, multiple-choice mode and closing time are preserved.</td>
+</tr>
+<tr>
+<td><code>Article</code>, <code>Page</code></td>
+<td>Titles and link attachments are rendered using the same mapping as inbox deliveries, including community link posts.</td>
+</tr>
+<tr>
+<td><code>Audio</code>, <code>Video</code></td>
+<td>The supported object mapping is reused; PeerTube metadata and streamed sources remain available.</td>
+</tr>
+<tr>
+<td><code>Event</code></td>
+<td>Event facts are retained for the event card and Calendar import.</td>
+</tr>
+<tr>
+<td><code>Update</code></td>
+<td>Existing posts use the inbox handler&#39;s author and edit-time checks. An update of a post not cached yet can import its current object.</td>
+</tr>
+<tr>
+<td>URI-only entries and <code>Create.object</code> / <code>Update.object</code> references</td>
+<td>Same-origin objects are dereferenced with exact ID checks. Each background page has six reference requests with a three-second request timeout; exhaustion preserves the current entry in the continuation cursor.</td>
+</tr>
+<tr>
+<td><code>Announce</code></td>
+<td>The outbox owner and activity origin are checked. The regular boost handler stores the boost and queues the referenced post for fetching from its own origin; embedded foreign content is not trusted.</td>
+</tr>
+<tr>
+<td><code>Delete</code></td>
+<td>The outbox owner is checked before the normal idempotent deletion handler is called.</td>
+</tr>
+</tbody></table></div>
+<p>Collection <code>first</code> and <code>next</code> may be URI strings, reference objects, ActivityStreams
+Links, or embedded pages. Relative continuations use the embedded page&#39;s own ID
+when it has one. Page links cannot change the outbox origin, carry credentials,
+or point back to the current page indefinitely.</p>
+<p>WebFinger advertises the existing remote-follow confirmation page using the
+FEP-3b86 <code>Follow</code> relation for both local users and the instance actor. Opening
+the intent does not follow an account automatically; the person confirms the
+action in Social.</p>

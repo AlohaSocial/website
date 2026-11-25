@@ -1,0 +1,8 @@
+<ul class="space-y-3.5 {{ .class }}">
+  {{- range .items }}
+  <li class="flex gap-3 text-[15.5px] leading-relaxed">
+    <span class="mt-[3px] grid size-[18px] shrink-0 place-items-center rounded-full bg-coral-soft text-coral">{{ partial "icon.html" (dict "name" "check" "class" "size-3" "stroke" 3.5) }}</span>
+    <span>{{ . | safeHTML }}</span>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,20 @@
+---
+title: "Reports"
+description: "403 in Mastodon's registration-error shape (error plus details.base[].error/description), because an account here is a Nextcloud account: the server creates it through whatever…"
+group: "api"
+groupTitle: "API reference"
+anchor: "reports"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"post-api-v1-accounts","text":"POST /api/v1/accounts","level":2},{"id":"post-api-v1-reports","text":"POST /api/v1/reports","level":2}]
+prev: {"path":"/docs/api-link-previews","title":"Link previews"}
+next: {"path":"/docs/api-admin-api-mastodon","title":"Admin API (Mastodon)"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="post-api-v1-accounts">POST /api/v1/accounts</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong>—</p>
+<p><strong>403</strong> in Mastodon&#39;s registration-error shape (<code>error</code> plus <code>details.base[].error</code>/<code>description</code>), because an account here is a Nextcloud account: the server creates it through whatever provisioning it is configured with, and this app is handed one that already exists. The description says where to sign up instead — the server&#39;s own registration page when the <code>registration</code> app is enabled, and otherwise that an administrator creates accounts. A 404 was the wrong way to say this: a client reads it as &quot;this server is broken&quot; and shows a person nothing they can act on, while a 403 like this is decoded and displayed. <code>registrations: false</code> in the instance entity tells the same thing to a client that looks before it asks. The approval queue, the invites and the email confirmation Mastodon builds on top of its sign-up are the server&#39;s for the same reason, and this app has no route for any of them.</p>
+<h2 id="post-api-v1-reports">POST /api/v1/reports</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write</code> scope) · <strong>Parameters: </strong><code>account_id</code> (required), <code>status_ids</code> (array), <code>comment</code>, <code>category</code> (<code>spam</code>, <code>legal</code>, <code>violation</code> or <code>other</code>; anything else becomes <code>other</code>), <code>forward</code></p>
+<p>Files a moderation report about the account (numeric id or full actor id) for the instance admins, who are notified and review it in the Aloha Social section of the administration settings. Reporting yourself is a 422, a missing <code>account_id</code> too. With <code>forward</code> set and the account on another instance, the report is also delivered there as a <code>Flag</code> — <strong>anonymised</strong>: the activity names this instance&#39;s own actor and is signed with its key, never the reporter, who is reporting an account on the very instance that would receive their handle. The comment travels as written. Returns the Mastodon <code>Report</code> entity (<code>action_taken</code>, <code>category</code>, <code>comment</code>, <code>status_ids</code>, <code>target_account</code>, …); <code>forwarded</code> is <code>true</code> only once the remote inbox has accepted the <code>Flag</code>, so a forward that could not be delivered reads <code>false</code> and the report still stands. Rate-limited to 30 an hour, per address and per account: every report notifies the moderators.</p>
+<p>Incoming federated reports (<code>Flag</code> activities from other instances) are stored the same way and land in the same admin panel. One none of whose objects is an account or a post of this instance is dropped — no row, no notification — since there is nothing here for a moderator to act on; one that names a local post but no local account is filed against the post&#39;s author. A report that arrived that way is never forwarded on: passing it along would put this instance&#39;s name on somebody else&#39;s complaint, and two instances doing that to each other is a loop.</p>

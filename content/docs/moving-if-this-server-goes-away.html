@@ -1,0 +1,94 @@
+---
+title: "If this server goes away"
+description: "On the fediverse, an account on a server that is gone cannot be moved: the old server has to send the move. Take the export from Settings → Migration while the server runs; its…"
+group: "moving"
+groupTitle: "Moving an account"
+anchor: "if-this-server-goes-away"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Moving.md"
+toc: []
+prev: {"path":"/docs/moving-your-bluesky-account","title":"Your Bluesky account"}
+next: {"path":"/docs/moving-what-does-not-move-whatever-you-do","title":"What does not move, whatever you do"}
+---
+
+<p><strong>On the fediverse</strong>, an account on a server that is gone cannot be moved:
+the old server has to send the move. Take the export from <strong>Settings →
+Migration</strong> while the server runs; its <code>following_accounts.csv</code> brings your
+follows to a new account anywhere, and the archive keeps your posts.</p>
+<p><strong>On Bluesky</strong> your account is a DID, <code>did:plc:…</code>, registered with the PLC
+directory, and whoever holds one of its <em>rotation keys</em> can point it at
+another server — this server&#39;s own key, and, if you made one, your
+<strong>recovery phrase</strong> (Settings, Bluesky section). That is what the phrase is
+for, and it works without this server.</p>
+<p><strong>While the server runs, keep two files</strong>, both in Settings&#39; Bluesky section:
+<strong>Download your Bluesky account</strong> (your repository as <code>repo.car</code>, the
+pictures and videos under <code>blobs/</code>, your DID&#39;s history; the archive from
+the Migration page has the same under <code>social/bluesky/</code>) and <strong>Download the
+recovery tool</strong>, one HTML page that also comes inside that archive as
+<code>recovery/bluesky-recovery-tool.html</code>. Without the archive the posts are gone
+with the server; the DID and your followers still move with the phrase.</p>
+<p><strong>With the recovery tool.</strong> Open the saved page in a browser — it needs no
+server of its own, and nothing leaves it except the requests you press a
+button for — and go through its steps:</p>
+<ol>
+<li><strong>Your key</strong>: type the twelve words (or the key, hex or <code>z…</code>). It shows
+the <code>did:key</code> they stand for.</li>
+<li><strong>Your identifier</strong>: your DID; <em>Read its latest operation</em> asks the PLC
+directory (or paste it). The page checks that your key is one of its
+rotation keys.</li>
+<li><strong>A signing key of your own</strong> — only when the old server cannot sign
+any more: the page makes one, signs with your recovery key an operation
+that names it, and sends it to the directory when you press <em>Send</em>.
+Keep the signing key it shows until the move is done.</li>
+<li><strong>The new server</strong>: its address; <em>Look the server up</em> fills in its DID;
+handle, e-mail and password for the account there; <em>Create the account
+with your identifier</em> signs the request with your signing key.</li>
+<li><strong>Your posts and pictures</strong>: pick <code>repo.car</code> and the files of <code>blobs/</code>
+from the unpacked archive; they are uploaded to the new account.</li>
+<li><strong>Point your identifier at the new server</strong>: <em>Ask the new server for its
+recommended credentials</em>, <em>Build and sign the operation</em> (your key first,
+then the new server&#39;s), and <em>Send it to the PLC directory</em> — or copy it
+and send it any other way.</li>
+<li><em>Activate the account on the new server.</em></li>
+</ol>
+<p>The page is served here too, at <code>/apps/social/bluesky-recovery</code>, for
+when this server still runs. It signs exactly as this server does — the
+same bytes, the same CID, a signature this server&#39;s code accepts, which the
+tests check against each other — but it has not been run end to end against
+the live directory from this app&#39;s tests.</p>
+<p><strong>With <a href="https://github.com/bluesky-social/goat">goat</a></strong>, the same without a
+browser:</p>
+<ol>
+<li><strong>Turn the phrase into its key</strong>, offline:
+<code>python3 recovery/recovery-key.py recovery/bip39-english.txt</code>, then type
+the twelve words. It prints the key as hex and as multibase (<code>z…</code>). If
+you saved the key when you made the phrase, you already have it.</li>
+<li><strong>Give the DID a signing key of your own</strong> and drop this server&#39;s
+rotation key (the other <code>did:key</code> in <code>rotationKeys</code> of the last operation
+in <code>plc-log.json</code>): <code>goat key generate --type secp256k1</code>, then
+<code>goat plc update --atproto-key &lt;its did:key&gt; --remove-rotation-key &lt;this server&#39;s key&gt; &lt;your DID&gt; &gt; op.json</code>,
+<code>goat plc sign --plc-signing-key &lt;your recovery key&gt; op.json &gt; signed.json</code>
+and <code>goat plc submit --did &lt;your DID&gt; signed.json</code>.</li>
+<li><strong>Create the account on the new server with your DID</strong>:
+<code>goat account service-auth-offline --atproto-signing-key &lt;the new signing key&gt; --iss &lt;your DID&gt; --aud &lt;the new server&#39;s did:web&gt; --lxm com.atproto.server.createAccount</code>
+gives a token for
+<code>goat account create --pds-host https://&lt;new server&gt; --existing-did &lt;your DID&gt; --service-auth &lt;token&gt; --handle … --email … --password …</code>.</li>
+<li><strong>Bring your data</strong>: <code>goat account login</code>, <code>goat repo import repo.car</code>,
+and <code>goat blob upload blobs/&lt;cid&gt;</code> for each blob <code>goat account missing-blobs</code>
+lists.</li>
+<li><strong>Point the DID at the new server</strong>: <code>goat account plc recommended</code> names
+its signing key, rotation key, handle and address; build the operation
+with <code>goat plc update</code> (<code>--atproto-key</code>, <code>--pds</code>, <code>--handle</code>), put your
+recovery key first in its <code>rotationKeys</code> and the new server&#39;s after it,
+sign it with your recovery key and submit it as in step 2. Then
+<code>goat account activate</code>.</li>
+</ol>
+<p>The <code>README.txt</code> in the archive carries both with your DID filled in. The
+goat steps follow goat&#39;s own commands as of October 2026 (<code>goat &lt;command&gt; --help</code>
+has the flags).</p>
+<p><strong>The 72-hour rule.</strong> This server&#39;s key ranks above your recovery key on the
+DID. For 72 hours after an operation signed with your phrase, a key that
+ranks above it can undo it — so while this server still exists, its
+administrator can reverse a change you made with the phrase, a move
+included. Once the server is gone, nobody can. A move made from this
+server&#39;s own <strong>Move your Bluesky account away</strong> puts your recovery key first
+on the new server, so the order is yours from then on.</p>

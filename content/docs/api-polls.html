@@ -1,0 +1,20 @@
+---
+title: "Polls"
+description: "The Mastodon Poll entity of the status {nid}: options with vote counts, expires_at/expired (true from expires_at itself on: the sweep that tells the voters runs on that second, and a vote…"
+group: "api"
+groupTitle: "API reference"
+anchor: "polls"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-api-v1-polls-nid","text":"GET /api/v1/polls/{nid}","level":2},{"id":"post-api-v1-polls-nid-votes","text":"POST /api/v1/polls/{nid}/votes","level":2}]
+prev: {"path":"/docs/api-for-you","title":"For you"}
+next: {"path":"/docs/api-link-previews","title":"Link previews"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="get-api-v1-polls-nid">GET /api/v1/polls/{nid}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required) · <strong>Parameters: </strong>—</p>
+<p>The Mastodon <code>Poll</code> entity of the status <code>{nid}</code>: options with vote counts, <code>expires_at</code>/<code>expired</code> (true from <code>expires_at</code> itself on: the sweep that tells the voters runs on that second, and a vote taken on it would change results already announced), <code>multiple</code>, <code>voters_count</code>, and the viewer&#39;s <code>voted</code>/<code>own_votes</code>. 404 when the status is not a poll.</p>
+<h2 id="post-api-v1-polls-nid-votes">POST /api/v1/polls/{nid}/votes</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write</code> scope) · <strong>Parameters: </strong><code>choices</code> (array of option indices)</p>
+<p>Votes on a <em>federated</em> poll: each choice is delivered to the poll&#39;s author as an ActivityPub vote note; the chosen indices are remembered locally so the poll renders as voted, and the authoritative counts arrive later as an <code>Update{Question}</code> from the origin. 422 on invalid or duplicate votes and on expired polls. A vote on a <strong>local</strong> poll is counted here instead of being delivered — this instance is the origin, so there is nobody to ask — and polls are created like any other post, by passing <code>poll</code> to <code>POST /api/v1/statuses</code>.</p>
+<p>Incoming federated polls (<code>Question</code> objects) are stored like notes, appear in every timeline, and carry the <code>poll</code> entity in their status export; a remote <code>Update{Question}</code> refreshes the counts, and one that changes nothing but the counts is not an edit: no new version in the history, no <code>update</code> notification.</p>

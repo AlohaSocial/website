@@ -1,0 +1,42 @@
+---
+title: "social:cache:refresh"
+description: "Steps and their output lines: local accounts deleted, local accounts regenerated, remote accounts created, remote accounts updated, remote accounts details updated, documents cached…"
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-cache-refresh"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-cache","title":"Cache"}
+next: {"path":"/docs/occ-social-counts-refresh","title":"social:counts:refresh"}
+parent: "occ-cache"
+---
+
+<p>Run the cache maintenance steps once, printing a counter per step.</p>
+<pre><code>php occ social:cache:refresh [-f|--force] [--rotate-keys]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-f</code>, <code>--force</code></td>
+<td>none</td>
+<td>Refresh cached remote actors even if they are not due — including the ones whose refresh has been given up on after ten consecutive failures, so this is also how an instance that has come back is asked again straight away. Every attempt is recorded either way, and one that works clears the failure count</td>
+</tr>
+<tr>
+<td><code>--rotate-keys</code></td>
+<td>none</td>
+<td>Renew the RSA key pair of local actors older than <code>AccountService::KEY_PAIR_LIFESPAN</code> (60) days. Blind rotation: no <code>Update</code> is federated, remote servers pick the new key up when they next fetch the actor (most do so after a failed signature check), so expect a short delivery hiccup. Deliberately opt-in and never run by the cron</td>
+</tr>
+</tbody></table></div>
+<p>Steps and their output lines: local accounts deleted, local accounts regenerated,
+remote accounts created, remote accounts updated, remote accounts details updated,
+documents cached, hashtags updated. With <code>--rotate-keys</code>, <code>N key pairs refreshed</code>
+is printed first.</p>
+<p>Rotation is the only step that is opt-in, and it is the only way to rotate a key
+pair: nothing else calls <code>AccountService::blindKeyRotation()</code>, and the cron never
+does.</p>

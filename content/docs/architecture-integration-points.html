@@ -1,0 +1,67 @@
+---
+title: "Integration Points"
+description: "Recent Aloha Social notifications, rendered client-side; loads social-dashboard"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "integration-points"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+sections: [{"path":"/docs/architecture-replies-as-comments-in-files","title":"Replies as comments in Files","description":"A picture posted from Files keeps a link to the file it was copied from, and the conversation about it can be read in the file's Comments tab (FileCommentsService, tables social_file_post…","children":[{"path":"/docs/architecture-events-this-app-publishes","title":"Events this app publishes"}]}]
+toc: [{"id":"dashboard","text":"Dashboard","level":2},{"id":"dashboard-2","text":"Dashboard","level":2},{"id":"dashboard-3","text":"Dashboard","level":2},{"id":"dashboard-4","text":"Dashboard","level":2},{"id":"dashboard-5","text":"Dashboard","level":2},{"id":"dashboard-6","text":"Dashboard","level":2},{"id":"dashboard-7","text":"Dashboard","level":2},{"id":"dashboard-8","text":"Dashboard","level":2},{"id":"dashboard-9","text":"Dashboard","level":2},{"id":"unified-search","text":"Unified Search","level":2},{"id":"notifications","text":"Notifications","level":2},{"id":"references","text":"References","level":2},{"id":"activity","text":"Activity","level":2},{"id":"user-migration","text":"User migration","level":2},{"id":"profile-page","text":"Profile Page","level":2},{"id":"files","text":"Files","level":2},{"id":"files-comments","text":"Files comments","level":2},{"id":"user-events","text":"User Events","level":2}]
+prev: {"path":"/docs/architecture-direct-messages","title":"Direct messages"}
+next: {"path":"/docs/architecture-replies-as-comments-in-files","title":"Replies as comments in Files"}
+---
+
+<h2 id="dashboard">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Recent Aloha Social notifications, rendered client-side; loads <code>social-dashboard</code></p>
+<h2 id="dashboard-2">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialTimelineWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Home timeline, 300-second reload interval</p>
+<h2 id="dashboard-3">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialMentionsWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>The notifications probe filtered to <code>mention</code></p>
+<h2 id="dashboard-4">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialDirectWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Direct messages</p>
+<h2 id="dashboard-5">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialBookmarksWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Saved posts</p>
+<h2 id="dashboard-6">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialFollowRequestsWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Follow requests awaiting an answer; conditional — offered to a locked account, or one that still has requests waiting</p>
+<h2 id="dashboard-7">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialTrendingWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Trending hashtags over one day, 900-second reload interval; needs no viewer</p>
+<h2 id="dashboard-8">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialReportsWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Open moderation reports; conditional — admins only</p>
+<h2 id="dashboard-9">Dashboard</h2>
+<p><strong>Class: </strong><code>SocialFederationHealthWidget</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Instances the outbound queue is failing to reach; conditional — admins only</p>
+<h2 id="unified-search">Unified Search</h2>
+<p><strong>Class: </strong><code>UnifiedSearchProvider</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Searches URIs (from the cache only: the search bar asks once per debounced prefix of what is typed, and every prefix of a URL is another URL, so an actor this instance does not hold is queued for <code>Cron\ResolveActor</code> through <code>RemoteFetchQueue::resolveActors()</code> and found by a later search), accounts, hashtags and <strong>status content</strong> (case-insensitive substring over the statuses the viewer may see: own posts, public/unlisted, and what is addressed to them — the timeline viewer bound). Local hits link to the post page, remote hits to their origin. Honours the query&#39;s cursor and limit — each source is asked for one entry past the end of the page, and a further page is offered only when one of them supplied it. It used to advertise a next cursor unconditionally while reading neither, so &quot;load more&quot; served the first page for ever</p>
+<h2 id="notifications">Notifications</h2>
+<p><strong>Class: </strong><code>Notifier</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Prepares Aloha Social notifications for the NC notification system: every subject in <code>NotificationService::SUBJECTS</code> is worded, linked into this app&#39;s own pages, and so is the <code>digest</code> subject <code>NotificationDeliveryService::digestFor()</code> raises — &quot;%n new notifications in Aloha Social&quot; with the counts per kind read out in <code>SUBJECTS</code> order, plural-aware, and a last line &quot;%n people are waiting to reach you&quot; when the digest carries <code>waiting</code>, linking to the notifications timeline (<code>NotificationService::emit()</code> builds the link from the post&#39;s nid or the account&#39;s handle), and a <code>follow_request</code> carries Accept/Decline actions that POST to <code>/api/v1/follow_requests/{id}/authorize</code> and <code>/reject</code>; the answer dismisses the stored row and withdraws the bell entry (<code>onFollowRequestAnswered()</code>). The icon is the acting account&#39;s avatar as this server serves it — a local account&#39;s Nextcloud avatar route, a remote account&#39;s cached copy through <code>/media/{uuid}</code> (<code>NotificationService::avatarOf()</code>), never the picture on its own server, which the web interface&#39;s content policy will not load — and otherwise a monochrome picture of what happened (<code>img/favourite.svg</code>, <code>boost.svg</code>, <code>reply.svg</code>, <code>follow.svg</code>, <code>follow_request.svg</code>, <code>poll.svg</code>, <code>notifications.svg</code>, <code>edit.svg</code>, <code>report.svg</code>, <code>moderation.svg</code>); only the digest keeps the app icon</p>
+<h2 id="references">References</h2>
+<p><strong>Class: </strong><code>Reference\PostReferenceProvider</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Unfurls links to this app&#39;s posts and profiles (<code>/@acct/{nid}</code>, <code>/@acct/{id tail}</code>, <code>/@acct</code>) into a card wherever Nextcloud renders references — Talk, Text, Deck — and on public shares too (<code>IPublicReferenceProvider</code>). Renders only public and unlisted posts and profiles, because the card is cached per link for everyone (<code>getCacheKey()</code> is <code>null</code>, the prefix is the link); anything narrower resolves to nothing and stays a link. Never fetches from another server: a remote account not cached here is not looked up</p>
+<h2 id="activity">Activity</h2>
+<p><strong>Class: </strong><code>Activity\Publisher</code>, <code>Activity\Provider</code>, <code>Activity\Setting</code>, <code>Activity\Filter</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code> (<code>Publisher</code> is called from <code>NotificationService::emit()</code>)</p>
+<p>Every bell entry is also an Activity entry with the same subject (<code>NotificationService::SUBJECTS</code>), worded by <code>Provider</code> with the actor as a rich <code>user</code> (local) or <code>highlight</code> (remote) and the post as the message. <code>Setting</code> puts it in the stream by default, the digest mail off by default, and Activity&#39;s own notifications off for good — this app has a bell. <code>Filter</code> is the &quot;Aloha Social&quot; entry in Activity&#39;s sidebar</p>
+<h2 id="user-migration">User migration</h2>
+<p><strong>Class: </strong><code>UserMigration\SocialMigrator</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>Puts the user&#39;s Aloha Social data in a Nextcloud account export, and reads it back on import. See &quot;Account export and import&quot; below</p>
+<h2 id="profile-page">Profile Page</h2>
+<p><strong>Class: </strong><code>ProfileSectionListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>BeforeTemplateRenderedEvent</code>)</p>
+<p>Adds the <code>social-profilePage</code> script to the user profile page, and the username of the page user&#39;s account as <code>profileAccount</code> — to a signed-in reader, or where the username is the user id; nothing for a visitor otherwise</p>
+<h2 id="files">Files</h2>
+<p><strong>Class: </strong><code>FilesScriptsListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>OCA\Files\Event\LoadAdditionalScriptsEvent</code>)</p>
+<p>Adds the self-contained <code>social-filesAction</code> init script, which registers &quot;Share to Aloha Social&quot; on pictures and videos</p>
+<h2 id="files-comments">Files comments</h2>
+<p><strong>Class: </strong><code>FileCommentsListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>PostPublishedEvent</code>, <code>PostEditedEvent</code>, <code>PostDeletedEvent</code>, <code>CommentAddedEvent</code>, <code>CommentUpdatedEvent</code>, <code>CommentDeletedEvent</code>) and <code>NoteInterface</code> (incoming replies, edits and deletes)</p>
+<p>Replies to a post made from Files as comments on the file, and the author&#39;s comments there as replies. See &quot;Replies as comments in Files&quot; below</p>
+<h2 id="user-events">User Events</h2>
+<p><strong>Class: </strong><code>UserAccountListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>UserUpdatedEvent</code> and <code>UserChangedEvent</code>)</p>
+<p>Re-caches the local actor when the NC account changes; a new or removed avatar (<code>UserChangedEvent</code> feature <code>avatar</code>, made here or in Nextcloud&#39;s settings) also goes to the followers and Bluesky (<code>AccountService::avatarChanged()</code>), and is a new icon document at this app&#39;s avatar route of the username with its version in the address (<code>DocumentService::cacheLocalAvatarByUsername()</code>, served by <code>AvatarController</code>, which hands a visitor the generated initials where the avatar&#39;s scope keeps the picture off the actor), so peers fetch it again and never see the login</p>

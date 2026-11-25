@@ -1,0 +1,167 @@
+{{ define "main" }}
+{{ $platforms := slice
+  (dict "id" "platform-web" "nav" "Web app" "eyebrow" "Available today"
+    "title" "The web app ships with the app."
+    "body" "It is the reference client and it is already on your server — sign in with the account you have, including SSO and two-factor. Nothing to install, nothing to update separately."
+    "bullets" (slice
+      "Works in every modern browser, on the phone as well as the desktop."
+      "Mastodon and Pixelfed apps connect today over the same open API."
+      "The layout is designed first for the phone; dark mode is the same design."
+      "Newcomers create an account right where they already are.")
+    "image" "/img/readme/home.png" "alt" "Aloha Social running in a web browser" "width" 1360 "height" 565
+    "caption" "The Aloha Social web interface." "chromeless" false
+    "cta" "Install Aloha Social" "href" "/install" "external" false)
+  (dict "id" "platform-android" "nav" "Android" "eyebrow" "Native app"
+    "title" "Aloha for Android runs on phones, tablets and foldables."
+    "body" "A native client written to Material Design. It speaks the Mastodon client API — so it works with GoToSocial, Akkoma and the rest — and Aloha Social is its primary target, where it uses the photo, video, Shorts, news and story extensions the server publishes."
+    "bullets" (slice
+      "As many accounts as you want, and a local cache that reads offline."
+      "Home, Photos, Video and Shorts, with stories, picture-in-picture and background playback."
+      "Push through UnifiedPush or through your workspace — your choice."
+      "Widgets, launcher shortcuts, Direct Share and the foldable tabletop posture."
+      "Two builds from one source: Google Play, and an F-Droid flavour with no Google libraries.")
+    "image" "/img/readme/phone.png" "alt" "Aloha Social timeline on a phone" "width" 400 "height" 860
+    "caption" "The Aloha timeline on a phone." "chromeless" true
+    "cta" "Get the Android app" "href" site.Params.android "external" true)
+  (dict "id" "platform-ios" "nav" "Apple" "eyebrow" "Native app"
+    "title" "Aloha for Apple platforms is one app, six devices."
+    "body" "One app for iPhone, iPad, Mac, Apple Vision Pro, Apple Watch and Apple TV, written in Swift with no third-party code in it. It signs in with the account you already have and picks up the same timeline everywhere."
+    "bullets" (slice
+      "iPhone, iPad, Mac and Vision Pro get the full feature set."
+      "The Watch is a companion: timeline, notifications, quick replies — it stays signed in through your iPhone."
+      "Apple TV plays the Video and Shorts modes full screen, with no composer."
+      "294 package tests and 62 UI tests, with every platform target building in Release."
+      "Built on the same open client API as the web app, under an MIT licence.")
+    "image" "/img/readme/phone.png" "alt" "Aloha Social on an iPhone" "width" 400 "height" 860
+    "caption" "Aloha Social on an iPhone." "chromeless" true
+    "cta" "Get the Apple app" "href" site.Params.apple "external" true)
+}}
+{{ partial "page-header.html" (dict
+  "eyebrow" "Apps and downloads"
+  "title" "One account, on every device."
+  "lede" "The web app ships with the app, and the native apps for Android and every Apple platform are ready to install. One account, one timeline, on every device you have.") }}
+
+<section class="border-b border-line py-12 sm:py-16">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="picker">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <span class="eyebrow">Choose a platform</span>
+        <nav class="segmented" aria-label="Clients by platform">
+          {{ range $platforms }}<a href="#{{ .id }}">{{ .nav }}</a>{{ end }}
+        </nav>
+      </div>
+
+      <div class="mt-8 space-y-0">
+        {{ range $platforms }}
+        <article id="{{ .id }}" class="panel card overflow-hidden">
+          <div class="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+            <div>
+              <span class="pill">{{ partial "icon.html" (dict "name" "smartphone" "class" "size-3.5 text-coral" "stroke" 2.2) }}{{ .eyebrow }}</span>
+              <h2 class="mt-5 text-[2rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">{{ .title }}</h2>
+              <p class="mt-5 text-[16.5px] leading-relaxed text-muted">{{ .body }}</p>
+              {{ partial "checklist.html" (dict "items" .bullets "class" "mt-7") }}
+              <a href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn btn-primary mt-8">{{ .cta }}{{ if .external }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}{{ end }}</a>
+            </div>
+            <div class="flex justify-center lg:justify-end">
+              {{ partial "screenshot.html" (dict "src" .image "alt" .alt "width" .width "height" .height "caption" .caption "chromeless" .chromeless) }}
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">At a glance</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">Every client, side by side.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">All three sign in to the same account and read the same timeline. Pick by device, not by feature list — nothing is held back on one platform to push you to another.</p>
+    </div>
+
+    <div class="mt-10 overflow-x-auto" data-reveal="">
+      <table class="w-full min-w-[46rem] border-collapse text-left">
+        <caption class="sr-only">Comparison of the web, Android and Apple clients by platforms, status, protocol and licence</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-56 border-b border-line pb-4 text-[12px] font-semibold tracking-[0.14em] text-muted uppercase">Client</th>
+            {{ range $platforms }}<th scope="col" class="border-b border-line pb-4 text-[13.5px] font-semibold text-ink-strong">{{ .nav }}</th>{{ end }}
+          </tr>
+        </thead>
+        <tbody>
+          {{ $rows := slice
+            (dict "row" "Platforms" "values" (slice "Every modern browser — phone, desktop, tablet" "Android phones, tablets and foldables" "iPhone, iPad, Mac, Vision Pro, Watch and TV"))
+            (dict "row" "Status" "values" (slice "Available now, ships with the app" "Available for Android" "Available for every Apple platform"))
+            (dict "row" "Speaks" "values" (slice "The Mastodon client API served by your own server" "The Mastodon client API; Aloha Social is the primary target" "The Mastodon client API; Aloha Social is the primary target"))
+            (dict "row" "Licence" "values" (slice "AGPL-3.0-or-later, with the server" "MIT" "MIT"))
+          }}
+          {{ range $rows }}
+          <tr>
+            <th scope="row" class="border-b border-line py-4 pr-4 align-top text-[13.5px] font-medium text-muted">{{ .row }}</th>
+            {{ range .values }}<td class="border-b border-line py-4 pr-4 align-top text-[15px] leading-relaxed">{{ . }}</td>{{ end }}
+          </tr>
+          {{ end }}
+          <tr>
+            <th scope="row" class="py-4 pr-4 align-top text-[13.5px] font-medium text-muted">Source</th>
+            {{ range $platforms }}
+            <td class="py-4 pr-4 align-top">
+              <a href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }} class="inline-flex items-center gap-1 text-[15px] font-semibold text-coral hover:underline">{{ if .external }}Repository on GitHub{{ else }}Installation guide{{ end }}</a>
+            </td>
+            {{ end }}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-8 max-w-3xl text-[15px] leading-relaxed text-muted">
+      On Windows and Linux the web app is the client — install it as a shortcut
+      and it opens like any other app. Anywhere else, any app that speaks the
+      Mastodon client API can be pointed at your domain.
+    </p>
+  </div>
+</section>
+
+<section class="sand border-y border-line py-16 sm:py-20">
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:px-12">
+    <div data-reveal="">
+      <span class="eyebrow">For administrators</span>
+      <h2 class="mt-4 text-[2.1rem] leading-[1.14] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">Set up the service before connecting a client.</h2>
+      <p class="mt-5 max-w-xl text-[16.5px] leading-relaxed text-muted">
+        Aloha Social is installed on Aloha 34 to 36 with PHP 8.3 to 8.5, from
+        the App Store or from source. Once it is enabled and the federation
+        checks pass, every browser and every client that speaks the open API
+        can connect to it.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/install" class="btn btn-primary">Install Aloha Social</a>
+        <a href="{{ site.Params.server }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Aloha Social source code {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
+      </div>
+    </div>
+
+    <ul class="card divide-y divide-line p-2">
+      {{ $notes := slice
+        (dict "icon" "monitor" "heading" "Any browser" "note" "The web client ships with the app and is the reference client.")
+        (dict "icon" "smartphone" "heading" "Native apps" "note" "Android and Apple, on the same account as the web app.")
+        (dict "icon" "store" "heading" "One account" "note" "The same identity works in every client, everywhere.")
+      }}
+      {{ range $notes }}
+      <li class="flex items-start gap-4 px-5 py-5">
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-coral-soft text-coral">{{ partial "icon.html" (dict "name" .icon "class" "size-4") }}</span>
+        <span>
+          <span class="block text-[15.5px] font-semibold text-ink-strong">{{ .heading }}</span>
+          <span class="mt-1 block text-[14.5px] leading-relaxed text-muted">{{ .note }}</span>
+        </span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+{{ partial "cta-band.html" (dict
+  "title" "Install Aloha Social and open it anywhere."
+  "body" "The web app ships with the app, and the native apps for Android and every Apple platform sign in with the same account. Set up the server first, then point every device at it."
+  "primary" (dict "label" "Install Aloha Social" "href" "/install")
+  "secondary" (dict "label" "Read compatibility notes" "href" "/docs/mastodon")) }}
+{{ end }}

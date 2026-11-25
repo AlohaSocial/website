@@ -1,0 +1,21 @@
+---
+title: "Discovery"
+description: "All three return the previous handler's response untouched when FediverseService::jailed() says the instance is in allow-list mode with an empty list."
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "discovery"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-accounts-this-instance-verified","title":"Accounts this instance verified"}
+next: {"path":"/docs/architecture-reading-a-timeline","title":"Reading a timeline"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p><code>WellKnown/WebfingerHandler</code> is registered as a Nextcloud well-known handler and serves three services at the server root:</p>
+<ul>
+<li><strong>WebFinger:</strong> <code>/.well-known/webfinger?resource=acct:user@domain</code> — returns the <code>self</code> link to the actor. The href is the actor&#39;s <strong>stored id</strong>, not a URL built from the host the request arrived under: on an instance reachable under two names, the request-derived form handed a remote server an actor id that disagreed with the document it then fetched. The <code>subject</code> is always the account&#39;s own handle, <code>acct:&lt;preferredUsername&gt;@&lt;social address&gt;</code>, whichever form found it (<code>acct:@user@host</code>, another letter case, no <code>acct:</code> scheme, the actor id), and the host part of a handle is compared case-insensitively</li>
+<li><strong>NodeInfo:</strong> <code>/.well-known/nodeinfo</code> — returns the discovery document pointing at the app&#39;s own <code>/apps/social/.well-known/nodeinfo/2.0</code> route (<code>OAuthController::nodeinfo2()</code>), which carries the actual server metadata</li>
+<li><strong>host-meta:</strong> <code>/.well-known/host-meta</code></li>
+</ul>
+<p>All three return the previous handler&#39;s response untouched when <code>FediverseService::jailed()</code> says the instance is in allow-list mode with an empty list.</p>
+<hr>

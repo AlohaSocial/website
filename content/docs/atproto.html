@@ -1,0 +1,21 @@
+---
+title: "Bluesky and AT Protocol compatibility"
+description: "Current scope: native AT Protocol hosting is an optional integration in Aloha Social. It runs alongside ActivityPub; it does not convert a Fediverse account into a Bluesky identity or use…"
+group: "atproto"
+groupTitle: "Bluesky / AT Protocol"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
+sections: [{"path":"/docs/atproto-supported-capabilities","title":"Supported capabilities","description":"Implemented behavior: Local accounts can have a did:plc; assigned and verified custom handles are resolved; profiles and ordered profile links are served","children":[]},{"path":"/docs/atproto-how-posting-works","title":"How posting works","description":"Public local posts can be published to the ActivityPub network and the native AT Protocol repository as separate writes. Each side has its own identity, records, delivery, deletion and…","children":[]},{"path":"/docs/atproto-deliberate-limits","title":"Deliberate limits","description":"Optional native AT Protocol hosting alongside ActivityPub, including supported records, setup and operational boundaries.","children":[]},{"path":"/docs/atproto-operations-and-verification","title":"Operations and verification","description":"The administrator must configure the PDS host and public endpoints, PLC access, relay/firehose service and the AppView/Chat destinations. The root /xrpc/ route must reach Social through…","children":[]},{"path":"/docs/atproto-account-recovery-phrase","title":"Account recovery phrase","description":"The account settings can create a twelve-word recovery phrase after password confirmation. It is shown once; creating a replacement rotates the recovery key, so store the new phrase…","children":[]},{"path":"/docs/atproto-runtime-configuration-keys","title":"Runtime configuration keys","description":"These persisted keys identify the primary AT Protocol controls and the Jetstream listener state. Configure service endpoints and enablement through the Bluesky administration card where…","children":[]},{"path":"/docs/atproto-protocol-references","title":"Protocol references","description":"Optional native AT Protocol hosting alongside ActivityPub, including supported records, setup and operational boundaries.","children":[]}]
+toc: []
+next: {"path":"/docs/atproto-supported-capabilities","title":"Supported capabilities"}
+---
+
+<p><strong>Reviewed against:</strong> Aloha Social <strong>0.26.279</strong> on <strong>2026-10-27</strong>.</p>
+<p><strong>Current scope:</strong> native AT Protocol hosting is an optional integration in
+Aloha Social. It runs alongside ActivityPub; it does not convert a Fediverse
+account into a Bluesky identity or use an existing Bluesky account as the local
+PDS identity. Service availability and AppView indexing remain external.</p>
+<p>For shared remote ActivityPub profile behavior, see
+<a href="/docs/federation">Federation-Compatibility.md</a>. For operator setup,
+see <a href="/docs/admin-bluesky#bluesky">Admin.md — Bluesky</a>; for endpoint details, see
+<a href="/docs/api">API.md — Bluesky/AT Protocol</a>. The real-network
+checklist is <a href="/docs/atproto-live">Atproto-Live-Test.md</a>.</p>

@@ -1,0 +1,37 @@
+---
+title: "Supporting two Nextcloud versions"
+description: "appinfo/info.xml claims 35 and 36, and both are meant, so a change has to hold on either."
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "supporting-two-nextcloud-versions"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-security","title":"Security"}
+next: {"path":"/docs/architecture-keeping-this-document-in-sync","title":"Keeping this document in sync"}
+---
+
+<p><code>appinfo/info.xml</code> claims 35 and 36, and both are meant, so a change has to
+hold on either.</p>
+<ul>
+<li><strong>Analysis runs against the newer one.</strong> <code>nextcloud/ocp</code> is a dev dependency
+pinned to <code>dev-master</code>, which tracks the unreleased server — 36 until it
+branches off as <code>stable36</code>. Psalm therefore sees the API the app will meet
+next, not the one it met last.</li>
+<li><strong>The unit suite runs against whichever OCP is installed.</strong> It is standalone:
+<code>tests/bootstrap.php</code> loads the interfaces from that package rather than
+booting a server. Where the two versions differ in a way a test can see, the
+test asks rather than assumes — <code>ApiControllerTest::userFolderMock()</code> is the
+example, because 36 narrowed <code>IRootFolder::getUserFolder()</code> from <code>Folder</code> to
+<code>IUserFolder</code> and PHPUnit checks a stubbed return value against the declared
+type.</li>
+<li><strong>CI runs both servers.</strong> The version matrix is derived from <code>info.xml</code>, so
+the nightly PHPUnit run installs the app on each supported server and runs
+the integration suite there (a pull request runs the newest stable server
+and, for coverage, master), and the nightly browser tests run on both.</li>
+<li><strong>Deprecations are treated as breakage.</strong> 36 logs
+<code>Calling IQueryBuilder::orX without parameters is deprecated and will throw soon</code>; the conditions that are assembled in a loop (<code>limitToQueueDue()</code>,
+<code>limitToSyncDue()</code>, the trend windows) build their parts into an array and
+pass them in one call. <code>tests/Db/FakeExpressions.php</code> refuses an empty
+composite outright, so the old shape fails the suite.</li>
+</ul>
+<hr>

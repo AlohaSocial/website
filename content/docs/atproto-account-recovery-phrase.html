@@ -1,0 +1,33 @@
+---
+title: "Account recovery phrase"
+description: "The account settings can create a twelve-word recovery phrase after password confirmation. It is shown once; creating a replacement rotates the recovery key, so store the new phrase…"
+group: "atproto"
+groupTitle: "Bluesky / AT Protocol"
+anchor: "account-recovery-phrase"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
+toc: []
+prev: {"path":"/docs/atproto-operations-and-verification","title":"Operations and verification"}
+next: {"path":"/docs/atproto-runtime-configuration-keys","title":"Runtime configuration keys"}
+---
+
+<p>The account settings can create a twelve-word recovery phrase after password
+confirmation. It is shown once; creating a replacement rotates the recovery
+key, so store the new phrase safely. This key can sign supported PLC rotation
+operations, but the instance key still ranks above it while the account remains
+hosted here. Keep the phrase private and offline.</p>
+<p>The words encode 128 bits of entropy using the standard English BIP-39 word
+list and checksum. The private key is the big-endian secp256k1 scalar derived
+as <code>SHA-256(&quot;social.atproto.recovery.v1&quot; || entropy)</code>. This is <strong>not</strong> the
+standard BIP-39 PBKDF2 wallet derivation. The offline helper is
+<a href="https://github.com/AlohaSocial/social/blob/master/resources/atproto/recovery-key.py"><code>resources/atproto/recovery-key.py</code></a>,
+with the word list at
+<a href="https://github.com/AlohaSocial/social/blob/master/resources/atproto/bip39-english.txt"><code>resources/atproto/bip39-english.txt</code></a>.</p>
+<p>Reference vector:</p>
+<ul>
+<li>Phrase: <code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code></li>
+<li>Secret key hex: <code>950f8acc1852f1a2562b2851457a04b1ba22541dd0f3b95ab9302d2894f29397</code></li>
+<li>Private-key multibase: <code>z3vLe2mABz9GSzoARHpVNW8P1rnySJ8rmfg3AKSpyVfHE526</code></li>
+<li>Public <code>did:key</code>: <code>did:key:zQ3shX448VC3xo912wY7zzdUFdMqGifmFTv9GomCodivqkgkt</code></li>
+</ul>
+<p>The code and offline helper are checked against this vector in
+<code>tests/Atproto/Identity/MnemonicTest.php</code>.</p>

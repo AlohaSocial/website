@@ -1,0 +1,19 @@
+---
+title: "Banner"
+description: "Stores the upload as the current user's header image, updates the actor cache and federates an Update. Returns {\"result\": {\"url\", \"id\"}, \"status\": 1}. A file that is not a readable image…"
+group: "api"
+groupTitle: "API reference"
+anchor: "banner"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"post-api-v1-banner","text":"POST /api/v1/banner","level":2},{"id":"post-api-v1-banner-url","text":"POST /api/v1/banner/url","level":2}]
+prev: {"path":"/docs/api-account-info","title":"Account info"}
+next: {"path":"/docs/api-migration","title":"Migration"}
+parent: "api-custom-local-api"
+---
+
+<h2 id="post-api-v1-banner">POST /api/v1/banner</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong><code>file</code> (multipart, <code>$_FILES[&#39;file&#39;]</code>)</p>
+<p>Stores the upload as the current user&#39;s header image, updates the actor cache and federates an Update. Returns <code>{&quot;result&quot;: {&quot;url&quot;, &quot;id&quot;}, &quot;status&quot;: 1}</code>. A file that is not a readable image, is of a refused type, or is over the ceiling is a <strong>400</strong>: the file is the problem and the reader can pick another one. It used to be a 500, which told them the server had broken and logged a fault against it.</p>
+<h2 id="post-api-v1-banner-url">POST /api/v1/banner/url</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong><code>url</code> (string, default <code>&#39;&#39;</code>, required in practice)</p>
+<p>Downloads the image at the given <code>url</code> with cURL (follows up to 5 redirects, 30 s timeout, user agent <code>Nextcloud-Social/0.10</code>) and stores it as the current user&#39;s header image. Same response shape. An empty <code>url</code>, or a non-2xx response, fails.</p>

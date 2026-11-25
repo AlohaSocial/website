@@ -1,0 +1,14 @@
+---
+title: "Identifier width and PHP 32-bit support"
+description: "Stream nid values are decimal identifiers stored in the database's BIGINT columns. They are generated from the published timestamp followed by a fixed-width random suffix, so database…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "identifier-width-and-php-32-bit-support"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture","title":"Aloha Social — Architecture Overview"}
+next: {"path":"/docs/architecture-introduction","title":"Introduction"}
+---
+
+<p>Stream <code>nid</code> values are decimal identifiers stored in the database&#39;s <code>BIGINT</code> columns. They are generated from the published timestamp followed by a fixed-width random suffix, so database ordering remains chronological. A <code>nid</code> can exceed <code>PHP_INT_MAX</code> on a 32-bit PHP build even though its timestamp component is representable, and even a 64-bit PHP integer exceeds JavaScript&#39;s exact-integer range. The application therefore keeps stream identifiers as normalized decimal strings from HTTP route and cursor input through models, pagination, database parameters, and JSON output. In particular, local status <code>id</code> and <code>nid</code> fields must be strings so browser clients can round-trip the exact identifier; <code>Tools\Nid</code> handles comparisons without converting the full value to a PHP integer. Do not cast a stream <code>nid</code>, or bind it as <code>PARAM_INT</code>; bind it as a decimal string. Ordinary counters, timestamps, media sizes, and auto-increment row IDs remain integers.</p>
+<p>Regression coverage includes identifiers above the 32-bit signed integer range and verifies normalization, ordering, and generator shape. Database integration runs against the supported database engines on the normal 64-bit CI runtime; Nextcloud documents 32-bit PHP as supported but recommends 64-bit PHP.</p>

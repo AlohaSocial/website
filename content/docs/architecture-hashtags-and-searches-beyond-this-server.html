@@ -1,0 +1,57 @@
+---
+title: "Hashtags and searches beyond this server"
+description: "What is found is stored like any arriving post, indexed for the search as it is stored, so the timeline and the search simply have it the next time. The answers say X-Social-Filling while…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "hashtags-and-searches-beyond-this-server"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-counts-where-a-post-lives","title":"Counts where a post lives"}
+next: {"path":"/docs/architecture-hidden-replies","title":"Hidden replies"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>A hashtag&#39;s timeline and a search of posts are answered, as before, from
+what this server holds — and the first page of either also has the posts
+beyond it read in the background (<code>RemoteFetchQueue::fillPosts()</code>,
+<code>Cron\FillPosts</code>, <code>PostDiscoveryService</code>, at most every ten minutes per
+hashtag, and per search and reader). Each network is a <code>PostSource</code>:</p>
+<ul>
+<li><code>FediversePostSource</code> asks the public hashtag timelines
+(<code>/api/v1/timelines/tag/{tag}</code>) of up to five Mastodon-speaking servers
+this one talks to (<code>FediverseDirectoryService::sources()</code>), and fetches
+each post from its own server (<code>StreamQueueService::fetchNow()</code>), so what
+is stored is what its author&#39;s server says, never a peer&#39;s copy. The
+fediverse has no public search of posts, so a search is not asked of it;</li>
+<li><code>Atproto\Reader\BlueskyPostSource</code> asks the AppView&#39;s <code>searchPosts</code>,
+newest first, as the reader where they are on Bluesky.</li>
+</ul>
+<p>What is found is stored like any arriving post, indexed for the search as
+it is stored, so the timeline and the search simply have it the next time.
+The answers say <code>X-Social-Filling</code> while the read is new.</p>
+<p><strong>Followed hashtags</strong> are read the same way without anybody looking:
+<code>Cron\FillFollowedTags</code>, every quarter of an hour, runs
+<code>Service\Discovery\FollowedTagsFill</code>, which takes the hashtags somebody here
+follows, each once, ten a run, never read first and then the one read
+longest ago (<code>FollowedTagsRequest::dueForFill()</code>, from
+<code>social_followed_tag.filled</code>), and asks every <code>PostSource</code> for each
+(<code>PostDiscoveryService::fillTag()</code>, as nobody in particular). Bounded so a
+popular tag cannot flood a timeline: at most 20 posts a tag from each
+network a run, only those written since the tag was last read (less ten
+minutes, for a post a network shows late) and never any older than two
+days, which is also all a first read goes back; a Fediverse status is dated
+by its <code>created_at</code>, a Bluesky post by the earlier of its record&#39;s
+<code>createdAt</code> and the AppView&#39;s <code>indexedAt</code>. A tag a page has just had read
+shares the ten-minute throttle (<code>RemoteFetchQueue::claimPostsFill()</code>) and
+waits for the next run. What an administrator has turned off holds: with
+Bluesky off for the instance, <code>BlueskyPostSource</code> asks nothing, and the
+servers asked are the directory&#39;s.</p>
+<p>Nothing is written for the home timeline. Its followed-tags half
+(<code>StreamRequest::followedTagNids()</code>) is a join at read time of the post&#39;s
+stored tags (<code>social_stream_tag</code>) with the reader&#39;s followed tags, limited
+to posts addressed to the public collection — and a post read from Bluesky
+is stored addressed to it, its hashtags as tags (those in the text and the
+record&#39;s <code>tags</code> beside it, which Bluesky&#39;s search finds a post by too). So a
+stored post is in the home timeline of everybody following one of its tags,
+and blocks, mutes, silenced accounts and keyword filters apply to it as to
+any post there.</p>

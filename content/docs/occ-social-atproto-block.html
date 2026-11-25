@@ -1,0 +1,60 @@
+---
+title: "social:atproto:block"
+description: "The administrator's Bluesky block list: an account by its DID, or a PDS host and every account on it."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-block"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-repo","title":"social:atproto:repo"}
+next: {"path":"/docs/occ-social-atproto-crawl","title":"social:atproto:crawl"}
+parent: "occ-queue-management"
+---
+
+<p>The administrator&#39;s Bluesky block list: an account by its DID, or a PDS host
+and every account on it.</p>
+<pre><code>php occ social:atproto:block [&lt;target&gt;] [--unblock] [--reason=REASON] [--list]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target</code></td>
+<td>No</td>
+<td>A DID (<code>did:plc:…</code>), or a PDS host (<code>pds.example.com</code>); none lists the blocks</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--unblock</code></td>
+<td>none</td>
+<td>Take the target off the list</td>
+</tr>
+<tr>
+<td><code>--reason</code></td>
+<td>string</td>
+<td>Why, shown in the list</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>none</td>
+<td>List the blocks (also what no target does)</td>
+</tr>
+</tbody></table></div>
+<p>A blocked account is not resolved, its posts are not read, its follows, likes
+and replies are dropped on arrival, and it does not appear in search. Blocking
+one that is followed here purges it as a domain block purges a Fediverse
+account: its posts, the follows, and the watch. A host blocks every account
+whose PDS it is, and the hosts under it. The list is never published.</p>

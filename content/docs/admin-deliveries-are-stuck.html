@@ -1,0 +1,25 @@
+---
+title: "Deliveries are stuck"
+description: "Two things in the outbound queue do not move on their own: a delivery the drain has given up on after every retry (16 attempts over a widening delay, the last gap fourteen hours), and one…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "deliveries-are-stuck"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-the-delivery-job-has-not-run","title":"The delivery job has not run"}
+next: {"path":"/docs/admin-posts-the-index-repairs-skipped","title":"Posts the index repairs skipped"}
+parent: "admin-the-setup-checks"
+---
+
+<p>Two things in the outbound queue do not move on their own: a delivery the drain
+has given up on after every retry (16 attempts over a widening delay, the last
+gap fourteen hours), and one it should have come back for a day ago and has
+not. The first usually means an instance that is gone or refusing us; the
+second means the drain is not draining.</p>
+<pre><code class="language-bash">occ social:queue:status                  # the same summary the settings page shows
+occ social:queue:retry --min-tries 16    # give the abandoned ones the full run again
+occ social:queue:retry --flush --min-tries 16   # or drop them, for a peer that is gone
+</code></pre>
+<p>The <strong>Deliveries</strong> section of the Aloha Social settings names the instances
+the failures are stacked against, with the highest attempt count so far and
+when each was last tried.</p>

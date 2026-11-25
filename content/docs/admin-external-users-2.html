@@ -1,0 +1,73 @@
+---
+title: "External users"
+description: "Set from the External users cards; these are the keys they write."
+group: "admin"
+groupTitle: "Administration"
+anchor: "external-users"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-moderation-and-federation","title":"Moderation and federation"}
+next: {"path":"/docs/admin-per-account","title":"Per account"}
+parent: "admin-configuration"
+---
+
+<p>Set from the External users cards; these are the keys they write.</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>external_enabled</code></td>
+<td><code>0</code></td>
+<td>Whether people without an account may register one for Aloha Social.</td>
+</tr>
+<tr>
+<td><code>external_max</code></td>
+<td><code>100</code></td>
+<td>How many external accounts may exist.</td>
+</tr>
+<tr>
+<td><code>external_media_quota</code></td>
+<td><code>1024</code></td>
+<td>Megabytes of media each external user may upload. <code>0</code> is no quota.</td>
+</tr>
+<tr>
+<td><code>external_signup_mode</code></td>
+<td><code>approval</code></td>
+<td><code>open</code>, <code>approval</code> or <code>invite</code>.</td>
+</tr>
+<tr>
+<td><code>external_verify_email</code></td>
+<td><code>1</code></td>
+<td>Whether the email address is confirmed before the account is made.</td>
+</tr>
+<tr>
+<td><code>external_min_age</code></td>
+<td><code>16</code></td>
+<td>The age a person confirms at registration. <code>0</code> asks nothing.</td>
+</tr>
+<tr>
+<td><code>external_reserved</code></td>
+<td><code>[]</code></td>
+<td>Usernames nobody may register, as a JSON array, on top of the built-in ones.</td>
+</tr>
+<tr>
+<td><code>external_user_invites</code></td>
+<td><code>0</code></td>
+<td>Whether every user may send invitation links.</td>
+</tr>
+<tr>
+<td><code>external_signup_notice</code></td>
+<td><em>(empty)</em></td>
+<td>The additional registration and privacy information shown on the introduction page and beside the form, as plain text. Empty shows the translated template text.</td>
+</tr>
+<tr>
+<td><code>external_signup_notice_required</code></td>
+<td><code>0</code></td>
+<td>Whether registering requires ticking that the notice was read. With it on, the notice&#39;s version, the time and the text as accepted are recorded with the account (the per-account keys below).</td>
+</tr>
+</tbody></table></div>

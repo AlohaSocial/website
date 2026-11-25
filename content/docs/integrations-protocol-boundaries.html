@@ -1,0 +1,54 @@
+---
+title: "Protocol boundaries"
+description: "The Fediverse identity, inbox/outbox, delivery queue and remote actor model are ActivityPub. Remote profile reads can queue a bounded outbox import; cached posts are served while that work…"
+group: "integrations"
+groupTitle: "Integrations"
+anchor: "protocol-boundaries"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Integrations.md"
+toc: [{"id":"activitypub","text":"ActivityPub","level":2},{"id":"mastodon-compatible-clients","text":"Mastodon-compatible clients","level":2},{"id":"bluesky-and-at-protocol","text":"Bluesky and AT Protocol","level":2},{"id":"nextcloud-services","text":"Nextcloud services","level":2}]
+prev: {"path":"/docs/integrations-at-a-glance","title":"At a glance"}
+next: {"path":"/docs/integrations-what-supported-means","title":"What “supported” means"}
+---
+
+<h2 id="activitypub">ActivityPub</h2>
+<p>The Fediverse identity, inbox/outbox, delivery queue and remote actor model are
+ActivityPub. Remote profile reads can queue a bounded outbox import; cached
+posts are served while that work proceeds. Anonymous profile reads use cached
+data and do not initiate arbitrary remote fetches. The importer handles the
+object and activity types listed in
+<a href="/docs/federation">Federation-Compatibility.md</a>, subject to the
+remote server&#39;s outbox format and availability.</p>
+<p>Set up HTTPS, a stable public URL, <code>.well-known</code> redirects, outbound HTTPS and
+system cron. See <a href="/docs/admin-before-it-federates#before-it-federates">Admin.md</a> and the
+<a href="/docs/federation">remote profile notes</a>.</p>
+<h2 id="mastodon-compatible-clients">Mastodon-compatible clients</h2>
+<p>Aloha Social exposes a wide Mastodon-compatible client API, but compatibility
+is not identical to running Mastodon. Check
+<a href="/docs/mastodon">Mastodon-Compatibility.md</a> for endpoint families,
+intentional differences and unsupported areas. Root <code>/api</code> and <code>/oauth</code>
+rewrites are a web-server concern; see
+<a href="/docs/admin-mastodon-apps-cannot-connect#mastodon-apps-cannot-connect">Admin.md</a>.</p>
+<h2 id="bluesky-and-at-protocol">Bluesky and AT Protocol</h2>
+<p>An administrator can enable native AT Protocol hosting. Each local identity
+has its own DID and repository alongside its ActivityPub identity. A post may
+be published through both protocols, but identities, authentication, records,
+moderation and synchronization remain protocol-specific. Users can disable
+their Bluesky presence without disabling ActivityPub.</p>
+<p>The local XRPC surface handles supported PDS operations; <code>app.bsky.*</code> and
+<code>chat.bsky.*</code> calls that Social does not host are proxied to configured remote
+services. A successful proxy response does not prove that a post is indexed in
+every AppView or visible in every Bluesky client. See
+<a href="/docs/atproto">ATProto-Compatibility.md</a>,
+<a href="/docs/admin-bluesky#bluesky">Admin.md — Bluesky</a>, and the
+<a href="/docs/atproto-live">live-host verification guide</a>.</p>
+<h2 id="nextcloud-services">Nextcloud services</h2>
+<ul>
+<li><strong>Calendar:</strong> import a supported event into a local writable calendar. This
+creates a calendar copy; it does not announce attendance to Gancio, Mobilizon
+or another event service. See <a href="/docs/events">Events.md</a>.</li>
+<li><strong>Background jobs:</strong> delivery, remote profile imports, feed synchronization,
+scheduled posts, retention and media processing rely on Nextcloud cron.</li>
+<li><strong>Files:</strong> supported replies can be exposed as comments through the existing
+Nextcloud Files integration. This does not change who can read the social
+post itself.</li>
+</ul>

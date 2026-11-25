@@ -1,0 +1,122 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict
+  "eyebrow" "For administrators"
+  "title" "You run the server, so you decide what it does."
+  "lede" "Aloha Social has no central authority setting policies for every community. The server operator manages registration, moderation and federation settings from the administration panel."
+  "actions" (printf `<a href="%s" class="btn btn-primary">Read admin guide</a>` site.Params.docsAdmin)) }}
+
+<section class="py-16 sm:py-20">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    {{ $duties := slice
+      (dict "icon" "shield-check" "title" "Moderation"
+        "body" "Reports arrive with the post, account and relevant server context. Administrators can limit accounts or domains, suspend users, remove posts and reverse decisions. Moderation actions are recorded in the audit log."
+        "bullets" (slice "A review queue before anything goes out to your users" "Per-user and per-domain limits, applied without unfollowing anybody" "Removals that also stop the post being served to remote servers that ask"))
+      (dict "icon" "monitor" "title" "Federation limits"
+        "body" "Decide who your server talks to. A domain block refuses new posts from a host and prunes what it already sent; a limit keeps a host reachable while stopping it from flooding your users."
+        "bullets" (slice "Local trends before global ones — a small server's feed is its own posts" "Directory lookups to other servers are made on demand and cached nowhere" "Everything is reversible, and nothing is deleted behind a user's back"))
+      (dict "icon" "layers" "title" "Retention and storage"
+        "body" "Remote content grows whether you read it or not. Retention prunes posts from hosts nobody here interacted with, and never touches local content — the rule is stated on the page that sets it."
+        "bullets" (slice "Media lives in your storage, so the ceiling is yours to choose" "Housekeeping runs with your existing cron, not a second scheduler" "Removing the app removes its tables and routes cleanly"))
+      (dict "icon" "book-open" "title" "Logs and commands"
+        "body" "Federation is diagnosable from the server you run: delivery failures, signature rejections and retries are logged with the activity they belong to, and anything awkward has an occ command to inspect or repair it."
+        "bullets" (slice "Audit log entries for every moderation action" "occ commands documented for cron, migrations and integrity checks" "ActivityPub requests are traceable by ID across servers"))
+    }}
+    <div class="grid gap-5 lg:grid-cols-2" data-stagger>
+      {{ range $duties }}
+      <div class="card flex flex-col p-7">
+        <span class="grid size-10 place-items-center rounded-xl bg-coral-soft text-coral">{{ partial "icon.html" (dict "name" .icon "class" "size-5") }}</span>
+        <h2 class="mt-5 text-[1.6rem] leading-tight text-ink-strong">{{ .title }}</h2>
+        <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ .body }}</p>
+        {{ partial "checklist.html" (dict "items" .bullets "class" "mt-5") }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="py-10 sm:py-12">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="rounded-2xl border border-line bg-surface p-6">
+      <p class="eyebrow">Administrator setup checklist</p>
+      <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+        {{ $steps := slice
+          (dict "label" "Verify the installation and supported versions" "href" "/install" "description" "Check compatibility and complete the installation steps.")
+          (dict "label" "Check the public URL and WebFinger" "href" "/install#webfinger" "description" "The public address must match the address used to build account IDs.")
+          (dict "label" "Verify client access and API routes" "href" "/install#web-server" "description" "Make sure compatible apps can reach the /api and /oauth endpoints.")
+          (dict "label" "Start cron or a delivery worker" "href" "/developers/docs/operations" "description" "Run background jobs and process outgoing deliveries reliably.")
+          (dict "label" "Set moderation, community rules and federation policy" "href" "/docs/admin-moderation-and-federation" "description" "Decide how to handle community rules and remote servers before opening registration.")
+          (dict "label" "Plan how servers find each other" "href" "/activitypub/federation" "description" "Relays, directories and discovery — the federation guide.")
+          (dict "label" "Review reports, queues and storage regularly" "href" "/developers/docs/operations" "description" "Monitor delivery failures, moderation reports and storage growth.")
+          (dict "label" "Test backups and recovery" "href" "#" "description" "Make sure the database, app files and configuration can be restored.")
+        }}
+        {{ range $i, $step := $steps }}
+        <li>
+          <a href="{{ $step.href }}" class="flex gap-3 rounded-xl px-2 py-2 transition hover:bg-surface-2">
+            <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-[10px] text-muted">{{ add $i 1 }}</span>
+            <span>
+              <span class="block text-[14.5px] font-semibold text-ink-strong">{{ $step.label }}</span>
+              <span class="mt-0.5 block text-[13px] leading-relaxed text-muted">{{ $step.description }}</span>
+            </span>
+          </a>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="border-y border-line bg-surface py-16 sm:py-20">
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:px-12">
+    {{ partial "screenshot.html" (dict "src" "/img/readme/admin.png" "alt" "The Aloha Social administration panel" "width" 1360 "height" 900 "caption" "Federation, trends, users and reports — in the panel, not in a support ticket.") }}
+    <div data-reveal="">
+      <span class="eyebrow">In the panel</span>
+      <h2 class="mt-4 text-[2.1rem] leading-[1.14] tracking-[-0.03em] text-ink-strong sm:text-[2.4rem]">Where every setting lives.</h2>
+      <p class="mt-5 text-[16.5px] leading-relaxed text-muted">Settings are grouped by the question they answer rather than by the table they touch, and the consequences of each one are written on the page instead of left to be discovered.</p>
+      {{ partial "checklist.html" (dict "class" "mt-7" "items" (slice
+        "Default audience and discoverability for new accounts"
+        "Who may send a follow or a mention — five questions, two answers"
+        "Filtered words, applied to every timeline this app draws"
+        "Notification policy, digests and quiet hours"
+        "Migration in and out, without losing followers")) }}
+      <a href="/features/safety" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">Safety, in detail {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 sm:py-20">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">The weekly rhythm</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">Four things to keep an eye on.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">Aloha Social uses the server’s scheduled jobs, storage and audit tools, so operators can manage it alongside their existing services.</p>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {{ $weekly := slice
+        (dict "icon" "layout-list" "title" "The queue" "body" "Open reports, oldest first, each with the action you can take and the reason it will be recorded.")
+        (dict "icon" "info" "title" "Delivery" "body" "Failed remote deliveries are retried; a host that keeps failing is visible rather than silent.")
+        (dict "icon" "layers" "title" "Growth" "body" "Remote media is the number that moves. Set retention before it becomes a surprise.")
+        (dict "icon" "book-open" "title" "Audit" "body" "Every moderation action, with the administrator's name and the time it happened.")
+      }}
+      {{ range $weekly }}
+      <div class="card p-6">
+        {{ partial "icon.html" (dict "name" .icon "class" "size-5 text-coral" "stroke" 1.9) }}
+        <h3 class="mt-4 text-[1.2rem] leading-tight text-ink-strong">{{ .title }}</h3>
+        <p class="mt-2.5 text-[14.5px] leading-relaxed text-muted">{{ .body }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "related-pages.html" (dict "links" (slice
+  (dict "href" "/server" "label" "How the server works" "note" "Signing, delivery, queues and retention.")
+  (dict "href" "/activitypub" "label" "ActivityPub and federation" "note" "What travels, and what the far side decides.")
+  (dict "href" "/developers" "label" "Developer hub" "note" "API, protocol, operations and architecture.")
+  (dict "href" "/why" "label" "30 reasons it is special" "note" "The release key points, in order."))) }}
+
+{{ partial "cta-band.html" (dict
+  "title" "Set up Aloha Social for your community."
+  "body" "Install it on Aloha 34 to 36, configure federation and client routing, then test the service before opening registration."
+  "primary" (dict "label" "Install Aloha Social" "href" "/install")
+  "secondary" (dict "label" "Admin guide" "href" site.Params.docsAdmin)) }}
+{{ end }}

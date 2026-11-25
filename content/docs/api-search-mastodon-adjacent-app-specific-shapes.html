@@ -1,0 +1,19 @@
+---
+title: "Search (Mastodon-adjacent, app-specific shapes)"
+description: "{\"result\": {\"accounts\": [...], \"exact\": <account or null>}, \"status\": 1}, each a Mastodon Account entity (a remote bio sanitised, no copy of the cached actor document). A leading @ is…"
+group: "api"
+groupTitle: "API reference"
+anchor: "search-mastodon-adjacent-app-specific-shapes"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-api-v1-global-accounts-search","text":"GET /api/v1/global/accounts/search","level":2},{"id":"get-api-v1-global-tags-search","text":"GET /api/v1/global/tags/search","level":2}]
+prev: {"path":"/docs/api-media","title":"Media"}
+next: {"path":"/docs/api-pagination","title":"Pagination"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="get-api-v1-global-accounts-search">GET /api/v1/global/accounts/search</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>search</code> (required)</p>
+<p><code>{&quot;result&quot;: {&quot;accounts&quot;: [...], &quot;exact&quot;: &lt;account or null&gt;}, &quot;status&quot;: 1}</code>, each a Mastodon <code>Account</code> entity (a remote bio sanitised, no copy of the cached actor document). A leading <code>@</code> is stripped; an empty query returns empty lists. Nothing is fetched from another server for <code>exact</code>. A dotted name also gets the accounts Bluesky&#39;s typeahead finds; one not stored here is offered as the AppView described it, with id <code>0</code>, and is stored once it is mentioned, opened or followed. The typeahead&#39;s answer to a query is reused for a minute.</p>
+<h2 id="get-api-v1-global-tags-search">GET /api/v1/global/tags/search</h2>
+<p><strong>Auth: </strong>user · <strong>Parameters: </strong><code>search</code> (required)</p>
+<p><code>{&quot;result&quot;: {&quot;tags&quot;: [...], &quot;exact&quot;: &lt;tag or null&gt;}, &quot;status&quot;: 1}</code>. A leading <code>#</code> is stripped.</p>

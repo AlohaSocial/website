@@ -1,0 +1,77 @@
+---
+title: "Frontend / Document serving"
+description: "These serve HTML or files for the app's own UI; they are not client API endpoints."
+group: "api"
+groupTitle: "API reference"
+anchor: "frontend-document-serving"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get","text":"GET /","level":2},{"id":"get-timeline-path","text":"GET /timeline/{path}","level":2},{"id":"get-follow-requests","text":"GET /follow_requests","level":2},{"id":"get-blocked","text":"GET /blocked","level":2},{"id":"get-discover","text":"GET /discover","level":2},{"id":"get-migration","text":"GET /migration","level":2},{"id":"get-switch","text":"GET /switch","level":2},{"id":"get-statistics","text":"GET /statistics","level":2},{"id":"get-shorts","text":"GET /shorts","level":2},{"id":"get-reels","text":"GET /reels","level":2},{"id":"get-collections-id","text":"GET /collections/{id}","level":2},{"id":"get-places-id","text":"GET /places/{id}","level":2},{"id":"get-starter-pack-actor-rkey","text":"GET /starter-pack/{actor}/{rkey}","level":2},{"id":"get-settings","text":"GET /settings","level":2},{"id":"get-search","text":"GET /search","level":2},{"id":"get-search-term","text":"GET /search/{term}","level":2},{"id":"get-account-deleted","text":"GET /account-deleted","level":2},{"id":"get-document-get","text":"GET /document/get","level":2},{"id":"get-document-public","text":"GET /document/public","level":2},{"id":"get-document-get-resized","text":"GET /document/get/resized","level":2},{"id":"get-document-public-resized","text":"GET /document/public/resized","level":2}]
+prev: {"path":"/docs/api-legacy-ostatus","title":"Legacy OStatus"}
+next: {"path":"/docs/api-async-queue","title":"Async Queue"}
+---
+
+<p>These serve HTML or files for the app&#39;s own UI; they are not client API endpoints.</p>
+<h2 id="get">GET /</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong><code>cloudAddress</code> (read from the request during first-run setup, admins only)</p>
+<p>A signed-in reader gets the Vue app and private home feed as before. An anonymous visitor gets <code>PublicTemplateResponse</code> with only public-page state; no actor, cloud setup, current account or private feed is loaded. The client routes guests to the instance&#39;s public local feed.</p>
+<h2 id="get-timeline-path">GET /timeline/{path}</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong><code>path</code> (default <code>&#39;&#39;</code>, <code>requirements: .+</code>)</p>
+<p>Same page. A visitor asking for one of the reader&#39;s own timelines — <code>notifications</code>, <code>direct</code>, <code>favourites</code>, <code>bookmarks</code>, <code>list/…</code>, <code>interests</code> — is sent to Nextcloud&#39;s login with the address as <code>redirect_url</code>, which brings them back once signed in; every other timeline is the public page.</p>
+<h2 id="get-follow-requests">GET /follow_requests</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page. The path belongs to the client-side router; the server answers it so that reloading or bookmarking the follow-requests page works instead of 404ing. <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-blocked">GET /blocked</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the blocked-and-muted-accounts view (<strong>Settings → Blocking</strong> in the app&#39;s sidebar). <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-discover">GET /discover</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the Discover view — who to follow (suggestions and starter packs), and what is being looked at (pictures and hashtags). The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404.</p>
+<h2 id="get-migration">GET /migration</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page for the path Migration used to have. It is a section of Settings now, and the client-side router redirects there; the route stays so that a bookmark or a link somebody was sent is not a 404. <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-switch">GET /switch</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the step-by-step way in from another network (<strong>Moving in</strong>, linked from Migration). The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404. <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-statistics">GET /statistics</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the Statistics view — what the account has posted and what came back. The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404. <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-shorts">GET /shorts</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the Shorts stack — the videos of a timeline watched one at a time rather than chosen from a grid. The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404, and so that a link to it is a link somebody can be sent.</p>
+<h2 id="get-reels">GET /reels</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>The Shorts stack&#39;s earlier address, kept so that old links and bookmarks still open it: the same page, whose client-side router sends it on to <code>/shorts</code> with the query (<code>?scope=</code>) intact.</p>
+<h2 id="get-collections-id">GET /collections/{id}</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the collection view — one album, as a grid of its posts, with the owner&#39;s edit, remove-posts and delete controls. The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404.</p>
+<h2 id="get-places-id">GET /places/{id}</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the place view — the public posts taken at one place, as a grid. The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404.</p>
+<h2 id="get-starter-pack-actor-rkey">GET /starter-pack/{actor}/{rkey}</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for a Bluesky starter pack, at the path bsky.app gives it (<code>actor</code> a handle or a DID): who is in it, which feeds come with it, and following them. A starter-pack card in a post opens it, and so does a starter-pack address typed into the search.</p>
+<h2 id="get-settings">GET /settings</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the Settings view — what this app holds about how the reader uses it, which for now is the keyboard shortcuts. The client-side router owns the path; this route exists so that reloading or bookmarking it is not a 404. <strong>Signed-in only</strong>: not a public page, so Nextcloud sends a visitor to its login with the address as <code>redirect_url</code>, and back here once signed in.</p>
+<h2 id="get-search">GET /search</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Same page, for the Search view with nothing searched yet. The client-side router owns the path; this route exists so that reloading it is not a 404.</p>
+<h2 id="get-search-term">GET /search/{term}</h2>
+<p><strong>Auth: </strong>public, user, no-csrf · <strong>Parameters: </strong><code>term</code> (accepted and ignored; the client-side router reads it off the address)</p>
+<p>Same page, for the results of one search. Reloading a search, or opening one somebody sent, used to be a 404: the client-side router had the route and the server did not.</p>
+<h2 id="get-account-deleted">GET /account-deleted</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong>—</p>
+<p>Public farewell page shown after a self-registered Aloha Social-only account and its active session have been removed.</p>
+<h2 id="get-document-get">GET /document/get</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong><code>id</code> (required)</p>
+<p>Streams a cached document with its stored mime type: a picture, video or sound inline, anything else as a sandboxed <code>attachment</code> download. Errors: error envelope, HTTP 500.</p>
+<h2 id="get-document-public">GET /document/public</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong><code>id</code> (required)</p>
+<p>Same for documents marked public.</p>
+<h2 id="get-document-get-resized">GET /document/get/resized</h2>
+<p><strong>Auth: </strong>user, no-csrf · <strong>Parameters: </strong><code>id</code> (required)</p>
+<p>Streams the resized/preview variant.</p>
+<h2 id="get-document-public-resized">GET /document/public/resized</h2>
+<p><strong>Auth: </strong>public, no-csrf · <strong>Parameters: </strong><code>id</code> (required)</p>
+<p>Same for public documents.</p>
+<hr>

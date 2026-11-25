@@ -1,0 +1,39 @@
+---
+title: "At a glance"
+description: "Status: Core · What Aloha Social can do: Host local identities; discover accounts; follow; publish, receive and read posts; reply, edit, delete, like and boost; process media, polls…"
+group: "integrations"
+groupTitle: "Integrations"
+anchor: "at-a-glance"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Integrations.md"
+toc: [{"id":"activitypub-fediverse","text":"ActivityPub / Fediverse","level":2},{"id":"mastodon-clients-and-api","text":"Mastodon clients and API","level":2},{"id":"bluesky-at-protocol","text":"Bluesky / AT Protocol","level":2},{"id":"remote-bluesky-accounts","text":"Remote Bluesky accounts","level":2},{"id":"pixelfed","text":"Pixelfed","level":2},{"id":"peertube","text":"PeerTube","level":2},{"id":"events-including-gancio-mobilizon","text":"Events (including Gancio/Mobilizon)","level":2},{"id":"lemmy-piefed-and-other-communities","text":"Lemmy, PieFed and other communities","level":2},{"id":"nextcloud-calendar","text":"Nextcloud Calendar","level":2}]
+prev: {"path":"/docs/integrations","title":"Integrations and compatibility"}
+next: {"path":"/docs/integrations-protocol-boundaries","title":"Protocol boundaries"}
+---
+
+<h2 id="activitypub-fediverse">ActivityPub / Fediverse</h2>
+<p><strong>Status: </strong>Core · <strong>What Aloha Social can do: </strong>Host local identities; discover accounts; follow; publish, receive and read posts; reply, edit, delete, like and boost; process media, polls, warnings and supported object types</p>
+<p>Federation is asynchronous. Delivery, profile completeness and media retrieval depend on remote servers and background jobs.</p>
+<h2 id="mastodon-clients-and-api">Mastodon clients and API</h2>
+<p><strong>Status: </strong>Broad compatibility · <strong>What Aloha Social can do: </strong>OAuth and app-password sign-in, accounts, timelines, posts, media, notifications, search and common interactions</p>
+<p>Not complete API parity. Many clients need the web-server rules that expose <code>/api</code> and <code>/oauth</code> at the domain root. Streaming and optional endpoints have separate limits.</p>
+<h2 id="bluesky-at-protocol">Bluesky / AT Protocol</h2>
+<p><strong>Status: </strong>Optional, native hosting · <strong>What Aloha Social can do: </strong>Host an AT Protocol identity and repository; support sessions/OAuth and XRPC; publish and read supported records; synchronize with relays and proxy AppView/Chat methods</p>
+<p>AT Protocol is independent of ActivityPub. PLC, relay, AppView and Chat availability, setup and indexing are separate dependencies. Not every Lexicon or account-management method is supported.</p>
+<h2 id="remote-bluesky-accounts">Remote Bluesky accounts</h2>
+<p><strong>Status: </strong>Supported read/interactions · <strong>What Aloha Social can do: </strong>Resolve profiles and author feeds, use saved feeds/lists and starter packs, and exchange supported interactions and chat through configured services</p>
+<p>AppView and Chat proxying is not the same as operating those Bluesky services. Their responses and moderation decisions remain external.</p>
+<h2 id="pixelfed">Pixelfed</h2>
+<p><strong>Status: </strong>Partial interoperability · <strong>What Aloha Social can do: </strong>Exchange ActivityPub photo posts and supported profile/media/story flows</p>
+<p>Pixelfed&#39;s app-specific APIs and complete server behavior are not implemented as a full Pixelfed replacement.</p>
+<h2 id="peertube">PeerTube</h2>
+<p><strong>Status: </strong>Federated video support · <strong>What Aloha Social can do: </strong>Read remote videos and channels, play remote media through the supported proxy path, and publish supported local ActivityPub video objects</p>
+<p>PeerTube&#39;s complete Studio, upload, account and moderation APIs are outside scope. Transcoding and HLS depend on optional server tools/settings.</p>
+<h2 id="events-including-gancio-mobilizon">Events (including Gancio/Mobilizon)</h2>
+<p><strong>Status: </strong>Event display and calendar import · <strong>What Aloha Social can do: </strong>Read supported ActivityPub event metadata, show event cards and import an <code>.ics</code> copy to Nextcloud Calendar when that integration is available</p>
+<p>Importing is a calendar copy, not an RSVP. Federated attendance and event editing are not claimed unless a specific action is shown by the API.</p>
+<h2 id="lemmy-piefed-and-other-communities">Lemmy, PieFed and other communities</h2>
+<p><strong>Status: </strong>Partial ActivityPub interoperability · <strong>What Aloha Social can do: </strong>Display compatible actors and post types, including supported Page/community content</p>
+<p>Community creation, roles, moderation, voting rules and full client workflows are not a Lemmy/PieFed replacement.</p>
+<h2 id="nextcloud-calendar">Nextcloud Calendar</h2>
+<p><strong>Status: </strong>Optional local integration · <strong>What Aloha Social can do: </strong>Add supported event posts to a writable calendar; an ICS download can be used where direct import is unavailable</p>
+<p>Requires the Calendar app and a writable calendar. It does not send an event response to the origin server.</p>

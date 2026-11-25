@@ -1,0 +1,63 @@
+---
+title: "Entry bundles"
+description: "The OStatus bundle and src/views/OStatus.vue are therefore dead code today: OStatusController::subscribe() and followRemote() both render the main template, so remote-follow lands in the…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "entry-bundles"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-frontend-architecture","title":"Frontend Architecture"}
+next: {"path":"/docs/architecture-store","title":"Store"}
+parent: "architecture-frontend-architecture"
+---
+
+<p><code>webpack.common.js</code> defines these entries; the Nextcloud webpack preset prefixes the output with the app id, so they land in <code>js/</code> as:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Bundle</th>
+<th>Source</th>
+<th>Loaded by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>social-social.js</code></td>
+<td><code>src/main.js</code></td>
+<td><code>templates/main.php</code> — the main SPA</td>
+</tr>
+<tr>
+<td><code>social-dashboard.js</code></td>
+<td><code>src/dashboard.js</code></td>
+<td><code>SocialWidget::load()</code></td>
+</tr>
+<tr>
+<td><code>social-oauth.js</code></td>
+<td><code>src/oauth.js</code></td>
+<td><code>templates/oauth2.php</code></td>
+</tr>
+<tr>
+<td><code>social-profilePage.js</code></td>
+<td><code>src/profile.js</code></td>
+<td><code>ProfileSectionListener</code></td>
+</tr>
+<tr>
+<td><code>social-ostatus.js</code></td>
+<td><code>src/ostatus.js</code></td>
+<td>nothing — no <code>addScript()</code> call references it</td>
+</tr>
+<tr>
+<td><code>social-filesAction.js</code></td>
+<td><code>src/filesAction.js</code></td>
+<td><code>FilesScriptsListener</code>, on the Files app&#39;s <code>LoadAdditionalScriptsEvent</code> — <strong>alone</strong>, see below</td>
+</tr>
+<tr>
+<td><code>social-adminSettings.js</code></td>
+<td><code>src/adminSettings.js</code></td>
+<td><code>AdminSettings::getForm()</code> — Administration → Aloha Social</td>
+</tr>
+</tbody></table></div>
+<p>The OStatus bundle and <code>src/views/OStatus.vue</code> are therefore dead code today: <code>OStatusController::subscribe()</code> and <code>followRemote()</code> both render the <code>main</code> template, so remote-follow lands in the main SPA on its <code>/ostatus/follow</code> route.</p>
+<p>None of those entries is self-contained. Vue, <code>@nextcloud/vue</code> and pinia used to be compiled into each of them, so opening the Dashboard and then the app downloaded the framework twice — 276 KB and then 347 KB gzipped, most of it the same bytes. The <code>framework</code> cache group in <code>webpack.common.js</code> puts what more than one entry needs into <code>social-framework.js</code>, which they share; <code>minChunks: 2</code> leaves a library only one entry uses inside that entry, so the single-page reader pays a few KB rather than the union. Gzipped: the app alone goes 347 KB → 354 KB, the Dashboard alone 276 KB → 306 KB, the Dashboard and then the app 623 KB → 368 KB, and adding a profile page after that 949 KB → 429 KB.</p>
+<p><strong>Every <code>Util::addScript()</code> for this app therefore loads <code>social-framework</code> before the entry</strong> — with one deliberate exception: <code>social-filesAction.js</code> registers &quot;Share to Aloha Social&quot; in the Files app and is loaded on every Files page, most of which will never post anything, so it is excluded from the <code>framework</code> cache group (<code>SELF_CONTAINED</code> in <code>webpack.common.js</code>), carries its few KB of <code>@nextcloud/files</code> and l10n itself, and is loaded by <code>FilesScriptsListener</code> with <code>addInitScript()</code> and nothing before it. It hands the picked paths to the app as <code>?attach=</code> query parameters; <code>Navigation.vue</code> opens the New post dialog with them and takes them off the address, and the composer attaches them through the same <code>attachPaths()</code> its own picker uses. The <code>overrides</code> entry for <code>@nextcloud/vue</code> in <code>package.json</code> exists for this dependency: <code>@nextcloud/vue</code> 9.12 optionally peers on a <code>@nextcloud/files</code> pre-release, and without the override <code>npm ci</code> refuses the 4.0.0 the server itself ships. Getting that wrong fails silently rather than loudly: webpack&#39;s runtime queues the startup module waiting for a chunk that never arrives, so the script runs to completion, nothing is thrown, nothing reaches the console, and the page simply stays empty. <code>tests/js/bundles.test.js</code> boots the built bundles in a jsdom window to pin it — an entry served alone injects no stylesheets and does nothing, and served after the framework it starts — and checks each of the five <code>addScript()</code> sites for the order. The same file pins the size budget <code>webpack.common.js</code> sets under <code>performance</code>: a warning (never a failed build) when a chunk passes 1 MiB or an entry with the framework chunk passes 1.4 MiB — sized just above the bundle as committed, and the test keeps it within a third of it, so growth is what warns rather than nothing.</p>
+<p><code>social-profilePage.js</code> is loaded on Nextcloud&#39;s profile page for every user, whether or not they have posted, so it carries the section, the timeline switcher and <code>ProfileStatusCard</code> but not the post renderer: the card loads <code>TimelineEntry</code> with <code>defineAsyncComponent</code>, which fetches the same chunk the app uses for it once there is a post to draw.</p>
+<p><code>optimization.concatenateModules</code> stays <code>false</code>. Scope hoisting is worth about a kilobyte and makes the build irreproducible: two runs over identical source emit alternating Terser manglings, and CI compares the committed bundle against a fresh build.</p>

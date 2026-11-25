@@ -1,0 +1,1327 @@
+---
+title: "Direct messages"
+description: "presents the direct timeline as a conversation list beside the selected thread. The list calls the Mastodon-compatible GET /api/v1/conversations route (40 newest conversations per…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "direct-messages"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: [{"id":"directmessages-vue","text":"DirectMessages.vue","level":2},{"id":"profileinfo-vue","text":"ProfileInfo.vue","level":2},{"id":"composer-vue","text":"Composer.vue","level":2},{"id":"languageselect-vue","text":"LanguageSelect.vue","level":2},{"id":"scheduling","text":"Scheduling","level":2},{"id":"the-focal-point","text":"The focal point","level":2},{"id":"a-reply-reaches-the-conversation","text":"A reply reaches the conversation","level":2},{"id":"the-home-feeds-line-is-the-servers-marker-too","text":"The home feed's line is the server's marker too","level":2},{"id":"what-the-servers-limits-are-and-who-asks","text":"What the server's limits are, and who asks","level":2},{"id":"what-waits-for-the-timeline","text":"What waits for the timeline","level":2},{"id":"the-alt-badge","text":"The ALT badge","level":2},{"id":"the-foot-of-a-card","text":"The foot of a card","level":2},{"id":"the-action-row","text":"The action row","level":2},{"id":"sound-and-touch","text":"Sound and touch","level":2},{"id":"shorts-kept-and-24-hour","text":"Shorts, kept and 24-hour","level":2},{"id":"videos-with-sound","text":"Videos with sound","level":2},{"id":"video-recommendations-signals","text":"Video recommendations signals","level":2},{"id":"words-and-stickers-drawn-to-a-picture","text":"Words and stickers drawn to a picture","level":2},{"id":"picture-filters-and-pictures-too-large-to-send","text":"Picture filters, and pictures too large to send","level":2},{"id":"image-metadata","text":"Image metadata","level":2},{"id":"the-games","text":"The games","level":2},{"id":"the-constellation","text":"The constellation","level":2},{"id":"phone-layout","text":"Phone layout","level":2},{"id":"composer-vue-2","text":"Composer.vue","level":2},{"id":"the-settings-page-and-what-is-on-it","text":"The Settings page, and what is on it","level":2},{"id":"accountsettings-vue","text":"AccountSettings.vue","level":2},{"id":"the-default-audience","text":"The default audience","level":2},{"id":"listssettings-vue","text":"ListsSettings.vue","level":2},{"id":"muting-asks-two-questions","text":"Muting asks two questions","level":2},{"id":"the-statistics-page","text":"The Statistics page","level":2},{"id":"and-the-way-back-out","text":"And the way back out","level":2},{"id":"which-is-only-a-way-back-if-the-timeline-is-still-there","text":"Which is only a way back if the timeline is still there","level":2},{"id":"one-card-and-a-line-only-when-there-is-a-conversation","text":"One card, and a line only when there is a conversation","level":2},{"id":"a-like-blooms","text":"A like blooms","level":2},{"id":"loading-rolls-in","text":"Loading rolls in","level":2},{"id":"the-composer-says-aloha","text":"The composer says Aloha","level":2},{"id":"federation-is-islands","text":"Federation is islands","level":2},{"id":"a-link-to-a-post-opened-cold","text":"A link to a post, opened cold","level":2},{"id":"the-pictures-on-discover","text":"The pictures on Discover","level":2},{"id":"the-hashtags-on-discover","text":"The hashtags on Discover","level":2},{"id":"beside-it-what-other-servers-say","text":"Beside it, what other servers say","level":2},{"id":"postreactedby","text":"PostReactedBy","level":2},{"id":"postdetails","text":"PostDetails","level":2},{"id":"and-it-closes-by-hand-without-losing-anything","text":"And it closes by hand, without losing anything","level":2},{"id":"every-panel-the-toolbar-opens-closes-from-itself","text":"Every panel the toolbar opens closes from itself","level":2},{"id":"the-counters-are-columns","text":"The counters are columns","level":2},{"id":"a-post-is-a-link-to-itself","text":"A post is a link to itself","level":2},{"id":"an-avatar-is-a-link","text":"An avatar is a link","level":2},{"id":"the-sidebars-my-profile-shortcut-leaves-the-aloha-social-router","text":"The sidebar's “My profile” shortcut leaves the Aloha Social router","level":2},{"id":"account-previews","text":"Account previews","level":2},{"id":"quotedpost-vue","text":"QuotedPost.vue","level":2},{"id":"posts-photos-and-videos-on-a-profile","text":"Posts, Photos and Videos on a profile","level":2},{"id":"the-profile-page-is-for-reading","text":"The profile page is for reading","level":2},{"id":"external-post-embeds","text":"External post embeds","level":2},{"id":"federated-media-recovery","text":"Federated media recovery","level":2},{"id":"direct-messages-are-one-private-chat-per-person","text":"Direct messages are one private chat per person","level":2},{"id":"the-videos-view","text":"The Videos view","level":2},{"id":"it-is-drawn-as-a-video-sites-front-page","text":"It is drawn as a video site's front page","level":2},{"id":"rows","text":"Rows","level":2},{"id":"chips-filter-in-the-client","text":"Chips filter in the client","level":2},{"id":"shelves","text":"Shelves","level":2},{"id":"watch-progress","text":"Watch progress","level":2},{"id":"hover-preview","text":"Hover preview","level":2},{"id":"upload-a-video","text":"Upload a video","level":2},{"id":"the-player","text":"The player","level":2},{"id":"resume-and-progress","text":"Resume and progress","level":2},{"id":"views","text":"Views","level":2},{"id":"keys","text":"Keys","level":2},{"id":"picture-in-picture","text":"Picture in picture","level":2},{"id":"accessibility","text":"Accessibility","level":2},{"id":"a-videos-page-reacts-like-a-post","text":"A video's page reacts like a post","level":2},{"id":"the-small-player","text":"The small player","level":2},{"id":"news-on-the-server-only","text":"News, on the server only","level":2},{"id":"one-column-one-owner","text":"One column, one owner","level":2},{"id":"timelinelist","text":"TimelineList","level":2},{"id":"posts-that-are-pictures","text":"Posts that are pictures","level":2},{"id":"galleryratio-js","text":"GalleryRatio.js","level":2},{"id":"hashtagfollowbutton-vue","text":"HashtagFollowButton.vue","level":2},{"id":"messagecontent-js","text":"MessageContent.js","level":2}]
+prev: {"path":"/docs/architecture-components","title":"Components"}
+next: {"path":"/docs/architecture-integration-points","title":"Integration Points"}
+parent: "architecture-frontend-architecture"
+---
+
+<h2 id="directmessages-vue">DirectMessages.vue</h2>
+<p> presents the direct timeline as a conversation list beside
+the selected thread. The list calls the Mastodon-compatible
+<code>GET /api/v1/conversations</code> route (40 newest conversations per request), shows
+the latest status as a plain-text preview, and marks unread conversations.
+The server answers one conversation per thread, as Mastodon&#39;s own
+<code>AccountConversation</code> does (unique per conversation <em>and</em> participant set), so
+a direct message that is not a reply starts a new conversation there and in
+every other client. The pane folds the rows between one set of participants
+into one chat (<code>chats</code>, keyed by the sorted handles of everybody but the
+reader): the chat carries the newest thread&#39;s id and message, is unread while
+any of its threads is, and its row action dismisses every thread. The server
+and the client API are left as they are — the Bluesky chat bridge and
+third-party clients rely on a conversation being a thread.
+The selected conversation is stored in the <code>conversation</code> query parameter on
+the direct timeline route, so opening or refreshing a link restores the chat;
+the route keeps the thread id it was opened with and the chat is found by any
+of its threads (<code>chatOf()</code>), so it stays open when a new thread with the same
+person arrives. Opening a chat loads the context of each of its threads&#39;
+newest messages (up to eight, newest first) from
+<code>GET /api/v1/statuses/{nid}/context</code>; ancestors, the threads&#39; newest messages
+and descendants are combined, de-duplicated by status id and ordered by
+<code>created_at</code> before rendering through <code>TimelineEntry</code>. A successful load
+attempts <code>POST /api/v1/conversations/{id}/read</code> for each unread thread;
+failure to persist a read marker is logged without hiding the already loaded
+messages.</p>
+<p>Starting a conversation searches <code>GET /api/v1/global/accounts/search</code> and selects exactly one account. If that person already has a conversation in the loaded inbox, that thread is opened; duplicate API rows for the same account are collapsed to the newest row. Otherwise the right pane becomes a normal chat: it shows the selected person and a compact message field, with no audience selector, post toolbar or multi-recipient composer. <code>sendMessage()</code> always posts with <code>visibility: direct</code> to <code>POST /api/v1/statuses</code>, prepending the selected account&#39;s <code>@acct</code> mention internally because Aloha Social&#39;s ActivityPub delivery derives direct recipients from mentions. The person using the chat does not need to type that mention. Replies include the last status id as <code>in_reply_to_id</code>; successful sends clear the field, refresh the inbox and open the conversation returned for that peer. Failed sends retain the draft and display an error. The pane keeps itself current the way <code>TimelineList</code> does: it subscribes to <code>onTimelinePush()</code> and, with notify_push, re-reads every five minutes as a safety net, without it every 30 seconds; a hidden tab asks for nothing and catches up when it is looked at again (at once if a push arrived meanwhile, otherwise once it has been away a poll interval). A refresh (<code>refreshConversations()</code>) lays the first page over the rows on screen — the page&#39;s rows first, every older row the reader paged to after them, and the cursor kept once they have paged — and re-reads the open chat quietly (<code>loadThread(id, true)</code>), so nothing on screen is replaced by &quot;Loading…&quot; and the thread is scrolled to its end only when a message came or went. A reply that arrives in the open chat is marked read like one the reader opened; after a read marker is written the pane re-reads <code>GET /api/v1/conversations/unread_count</code>, which is the sidebar badge. The direct route removes the reading-column padding and announcement strip. The panes share one flat app-content surface with only a divider. The page reuses the feed&#39;s parts rather than stock list and form components: conversations and recipient results are feed-style rows (40px face, bold name, preview line, <code>shortAgo()</code> age, hover tint, hairline between rows) with <strong>Remove conversation</strong> in an <code>NcActions</code> menu shown on hover or focus (always on touch); <strong>All / Unread</strong> is <code>TimelineSwitcher</code>; the search field appears from nine conversations; empty states are <code>EmptyContent</code> with the <code>no-messages</code> illustration, whose action without a route is emitted as <code>action</code>. Incoming and outgoing messages retain <code>TimelineEntry</code> for content and attachments, with <code>type=&quot;direct&quot;</code>, which adds <code>timeline-entry--direct</code> so the feed&#39;s list-row rules in <code>TimelineEntry.vue</code> leave the bubble alone; their post headers are hidden and the chat layout supplies date breaks and message times. A time is drawn under the last message of a run (same author, same day) and beside the others on hover. Outgoing bubbles mix the author&#39;s <code>--account-hue</code> (set on the post, so the reader&#39;s own colour) into the page background; incoming ones use the hover grey. The thread, the recipient picker and the message field keep to the feed&#39;s 616px column. The message field is the composer&#39;s pill with the reader&#39;s face, an auto-growing textarea, a send button that appears once something is written, and Ctrl/Cmd+Enter to send. The peer appears in the thread header with their handle, so each bubble does not repeat the author. At narrow widths the list and chat become separate views with a back arrow. Older conversations are appended a page at a time from the <code>Link</code> header&#39;s cursor.</p>
+<h2 id="profileinfo-vue">ProfileInfo.vue</h2>
+<p> keeps every control for the profile in one dialog: the banner
+(a file, or the address of one), the bio and the metadata fields. The banner
+buttons used to float over the picture on the owner&#39;s own profile, which put
+editing chrome on a page whose job is to show somebody. Applying a banner from a
+URL leaves the dialog open, because the bio and the fields may still be being
+edited.</p>
+<p>Each field row in that dialog carries its verdict, because the one thing that
+makes a field worth filling in is invisible otherwise: a value naming a web page
+is verified by <code>ProfileLinkVerifier</code> fetching the page and looking for a link
+back with <code>rel=&quot;me&quot;</code>, and nobody finds that out by accident. The row says
+verified and when, or not verified, or — for a bare <code>example.org</code> — that nothing
+written that way can ever be verified; and as soon as any row is an address the
+dialog shows the exact anchor to paste on the far end, with a copy button, and
+what the check will and will not do. The verdicts come from the entity&#39;s own
+<code>fields</code> on <code>verify_credentials</code>, never from <code>source.fields</code>, which is the
+editable copy and carries no <code>verified_at</code>, and they are keyed by the value they
+were made about, which is why editing a value drops its tick there and then.
+<code>fieldLink()</code> in <code>src/utils/profileFields.js</code> is the client&#39;s copy of the
+plain-text half of <code>ProfileLinkVerifier::linkOf()</code>, so the dialog offers a tick
+for exactly the values the server would try to verify.</p>
+<p>The verdicts themselves live on the <strong>cached</strong> actor&#39;s details, which is what
+made them fragile: a local actor is rebuilt from the <code>actors</code> row, which has no
+details column, so <code>ActorService::cacheLocalActor()</code> writing <code>details</code> whole
+erased <code>fields_verified</code> on every write to a profile — a new bio, one flag, one
+edited field — and the ticks came back only when the next <code>Cron\Cache</code> pass
+re-fetched every linked page. It now carries the verdicts across, and only those:
+<code>fields_checked</code> is still dropped, which is what makes that next pass look at an
+edited value at once rather than waiting out <code>RECHECK_SECONDS</code>, and a verdict
+whose value is no longer among the fields is dropped with it.</p>
+<h2 id="composer-vue">Composer.vue</h2>
+<p> grows a second attach control beside the paperclip: the
+<code>@nextcloud/dialogs</code> file picker, so a picture already in the user&#39;s Nextcloud
+goes straight to <code>POST /api/v1/media/from-file</code> instead of being downloaded and
+uploaded back. Both sources fill the same attachment map and share one ceiling,
+the server&#39;s (see &quot;What the server&#39;s limits are&quot; below). The preview grid sits
+under the text box, as Mastodon and Bluesky have it — above it, four pictures
+and their descriptions pushed the box off a phone&#39;s screen — and it is under it
+in the DOM too, so the tab order goes from the words to the descriptions. With
+anything attached the box becomes a caption field. A picture with no alt text is marked as such on its own thumbnail, and a
+description is saved on leaving the field rather than only when the post goes
+out, so it survives a post that is never sent.</p>
+<p>The <strong>New post</strong> dialog keeps the text and all publishing controls in one
+popup. Attachment, content-warning, emoji, visibility and send controls stay
+in the main row; <strong>More options</strong> opens the less common post tools and
+publishing settings in labelled groups. The secondary controls have text
+labels as well as icons; scheduling and location share a group, followed by
+publishing settings, where language and reply policy sit beside each other.
+The <strong>More options</strong> toggle leads the toolbar in every composer, including
+inline composers on feeds, profiles, search, video pages and replies. The
+dialog title carries the author&#39;s avatar and a <strong>New story</strong> action beside
+the title when stories are available; the story action opens the 24-hour short
+composer. The composer&#39;s inline author row is hidden in the dialog. A restored
+draft opens the options when it contains a non-default secondary setting.</p>
+<p><strong>What a post says about itself.</strong> Three controls in the same toolbar row as
+the visibility menu in the inline composer, each of them a field the client API
+has always taken and the composer never sent. The New post dialog places these
+under <strong>Publishing settings</strong> in its expanded options.</p>
+<h2 id="languageselect-vue">LanguageSelect.vue</h2>
+<p> is an icon-sized <code>NcActions</code> wearing the current code,
+defaulting to the reader&#39;s Nextcloud language without its region
+(<code>src/utils/postLanguage.js</code>: <code>getLanguage()</code> says how the interface is
+spelled, <code>de-DE</code>, while Mastodon&#39;s per-language filters are keyed by the plain
+<code>de</code>) and remembering the last choice in <code>localStorage</code> the way the visibility
+menu does. It is sent as <code>language</code> on every post: the server would fill in the
+same default (<code>PostService::languageFor()</code>), but a guess the poster can see is
+one they can correct, and a post that federates with <code>language: null</code> is seen
+neither by the readers who filter for a language nor by the ones who filter one
+out. The languages on offer are the ones Nextcloud itself is translated into,
+named at run time by <code>Intl.DisplayNames</code> so the list carries no names to
+translate.</p>
+<h2 id="scheduling">Scheduling</h2>
+<p> is the clock beside the poll button. <code>NcDateTimePicker</code> is a
+date library and its locales, so it is a <code>defineAsyncComponent</code> fetched when
+the clock is pressed rather than with every composer — the same treatment the
+emoji picker gets. Pressing it proposes an hour from now rounded to five
+minutes; the minimum is five minutes out, which is <code>ScheduledStatusService</code>&#39;s
+<code>MIN_LEAD_TIME</code>, checked here as well so the refusal arrives while the time can
+still be moved. With a time set the Post button reads <strong>Schedule</strong>, the payload
+carries <code>scheduled_at</code> as ISO 8601 in UTC, and the answer is a <code>ScheduledStatus</code>
+rather than a <code>Status</code>: nothing is on a timeline yet, so the composer refreshes
+nothing, celebrates nothing, and says when the post will go out instead.
+<code>ScheduledPosts.vue</code> lists what is waiting, in a section of Settings rather
+than a page of its own — the list is short (an account may hold 300), what is
+done with an entry is one thing, and a <code>post-scheduled</code> event on the bus keeps
+it in step with the dialog that opens over it. Moving one to another time is
+left to the API.</p>
+<h2 id="the-focal-point">The focal point</h2>
+<p> is the crosshair on a thumbnail in <code>PreviewGridItem.vue</code>,
+beside the alt text and saved by the same <code>PUT /api/v1/media/{id}</code>. The whole
+picture becomes the control while the point is being set — pressed, dragged or
+moved by the arrow keys, which is the only way to set one without a pointer —
+and a badge on the thumbnail says a point is set once the editor is closed.
+<code>src/utils/focalPoint.js</code> holds the three conversions in one place: the browser
+measures a pointer from the top left with y pointing down, Mastodon reads a
+point from the centre with y pointing <em>up</em>, and CSS wants two percentages from
+the top left again. <code>ProfileMediaGrid.vue</code> crops its tiles through the same
+function, so the editor and the grid cannot disagree about which way is up.</p>
+<h2 id="a-reply-reaches-the-conversation">A reply reaches the conversation</h2>
+<p> <code>prefillMessageWithMentions()</code> starts a
+reply with a pill per participant — the author of the post being answered, then
+everyone that post mentioned, deduped by full handle and never the reader
+themselves. It used to insert the author alone, so an answer in a conversation
+of three reached one of three: the server turns the handles in the text into
+recipients, <code>Mention</code> tags and inboxes (<code>PostService::fixRecipientAndHashtags()</code>
+into <code>StreamService::addRecipient()</code>), and it can only address the people the
+text names.
+<strong>The notifications page.</strong> <code>/timeline/notifications</code> is the ordinary
+<code>TimelineList</code> with three things of its own, all of them in the client so that
+the API stays the shape every Mastodon client expects.</p>
+<p><em>The filter row</em> is <code>TimelineSwitcher</code> again, with no <code>to</code> on any option, so the
+choice is the page&#39;s own state: <code>src/services/notifications.js</code> holds the seven
+filters and <code>excludeTypesFor()</code> turns one into the <code>exclude_types</code> the server
+takes (<code>TimelineApiController::notifications()</code>). The choice is part of the store&#39;s
+<code>params</code>, so it is part of <code>getTimelineIdentity</code> — changing it refetches rather
+than hiding rows already on screen — and <code>rememberedFilter()</code>/<code>rememberFilter()</code>
+keep it in <code>localStorage</code> under <code>social.notificationsFilter</code>, inside a
+<code>try</code>/<code>catch</code> because reading it throws in a private window. The seven labels do
+not fit the reading column, so the row scrolls at its natural widths rather
+than shrinking them or hiding them at a viewport breakpoint.</p>
+<p><em>Grouping</em> is <code>groupNotifications()</code> in the same service: consecutive favourites
+or boosts of one status, and consecutive follows, become one card carrying
+<code>accounts</code> (everyone in it) and <code>ids</code> (every row it stands for). Only
+consecutive ones — folding across something that happened in between would
+reorder what happened. <code>TimelineEntry</code> draws up to <code>GROUP_FACES</code> overlapping
+avatars and <code>notificationSummary()</code> writes &quot;Anna, Bob and 3 others liked your
+post&quot;; <code>newestIdOf()</code> is what keeps the read marker covering every folded row.</p>
+<p><em>Unread</em> has one rule: <strong>the page is read once it has been in front of the
+reader for <code>SEEN_AFTER</code> (two seconds) with the tab visible</strong>, and it is read up
+to the newest card on it at that moment. It used to be read by an
+<code>immediate: true</code> watcher, i.e. by rendering — and the marker is the
+server-side Mastodon one every client shares, so a tab opened in the background
+cleared the reader&#39;s phone for notifications no human had seen. The &quot;New&quot; and
+&quot;Earlier&quot; headings are drawn against <code>notificationsStore.fetchLastRead()</code>
+(<code>GET /api/v1/markers</code>), read once when the page opens and then frozen in the
+component: a boundary that followed the marker would rub itself out as the page
+was read.</p>
+<h2 id="the-home-feeds-line-is-the-servers-marker-too">The home feed&#39;s line is the server&#39;s marker too</h2>
+<p> The <em>Up to date since
+14:02</em> line on My Feed (<code>caughtUpAt</code>, <code>.timeline-caughtup</code>) used to be drawn
+from a place this browser kept in <code>localStorage</code> — a convenience no other
+device inherited, so the phone and the web each had their own idea of what was
+new. It is now drawn from the <code>home</code> marker of <code>GET /api/v1/markers</code>, the
+position every Mastodon client reads and writes
+(<code>timelineStore.fetchHomeMarker()</code>, asked when the list opens), and advanced by
+the same rule as notifications: after <code>SEEN_AFTER</code> in front of the reader with
+the tab visible, up to the newest post on the page
+(<code>timelineStore.markHomeRead()</code>, which says each position once; the server
+never moves a marker backwards). The browser&#39;s own copy stays — as the line
+until the server has answered, and as the fallback for an account whose server
+marker is empty; whichever of the two is further along wins. The other
+timelines keep the per-browser line, because Mastodon&#39;s marker vocabulary has
+<code>home</code> and <code>notifications</code> only, and a marker no app would sync is not worth a
+request. The browser&#39;s copy is written when the reader leaves a list — on a
+switch, under the key of the list being <em>left</em> and with the newest post it
+showed, since by then the store already holds the next list, which may be one
+fetched ahead that nobody has looked at yet.</p>
+<h2 id="what-the-servers-limits-are-and-who-asks">What the server&#39;s limits are, and who asks</h2>
+<p> <code>MAX_LENGTH</code> and
+<code>MAX_ATTACHMENTS</code> were hard-coded in <code>Composer.vue</code>, <code>TimelinePost.vue</code> and
+<code>src/filesAction.js</code> — the server&#39;s numbers on the day they were typed, and
+nothing kept them so. <code>src/services/instanceLimits.js</code> reads them from
+<code>GET /api/v1/instance</code> (<code>configuration.statuses.max_characters</code>,
+<code>max_media_attachments</code>), once per page, with the old constants as the fallback
+a failure leaves standing. It reads the upload ceiling too
+(<code>media_attachments.image_size_limit</code>, the <code>max_size</code> app value, 10 MB until
+known), which the composer shrinks pictures to before they are sent. It is framework-free — no Vue, no Pinia, no axios —
+because the Files action is loaded on every Files page without any of them;
+<code>src/store/instance.js</code> is the reactive face of it for the components.</p>
+<h2 id="what-waits-for-the-timeline">What waits for the timeline</h2>
+<p> Every page used to fire four requests as it
+mounted — the timeline, <code>trends/tags</code>, <code>lists</code> and <code>notifications/unread_count</code>
+— and on a small server they contended for PHP workers: 2.3 to 3.4 seconds each
+in parallel where the timeline alone takes 0.4. <code>src/services/boot.js</code> is the
+one place that knows about it: the timeline store calls <code>noteTimelineRequest()</code>
+with every request it sends and the first one on the page is the one everything
+else yields to, while <code>afterFirstTimeline()</code> runs its callback once that has
+settled — or, on a page that sends no timeline request at all, in the first idle
+slot after the first paint. The decision is taken in that idle slot rather than
+at mount, because the sidebar mounts before the timeline below it and at mount
+time there is nothing yet to yield to. <code>Navigation.vue</code> and the instance store
+are the callers.</p>
+<h2 id="the-alt-badge">The ALT badge</h2>
+<p> <code>AltBadge.vue</code>: a badge in the corner of a thumbnail that
+carries a description, and the description under it when it is pressed. It
+renders two roots (the button and the text) so that both position themselves
+against whatever frame holds them, which therefore has to be
+<code>position: relative</code> — <code>.photo</code> in <code>GalleryMedia.vue</code>, <code>.attachment-frame</code> in
+<code>PostAttachment.vue</code>. It was <code>GalleryMedia</code>&#39;s own markup and so appeared on the
+media-first mosaic only; the same picture in an ordinary two-up card had its
+description in an <code>alt</code> attribute and nowhere else.</p>
+<h2 id="the-foot-of-a-card">The foot of a card</h2>
+<p> is one row: the reactions somebody left at the near end, the counts and their controls at the far one, wrapping to a second line only when a post has collected enough reactions to need it. It was two rows while the second was revealed by the pointer and had to live in the card&#39;s bottom padding, which cost every card in the timeline the height of both.</p>
+<h2 id="the-action-row">The action row</h2>
+<p> How many replies, boosts and likes a post has is a fact <em>about the post</em>, so it is always drawn — as type: no button, no border, no surface, the glyphs dimmed to a hairline and the whole row out of the tab order&#39;s way until it is wanted. What arrives on hover (and on <code>:focus-within</code>, which is the entire keyboard path) is the <strong>controls</strong>: a pill fades in <em>behind</em> the row at the size the row already occupies, the glyphs come up to full, and the overflow menu appears. <strong>Nothing moves</strong> — no track widens, no digit shifts, so a pointer is never chasing a button that is still travelling, and a reader scanning a timeline can see which posts landed without pointing at each one in turn. The surface is a <code>::before</code> rather than the row&#39;s own background, border and shadow, so the whole thing arrives as one <code>opacity</code> — one compositor property on a page that can be showing a hundred of these — and it leaves in 100ms flat, because a pointer crossing four cards on its way somewhere else must not leave four pills fading behind it. The one thing lit at rest is a like or a boost this reader has already given (<code>[aria-pressed=&quot;true&quot;]</code>), which is state rather than chrome; in a timeline list on a pointer device that state moves to the header&#39;s <code>.post-given</code> mark instead, so the row keeps no footer of its own. Touch gets none of it: the <code>@media (hover: none)</code> block turns the row back into a row with everything visible, since no pointer will ever arrive to reveal anything.</p>
+<h2 id="sound-and-touch">Sound and touch</h2>
+<p> <code>src/services/senses.js</code> is the one place that makes a
+sound or vibrates: <code>play(moment)</code>, <code>buzz(moment)</code>, and <code>feel(moment)</code> for both,
+over a fixed list of moments (<code>like</code>, <code>boost</code>, <code>react</code>, <code>post</code>, <code>follow</code>, <code>dm</code>,
+<code>heart</code>, <code>roll</code>). The sounds are synthesised with the Web Audio API — a few
+oscillators and an envelope each, a band-passed noise sweep for <code>post</code> — so
+nothing is downloaded or decoded, and one <code>AudioContext</code> is made on the first
+press, which is the only moment a browser lets one start. The two switches are
+per device and per account in <code>localStorage</code> (<code>userKey()</code>), not on the server:
+sound is off until turned on, vibration on unless turned off (the app vibrated
+on a like before the switch existed), and <code>buzz()</code> also answers
+<code>prefers-reduced-motion</code>. The DM chime rides on
+<code>fetchUnreadDirectMessages()</code>: it sounds when the count rises, never for the
+first count a page reads. <code>SensesSettings.vue</code> is the Settings section.</p>
+<h2 id="shorts-kept-and-24-hour">Shorts, kept and 24-hour</h2>
+<p> Home carries the <strong>Shorts bar</strong> above the feed:
+the viewer&#39;s own tile (<em>Your shorts</em>, with a <strong>+</strong>), then the people they follow
+who have a 24-hour short up, unseen first, then an <em>All shorts</em> tile that opens
+<code>/shorts</code>. The bar and the 24-hour part of the stack are drawn from <code>/api/v1/stories/carousel</code>. The Shorts
+stack (<code>VideoShorts.vue</code>) puts the viewer&#39;s followees&#39; active 24-hour shorts
+first — grouped per person, unseen first, each marked <em>24h</em> with the hours it
+has left — and then the kept shorts: the timeline of the chosen scope asked
+with <code>only_short</code> (store type <code>shorts</code>), and For you asked with
+<code>only_short=true</code>, which <code>InterestFeedService</code> keeps as a ranking of its own
+(<code>shorts</code>, on <code>limitToShort()</code>, topped up with trending shorts). So the stack
+holds exactly what the server counts as a short — a single video of at most
+three minutes, upright or square (<code>Stream::shortKindOf()</code>) — and the Videos
+grid keeps every video; an empty stack says <em>No shorts here yet</em> and what a
+short is. One viewer plays both kinds: pictures and text cards advance by
+themselves after their hold time, seeing a 24-hour short calls the story seen
+endpoint, anybody who can see one can react or reply, and its owner sees <em>Who
+has seen it</em>, the reactions and replies, and can delete it. The stack, the
+short composer and the day panel draw over video, black ground and white
+words whatever the theme: their colours are the <code>--social-on-dark-*</code> custom
+properties <code>App.vue</code> defines once on the root (the switch wizard&#39;s network
+marks read the same set), and each of the three carries a
+<code>@media (forced-colors: active)</code> rule that gives the controls and captions
+the system&#39;s button, canvas and highlight colours with a border, since a
+forced-colours mode takes the scrims away and would leave the words on bare
+video. <code>tests/js/onDarkPalette.test.js</code> pins both.</p>
+<p>The Shorts page uses the app&#39;s regular page header for its title, scope picker
+and primary <strong>New short</strong> action. The player frame reads a video&#39;s decoded
+dimensions after <code>loadedmetadata</code> and fits the largest frame with that aspect
+ratio into the space below the header. A 24-hour story picture supplies its
+natural dimensions. Resizing the page or changing a video&#39;s aspect ratio keeps
+the current slide aligned in the feed. Playback controls and post details
+remain over the video itself.</p>
+<h2 id="videos-with-sound">Videos with sound</h2>
+<p> <code>src/composables/useSoundAutoplay.js</code> is shared by every
+player of Shorts, kept or 24-hour. It plays a video
+with sound; when <code>play()</code> is rejected with <code>NotAllowedError</code> it plays it muted
+once more and sets <code>soundHeld</code>, which draws the &quot;Tap for sound&quot; hint. <code>muted</code>
+is the reader&#39;s choice and <code>soundHeld</code> only the browser&#39;s refusal for the video
+playing now, so the next video is asked with sound again. The choice is kept in
+<code>sessionStorage</code> (<code>userKey(&#39;social.videoMuted&#39;)</code>); without one, the
+per-device <strong>Start videos with sound</strong> switch (<code>videoSoundEnabled()</code> in
+<code>senses.js</code>, on by default) decides. WebKit allows sound per element, only once
+a gesture has allowed that element, and a scroll is not a gesture. So Shorts
+has <strong>one</strong> <code>&lt;video&gt;</code> that sits absolutely over the slide on screen
+(<code>--at: playing</code>) and swaps its <code>src</code>, while the other slides show their
+<code>preview_url</code> as an <code>&lt;img&gt;</code>. A run of one person&#39;s 24-hour shorts likewise
+keeps one <code>&lt;video&gt;</code>, behind <code>v-show</code>, for every video in it instead of one
+keyed per short, and starts it itself instead of through <code>autoplay</code>.</p>
+<h2 id="video-recommendations-signals">Video recommendations signals</h2>
+<p> <code>src/services/videoPlayback.js</code> measures
+the union of the player&#39;s <code>played</code> ranges, so overlapping ranges and seeks do
+not inflate watch time. Shorts and video timelines share this helper and send
+only the aggregate watched fraction through the consented recommendation
+signal; they do not send a playback history. A bounded forward-time fallback
+covers players that have not exposed played ranges yet.</p>
+<h2 id="words-and-stickers-drawn-to-a-picture">Words and stickers drawn to a picture</h2>
+<p> <code>src/utils/textCard.js</code> draws a text
+card (a 24-hour short at 1080×1920, a post at 1080×1080) and bakes stickers into a
+picture, on a canvas, and hands back a <code>File</code> that goes up through the ordinary
+<code>/api/v1/media</code> like any attachment. So nothing new federates: a Mastodon or
+Pixelfed reader gets a picture. The words travel as the picture&#39;s description
+(and, for a card post, in the post itself). <code>wrapLines()</code> and <code>fitText()</code> are
+the layout, kept pure for the tests; the drawing returns <code>null</code>, or the original
+file for stickers, where a browser cannot draw, and the caller says so rather
+than posting something other than what was on screen.</p>
+<h2 id="picture-filters-and-pictures-too-large-to-send">Picture filters, and pictures too large to send</h2>
+<p> <code>src/utils/imageFilters.js</code>
+holds each filter as a list of <code>[function, amount]</code> steps (<code>grayscale</code>, <code>sepia</code>,
+<code>saturate</code>, <code>hue-rotate</code>, <code>brightness</code>, <code>contrast</code>). The preview is the CSS built
+from those steps on an <code>&lt;img&gt;</code>; <code>prepareImage()</code> bakes the same steps in on a
+canvas. Where the 2D canvas really applies <code>filter</code> it is handed the same CSS.
+That is found out by drawing a red pixel through <code>grayscale(1)</code> and reading it
+back, once per page, because WebKit has the property and ignores it. Elsewhere
+the steps are worked out per pixel: the Filter Effects spec&#39;s own matrices and
+linear transfer functions, in sRGB 0..1, clamped after each step, alpha left
+alone, a band of rows at a time. Before any of that the picture is decoded with
+<code>imageOrientation: &#39;from-image&#39;</code> (a canvas copy carries no EXIF) and drawn at a
+longest edge of at most 4096 px, because iOS will not make a canvas over 16.7 M
+pixels. With no filter, a picture within 4096 px and the instance&#39;s
+<code>image_size_limit</code> is uploaded exactly as it was chosen. A larger one is drawn
+at 4096 px, then smaller a step at a time while the encoded copy is still over
+the limit. PNG stays PNG, and GIF and WebP are never drawn, since a canvas would
+keep one frame of an animation. <code>useComposerAttachments</code> refuses a file that is
+not a video and is still over the limit before uploading it, which is the same
+check the server would make after the whole upload. The server&#39;s own
+<code>image_max_edge</code> resize still applies afterwards. Choosing a filter uploads
+nothing. <code>bakeFilters()</code> runs as Post is pressed, before the media ids are read:
+each filtered picture is uploaded once, its description and focal point are
+written to the new upload, and that upload takes the first one&#39;s place in the
+post. The first upload is kept, so taking the filter off again after a post that
+failed posts it again. A copy that will not upload holds the post back rather
+than sending the picture unfiltered. The first upload of a filtered picture is
+left on the server unattached.</p>
+<h2 id="image-metadata">Image metadata</h2>
+<p> <code>ImageMetadataService</code> strips camera EXIF, GPS coordinates,
+XMP, IPTC, comments and timestamps from stored JPEG, PNG and WebP copies. It
+reads the declared IPTC <code>DigitalSourceType</code> first and stores only whether the
+image was marked as AI-generated or AI-composite; the client receives that as
+<code>ai_generated</code>. The viewer shows the supplied description, original dimensions
+and this retained AI label. It does not expose discarded camera metadata.</p>
+<h2 id="the-games">The games</h2>
+<p> <code>src/utils/composerCommands.js</code> resolves <code>/dice [n]</code>, <code>/roll</code>,
+<code>/flip</code> and <code>/pick a, b</code> in <code>Composer::createPost()</code> before anything is sent, so
+the result is plain text in the post and cannot be re-rolled. A command is one
+only at the start of a line or after a space (a URL containing <code>/dice</code> is left
+alone), and only <code>/pick</code> runs to the end of its line. The tumble the writer sees
+is <code>tumble()</code> on a timer; the result was decided before it started.</p>
+<p><strong>Arrivals.</strong> <code>timelineStore.markArrived(id)</code> names the post this reader has just
+published for 2.4 seconds; <code>TimelinePost</code> plays <code>post-arrive</code> and a ring in the
+author&#39;s hue while it matches, so a reload afterwards does not replay it.</p>
+<h2 id="the-constellation">The constellation</h2>
+<p> <code>src/utils/constellation.js</code> is a small force layout in a
+unit square — repulsion softened so two nodes on one spot part gently, springs
+along the ties, a pull to the middle, a speed cap, and a node that meets an edge
+stops there so the whole thing comes to rest. <code>FollowConstellation.vue</code> draws it
+(an async chunk, <code>constellation</code>, so the Discover page does not carry it until
+<strong>Constellation</strong> is pressed) with a star per suggestion as a real button whose
+label says who and why; <code>prefers-reduced-motion</code> gets <code>settle()</code> at once instead
+of the animation.</p>
+<h2 id="phone-layout">Phone layout</h2>
+<p> One breakpoint, 600px, stated twice on purpose: as <code>PHONE_WIDTH</code> in <code>src/services/phone.js</code> (a shared <code>matchMedia</code> query with <code>isPhone()</code> and <code>onPhoneChange()</code>) and as the <code>@media (max-width: 600px)</code> rule in the stylesheets that lay themselves out differently on a phone — <code>TimelineEntry.vue</code> (the avatar column goes; the face, 36px, sits inside the card over the corner <code>.post-header</code> leaves for it, which is why <code>TimelineAvatar</code> takes a <code>size</code>), <code>TimelinePost.vue</code> (less padding), <code>TimelineSinglePost.vue</code> (the 64px the fine print and the spine kept for the avatar column), and <code>Composer.vue</code> (the toolbar wraps, the visibility menu is icon-only, Post keeps the end of its row). Nextcloud&#39;s own mobile breakpoint, 1024px, is where the sidebar collapses; the only rule at that width is <code>Timeline.vue</code>&#39;s, which starts the page&#39;s first element below the sidebar toggle. A tablet in portrait is between the two and keeps the avatar column.</p>
+<h2 id="composer-vue-2">Composer.vue</h2>
+<p> carries a full <code>tributeOptions</code> config for <code>@</code> account and <code>#</code> hashtag completion. <code>tributejs</code> is a plain DOM library rather than a component: it is attached to the contenteditable in <code>mounted()</code> and detached in <code>unmounted()</code>, and it appends its menu to the body, which the unscoped <code>.tribute-container</code> rule at the end of the file styles. The account collection searches <code>/api/v1/global/accounts/search</code> and the hashtag collection <code>/api/v1/global/tags/search</code>, both debounced. The composer&#39;s HTML-to-text conversion inserts one newline at each block boundary, including before a block that follows an unwrapped text node; browser contenteditables commonly encode the first Enter in that mixed form, so missing the leading separator concatenates the first two lines in a new post. The shared <code>htmlToPlainText()</code> applies the same rule when editing/redrafting and when presenting portfolio captions. The emoji picker is a separate <code>NcEmojiPicker</code>; it is loaded on first use and portals to <code>#content</code>, outside the composer toolbar and reaction modal&#39;s clipping/stacking containers while retaining Nextcloud theme variables inherited from the app root. The reaction picker shares that portal so the popover does not participate in its centered flex panel&#39;s sizing or sit beneath its backdrop. Portfolio captions are reduced to plain text by <code>htmlToPlainText()</code> and use <code>white-space: pre-line</code> so paragraph boundaries remain visible without rendering untrusted HTML.</p>
+<p>The inline composer&#39;s close control remains available when its secondary
+controls are grouped under More options. Its avatar stays hidden in that
+layout; a dialog uses its own header and close control.</p>
+<h2 id="the-settings-page-and-what-is-on-it">The Settings page, and what is on it</h2>
+<p> <code>src/views/Settings.vue</code> describes
+every section once (<code>{ id, group, icon, component, title, lede }</code>) and sorts them
+into six groups: <strong>Profile and privacy</strong> (<code>#account</code>, <code>#featured-tags</code>,
+<code>#portfolio</code>), <strong>Reading</strong> (<code>#interests</code>, <code>#lists</code>, <code>#bluesky-feeds</code> where
+Bluesky is on — <code>BlueskyFeedsSettings.vue</code>, the Bluesky custom feeds and lists
+kept, read as timelines at <code>/timeline/bluesky/&lt;DID&gt;/&lt;feed|list&gt;/&lt;key&gt;</code> —, <code>#sensitive</code>, <code>#counts</code>,
+<code>#recap</code>, <code>#senses</code>), <strong>Notifications</strong> (<code>#notifications</code> for when,
+<code>#notification-policy</code> for who), <strong>Your posts</strong> (<code>#scheduled</code>, <code>#review</code>,
+<code>#archive</code>, <code>#files-comments</code>), <strong>Apps and account</strong> (<code>#apps</code>, <code>#bluesky</code>
+where the server gives every account a Bluesky identity — <code>BlueskySettings.vue</code>,
+the handle, the DID, your own domain as the handle, the pause switch, the recovery phrase, the app
+passwords Bluesky apps sign in with and the apps signed in through OAuth —, <code>#invites</code>, <code>#storage</code>,
+<code>#delete</code>, last because it cannot be undone) and <strong>Help</strong>
+(<code>#introduction</code>, <code>#shortcuts</code>). One group is drawn at a time. The rail lists the
+groups and, under the open one, its sections; on a narrow screen the groups are a
+row of tabs. A group&#39;s link is <code>#</code> plus its first section&#39;s id, so every address
+is a section address and the links other pages hold keep working: a hash opens
+the group its section is in, then scrolls to it (retried in <code>updated()</code>, because
+the sections arrive in an async <code>settings</code> chunk). <strong>Find a setting</strong> matches
+every typed word, folded to lower case without accents, against each section&#39;s
+title, lede and group, and draws the matches from all groups at once with their
+group named above each. The rail marks the last section whose heading has passed
+the top (<code>services/sectionRail.js</code>), and the first one before any has: keeping
+the previous mark left a section far down the page marked at the very top.
+<code>#migration</code> is sent on to the Migration page.</p>
+<h2 id="accountsettings-vue">AccountSettings.vue</h2>
+<p> is <code>PATCH /api/v1/accounts/update_credentials</code> for
+<code>locked</code>, <code>discoverable</code>, <code>indexable</code>, <code>bot</code> and <code>source[privacy]</code>, saved as each
+one changes, like every other setting on the page. A change made while a save is
+on its way goes once that save answers, and the store&#39;s answer is not copied into
+the form while a save is pending, since it predates the later change. A refused
+save puts the form back to what the server holds. The display name is shown, not
+edited: it belongs to the Nextcloud account. How sensitive media is shown is a
+reading preference, so it is <code>SensitiveMediaSettings.vue</code> under Reading. The form
+sends <strong>only the fields that changed</strong>, which is not an optimisation: the route writes only what it is given, and a form that posted the
+whole of itself back would re-save a display name into a backend that owns it
+(LDAP, SAML) and be refused for a switch it never meant to touch. The bio, the
+banner and the metadata fields stay in the profile&#39;s own editor, because they are
+what a visitor reads and are edited where they are seen.</p>
+<h2 id="the-default-audience">The default audience</h2>
+<p> <code>source.privacy</code> lives on <code>verify_credentials</code> and
+nowhere else — the account the initial state seeds the store with is the plain
+Account entity and has no <code>source</code> — so the account store keeps the
+CredentialAccount separately as <code>credentials</code> and exposes
+<code>defaultPostVisibility</code>, which translates the wire&#39;s <code>private</code> into the
+composer&#39;s <code>followers</code> and answers <code>&#39;&#39;</code> for anything it does not know. The
+composer&#39;s chain is: what the caller passed, the post being replied to, the
+account&#39;s default, the last visibility the reader used, and failing all of those
+<code>followers</code>. Because <code>verify_credentials</code> can land after a composer is already on
+screen — the timeline draws one as the page opens — a watcher takes the default
+when it arrives, unless the audience has been settled by a caller, a reply or the
+reader.</p>
+<h2 id="listssettings-vue">ListsSettings.vue</h2>
+<p> is the whole of <code>ListController</code> in one section: create,
+rename, delete with a confirmation, and members added through the same
+<code>/api/v1/global/accounts/search</code> the composer&#39;s mention autocomplete uses.
+Lists carrying <code>nextcloud_group</code> are shown — a reader looks here when they wonder
+who is in &quot;Design&quot; — with their members and without any of the three controls,
+because the group decides all of it and the server answers 422 to anybody who
+tries. The sidebar draws the lists from a fetch of its own, once per page, so
+every change here is announced on the event bus as <code>LISTS_CHANGED</code> (exported by
+<code>src/services/eventBus.js</code>, because two unrelated components have to agree on the
+name) and <code>Navigation.vue</code> asks again.</p>
+<h2 id="muting-asks-two-questions">Muting asks two questions</h2>
+<p> <code>MuteDialog.vue</code> — whether the notifications go
+quiet too, and for how long: indefinitely, an hour, a day, seven days or thirty —
+is opened from a profile and from the overflow menu of any post its author did
+not write, in an <code>account-dialogs</code> chunk shared with <code>ListMembershipDialog</code>. It
+mutes itself rather than handing the answers back, because both callers would do
+exactly the same with them. Blocking is a plain confirmation in the same two
+places. A relationship reports <code>mute_expires_at</code> while a timed mute is running,
+which is what the profile writes out under the name.</p>
+<h2 id="the-statistics-page">The Statistics page</h2>
+<p> <code>src/views/Statistics.vue</code> behind the account menu, and
+<code>StatisticsService</code> behind that. Everything is counted from this instance&#39;s own
+rows when the page is opened — nothing stored, nothing precomputed by a cron —
+which is what keeps it from showing a total a deletion has already made false,
+and the walk is bounded at <code>MAX_POSTS</code> with the answer saying how far it got.
+The engagement figures come from each post&#39;s <code>details</code>, which is a JSON blob:
+that is why the sum is a walk in PHP rather than a <code>SUM()</code>, because the three
+databases this app supports do not agree on how to reach inside one. A boost the
+account made is counted as something it did and then left out of everything
+else, because the likes on a boosted post belong to whoever wrote it. The bar
+charts are CSS — a chart library would cost more than the page it draws — and
+every bar carries its own figure in a <code>title</code>, because a bar whose only value is
+its height says nothing to a reader who cannot see it.</p>
+<p>What the page reports beyond the totals is what somebody running an account
+professionally asks of it: engagement per post and per follower (the second is
+the industry&#39;s &quot;engagement rate&quot;, against followers because this app has no
+impressions to divide by and says so rather than inventing a denominator), the
+median beside the mean because one viral post makes a mean meaningless, the
+share of posts that got no answer at all, which kind of post averages best
+(media, hashtags, originals against replies, each visibility), which weekday and
+hour do, which hashtags are worth using as opposed to merely used, and where the
+audience is — the servers the followers are on, which is what a Fediverse account
+has instead of a geography — and where the engagement comes from, by the same
+servers. A server is the host of an account&#39;s id unless the account&#39;s network
+knows better: <code>Service\Statistics\StatisticsSource</code> is what a network adds to
+the page, and <code>Atproto\Reader\BlueskyStatistics</code> names a Bluesky account&#39;s PDS
+(Bluesky&#39;s own hosts as one) and counts the posts that also went out on Bluesky
+from the author&#39;s repository, which no instance path records. Two sample-size rules keep those from being noise:
+an hour is not named until three posts fall in it, and a hashtag&#39;s average is
+not reported until it has been used twice.</p>
+<h2 id="and-the-way-back-out">And the way back out</h2>
+<p> A post opened from a timeline is somewhere the reader
+went <em>into</em>, so <code>TimelineSinglePost</code> carries a Back button above the thread. It
+uses <code>history.state.back</code> — which the router writes whenever it navigates inside
+the app — to tell a post opened from a timeline from one opened from a link
+somebody sent: the first goes back, the second goes to the home timeline, because
+a button inside the app should not be the thing that leaves it.</p>
+<h2 id="which-is-only-a-way-back-if-the-timeline-is-still-there">Which is only a way back if the timeline is still there</h2>
+<p> The store holds one
+list at a time, and <code>changeTimelineType()</code> used to clear it on every call — which
+includes the call <code>Timeline.vue</code> makes in <code>beforeMount()</code> when the view is
+mounted again on the way back out of a post. A reader four pages into a timeline
+came back to fifteen posts. <code>switchTimeline()</code> compares the list being asked for
+with the one being held (<code>getTimelineIdentity</code>: type, account and params, the
+same value that tells a page in flight it is no longer wanted) and clears only
+when they genuinely differ, and it keeps the last <strong>four</strong> lists aside —
+<code>remembered</code> — so that coming back to one of them finds it whole. Four and not a
+cache of all of them: keeping every timeline ever opened is the leak
+<code>resetTimeline()</code> was written to stop. What is held aside is the <strong>ids</strong> only.
+The statuses themselves live in the one <code>statuses</code> map every list reads, so a
+like, an edit or a delete done in one list is what every other list shows on
+return — a copy of the index per list showed the reader the post as it was when
+they left it. Coming back reads the ids against that map and drops the ones
+that have gone, and each switch prunes the map to what the kept lists still
+name, the boosted post and the notification&#39;s post included; a status taken
+off one list without being deleted — unliked out of the likes, unbookmarked out
+of the bookmarks, hidden from For you — stays in it for the lists that still
+show it. A restored list also sets <code>restored</code>, which is how <code>TimelineList</code>
+knows not to ask for another page on top of the ones it already has.</p>
+<p>Putting the reader back where they were then needs the page to exist first. Vue
+Router applies the offset Back remembers as soon as the route has changed, and at
+that moment the timeline is one screen tall, so the browser clamped a four-page
+offset to the bottom of what was there. <code>scrollBehavior</code> returns a promise
+instead: <code>TimelineList</code> emits <code>timeline:rendered</code> on the event bus once its
+entries are on the page, and the router waits for that, or for two seconds,
+whichever comes first — a view that never says anything still scrolls. The offset restored is the content column&#39;s, not the window&#39;s: a Nextcloud app is given a fixed viewport and the column scrolls inside it, so the position Vue Router remembers is always zero and applying it moved nothing. A <code>beforeEach</code> guard records <code>#app-content-vue</code>&#39;s <code>scrollTop</code> for the view being left, at most ten views deep.</p>
+<p>A long column is laid out a screen at a time: <code>.timeline-entry</code> has
+<code>content-visibility: auto</code> with <code>contain-intrinsic-size: auto 320px</code>, so a card
+off screen keeps a placeholder of about its height until it scrolls near, and
+its real size once it has been drawn. The sentinel below the list and the
+restored offset above are unaffected — the placeholders have boxes — and the
+restored offset lands where it was recorded.</p>
+<p>The &quot;N new posts&quot; pill that polling puts up is sticky, and so is the box the
+reader writes in: same stacking context, and the composer both taller and above.
+The pill only appears once the reader is a screen or so down, which is exactly
+when the composer is stuck to the top — so it was painted behind it every time.
+<code>TimelineList</code> measures the composer, which is a sibling above it rather than a
+parent, and sets the pill&#39;s <code>top</code> below it; measured and not assumed, because a
+content warning, a row of attachments or a poll all make the composer taller.
+The watching lasts only as long as the pill is on screen.</p>
+<h2 id="one-card-and-a-line-only-when-there-is-a-conversation">One card, and a line only when there is a conversation</h2>
+<p> The post a page is
+about used to be drawn inside two boxes: <code>TimelinePost</code>&#39;s own card, and around
+it a second card in <code>TimelineSinglePost</code> — white ground, padding, rounded
+corners, a shadow, and a border in the accent colour on top of that. What marks
+the post the page is about is that it is the one at the top with the thread
+hanging off it, so <code>.main-post</code> is spacing and stacking now and the card inside
+does the drawing. The 24px it is indented by is the 16 of margin plus the 8 of
+padding the lists above and below take, which is what puts every avatar in the
+conversation on one line — the line the spine runs down. And the spine itself
+is drawn only when <code>hasThread</code> holds, meaning there is a parent or a reply:
+beside a post with neither, it was a line from nothing to nothing.</p>
+<p>Under it, &quot;No replies yet&quot; is a small drawing over a line of muted text rather
+than a heading. <code>EmptyContent</code> takes either a <code>scene</code> or an <code>illustration</code> name,
+never both. Both are drawn in markup, not fetched as files. A <code>scene</code> is one of
+the eight full-size drawings in <code>illustrations/AlohaScene.vue</code>: <code>tide</code>,
+<code>islands</code>, <code>hammock</code>, <code>plumeria</code>, <code>bottle</code>, <code>board</code>, <code>wave</code> and <code>tracks</code>. Each
+sits in the same round window, painted in a sunset palette (coral, plumeria
+gold, lagoon teal, hibiscus). Every fill is that palette mixed in CSS with
+<code>--color-main-background</code>, so a dark theme gets a dimmed sunset without a
+filter. The sky is the exception: coral mixed into a dark page turns brown, so
+under a dark theme the sky is dusk blue instead. The direct-messages page has
+its own empty pane rather than a timeline, and shows the <code>bottle</code> scene there. An <code>illustration</code> is one of the small <code>currentColor</code> drawings
+(<code>NoReplies</code> a shell, <code>QuietTimeline</code> a drop on still water, <code>NobodyYet</code> an
+empty outrigger canoe, <code>NoMessages</code> a message in a bottle). A state with a small drawing keeps the compact layout;
+the 60vh of height is room for the scenes only. NcEmptyContent pins any SVG in
+its icon slot to 64px with <code>!important</code>, so <code>EmptyContent</code> overrides that for the
+scene. The stock undraw pictures these replaced were licensed to this app by
+permission and are gone; anything new has to be ours.</p>
+<p><strong>The Aloha look.</strong> The same palette, used sparingly, in four more places:</p>
+<h2 id="a-like-blooms">A like blooms</h2>
+<p> <code>TimelinePost</code> opens five plumeria petals (<code>PETALS</code>, a
+fifth of a turn apart) from the heart. They are gold at the base and the
+author&#39;s <code>--account-hue</code> at the tip, and they drift and fall away within
+0.9s. The <code>celebrate</code> flag is held for 1s so they finish before they unmount.
+Pressing the card opens the post unless the press was meant for a control;
+<code>pressedControl()</code> reads that from <code>event.composedPath()</code>, because the heart&#39;s
+icon is swapped for the filled one while the click is still bubbling, and the
+detached icon&#39;s <code>closest(&#39;button&#39;)</code> finds nothing.</p>
+<h2 id="loading-rolls-in">Loading rolls in</h2>
+<p> At the foot of a timeline, the next page&#39;s wait is
+<code>WaveLoading</code>: one wavelength-wide line slid by exactly one wavelength, so it
+loops without a jump. The first page keeps <code>TimelineSkeleton</code>.</p>
+<h2 id="the-composer-says-aloha">The composer says Aloha</h2>
+<p> A post of its own is asked for as &quot;Aloha, {name}.
+What’s new?&quot;, with the first word of the display name (or the user id). A
+reply, a quote, a caption, or a user with no name keep their plain prompts.</p>
+<h2 id="federation-is-islands">Federation is islands</h2>
+<p> Discover&#39;s People tab opens with
+<code>FederationIslands</code>. It reads the reader&#39;s following list (pages of 50, at
+most six). <code>services/islands.js</code> groups it by server, keeps the eight
+busiest, and places them around the home island, sized by the square root of
+each count. A dashed route runs from each island home, its dashes moving
+towards home. The summary sentence is the map&#39;s <code>aria-label</code> too. The
+<code>islands</code> scene and one sentence carry the same picture into the first
+step of <code>FirstRun</code> and onto the empty Global timeline.</p>
+<h2 id="a-link-to-a-post-opened-cold">A link to a post, opened cold</h2>
+<p> <code>/@{username}</code> and <code>/@{username}/{token}</code> are
+ActivityPub addresses first, so <code>ActivityPubController</code> owns them; a request
+whose <code>Accept</code> header asks for HTML is handed to <code>SocialPubController</code>, which is
+the browser half of those two routes and nothing else — it has no routes of its
+own. Who is asking decides what they get. A reader with a session gets the app,
+the very page <code>NavigationController::navigate()</code> serves at <code>/</code>, because the
+client-side router has a view for each of these paths. This used to serve the
+public page to everybody, so a link to a post or a profile landed a logged-in
+reader on a page with a blue header, a &quot;Get your own free account&quot; banner and a
+Follow button that started the remote-follow flow for an account they could have
+followed with one click. An ActivityPub request is untouched by any of it.</p>
+<p>For an anonymous reader, both the profile shell and the resolved single-post
+shell are <code>PublicTemplateResponse</code>s. A profile whose well-formed <code>user@host</code>
+handle is not cached here still receives that shell; the browser resolves the
+account through <code>GET /api/v1/global/account/info</code>, whose anonymous rate limit
+bounds remote lookups. The HTML request itself remains cache-only and never
+WebFingers an arbitrary name. The profile view uses the local account endpoint
+for a bare local username and the global resolver for a federated handle. Both
+account-info routes are read-only public GETs and carry <code>NoCSRFRequired</code>, so a
+signed-out browser can load the profile without a session token; the remote
+resolver remains protected by its anonymous rate limit. This
+detail matters after the post has been resolved: an ordinary <code>TemplateResponse</code>
+is private by default, so Nextcloud redirects the visitor to <code>/login</code> during
+the document request and throws away the already-rendered public status. The
+public single-post shell also receives the safe <code>serverData</code> state and
+serialized status before Vue starts; the guest timeline does not need a session
+to fetch the surrounding public context. Authenticated readers still get the
+normal <code>navigate()</code> shell.</p>
+<p>The app writes its own links to a post as <code>/@acct/&lt;nid&gt;</code> — the numeric id its
+client API uses — while the address a post is published under ends in a
+different token, and the post used to be looked up by that address alone. So a
+link opened in a new tab, a reload, or a link somebody sent found nothing,
+provided no <code>item</code>, and the page said the post did not exist.
+<code>SocialPubController::resolvePost()</code> falls back to <code>getStreamByNid()</code> for a
+numeric token, on the browser branch only: an ActivityPub request asks for a
+post by its address, and answering a second identifier there would invent a
+second canonical id for every post. The fallback goes through the same viewer
+filter every other read does, so it shows what the reader may see and nothing
+more. The other end of that is in <code>TimelineSinglePost</code>: the post the server
+rendered into the page carries its <em>client</em> id, and the view goes on that rather
+than on what is in the address, so <code>/context</code> and the store are asked in the one
+identifier they speak. The initial-state post is only used when the address
+names it — by that id, or by the last segment of its <code>uri</code> — since the page is
+rendered once and the reader goes on reading, and a second post used to be
+answered with the first.</p>
+<p>An address that names nothing is a <strong>404</strong> rather than a 500. Looking an account
+up used to try to <em>fetch</em> it, and a bare username is not an account anybody can
+resolve, so the exception saying so came out as a server error; the lookup is of
+what this instance already has now (<code>getFromAccount($username, false)</code>) — an
+anonymous page request is no reason to webfinger whatever is in the address. A
+visitor gets <code>templates/notfound.php</code>, a small guest page shaped like the
+server&#39;s own; a reader with a session gets the app with a 404 status, and its
+views say &quot;User not found&quot; and &quot;This post is not available&quot; once they have
+asked.</p>
+<p>The portfolio URL is a separate browser route under <code>/@{username}/portfolio</code>.
+It uses the same public page shell for anonymous readers and the client router
+loads the portfolio through the public <code>portfolio/{handle}</code> API. The published
+portfolio API resolves posts as the anonymous internet, so followers-only posts
+cannot leak onto a public page. The route is covered alongside the public actor,
+followers, and following pages. Captions are plain text and <code>white-space: pre-line</code> preserves paragraph breaks without interpreting user HTML.
+The post route in <code>ActivityPubController</code> also matches any one-segment token
+under <code>/@{username}/…</code>; because controllers contribute attribute routes in
+filesystem order, it explicitly forwards the reserved <code>portfolio</code> token to
+<code>SocialPubController::portfolio()</code> before attempting post resolution. This
+keeps the public portfolio working on both cold anonymous loads and logged-in
+navigation regardless of route registration order.</p>
+<p>On the client, <code>TimelineSinglePost</code> asks for the post itself when nothing has
+loaded it — <code>timelineStore.fetchStatus()</code>, which is <code>GET /api/v1/statuses/{id}</code>.
+<code>/context</code> answers with what is <em>around</em> a post and never with the post, so a
+page reached from anywhere outside a timeline had nothing to draw. A tile on
+Discover is exactly that: those posts belong to the Discover view and never
+reach the timeline store.</p>
+<p>The route parameter for <code>/context</code> is a string even when its contents are a
+numeric status id. <code>StreamService::getContextByNid()</code> normalizes that decimal
+string with <code>Nid::fromStorage()</code> before it reaches the query builder, whose
+integer predicate rejects numeric strings under strict typing. Without that
+boundary conversion, the public post shell could render its initial status, but
+the follow-up context request returned 500 and the page displayed a timeline
+load error.</p>
+<h2 id="the-pictures-on-discover">The pictures on Discover</h2>
+<p> were not drawn at all, and had not been since the
+tab was added. <code>ProfileMediaGrid</code> builds each tile&#39;s route with the grid&#39;s
+<code>account</code> prop, which Discover leaves empty because the grid is everybody&#39;s —
+and <code>account</code> is a required route param, so <code>router-link</code> threw while resolving
+and took every tile with it. A tile links at the account that wrote the post it
+draws, falling back to the grid&#39;s own account where a post carries none.</p>
+<h2 id="the-hashtags-on-discover">The hashtags on Discover</h2>
+<p> <code>TrendingHashtags</code> is a ranking rather than a
+list of names: a row carries its position, the tag, how often it was used in the
+window asked for, and a bar showing its share of the busiest tag on the list —
+which is the only comparison these numbers support, since <code>history</code> from this
+server is a single bucket for the chosen window rather than a series (the
+<code>accounts</code> field is always <code>0</code>, so &quot;how many people&quot; is not something the page
+may claim). The window itself is the useful part: <code>/api/v1/trends/tags</code> takes a
+<code>period</code> of <code>1h</code>, <code>12h</code>, <code>1d</code>, <code>3d</code> or <code>10d</code> and <strong>orders by that window&#39;s own
+column</strong>, so choosing one re-ranks rather than relabels, and an answer that
+arrives after the reader has moved to another window is dropped rather than
+drawn. The empty state says which of the two emptinesses it is: nothing tagged
+in this stretch of time, or — over ten days — an instance where hashtags are not
+used.</p>
+<h2 id="beside-it-what-other-servers-say">Beside it, what other servers say</h2>
+<p> The same tab carries a search box and, under
+the ranking, a <em>Busy elsewhere in the fediverse</em> section; both draw <code>PeerTagRows</code>,
+because a tag found by searching and a tag that is busy somewhere else are the same
+row and differ only in what put it on screen. A row names the servers — &quot;busy on
+mastodon.social, misskey.io&quot; — rather than counting them, since a named server is
+checkable and &quot;1 server&quot; is not, and it counts only once there is no room left to
+name. Typing <strong>replaces</strong> the ranking rather than filtering it: what is on screen
+otherwise is one window on one server, and narrowing that to a word answers a
+question nobody asked, so the box asks <code>/api/v1/directories/hashtags</code> and shows what
+the servers said. A tag already in the ranking above is not repeated below it — the
+same tag twice reads as a second opinion rather than as the answer to a different
+question. A failure out there is quiet: the ranking is this instance&#39;s own and is
+already drawn, and an error card about strangers&#39; servers on a working page would be
+this app apologising for somebody else.</p>
+<p>Following is answered once for the page. <code>HashtagFollowButton</code> looks a tag up
+for itself when nobody has told it, which is right for the one button on a
+hashtag timeline and wrong for twenty on a ranking: it takes an optional
+<code>known</code> list and reads its state from that instead, so the page costs one
+<code>/api/v1/followed_tags</code> call rather than twenty lookups before anything can be
+drawn. <code>null</code> means nobody has said, which is not the same as &quot;not followed&quot; —
+hence a list rather than a boolean, since a <code>Boolean</code> prop cannot carry the
+third state.</p>
+<p><strong>What else a post&#39;s own page says.</strong> Four things that belong to a post being
+read rather than to a post being scrolled past.</p>
+<h2 id="postreactedby">PostReactedBy</h2>
+<p> puts the faces behind likes, boosts and quotes under the post,
+through <code>GET /api/v1/statuses/{nid}/reblogged_by</code>, <code>/favourited_by</code> and
+<code>/quotes</code>. ActivityPub collections and Bluesky&#39;s AppView supply actor ids or
+quoted posts; cached profiles become avatar-bearing account objects, and
+unresolved ActivityPub actors are queued for profile resolution.
+<code>X-Social-Filling</code> stays set while either the network list or those profile
+pictures are still being filled, so the visible row can reload after the
+background work. Retries stop after eight attempts if a remote profile never
+resolves. Nothing is requested when a count is zero, unless the reader hides
+counts, in which case the number cannot establish that the list is empty. A
+dozen faces at most, with the count saying how many there are in all, and each
+row reloads on its own when its own count changes.</p>
+<h2 id="postdetails">PostDetails</h2>
+<p> is the fine print: the full date, the audience in the words the
+composer uses, the language named rather than coded (<code>Intl.DisplayNames</code>, the
+code itself when nothing can name it), when it was last edited, and — for a post
+from another server — a link to where it actually lives. A local post gets no
+such link, its own address being the page the reader is on. Mastodon&#39;s
+<code>application</code> is not among these: the entity this app builds does not carry one,
+and inventing a value would be worse than the absence.</p>
+<p>The composer sits under the post, pointed at it, rather than at the top of the
+page waiting to be summoned by a reply button. <code>Composer</code> takes <code>inReplyTo</code> for
+this: it seeds <code>replyTo</code>, and it is a <em>default</em> rather than a fixed target — pressing reply on
+another post in the thread retargets the box as it always did, and sending or
+dismissing that reply comes back to the anchor rather than leaving the box
+pointed at nothing. The header naming who is being replied to is hidden while
+the target is the post directly above the box, where it would be the page
+repeating itself. There is no box at all on the public page, where there is no
+account to send from.</p>
+<p>The anchor is the one thing that does not open the box. Everywhere else a
+<code>replyTo</code> means a reply in progress, which is why it counts as expanded; a box
+that is under every post would then be eight controls and a text area under
+every post. So <code>expanded</code> ignores the anchored target, the box is a line of
+placeholder until somebody clicks into it, and it closes again once the reply
+has been sent. Pressing reply on the post it sits under sets <code>openedByHand</code>
+directly — the target does not change there, so opening is the whole of what
+that button can do.</p>
+<h2 id="and-it-closes-by-hand-without-losing-anything">And it closes by hand, without losing anything</h2>
+<p> A click elsewhere collapses
+an idle composer and may do no more than that — a stray click must not take a
+half-written post with it — so a box with a single word in it stayed open, and
+the only way back to a line of placeholder was to delete the word. The close
+button in the composer&#39;s header is the way out, and it <strong>throws nothing away</strong>:
+<code>closedByHand</code> wins over everything <code>expanded</code> would otherwise stay open for,
+the text stays in the box, and the draft stays on disk. Opening it again — a
+click, a reply, the compose shortcut, or the next visit to the page — puts the
+reader back where they were. A half-written post is not something to ask
+somebody about at the moment they are trying to get it out of their way; it is
+something to still be there when they come back. The button is not offered where
+there is nothing to close <em>to</em>, which is the New post dialog, whose own way out
+is the dialog&#39;s. Posting still empties the box, through one <code>clearComposer()</code>, so
+a field added to the composer cannot survive a post by being missed off one of
+two lists.</p>
+<h2 id="every-panel-the-toolbar-opens-closes-from-itself">Every panel the toolbar opens closes from itself</h2>
+<p> The poll, the content
+warning, the preview and the place picker were opened by a button in the toolbar
+and could be shut only by finding that same button and pressing it again — a row
+further down, and a thing to work out rather than see. Each carries its own close
+now, beside the schedule editor&#39;s, which has had one all along; the button in the
+toolbar keeps working and still says which state it is in. Closing takes what
+belongs to the panel with it, as pressing the toolbar button always did: the
+poll&#39;s options, the warning&#39;s text, the place. The place picker keeps its
+narrower <code>Remove the place</code> as well — that one clears the choice and leaves the
+search open, where the close puts the panel away and leaves the post without a
+place, which is what an unpressed pin means.</p>
+<p>The draft on disk (<code>src/services/draft.js</code>) is the same promise across a reload
+or a navigation, and it holds everything in the box: the text, the content
+warning, the audience, the language, the reply policy, the poll, the scheduled
+time, the place, a video&#39;s title, the card, and <strong>the team account it was being
+written as</strong> — which is checked against the teams once <code>loadTeams()</code> has them,
+since a draft can outlive leaving one. The composer builds it as one computed
+<code>draft</code> and writes it whenever that changes. Attachments are kept by the id of
+their upload (the upload made on attaching, not a filtered copy), with the alt
+text as typed, the focal point and the filter. They come back at once, marked
+<code>checking</code>, and Post waits while <code>restoreDraftMedia()</code> asks
+<code>GET /api/v1/media/{id}</code> about each: an upload the server no longer has (a 404)
+is taken off with one toast for all of them, and one it could not be asked about
+stays as the draft had it. A filtered picture has its bytes fetched back into a
+<code>File</code>, because the filter is baked in from the file as the post is sent; when
+that fails the filter is dropped, so the preview shows what would be posted.
+Choosing a filter for any picture with no file in the browser — added from
+Files, written again from a deleted post — fetches it the same way
+(<code>fetchMediaFile</code>, kept under <code>objectUrl</code> for the swatches), and Post waits for
+it; one that cannot be fetched stays unfiltered, with an error toast.</p>
+<p>The one thing a draft cannot hold is an upload that has not come back, which
+has no id yet. That alone is what the leave guard asks about: a <code>beforeunload</code>
+listener and a <code>router.beforeEach</code> guard the composer registers on mount and
+removes on unmount, both silent unless <code>hasPendingUploads</code>. The router&#39;s
+question is <code>admin/ConfirmDialog.vue</code>, and the navigation waits on its answer.</p>
+<p>And when the thread is shorter than the post says it is, the page says so.
+<code>replies_count</code> is what the post&#39;s own instance reported plus what has arrived
+here, so the two differ honestly: a reply from a muted or blocked account is
+filtered out of the thread but still counted, and a remote thread is only ever
+as complete as what has reached this server. The note counts against the
+<em>direct</em> replies on screen, since that is what the number on the post counts,
+and it waits for <code>TimelineList</code> to emit <code>settled</code> — before that, every reply is
+one this page has not drawn, and saying so would be counting the loading.</p>
+<p>Saying it out loud found a counter that was wrong. Deleting a reply removed its
+row and left its parent&#39;s <code>replies</code> detail alone, so a post whose reply had been
+deleted claimed one that no page could ever show — invisible until something
+compared the number with the thread. Both deletes now recount:
+<code>NoteInterface::delete()</code> for a <code>Delete</code> that arrives from another server, and
+<code>StreamService::deleteLocalItem()</code> for your own post, which never passes through
+that interface at all. The arithmetic itself is <code>StreamRequest::recountReplies()</code>
+— <code>remote_replies</code> (what the post&#39;s own instance reported, which nothing here can
+see) plus the replies stored here, counted in the same statement — which is a recount rather than a bump, because the
+two things that move the number cannot both be expressed as one, and a recount
+repairs a count that has already drifted instead of tracking one. It runs after
+the row is gone, or it counts the reply it has just removed.</p>
+<h2 id="the-counters-are-columns">The counters are columns</h2>
+<p> (<code>Version1000Date20261008000600</code>). Replies, likes,
+boosts and dislikes used to be keys of the <code>details</code> JSON, and every writer of
+that blob — a like, a boost, a reply, a dislike, the remote-count refresh, but
+also a quote approval or a reply approval — read the whole of it and wrote the
+whole of it back, so two landing on one post together kept whichever wrote last.
+Each counter is now a column of <code>social_stream</code>, and <code>StreamRequest::recount()</code>
+is its one writer: <code>SET count_x = &lt;origin&#39;s half&gt; + (SELECT COUNT(*) …)</code> in a
+single statement, so no writer carries a number it counted earlier and the last
+statement to run includes everything committed before it. Replies are counted
+from the table being updated, through a derived table (<code>SELECT c FROM (SELECT COUNT(*) AS c …)</code>), which is what MySQL needs to allow that. The origin&#39;s halves
+(<code>remote_likes</code>, <code>remote_boosts</code>, <code>remote_replies</code>) are absolute numbers written
+by <code>Counts\CountWriter</code> and stay in <code>details</code>. <code>Stream::importFromDatabase()</code> lays
+the columns over the <code>details</code> keys, so every reader — the client and Mastodon
+APIs, the ActivityPub collections, statistics, the annual report — is unchanged;
+a column at zero adds no key the blob did not have. The JSON keys are no longer
+written by the counter writers and go stale; nothing reads them past the overlay.
+The upgrade fills the columns from the JSON in pages of <code>nid</code>.</p>
+<p>Everything else in the blob — an edit&#39;s <code>mentions</code>, the origin&#39;s halves of the
+counts, a quote&#39;s or a reply&#39;s state, the hidden replies of a thread, the
+detached quotes — is written by compare-and-swap rather than as a column:
+<code>StreamRequest::changeDetails()</code> reads <code>details</code>, changes only its own keys, and
+writes the result with <code>UPDATE … WHERE details = &lt;what was read&gt;</code> (<code>IS NULL</code>
+for none), the one form every supported database answers atomically without a
+JSON function of its own. A write that finds the blob changed in between reads
+it again and changes its keys on that, once; a second loss is logged, the
+mentions wait for the next edit and the counts for the next ask.
+<code>updateMentions()</code>, <code>CountWriter</code> and <code>updateDetails($post, ...$keys)</code> — which
+writes the named keys as a post read earlier holds them — all write through it;
+nothing puts a whole blob it read back over what is stored.</p>
+<h2 id="a-post-is-a-link-to-itself">A post is a link to itself</h2>
+<p> Pressing anywhere on a post in a timeline opens
+the post with its replies — the card, its picture, its video. <code>TimelinePost</code>
+works out <code>postRoute</code>, which is <code>null</code> for exactly one post: the one whose page
+the reader is already on (<code>$route.params.id</code>). A reply on that page is another
+post and links to its own page like any other. <code>onPostClick</code> is what keeps the
+card from swallowing everything else: a link, a button, a control, a modified
+click asking for a tab, or a press that ended a text selection all keep their
+meaning. Below the card, <code>PostAttachment</code> takes the same route as a <code>to</code> prop —
+where it is set, a press on the media routes; where it is <code>null</code>, it opens the
+viewer — and <code>MediaAttachment</code> takes an <code>interactive</code> flag that decides whether
+a video gets <code>controls</code> at all. A player in a timeline would put a play button
+in the way of the post and swallow the press meant to open it; the poster is
+what the reader is choosing from. On the post&#39;s own page the media is the
+subject again: the picture opens full size, the video plays.</p>
+<h2 id="an-avatar-is-a-link">An avatar is a link</h2>
+<p> <code>ActorAvatar</code> and <code>TimelineAvatar</code> wrap the face in a
+link to the account, so the most obvious thing on screen to click does the
+obvious thing wherever either is used. Three cases, because a link has to go
+somewhere that exists: the router where there is one; the account&#39;s own address
+where there is not, which is the profile section this app adds to a Nextcloud
+user page — a custom element running an app of its own, where a <code>router-link</code>
+resolves to nothing and takes the avatar with it; and nothing at all for an
+actor with neither a handle nor an address. Each link is named (&quot;Open the
+profile of @alice&quot;), because its only content is an avatar with empty alt text.
+<code>link: false</code> turns it off where the avatar already sits inside a link — two
+nested anchors is invalid and the browser resolves it by dropping content — and
+on the composer&#39;s reply and quote lines, where following one would abandon a
+draft.</p>
+<h2 id="the-sidebars-my-profile-shortcut-leaves-the-aloha-social-router">The sidebar&#39;s “My profile” shortcut leaves the Aloha Social router</h2>
+<p> The Aloha Social
+posts section is registered on Nextcloud&#39;s user profile page by
+<code>ProfileSectionListener</code>; its custom element fetches the selected user&#39;s Aloha Social
+account summary and statuses and renders them in that page. The page knows its user by the user id, which the account&#39;s username need not be, so the listener puts the username into the initial state (<code>profileAccount</code>, <code>&#39;&#39;</code> for a user without an account) and the section asks the API by it. Nextcloud renders the page, and fires the event, for visitors who are not signed in too, and the page&#39;s address is the login: for such a visitor the listener does nothing where the username is not the user id, so the section is left off rather than mapping the login to the account (the rule <code>Person::nextcloudUser()</code> follows). Above the posts, the
+section shows localized post, following, and follower totals from the same
+account response used by Aloha Social&#39;s profile header. The <strong>My profile</strong> shortcut therefore uses Nextcloud&#39;s generated <code>/u/{uid}</code> URL. The adjacent <strong>Aloha Social profile</strong> shortcut remains inside Aloha Social&#39;s router at <code>@{acct}</code>, preserving the app&#39;s own profile editor for ActivityPub fields, links, biography and banner. <code>generateUrl()</code> preserves the installation web root and
+<code>encodeURIComponent()</code> keeps unusual user IDs inside one path segment. Because
+this destination belongs to another Nextcloud page, its navigation row is a
+normal browser link: it works with modified clicks and is not marked active by
+Aloha Social&#39;s router. The Navigation test covers the generated destination and
+external navigation behavior; the profile integration test checks the three
+counts and fetched posts.</p>
+<h2 id="account-previews">Account previews</h2>
+<p> <code>AccountHoverCard.vue</code> is the card that opens when the
+pointer rests on an avatar or a mention, fetched once per handle and cached in
+the account store. It answers &quot;who is this?&quot; without opening the profile, so it
+carries what the profile header does: display name and handle, when the account
+joined, the bio, up to four of its metadata fields (<code>src/utils/profileFields.js</code>
+parses those out of the HTML Mastodon sends them as, and the profile page uses
+the same function so the two cannot disagree about what a link is), and the
+three counts. Badges say what is true <em>of</em> the account rather than about it —
+that it follows you, that it approves its followers, that it is automated — each
+of which is something somebody deciding whether to follow wants before they
+click. Everything is conditional: a card built from what a status carried knows
+less than one built from a lookup, and a gap is better than an invented value. Two rules keep it consistent. Every avatar that <em>stands for
+somebody</em> goes through <code>ActorAvatar</code> (or <code>TimelineAvatar</code>, which adds the
+instance ring) rather than a bare <code>&lt;img&gt;</code>, so the small ones preview too — the
+face on a &quot;X boosted&quot; line, the one on a notification, the ones in Discover.
+And <strong>every</strong> <code>NcAvatar</code> in the app passes <code>disableMenu</code>, without exception,
+because for a <em>local</em> account it otherwise hangs Nextcloud&#39;s own profile card
+off the same hover and opens it over the top of this one: the reader would get
+a different card depending on which instance the account was on. There is one
+account preview in this app and it is this app&#39;s. The avatars that are not a
+reference to somebody else — the reader&#39;s own face in the composer, the profile
+header of the profile you are already reading, the two on the remote-follow
+page — simply have no card rather than Nextcloud&#39;s.</p>
+<p>That rule is the kind a new avatar added next year cannot be expected to
+remember, so <code>tests/js/hoverCard.test.js</code> reads the templates and fails with the
+file and line of any <code>&lt;NcAvatar&gt;</code> that is missing it.</p>
+<h2 id="quotedpost-vue">QuotedPost.vue</h2>
+<p> renders a status&#39;s <code>quote</code>. Only an <code>accepted</code> quote whose
+<code>quoted_status</code> came back becomes a card; <code>pending</code>, <code>rejected</code>, <code>revoked</code> and
+an accepted quote the reader may not see each get a line saying which, because
+a quote that silently renders as nothing is indistinguishable from a bug. A
+quoted post that itself quotes something is not nested a second time — the
+component prints one line and stops, so no chain and no cycle can recurse.</p>
+<p><strong>The Photos view.</strong> The sidebar&#39;s <code>Photos</code>, directly under Home, is a timeline
+with <code>media_type=image</code> — what people showed rather than what they said. It is
+the same query and the same filters, one predicate narrower, so nothing about
+visibility, blocks, mutes or silencing is decided twice.</p>
+<p>It asked <code>only_media</code> alone until 0.26.70, which is Mastodon&#39;s question — <em>does
+this post carry an attachment</em> — and is not the one a page called Photos is
+asking: measured against a live instance, forty posts of that timeline carried
+twenty-five video attachments. <code>media_type</code> is the app&#39;s own narrowing and the
+profile&#39;s Photos tab and Explore&#39;s Pictures tab were both already sending it;
+this one page was not. <code>only_media</code> still goes out beside it, so a server that
+has not been upgraded yet answers with media rather than with everything. A post
+carrying both a picture and a video is <code>mixed</code> and is in both pages, which is
+what <code>limitToMediaType()</code> already said.</p>
+<p>Which people is the same switcher: Photos carries it too, so the photos of the
+people you follow, of this instance and of everywhere are one control apart.
+The scope rides in the <strong>query</strong> (<code>/timeline/photos?scope=timeline</code>) rather than
+in a <code>type</code> of its own, for two reasons: the sidebar&#39;s Photos entry stays lit
+whichever scope is being read, and the page is one page with a filter on it
+rather than three pages that happen to look alike. It is the route&#39;s own three
+words there as well (<code>timeline</code>, <code>federated</code>, and nothing at all for My Feed),
+so no part of this translates between two vocabularies. The scope arrives from
+the address bar, so <code>Timeline.vue</code> reads it rather than trusting it: anything
+that is not one of the two named scopes is the default. It is also part of what
+<code>Timeline.vue</code> reports as the timeline&#39;s params, which is what makes changing it
+refetch instead of leaving the previous photos on screen.</p>
+<h2 id="posts-photos-and-videos-on-a-profile">Posts, Photos and Videos on a profile</h2>
+<p> The same switcher, above the account&#39;s posts, asking the server a different question rather than filtering the page on screen — a page filtered in the client is a page that can come back empty while there are still videos to find. (The Videos page&#39;s chips are the one place that filters in the client, and they ask for further pages themselves to keep from coming back empty; see <strong>The Videos view</strong>.) The tab rides in the query (<code>/@alice?media=video</code>) so a profile stays one route and every link to it still names the same one, and the word is the API&#39;s own.</p>
+<p>Behind it: <code>only_media</code> is Mastodon&#39;s own parameter on <code>/api/v1/accounts/{id}/statuses</code> and had never been passed on; <code>media_type</code> is a <strong>Aloha Social extension</strong> that narrows it to one kind, because Mastodon has nothing finer and two tabs need the difference. <code>ProbeOptions::setMediaType()</code> takes only the three kinds an attachment can be — <code>image</code>, <code>video</code>, <code>audio</code>, which are the first half of its MIME type and so the only values the column can hold — and reads anything else as no preference, since the value arrives from a query string. <code>media_type</code> implies <code>only_media</code>: a post with no attachments cannot be one carrying a video. The predicate is <code>SocialLimitsQueryBuilder::limitToMediaType()</code>, a <code>LIKE</code> on <code>&quot;type&quot;:&quot;video&quot;</code> in the stored attachments — the column holds them as the client sees them, there is no column to compare and no JSON support to rely on across the three databases this app supports, and a description containing the same text is stored with its quotes escaped so it cannot collide. Unindexed, like the silenced-instance filter and for the same reason: it runs on a list something else has already narrowed to one account. Pinned posts are left out of a filtered tab, being about the account rather than about a kind of attachment.</p>
+<h2 id="the-profile-page-is-for-reading">The profile page is for reading</h2>
+<p> The Aloha Social section embedded in Nextcloud&#39;s <code>/u/{uid}</code> profile never mounts a post composer; new posts are written from the Aloha Social app. It shows the account&#39;s posts for any visitor, and adds <strong>My Feed</strong> only when the signed-in account owns the profile. <strong>Local</strong> and <strong>Global</strong> show the viewer&#39;s public Aloha Social timelines. The account banner is fetched from Aloha Social&#39;s account endpoint and shown only when it is a custom header rather than the avatar fallback. When Nextcloud&#39;s native profile header exists, the component teleports the decorative banner into that header, behind its avatar and name; the image stays at the top of the Aloha Social section as a fallback when the header is absent. The native header has a <code>top: -40px</code> offset; the teleport makes it positioned and activates that offset, so the Aloha Social banner explicitly resets <code>top</code> and <code>bottom</code> to align with the content and avoid a 40px coloured strip beneath it. Public local post links use the native <code>/u/{uid}</code> page with a status anchor; remote and non-public posts keep their Aloha Social or ActivityPub destination. The native Profile app remains responsible for its follower and post totals.</p>
+<h2 id="external-post-embeds">External post embeds</h2>
+<p> Public local post pages advertise <code>/api/oembed</code> through a <code>Link</code> header. That endpoint returns a rich oEmbed document whose iframe targets <code>/@{username}/{token}/embed</code>; it answers only for local posts with <code>visibility=public</code>. The embed endpoint repeats that check independently and serves a small HTML document instead of the application shell; missing, remote, unlisted, followers-only and direct posts all return the same 404. It sanitizes the body, preserves content warnings in a collapsed disclosure, and shows author/avatar/date plus same-instance image, video and audio media, so embedding does not silently contact a third-party media host. Cross-origin framing is enabled on the embed response only, through its CSP <code>frame-ancestors</code>; the app shell and ordinary public post page retain Nextcloud&#39;s framing policy.</p>
+<h2 id="federated-media-recovery">Federated media recovery</h2>
+<p> A remote <code>Note</code> can have <code>source.attachment</code> while its stored <code>attachments</code> column is <code>[]</code>, for example when an earlier import could not persist a CDN image. The normal renderer only reads the latter, so the post text remains visible while every image disappears. <code>social:media:recover</code> walks remote rows with an empty attachment list by <code>nid</code> in pages of 50, decodes the original ActivityPub object, and feeds its attachments through the same <code>Stream::importAttachments()</code> and <code>DocumentInterface</code> path used by an incoming post. It reads <code>attachment</code> in either shape ActivityPub writes it, a list or a single object on its own. It writes only the recovered attachment list and its derived <code>media_kind</code>; a conditional update leaves a concurrent import intact, and the summary counts those separately (<code>already filled</code>) so a run that changed nothing can be told from one that failed. Documents without an ActivityPub id receive a generated id on each import, so <code>DocumentInterface::save()</code> first looks for the same URL under the same parent post and reuses that row&#39;s id, nid and stored copy. This avoids both duplicate downloads and a newly generated <code>/media/{uuid}</code> URL that has no cache row behind it. The command has a read-only <code>--dry-run</code> and an examination <code>--limit</code>. Existing posts with media, local posts, and originals without an attachment list are never changed. A media failure does not rewrite the post&#39;s text, recipients, or publication metadata, and another run can retry a post that remained empty.</p>
+<h2 id="direct-messages-are-one-private-chat-per-person">Direct messages are one private chat per person</h2>
+<p> <code>DirectMessages.vue</code> uses Nextcloud Vue controls and the full Aloha Social app-content width for a two-pane layout: the left column owns conversation search, compact all/unread filters and one conversation row per person; the right column owns the selected conversation, its scrollable message lane and a private-message field. The new-chat pane starts with deduplicated people from existing conversations and the signed-in account&#39;s following list, then searches cached and resolvable accounts by name or handle through <code>/api/v1/accounts/search</code>. This endpoint returns a plain array of Mastodon-compatible account objects; the older <code>/api/v1/global/accounts/search</code> returns the same entities wrapped in <code>result</code>. The search delay and request counters keep stale responses from overwriting a later query; an explicit error state distinguishes failed searches from no matches. Selecting somebody reuses that person&#39;s existing conversation where possible; the new-chat header and composer then use the same visual structure as a thread rather than a separate contact card. The composer has no audience selector. Each send sets direct visibility and adds the protocol-required recipient mention internally; the chat removes the leading recipient routing mention from message bubbles and inbox previews whether the server returns it as an h-card, a mention link, or plain text, and a preview also drops the reader&#39;s own leading handle — what a message from the other side opens with — while the bubble keeps it; later mentions remain in the message. Context-loaded messages receive saved link-preview cards through the same batched attachment service used by timelines, so previews render inside the chat without fetching arbitrary URLs in the browser. The native conversation action dismisses the thread from this viewer&#39;s inbox; it preserves the statuses and a later message makes the conversation reappear. Duplicate API threads for the same peer are collapsed in the inbox. Incoming and outgoing posts render as separate bubbles aligned to opposite sides, while consecutive messages from the same account are grouped without repeating the sender label. Opening a thread fetches its context and marks it read; sending a reply targets the latest message and stays private. At mobile width the view becomes a single pane whose Back button returns to the list.</p>
+<p>The Aloha Social section embedded in Nextcloud&#39;s <code>/u/{uid}</code> profile deliberately
+leaves post/follower/following totals to the native Profile app, which already
+renders those numbers. Each status card adds its Likes and Comments controls
+inside the native card footer: likes load the existing <code>favourited_by</code> and
+<code>reblogged_by</code> data only when opened; comments load the status context on demand
+and display direct replies only. The Open post link uses the status&#39;s public
+URL, so it works in the custom element without relying on Aloha Social&#39;s main Vue
+Router instance. The profile owner also sees a separate <strong>My Feed</strong> section,
+loaded from the authenticated home-timeline endpoint with cursor pagination;
+it is never requested on another person&#39;s profile, so followed/private posts
+cannot leak into a public page.</p>
+<p><strong>The tab also decides how it is drawn</strong>, and there is nothing beside it to say otherwise: Posts is what somebody wrote, so it is a list of posts; Photos and Videos are what they showed, so they are grids. There used to be a grid/list switch here, remembered across profiles, and it could disagree with the tab — <code>ProfileMediaGrid</code> kept only the posts carrying a picture, so Posts showed sixteen of them as a list and three as a grid, with nothing to say where the other thirteen had gone. One question, one answer. The empty state comes from <code>TimelineList</code> in both views for the same reason: the grid carried one of its own that said &quot;No photos yet&quot; whatever the tab was, so an account with no videos was told it had no photos.</p>
+<h2 id="the-videos-view">The Videos view</h2>
+<p> The sidebar&#39;s <code>Videos</code>, directly under Photos, is the same
+page again with <code>only_video</code> — this app&#39;s own narrowing of <code>only_media</code>, because
+a video timeline that asked Mastodon&#39;s question would answer with every holiday
+photo on the instance. It carries the same switcher, in the same query
+(<code>/timeline/videos?scope=federated</code>), through the same <code>isScopedPage</code> branch in
+<code>Timeline.vue</code>: Photos and Videos differ in one predicate and in nothing else,
+which is why <code>TimelineSwitcher</code> takes the page it is scoping as a prop rather
+than a <code>photos</code> flag.</p>
+<p>Two things make a post a video, and the query asks both (<code>limitToVideo()</code>): an
+attachment whose Mastodon <code>type</code> is <code>video</code>, or a post that arrived as a PeerTube
+<code>Video</code>. The second counts whether or not this instance found a playable file in
+it — the post is a video either way, and a timeline that hid the ones it could
+not play would be hiding exactly the videos worth reporting.</p>
+<h2 id="it-is-drawn-as-a-video-sites-front-page">It is drawn as a video site&#39;s front page</h2>
+<p> <code>Timeline.vue</code> gives the Videos
+page <code>display: &#39;videos&#39;</code> (Photos keeps <code>grid</code>), a wider column
+(<code>social__wrapper--videos</code>) and no composer; <code>TimelineList</code> keeps the paging,
+the new-post pill, the push and poll catch-up, the errors and the empty state,
+and hands the timeline to <code>VideoBrowse.vue</code>, which draws it and emits <code>more</code>
+when it wants another page. Each card is <code>VideoCard.vue</code>, and everything it
+says comes from the status&#39;s <code>video_card</code> (<code>Stream::exportVideoCard()</code>, the
+contract in API.md): the title, running time, thumbnail, views, live flag,
+category and publication date of every video post, whatever it arrived as,
+with null for what its origin did not say. The channel is the status&#39;s
+<code>account</code>.</p>
+<h2 id="rows">Rows</h2>
+<p> The number of columns comes from the component&#39;s measured width
+(<code>columnsFor()</code>: one below 560 px, two below 880, three below 1180, four
+above) and is the one number the CSS grid and the keyboard both use. The grid
+is cut into runs of whole rows with a shelf after each run rather than one
+grid with the shelves inside, so no row has a hole and the DOM order is the
+reading order. The arrow keys move a card or a row (left and right swap in a
+right-to-left language), Home and End to the ends.</p>
+<h2 id="chips-filter-in-the-client">Chips filter in the client</h2>
+<p> All, Live (only when a loaded video is
+live), the categories of the loaded videos and Recently uploaded (posted in
+the last seven days, by <code>created_at</code>) choose among what the timeline holds
+(<code>utils/videoCard.js</code>). Category and live sit in the <code>details</code> JSON, with no
+column and no index, and a chip is offered only for what is loaded, so the
+server is not asked; instead a chip that leaves fewer than <code>FILL_TARGET</code> (12)
+cards asks for further pages, at most <code>MAX_FILL_PAGES</code> (5) before it offers
+<strong>Look further</strong>, so a filter cannot page through a whole timeline by itself.
+A boost and the post it boosts are one card.</p>
+<h2 id="shelves">Shelves</h2>
+<p> are each fetched once per scope the page is read at, beside the
+timeline (<code>timelineStore.fetchSideList()</code>, which asks the way that list
+would and holds nothing): <strong>Shorts</strong> (<code>only_short</code> in the same scope; a card
+opens <code>/shorts?scope=…&amp;start={id}</code>, and <code>VideoShorts</code> jumps to that post
+once it has arrived), <strong>From channels you follow</strong> (the home scope with
+<code>only_video</code>, not on My Feed, which is the grid itself, and not without a
+session), and <strong>Continue watching</strong> (<code>GET /api/v1/videos/continue</code>, read
+once per page view and only with a session). Continue watching says that it
+is loading, that nothing is waiting yet, or that the list could not be read
+and offers to ask again; only a shelf with videos draws a row of cards and
+cuts the grid short. Under a chip there are no shelves. It is read on mount:
+the Videos page and a single post are different route components, so coming
+back through the router mounts the page again and asks again; a scope change
+within the page keeps the list, which is the same list in every scope.</p>
+<h2 id="watch-progress">Watch progress</h2>
+<p> is the server&#39;s (<code>WatchService</code>, one <code>social_watch</code> row
+per video and reader). <code>/api/v1/videos/continue</code> hands each status back
+with <code>watch_progress</code> (<code>WatchRequest::unfinishedProgress()</code>, the same query
+as before with the row&#39;s position, duration and time); every other list
+carries it as null. <code>services/videoProgress.js</code> keeps what that answer said
+by post, and <code>progressOf(status)</code> — <code>{position, duration, fraction, updatedAt}</code> or null — is the one place a card asks for its accent bar, so a
+player that reports positions with <code>POST /api/v1/statuses/{id}/watched</code>
+needs nothing more on this page.</p>
+<h2 id="hover-preview">Hover preview</h2>
+<p> After 600 ms of the pointer on a card, a muted, looping
+<code>&lt;video&gt;</code> of the first video attachment plays over the picture and is
+removed when the pointer leaves. Only for <code>(hover: hover) and (pointer: fine)</code>, never with <code>prefers-reduced-motion</code>, <code>prefers-reduced-data</code> or
+Save-Data (<code>mayPreview()</code>), and never for a live, sensitive or filtered post.</p>
+<h2 id="upload-a-video">Upload a video</h2>
+<p> (<code>VideoUploadButton.vue</code>) opens a <code>video/*</code> file picker
+from the press itself — a picker opened after the composer had loaded would
+no longer be in answer to the press, and browsers refuse it — then opens the
+composer in a dialog with the file handed over as <code>initialFiles</code>, which it
+attaches through the same code as a drop.</p>
+<h2 id="the-player">The player</h2>
+<p> A video&#39;s own page (<code>VideoHeader.vue</code>) plays it in
+<code>VideoPlayer.vue</code> rather than in a post&#39;s attachment. Where the bytes come from
+is decided in one place for every player in the app,
+<code>services/videoSource.js</code>, which <code>MediaAttachment</code> uses too: the file; a remote
+HLS playlist, proxied, through hls.js (fetched lazily) everywhere but Safari;
+or a local video&#39;s ladder beside its file, which falls back to the file on a
+fatal error.</p>
+<ul>
+<li><p><strong>The controls are the player&#39;s own, not the element&#39;s.</strong> The <code>&lt;video&gt;</code> has
+no <code>controls</code> attribute. That is a decision (#2703), not an omission. A
+native <code>&lt;video controls&gt;</code> was checked in Chromium, Firefox and WebKit (a
+Playwright page playing the same local clip); it has the same handful of
+controls in all three, and nothing else:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Native controls</th>
+<th><code>VideoPlayer.vue</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Play, seek, volume, full screen</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Picture in picture</td>
+<td>yes in Chromium and Firefox; WebKit has <code>webkitEnterFullscreen</code> instead</td>
+<td>where the API exists, with the iPhone fallback</td>
+</tr>
+<tr>
+<td>HLS</td>
+<td>Safari&#39;s own; Chromium and Firefox need hls.js and have no menu for its levels</td>
+<td>hls.js, or Safari&#39;s native playback</td>
+</tr>
+<tr>
+<td>Quality levels</td>
+<td>no API and no UI</td>
+<td>hls.js levels, Auto first</td>
+</tr>
+<tr>
+<td>Chapters</td>
+<td>not representable</td>
+<td>a list of moments to press</td>
+</tr>
+<tr>
+<td>Subtitles</td>
+<td>an engine menu over the element&#39;s <code>&lt;track&gt;</code>s only</td>
+<td><code>&lt;track&gt;</code>s plus the tracks hls.js finds in a playlist</td>
+</tr>
+<tr>
+<td>Playback speed</td>
+<td>engine-specific, not extensible</td>
+<td>0.5–2×, kept across videos</td>
+</tr>
+<tr>
+<td>Resume and the mini-player</td>
+<td>the app can seek the element; there is no place for the notice or the hand-off</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The app&#39;s keyboard shortcuts</td>
+<td>the engine&#39;s own keys only</td>
+<td>one documented set, with the player tests covering them</td>
+</tr>
+<tr>
+<td>Accessible names and states</td>
+<td>UA shadow DOM: empty to Playwright&#39;s accessibility snapshot in all three engines</td>
+<td>labelled buttons and sliders, <code>aria-pressed</code> on what latches, a live region</td>
+</tr>
+</tbody></table></div>
+<p>A hybrid — native controls where they are richer, this bar otherwise —
+would give the same video a different set of controls in every engine and
+two accessibility models to keep working, for the one part of the page that
+has to behave the same everywhere. The app&#39;s bar is one focusable <code>region</code>
+with labelled buttons and sliders, <code>aria-pressed</code> on what latches, a live
+region for what a key or menu changed, a focus ring, and
+<code>prefers-reduced-motion</code> respected; the player tests cover the keys and the
+focus rules. In the headless WebKit build available here the element took
+focus but did not start on Space, so that engine&#39;s native keyboard
+behaviour is the platform&#39;s and not something this suite can pin. If
+browsers ever give native controls a standard quality menu and a track list
+that includes hls.js&#39;s, this decision is worth revisiting.</p>
+</li>
+</ul>
+<p>Around that:</p>
+<h2 id="resume-and-progress">Resume and progress</h2>
+<p> It starts at <code>progressOf(status)</code> — the single
+status&#39;s <code>watch_progress</code>, or what the page already knew — unless that is
+within ten seconds of the end or past 95%, and reports with <code>POST /api/v1/statuses/{id}/watched</code> at most every <code>REPORT_EVERY</code> (10 s) of playing,
+on pause, at the end (the whole duration, which the server forgets) and on
+<code>pagehide</code> by <code>navigator.sendBeacon</code> (the route takes no CSRF token, which a
+beacon cannot carry). Only for somebody signed in, never for a live video.
+A report goes into <code>videoProgress.js</code> (<code>rememberProgress()</code>) only once the
+server answered that it stored it (<code>{&quot;stored&quot;: bool}</code>); a failed write is
+logged, the player says the place was not saved, and the next report tries
+again. <code>progressOf()</code> takes the newer of that and what the server said, so
+every card of the video on the page moves with it and a finished one loses
+its bar. A beacon cannot answer, so it keeps the page&#39;s best effort.</p>
+<h2 id="views">Views</h2>
+<p> After <code>VIEW_AFTER</code> (5) seconds actually played — the deltas of
+<code>timeupdate</code>, a seek not counting — it sends <code>POST /api/v1/statuses/{id}/view</code>
+once per video it plays.</p>
+<ul>
+<li><strong>Menus inside the player</strong>, so that they work in full screen: speed
+(0.5–2×, kept in <code>localStorage</code> under <code>social.video.speed</code> and set as the
+element&#39;s default rate so a new source keeps it), quality (hls.js&#39;s levels,
+largest first, each height once, Auto first; offered only where there are
+two or more — PeerTube publishes one MP4 per resolution, but the app keeps
+the largest as the attachment, so a choice exists for HLS playlists and local
+ladders) and subtitles (the <code>&lt;track&gt;</code>s of <code>video.captions</code>, which point at
+this server, plus any subtitle tracks hls.js finds in a playlist). Each is a
+<code>role=&quot;menu&quot;</code> of <code>menuitemradio</code>s that the arrows walk and Escape closes,
+giving the focus back to its button.</li>
+</ul>
+<h2 id="keys">Keys</h2>
+<p> (<code>PLAYER_SHORTCUTS</code> in <code>services/shortcuts.js</code>, also listed by
+<code>ShortcutList</code>). One <code>keydown</code> listener on the window in the capture phase,
+so it runs before the app&#39;s own shortcuts, and a key it takes is not passed
+on (<code>stopImmediatePropagation</code>) — on the watch page <code>j</code>, <code>k</code>, <code>l</code> and <code>f</code>
+are the player&#39;s. The watch page&#39;s player answers wherever the focus is on
+the page; the small player only while it has the focus, and the watch page&#39;s
+player leaves alone a key pressed inside another player. Nothing while the
+reader types (a field, a contenteditable, a modifier held — the player&#39;s own
+sliders excepted, which keep their arrows), behind an open dialog, with
+shortcuts off in Settings (<code>shortcutsEnabled</code>) or in Nextcloud&#39;s
+Accessibility settings (<code>offInNextcloud()</code>), and Space and Enter stay with a
+focused button (<code>belongsToElement()</code>). The up and down arrows change the
+volume only while the player has the focus.</p>
+<h2 id="picture-in-picture">Picture in picture</h2>
+<p> where <code>document.pictureInPictureEnabled</code>, and full
+screen on the player itself (so the controls stay), with Safari&#39;s prefixed
+API and an iPhone&#39;s <code>webkitEnterFullscreen()</code> on the video as fallbacks.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p> The player is a focusable <code>region</code>; every control is a
+labelled button or slider with a visible focus ring; a polite live region
+says what a key or a menu changed (speed, quality, subtitles, sound,
+volume, where it went on from). The controls fade while it plays untouched,
+never while it has the focus or a menu is open, and without the fade under
+<code>prefers-reduced-motion</code>.</p>
+<h2 id="a-videos-page-reacts-like-a-post">A video&#39;s page reacts like a post</h2>
+<p> Like and boost beside the channel use
+the timeline&#39;s own store actions (<code>postLike</code>/<code>postUnlike</code>,
+<code>postBoost</code>/<code>postUnBoost</code>), so an active state and a count are the same object
+the grid reads, including after a reload. The author&#39;s <code>interaction_policy</code> is
+checked before either is offered, and an action already taken can always be
+undone. <strong>Dislike</strong> is PeerTube&#39;s other counter and is offered only here, only
+on a video; the same control takes it back. A visitor with no session is
+offered none of the three. The counts beside the buttons are
+<code>favourites_count</code> and <code>reblogs_count</code>, left out for a reader who hides the
+numbers; the facts line keeps PeerTube&#39;s own like and dislike numbers. The
+undo reads <code>status.disliked</code>, which is <code>social_stream_act.disliked</code> — every
+stream query has to select that column, because a missing alias reads as
+<code>false</code> and makes an undo impossible.</p>
+<h2 id="the-small-player">The small player</h2>
+<p> Leaving a video&#39;s page while it plays hands the video
+(<code>handOff()</code> in <code>services/miniPlayer.js</code>, the post and the position) to
+<code>MiniPlayer.vue</code>, which <code>App.vue</code> draws in the bottom corner — loaded with the
+<code>watch</code> chunk, keyed by the post — for as long as the state holds a video, so
+it survives every navigation inside the app. It plays on from there with a
+<code>VideoPlayer</code> in <code>mini</code> mode and reports where it is as the page&#39;s did.
+<strong>Back to the video</strong> opens the post&#39;s route; the watch page&#39;s player takes
+the video back (<code>takeBack()</code>) and goes on from the same moment, playing or
+paused as it was. <strong>Close the player</strong> clears the state, which unmounts it and
+stops the video. Nothing starts a video in it: it only ever holds one that was
+playing, and a watch page that starts another video closes it.</p>
+<h2 id="news-on-the-server-only">News, on the server only</h2>
+<p> The web interface used to have a News timeline
+in the sidebar, a News tab in Discover and a switch for it in the Features section of the administration page.
+All three are gone, and <code>/timeline/news</code> redirects to My Feed. What stays is
+what a client can still ask for: the <code>only_news</code> parameter on the home and
+public timelines, <code>/api/v1/trends/links</code>, and <code>/api/v1/timelines/link</code> — the
+last is also still how the web interface opens everything said here about one
+article. <code>section_news</code> is no longer read or written.</p>
+<p>What counts as news is two things, and the app takes both rather than choosing:
+a post that <strong>is</strong> an article — an <code>Article</code> or a <code>Page</code>, which is what Plume,
+WriteFreely, Ghost and the WordPress plugin publish, and which arrives here as a
+<code>Note</code> carrying that word in <code>subtype</code> (<code>AP::NOTE_LIKE_TYPES</code>) — and a post that
+<strong>points at</strong> one, meaning an ordinary note whose text carries a link to
+somewhere else. The second is where the volume is: most news on the fediverse
+travels as somebody&#39;s sentence with a URL after it.</p>
+<p>The question &quot;does this text link anywhere&quot; is asked by <code>Stream::firstLinkIn()</code>,
+which is the same code <code>LinkPreviewService</code> asks before it fetches a preview.
+That is deliberate rather than tidy: if the two disagreed, a post could be in the
+News timeline with no card to draw, or carry a card and not be there. A mention
+and a hashtag are anchors too, and both are dropped whole before anything is
+looked for — counting them would have made News a copy of the home timeline.</p>
+<p>What is deliberately <strong>not</strong> asked is whether the preview was actually fetched.
+Cards are read from the linked page after the post is stored and may never
+arrive; a post that dropped out of the News timeline hours later because
+somebody else&#39;s web server was down would be worse than one that sits there
+without a picture.</p>
+<p>Boosts are not in it. A boost is a row of its own with no content of its own, so
+<code>news_kind</code> is <code>&#39;&#39;</code> for it — which on this page is the right answer rather than a
+gap: a news page whose top five entries are the same article five times is a
+worse page.</p>
+<p><strong>Where the links themselves are.</strong> <code>/api/v1/trends/links</code> counts the URLs this
+instance shares, and <code>/api/v1/timelines/link?url=…</code> is everything said <em>here</em>
+about one of them. Both are API only now.</p>
+<p>In the player, a video attachment with a <strong>preview that is not the video itself</strong>
+gets that preview as its <code>poster</code> and <code>preload=&quot;none&quot;</code>. Only a federated video
+has one, and it is what lets a page of twenty of them be scrolled without opening
+twenty connections to other servers: <code>preload=&quot;metadata&quot;</code> on a proxied video is
+not free the way it is on a local one. A video uploaded here has <code>preview_url</code>
+pointing at the file, which is no use as a poster — a browser handed a video for
+one downloads it to find a frame — so those keep <code>metadata</code> and no poster.</p>
+<h2 id="one-column-one-owner">One column, one owner</h2>
+<p> <code>--social-column</code> in <code>App.vue</code> is the width of the
+timeline — 900px — and every view that shows the same column reads it from
+there: the profile, the followers and follow-request lists, the blocked
+accounts, search, the welcome banner and the composer. They each used to carry
+their own <code>600px</code>, so widening the timeline alone would have made every other
+page snap back on navigation. (The OAuth consent card keeps its own narrow
+width; it is a dialog, not the column.) The list keeps <code>--social-column-gutter</code> inside that, so a
+post is narrower than the column by a gutter on each side; the composer takes the
+column whole and therefore stands that much proud of the posts beneath it, which
+is deliberate — the box you write in should read as the thing that makes them
+rather than as one of them. Both used to carry the same max-width independently
+while only one of them had a gutter, which is how they came to disagree.</p>
+<h2 id="timelinelist">TimelineList</h2>
+<p> owns its own layout and the views that render it do not touch
+it. That is not style: <code>.social__timeline</code> is a child component&#39;s <strong>root</strong>, and
+a scoped rule still reaches a child&#39;s root — so a view styling it lands beside
+the list&#39;s own rule at the same specificity and wins or loses on whatever order
+the bundle puts them in. <code>Timeline.vue</code> set <code>margin: 0</code> there, which beat the
+list&#39;s <code>margin: 0 auto</code> and left the timeline flush to one side while the
+composer beside it stayed centred. Where a view genuinely needs to shift the
+list — the reply spine in <code>TimelineSinglePost</code> — it says so through its own
+element (<code>.thread .social__timeline</code>), which wins on specificity rather than on
+luck.</p>
+<p>Every entry in the list has the same edges for the same reason. A notification
+is a card, because it is a thing that happened and the post inside it is quoted
+evidence; a boost is not, because it is somebody else&#39;s post with a line saying
+who passed it on. Giving a boost a card put a box inside a box and inset the
+post by the outer padding, so boosted posts were narrower than their neighbours.</p>
+<h2 id="posts-that-are-pictures">Posts that are pictures</h2>
+<p> A post carrying attachments and no content
+warning is laid out around them: <code>TimelinePost.vue</code>&#39;s <code>mediaLeads</code> puts
+<code>PostAttachment</code> above the text, which then reads as a caption. A warning wins
+over that — its cover has to come before anything it covers — and so does edit
+mode, where the text is the thing being worked on. One or two pictures are a
+mosaic; from three (<code>CAROUSEL_FROM</code>) they become a <code>GalleryCarousel</code> paged with
+the arrow keys, Home and End, because eight thumbnails side by side are eight
+pictures in which nothing can be made out. The older thumbnail grid stays for
+every place the text still leads.</p>
+<h2 id="galleryratio-js">GalleryRatio.js</h2>
+<p> reserves each picture&#39;s box from <code>meta.original</code> before it
+loads, clamped between 3:4 and 16:9, so a photo timeline does not jump under the
+reader&#39;s thumb as images arrive; <code>MediaAttachment.vue</code> paints the <code>blurhash</code>
+into that box meanwhile — decoded into a 32-pixel bitmap in the preview&#39;s
+ratio that the box scales up, since a hash holds a few colour components and
+not a picture. <code>GalleryMedia.vue</code> carries the ALT badge — the
+description is what the picture <em>is</em>, and a reader who cannot see it is not the
+only one who wants it — and sets the <code>alt</code> attribute from the same value.</p>
+<h2 id="hashtagfollowbutton-vue">HashtagFollowButton.vue</h2>
+<p> reads <code>/api/v1/tags/{tag}</code> on mount and whenever the
+route&#39;s tag changes, and takes its state from what the server answers rather
+than from what was asked, so a refused follow does not leave the button lying.
+It renders nothing on the public page, where there is no viewer to follow
+anything. <code>HashtagFollowedList.vue</code> is the disclosure beneath it.</p>
+<h2 id="messagecontent-js">MessageContent.js</h2>
+<p> turns both Unicode and custom emoji into inline image
+elements while walking sanitized post text. <code>TimelinePost.vue</code> gives actual
+content images a block layout; its image rule excludes <code>.emoji</code> and
+<code>.custom-emoji</code>, which stay inline with the surrounding text. <code>QuotedPost.vue</code>
+applies the same inline sizing so a quoted remote status preserves the same
+word flow. Direct-message bubbles clone a direct status for display and strip
+only its leading ActivityPub recipient h-card; the stored status remains
+unchanged, and mentions later in the message still render normally.</p>
+<hr>

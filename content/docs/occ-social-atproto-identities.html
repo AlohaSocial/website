@@ -1,0 +1,41 @@
+---
+title: "social:atproto:identities"
+description: "Give every local account its Bluesky identity now, rather than on first need."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-identities"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-mastodon-stream","title":"social:mastodon:stream"}
+next: {"path":"/docs/occ-social-atproto-plc","title":"social:atproto:plc"}
+parent: "occ-queue-management"
+---
+
+<p>Give every local account its Bluesky identity now, rather than on first need.</p>
+<pre><code>php occ social:atproto:identities [--user USER] [--list]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--user</code></td>
+<td>string</td>
+<td>Only this Nextcloud user</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>none</td>
+<td>List the identities there are instead of making any</td>
+</tr>
+</tbody></table></div>
+<p>An identity is a <code>did:plc</code> registered with the PLC directory, a handle
+<code>alice.&lt;host&gt;</code> and a signing key, and the profile record is written with it. An
+account that already has one is left alone, so the command is safe to run
+again — one its owner switched off stays off, marked <code>(deactivated)</code>, and
+<code>--list</code> shows every identity&#39;s state; a registration the directory refused is logged and resent by the
+maintenance job and by <code>social:atproto:plc --repair</code>.</p>

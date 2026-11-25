@@ -1,0 +1,25 @@
+---
+title: "Announcements"
+description: "Auth: public, no-csrf (viewer required, any token — no scope) · Parameters: —"
+group: "api"
+groupTitle: "API reference"
+anchor: "announcements"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"get-api-v1-announcements","text":"GET /api/v1/announcements","level":2},{"id":"put-api-v1-announcements-id-reactions-name","text":"PUT /api/v1/announcements/{id}/reactions/{name}","level":2},{"id":"delete-api-v1-announcements-id-reactions-name","text":"DELETE /api/v1/announcements/{id}/reactions/{name}","level":2},{"id":"post-api-v1-announcements-id-dismiss","text":"POST /api/v1/announcements/{id}/dismiss","level":2}]
+prev: {"path":"/docs/api-discovery-trends-and-relationships","title":"Discovery, trends and relationships"}
+next: {"path":"/docs/api-timelines-and-notifications","title":"Timelines and notifications"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="get-api-v1-announcements">GET /api/v1/announcements</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, any token — no scope) · <strong>Parameters: </strong>—</p>
+<p>The announcements that apply right now, oldest effective first, as Mastodon <code>Announcement</code> entities, each carrying <code>read</code> for the viewer. Unpaged, as Mastodon&#39;s is, and no scope is asked for: what the instance is telling everybody is readable by any user token. An announcement with a start and an end is served <strong>only between them</strong>, and the window is a predicate of the query rather than something a cron deletes — it starts and stops on time on an instance whose cron is broken. <code>mentions</code>, <code>statuses</code>, <code>tags</code> and <code>emojis</code> are always <code>[]</code> — an announcement is plain text and nothing is parsed out of it — and all four keys are sent because a client that declares them non-optional cannot decode the entity otherwise. <code>reactions</code> carries what accounts have put on it: most-reacted first, alphabetical within a tie so a redraw is stable, each with <code>name</code>, <code>count</code>, <code>me</code> for the viewer, and — only when the name is a custom emoji this instance publishes — <code>url</code> and <code>static_url</code>, which is how a client tells a picture to fetch from a character to render. <code>content</code> is HTML built from what the admin typed, escaped, one paragraph per blank line.</p>
+<h2 id="put-api-v1-announcements-id-reactions-name">PUT /api/v1/announcements/{id}/reactions/{name}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:favourites</code> or <code>write</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Puts one emoji on the announcement for the viewer and answers <code>{}</code>. <code>{name}</code> is a single emoji or the shortcode of one <code>occ social:emoji</code> publishes — the same two things Mastodon accepts, and anything else is a <strong>422</strong>: a label somebody wrote on an instance-wide notice, shown to everybody who reads it, is not a reaction but a second announcement. One emoji is often several code points (a flag, a ZWJ family, a skin tone, a keycap), and all of those are accepted, while two emoji are not. Reacting twice with the same emoji is a no-op; an account may put at most <strong>8</strong> distinct emoji on one announcement, and one at that ceiling can still take one back and put another on. An announcement outside its window can still be reacted to. An id that names nothing is a <strong>404</strong>.</p>
+<h2 id="delete-api-v1-announcements-id-reactions-name">DELETE /api/v1/announcements/{id}/reactions/{name}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:favourites</code> or <code>write</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Takes it back and answers <code>{}</code>. Taking back one that was never there succeeds — a client that has lost track of what it sent should not be told the announcement does not exist. Per account: another account&#39;s reaction is neither changed nor removable. An id that names nothing is a <strong>404</strong>.</p>
+<h2 id="post-api-v1-announcements-id-dismiss">POST /api/v1/announcements/{id}/dismiss</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:accounts</code> or <code>write</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Marks it read for the viewer and answers <code>{}</code>. Per account: another account&#39;s read state is neither changed nor readable. Dismissing twice is a no-op, and an announcement whose window has closed can still be dismissed — a client that was showing it must be able to put it away. An id that names nothing is a <strong>404</strong>.</p>

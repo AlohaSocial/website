@@ -1,0 +1,59 @@
+---
+title: "HTTP routing"
+description: "The app's routes, apart from the few in appinfo/routes.php, are #[FrontpageRoute] attributes on the controller method that answers the request, next to the #[PublicPage], #[NoCSRFRequired]…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "http-routing"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-directory-structure","title":"Directory Structure"}
+next: {"path":"/docs/architecture-database-schema","title":"Database Schema"}
+---
+
+<p>The app&#39;s routes, apart from the few in <code>appinfo/routes.php</code>, are
+<code>#[FrontpageRoute]</code> attributes on the controller method that answers the request, next to the <code>#[PublicPage]</code>,
+<code>#[NoCSRFRequired]</code> and rate-limit attributes that decide who may call it — url
+and policy in one place. None are <code>#[ApiRoute]</code>: that is the OCS type, and the
+server serves OCS routes under <code>/ocsapp</code>, which is not where these paths are
+published.</p>
+<p>A <code>#[PublicPage]</code> route that carries <code>#[UserRateLimit]</code> carries a matching
+<code>#[AnonRateLimit]</code> as well. A client holding one of this app&#39;s OAuth tokens has
+no Nextcloud session, so Nextcloud counts it as anonymous and applies only the
+anonymous limit, and <code>RateLimitService</code> leaves the app&#39;s default budget off a
+route that declares a limit of its own: with <code>UserRateLimit</code> alone, a token
+client would have no limit at all. A route without <code>#[PublicPage]</code> is refused
+to a caller who is not signed in before any limit is read, so <code>UserRateLimit</code>
+alone is enough there. <code>RateLimitAttributesTest</code> holds every controller to it.</p>
+<p>Two things about the order the server reads routes in, because two routes of this
+app can match the same url:</p>
+<ul>
+<li><code>OC\Route\Router::getAttributeRoutes()</code> walks <code>lib/Controller</code> with a
+<code>DirectoryIterator</code> and reflects over each <code>*Controller.php</code>, so attributes
+are read in method-declaration order <strong>within</strong> a class, and in whatever order
+the filesystem lists the files <strong>between</strong> classes. Where a url is ambiguous,
+only the within-a-class order can be relied on:
+<code>ActivityPubController::displayPost()</code> (<code>/@{username}/{token}</code>) is declared
+after <code>getInbox()</code>, <code>outbox()</code>, <code>followers()</code> and <code>following()</code> for that
+reason, and has to stay there.</li>
+<li><code>appinfo/routes.php</code> is loaded after every attribute route of the app. That is
+why <code>AccountApiController::accountGet()</code> is still declared there: its
+<code>/api/v1/accounts/{id}</code> accepts slashes in <code>{id}</code>, so it also matches
+<code>/api/v1/accounts/{account}/lists</code> and <code>/api/v1/accounts/{account}/featured_tags</code>,
+which live in <code>ListController</code> and <code>DiscoveryController</code> — no arrangement of
+attributes can put it after routes of another class.</li>
+<li>A trait&#39;s methods come after the class&#39;s own. <code>statusWatched()</code> once sat in
+a trait, so <code>statusAction()</code>&#39;s <code>/api/v1/statuses/{nid}/{act}</code> was offered
+first and <code>POST …/watched</code> never reached it; <code>StatusApiController</code> declares
+it, and every other route that path shape also matches, ahead of
+<code>statusAction()</code>. <code>NotificationController::policy()</code> is declared ahead of
+<code>group()</code> for the same reason: <code>/api/v2/notifications/{group_key}</code> matches
+<code>/api/v2/notifications/policy</code>.</li>
+</ul>
+<p><code>tests/AppInfo/RouteOrderTest.php</code> holds all three rules: it reads the routes in
+the server&#39;s order and fails on any route a path of which is caught by one read
+before it — or by one in another controller, whose order is not defined.</p>
+<p>A route&#39;s name is derived, not written: the controller&#39;s short name without the
+<code>Controller</code> suffix, then <code>#</code>, then the method. Two routes on one method
+therefore share a name unless one carries a <code>postfix</code>, and the later one wins —
+which is what <code>NavigationController::navigate()</code> and <code>personal()</code> use <code>postfix</code> for.</p>
+<hr>

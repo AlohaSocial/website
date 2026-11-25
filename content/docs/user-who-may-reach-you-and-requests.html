@@ -1,0 +1,77 @@
+---
+title: "Who may reach you, and requests"
+description: "Held people can still write to you. Their posts, likes and follows wait in Activities until you look; they do not ring, push or mail. Everything a held person does waits together —…"
+group: "user"
+groupTitle: "User guide"
+anchor: "who-may-reach-you-and-requests"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/User-Guide.md"
+toc: []
+prev: {"path":"/docs/user-who-is-in-the-photo","title":"Who is in the photo"}
+next: {"path":"/docs/user-muting-a-conversation","title":"Muting a conversation"}
+parent: "user-reading"
+---
+
+<p><strong>Settings → Notifications → Who may reach you</strong> is one place for
+everything about being interrupted: the digests and quiet hours first, then
+who may reach you at all. Five rows, each answered <strong>Allow</strong> or <strong>Hold for
+review</strong>:</p>
+<ul>
+<li>People you don&#39;t follow</li>
+<li>People who don&#39;t follow you</li>
+<li>New accounts (less than 30 days old, counted from the account&#39;s creation
+date, on any server)</li>
+<li>Private mentions you didn&#39;t ask for</li>
+<li>Accounts this server limited</li>
+</ul>
+<p>Held people can still write to you. Their posts, likes and follows wait in
+Activities until you look; they do not ring, push or mail. Everything a held
+person does waits together — mentions, replies, direct messages, likes,
+boosts, follows. A choice is saved the moment you make it; if the server
+refuses it, the row goes back and says why.</p>
+<p><strong>Who may send you direct messages</strong> — in Settings → Profile and privacy —
+is the private-mentions row seen from the other side: <em>Everybody</em>, <em>People
+you follow</em> (a message from anybody else waits with the rest), or <em>Nobody</em>
+(every direct message waits, except from people you allowed). People on
+Bluesky go by the same choice.</p>
+<p>A new account starts calm: people you don&#39;t follow, new accounts, private
+mentions you didn&#39;t ask for and accounts this server limited are held, and
+everybody else is allowed. An account that existed before this setting keeps
+accepting everybody until you choose, and sees one notice at the top of
+Activities pointing here; it goes away when you close it or save a choice.
+Mastodon apps can also set a row to discard instead of hold. The web app does
+not offer that: such a row shows as <strong>Hold for review</strong> with the note <em>An app
+set this to discard; choosing here replaces it</em>, and choosing either answer
+here replaces it.</p>
+<p><strong>Requests.</strong> The people being held wait at the top of <strong>Activities</strong>: a line
+says how many — <em>2 people are waiting — Review</em> — and <strong>Review</strong> opens the
+list there, one row per person with how many notifications they sent and the
+first words of their most recent post. The count is part of the Activities
+badge in the sidebar; a request never rings the bell. If a digest is due while
+somebody waits, it ends with <em>2 people are waiting to reach you</em>; nobody
+waiting never raises a digest of its own. (<strong>Filtered notifications</strong> on the
+Blocking page links to the same list.)</p>
+<p>You decide about the <strong>person</strong>, not about each notification. <strong>Show these</strong>
+accepts them: what they sent moves into Activities — counted as unread, without
+ringing now — and they are always allowed from then on. Accepting does not
+follow them. <strong>Dismiss</strong> discards what they sent; whatever they do next is
+judged by your rows again. There are buttons for the whole list too.</p>
+<p>Under the rows, <strong>Always allowed</strong> lists everybody you accepted, each with
+<strong>Stop allowing</strong>, which hands that person back to your rows. Nobody is on it
+until you accept somebody.</p>
+<p><strong>Digests and quiet hours.</strong> Who may reach you is about <em>whether</em> you are
+told; <strong>Settings → Notifications → When to tell you</strong> is about <em>when</em> the Nextcloud
+bell — and with it the mobile app and the notification mail — rings for what
+happens in Aloha Social. Left at <strong>instant</strong>, it rings the moment somebody
+mentions, favourites, boosts or follows you, as it always did. Set to
+<strong>digest</strong>, it stays quiet and rings once at each time of day you choose, up
+to four, with a count of what came in since the last one: &quot;14 new
+notifications in Aloha Social — 3 mentions, 6 favourites, 4 boosts, 1 new
+follower&quot;. Two kinds of news can still reach you at once, each on its own
+switch: a direct message, and a mention from somebody you follow. <strong>Quiet
+hours</strong> work in either mode — between the two times you set, nothing but those
+pass-throughs rings, and one digest of what arrived is raised when the window
+ends. The times are read in the time zone of your Nextcloud account. None of
+this changes the notifications page itself: everything is listed there the
+moment it happens, read or unread, and the digest only counts what you have
+not read yet. Switching a digest on does not deliver a backlog, and switching
+it off raises one last digest of what it was still holding.</p>

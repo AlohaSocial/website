@@ -1,0 +1,20 @@
+---
+title: "Configuration"
+description: "Nothing here is reachable through core's app-config API: the settings page writes through its own validated endpoints, and a delegate can write only what the moderation routes accept."
+group: "admin"
+groupTitle: "Administration"
+anchor: "configuration"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+sections: [{"path":"/docs/admin-set-by-the-app-not-by-you","title":"Set by the app, not by you","description":"The base address every id is built from, copied from overwrite.cli.url the first time the app is opened. Changing it by hand does not rewrite the ids already issued.","children":[{"path":"/docs/admin-server-settings","title":"Server settings"},{"path":"/docs/admin-moderation-and-federation","title":"Moderation and federation"},{"path":"/docs/admin-external-users-2","title":"External users"},{"path":"/docs/admin-per-account","title":"Per account"},{"path":"/docs/admin-system-configuration","title":"System configuration"}]}]
+toc: []
+prev: {"path":"/docs/admin-moderating","title":"Moderating"}
+next: {"path":"/docs/admin-set-by-the-app-not-by-you","title":"Set by the app, not by you"}
+---
+
+<p>Everything below is app configuration under <code>social</code>, read and written with:</p>
+<pre><code class="language-bash">occ config:app:get social &lt;key&gt;
+occ config:app:set social &lt;key&gt; --value=&lt;value&gt;
+</code></pre>
+<p>Nothing here is reachable through core&#39;s app-config API: the settings page
+writes through its own validated endpoints, and a delegate can write only what
+the moderation routes accept.</p>

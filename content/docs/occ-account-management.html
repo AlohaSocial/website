@@ -1,0 +1,335 @@
+---
+title: "Account Management"
+description: "Fails with Unknown user if no such Nextcloud user exists. On success the command prints nothing."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "account-management"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: [{"id":"social-account-create","text":"social:account:create","level":2},{"id":"social-account-delete","text":"social:account:delete","level":2},{"id":"social-account-following","text":"social:account:following","level":2},{"id":"social-account-alias","text":"social:account:alias","level":2},{"id":"social-account-move","text":"social:account:move","level":2},{"id":"social-account-import-posts","text":"social:account:import-posts","level":2},{"id":"social-account-import-follows","text":"social:account:import-follows","level":2}]
+prev: {"path":"/docs/occ","title":"Aloha Social — OCC Commands Reference"}
+next: {"path":"/docs/occ-post-note-management","title":"Post / Note Management"}
+---
+
+<h2 id="social-account-create"><code>social:account:create</code></h2>
+<p>Create the Aloha Social actor for an existing Nextcloud user.</p>
+<pre><code>php occ social:account:create [--handle HANDLE] &lt;userId&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud username of the account</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--handle</code></td>
+<td>required</td>
+<td>Aloha Social handle. If omitted, the <code>userId</code> is used as the handle.</td>
+</tr>
+</tbody></table></div>
+<p>Fails with <code>Unknown user</code> if no such Nextcloud user exists. On success the command
+prints nothing.</p>
+<hr>
+<h2 id="social-account-delete"><code>social:account:delete</code></h2>
+<p>Delete a local Aloha Social account.</p>
+<pre><code>php occ social:account:delete &lt;account&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>account</code></td>
+<td>Yes</td>
+<td>Local Aloha Social account (the handle / preferred username)</td>
+</tr>
+</tbody></table></div>
+<p>Prints nothing on success.</p>
+<hr>
+<h2 id="social-account-following"><code>social:account:following</code></h2>
+<p>Follow or unfollow an account on behalf of a local user.</p>
+<pre><code>php occ social:account:following [--local] [--unfollow] &lt;userId&gt; &lt;account&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user performing the action</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>Yes</td>
+<td>Account to follow (e.g. <code>user@example.org</code>)</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--local</code></td>
+<td>none</td>
+<td>Resolve <code>account</code> as a <strong>local</strong> account first, and use its canonical account name</td>
+</tr>
+<tr>
+<td><code>--unfollow</code></td>
+<td>none</td>
+<td>Send an <code>Undo</code>/unfollow instead of a follow</td>
+</tr>
+</tbody></table></div>
+<p>Prints progress lines (<code>Following account...</code>, the resolved local actor id and nid,
+then the result). This is the only command that returns exit code <code>1</code> on a handled
+failure; the rest let the exception surface.</p>
+<hr>
+<h2 id="social-account-alias"><code>social:account:alias</code></h2>
+<p>Since 0.20.6 an account&#39;s own aliases are also settable by its owner, in <strong>Migration → Accounts you also answer to</strong> (<code>/api/v1/migration/aliases</code>) — setting one federates nothing. This command stays for an administrator acting on somebody else&#39;s account, and for scripting a migration.</p>
+<p>Manage the <code>alsoKnownAs</code> list of a local account: the actor ids it also answers
+to. Setting one is the first step of moving an account <strong>to</strong> this server — a
+Mastodon (or other) server refuses to start a Move towards an account that does
+not list the moving one here.</p>
+<pre><code>php occ social:account:alias [--add URL] [--remove URL] [--list] &lt;userId&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user whose actor is aliased</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--add</code></td>
+<td>required</td>
+<td>The old account, as its <code>alice@mastodon.example</code> handle (resolved through WebFinger) or its <code>https://mastodon.example/users/alice</code> actor id; the id is what is stored. Adding one that is already listed changes nothing.</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td>required</td>
+<td>Actor id to remove. Removing one that is not listed changes nothing.</td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td>none</td>
+<td>Print the current list. This is also what happens with no option at all.</td>
+</tr>
+</tbody></table></div>
+<p><code>--add</code> and <code>--remove</code> cannot be combined in one run. Every change refreshes the
+actor cache, so the new list is on the actor document at once; the remote server
+reads it when the Move is started there.</p>
+<p>Prints <code>added &lt;url&gt;</code> / <code>removed &lt;url&gt;</code> followed by the list, or <code>no alias set.</code>.
+Exit code <code>1</code> when <code>userId</code> has no actor or the value is not an <code>http(s)://</code> URL.</p>
+<hr>
+<h2 id="social-account-move"><code>social:account:move</code></h2>
+<p>Move a local account to one on another server, the way Mastodon&#39;s account
+migration works: the new account has to list this one in its <code>alsoKnownAs</code>, every
+follower is sent a <code>Move</code>, and the account here is marked as moved.</p>
+<p>Since 0.26.113 a person can do this themselves, in <strong>Migration → Move
+your account away</strong> (<code>POST /api/v1/migration/move</code>), behind their password, their
+own handle typed back and a thirty-day cooldown between moves. This command stays
+for an administrator acting on somebody else&#39;s account, and it <strong>skips the
+cooldown</strong>. Undoing a move (clearing <code>movedTo</code>) is on the same page.</p>
+<pre><code>php occ social:account:move [-f|--force] [--bluesky=deactivate|keep|move] &lt;userId&gt; &lt;target&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user whose actor moves away</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>Yes</td>
+<td>The new account, as <code>@you@new.example</code> or its <code>https://…</code> actor id</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-f</code>, <code>--force</code></td>
+<td>none</td>
+<td>Do not ask for confirmation (required with <code>--no-interaction</code>)</td>
+</tr>
+<tr>
+<td><code>--bluesky</code></td>
+<td><code>deactivate</code> (default), <code>keep</code>, <code>move</code></td>
+<td>What becomes of the account&#39;s Bluesky identity: switched off, kept as it is, or moving on its own — <code>move</code> only once its Bluesky move away is done or under way</td>
+</tr>
+</tbody></table></div>
+<p>What happens, in order:</p>
+<ol>
+<li>The target is fetched fresh from its server (not read from the cache) and
+must list this account&#39;s actor id in <code>alsoKnownAs</code> — the same check
+<code>MoveInterface</code> applies to an incoming Move. Without it the command stops
+with exit code <code>1</code> and nothing changes; add the alias on the new account
+first (in Mastodon: <em>Preferences → Account → Moving from a different
+account</em>).</li>
+<li>A <code>Move{actor, object: this actor, target}</code> is signed and queued through the
+ordinary delivery queue to every follower&#39;s inbox and to the new account&#39;s
+inbox. Servers that support migration re-follow the target for their users
+and drop the follow of the old account.</li>
+<li><code>movedTo</code> is recorded on the actor: it appears on the actor document and as
+<code>moved</code> on the account entity, so clients show the &quot;has moved&quot; banner.</li>
+<li>Followers <strong>on this server</strong> never receive the Move (deliveries to ourselves
+are dropped), so the command follows the new account on their behalf through
+the ordinary follow path. One follower that cannot be re-followed is logged
+and does not stop the others.</li>
+</ol>
+<p>The command asks for confirmation first; under <code>--no-interaction</code> it refuses
+unless <code>--force</code> is given, rather than moving an account because nobody was
+there to say no. Posts stay where they are — like Mastodon, a move carries the
+followers, not the content.</p>
+<hr>
+<h2 id="social-account-import-posts"><code>social:account:import-posts</code></h2>
+<p>Bring an account&#39;s own posts over from the server it wrote them on, with their
+pictures: the same importer the Migration page uses, for the archives a browser
+cannot upload.</p>
+<pre><code>php occ social:account:import-posts [--no-media] [--limit LIMIT] &lt;userId&gt; &lt;archive&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user whose account the posts are written as</td>
+</tr>
+<tr>
+<td><code>archive</code></td>
+<td>Yes</td>
+<td>Path to the export: a zip with an <code>outbox.json</code> (this app&#39;s, under <code>social/</code>; Mastodon&#39;s and GoToSocial&#39;s, at the root), an <strong>Instagram</strong> archive (the JSON one — <code>content/posts_*.json</code> and the reels beside them, with the pictures under <code>media/</code>), or a JSON export on its own — an <code>outbox.json</code>, or Pixelfed&#39;s <code>pixelfed-statuses.json</code></td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--no-media</code></td>
+<td>none</td>
+<td>Do not fetch the pictures an export names only by their address. The ones inside the archive are still restored</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>number</td>
+<td>How many posts to write at most (default and ceiling 2000). The command says when it stopped there; run it again to carry on</td>
+</tr>
+</tbody></table></div>
+<p>Each post is written as a <strong>new local post</strong> of that account, dated when it was
+written. <strong>Nothing is federated</strong> — not one delivery is queued — because
+re-publishing somebody&#39;s years of posts would put them into the timeline of
+every person who follows them, on every server, at once. The original id is
+remembered in <code>social_import_post</code>, so running the command twice over the same
+archive writes nothing the second time, and a reply keeps its parent where the
+archive holds both. Deleting an imported post forgets it as well, so a later
+run of the same archive brings that post over again.</p>
+<p>What is left alone: boosts (somebody else&#39;s post), direct messages (addressed
+to accounts on the old server, so a copy here would be addressed to nobody),
+and items with neither words nor pictures. Every file goes through the same
+upload path a post&#39;s own attachment does, so an imported picture is stripped of
+its metadata and held to the sizes and types this instance accepts.</p>
+<p>A picture named only by an address is fetched from the server it is still on,
+which means that server learns the import is happening and that it has to be
+running. <code>--no-media</code> is the way to import the words without either.</p>
+<h2 id="social-account-import-follows"><code>social:account:import-follows</code></h2>
+<p>Follow every account of a follows export — Mastodon&#39;s <code>following_accounts.csv</code>
+or Pixelfed&#39;s <code>pixelfed-following.json</code> — from a local account: the other half
+of moving an account <strong>to</strong> this server.</p>
+<pre><code>php occ social:account:import-follows &lt;userId&gt; &lt;csv&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user whose actor follows the accounts</td>
+</tr>
+<tr>
+<td><code>csv</code></td>
+<td>Yes</td>
+<td>Path to the export. The current Mastodon format with the header <code>Account address,Show boosts,Notify on new posts,Languages</code> is read by its <code>Account address</code> column wherever it is; the older format — one handle per line, no header — works too. A file that parses as JSON is read as Pixelfed&#39;s export: an array of actor URLs (or handles, or objects naming one), each URL fetched and followed as the actor it resolves to.</td>
+</tr>
+</tbody></table></div>
+<p>Each entry goes through the same path as <code>social:account:following</code>: the
+account is resolved (WebFinger for a handle, an actor fetch for a URL), a
+<code>Follow</code> is queued, and an account already followed is left alone. A leading
+<code>@</code> is dropped, repeats are followed once, and an entry that is neither a
+<code>user@host</code> handle nor an actor URL is ignored. The other columns (boosts,
+notifications, languages) are not imported.</p>
+<p>One handle that fails — an unreachable instance, an account that no longer
+exists — is reported and does not stop the rest. The command prints how many
+were followed, how many were skipped (the importing account&#39;s own handle) and
+how many failed, each with its reason. Exit code <code>1</code> when the file cannot be
+read, or when something was asked for and none of it could be followed.</p>
+<hr>

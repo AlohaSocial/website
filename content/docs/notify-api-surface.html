@@ -1,0 +1,20 @@
+---
+title: "API surface"
+description: "The Mastodon-compatible routes expose notification policies and requests. Social-specific routes manage the always-allowed list and the one-time notice; administrator routes set defaults…"
+group: "notifications"
+groupTitle: "Notifications"
+anchor: "api-surface"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Notification-Policy.md"
+toc: []
+prev: {"path":"/docs/notify-delivery-and-conversation-mutes","title":"Delivery and conversation mutes"}
+next: {"path":"/docs/notify-related-documentation","title":"Related documentation"}
+---
+
+<p>The Mastodon-compatible routes expose notification policies and requests.
+Social-specific routes manage the always-allowed list and the one-time notice;
+administrator routes set defaults for new accounts. The API reference documents
+the current paths, authentication and response fields:
+<a href="/docs/api">API.md — notifications</a>.</p>
+<p>The policy is stored per reader. Accepting or dismissing a sender is a local
+decision, not an ActivityPub or AT Protocol block. Conversation mutes suppress
+alerts; they do not delete posts, unfollow authors or stop federation.</p>

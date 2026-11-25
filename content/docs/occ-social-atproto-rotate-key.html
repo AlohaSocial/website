@@ -1,0 +1,36 @@
+---
+title: "social:atproto:rotate-key"
+description: "A new instance rotation key, and a PLC update for every identity so the new key is the one in charge."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-rotate-key"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-crawl","title":"social:atproto:crawl"}
+next: {"path":"/docs/occ-social-atproto-keys-reseal","title":"social:atproto:keys:reseal"}
+parent: "occ-queue-management"
+---
+
+<p>A new instance rotation key, and a PLC update for every identity so the new key
+is the one in charge.</p>
+<pre><code>php occ social:atproto:rotate-key [--force]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--force</code></td>
+<td>none</td>
+<td>Do it without asking</td>
+</tr>
+</tbody></table></div>
+<p>The old key is kept, retired, for the PLC&#39;s 72-hour recovery window and dropped
+by the maintenance job after it. Each active or pending identity gets one
+directory operation, paced so the directory&#39;s limits are respected; one the
+directory does not confirm is resent by the maintenance job, a pending
+identity&#39;s behind its genesis.</p>

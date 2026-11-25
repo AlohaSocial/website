@@ -1,0 +1,16 @@
+---
+title: "Async Queue"
+description: "Auth: public, no-csrf, signed · Parameters: token (path); header X-Social-Async-Signature"
+group: "api"
+groupTitle: "API reference"
+anchor: "async-queue"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"post-async-request-token","text":"POST /async/request/{token}","level":2}]
+prev: {"path":"/docs/api-frontend-document-serving","title":"Frontend / Document serving"}
+next: {"path":"/docs/api-error-responses","title":"Error Responses"}
+---
+
+<h2 id="post-async-request-token">POST /async/request/{token}</h2>
+<p><strong>Auth: </strong>public, no-csrf, signed · <strong>Parameters: </strong><code>token</code> (path); header <code>X-Social-Async-Signature</code></p>
+<p>Internal endpoint the app calls against itself to deliver queued federation requests for <code>{token}</code>. The call carries an HMAC of the token under the instance secret (<code>AsyncRequestSigner</code>); without a valid one it is a <strong>403</strong> before the queue is read, counted by Nextcloud&#39;s brute-force protection — failures only, so the server&#39;s own calls are never slowed. With nothing queued it returns an empty HTTP 200. Otherwise it closes the connection (<code>async()</code>) and processes standby requests for at most <code>QueueController::MAX_DURATION</code> (20 s), the first <code>ASYNC_ROWS</code> (40) of them — whatever is left stays standby for the cron — then ends in <code>exit()</code>, since the connection is already gone.</p>
+<hr>

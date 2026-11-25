@@ -1,0 +1,203 @@
+---
+title: "Bluesky"
+description: "Every account on this instance can be a Bluesky account as well: this Nextcloud is its personal data server (PDS), alice.<host> its handle, and a Bluesky relay reads what it publishes.…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "bluesky"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: [{"id":"https","text":"https","level":2},{"id":"a-wildcard-host-for-the-handles","text":"A wildcard host for the handles","level":2},{"id":"-host-in-trusted-domains","text":"*.<host> in trusted_domains","level":2},{"id":"the-root-rules","text":"The root rules","level":2},{"id":"the-firehose-daemon","text":"The firehose daemon","level":2},{"id":"the-jetstream-listener-optional","text":"The Jetstream listener (optional)","level":2},{"id":"the-relays","text":"The relays","level":2},{"id":"cron","text":"Cron","level":2},{"id":"direct-messages-on-by-default","text":"Direct messages (on by default)","level":2},{"id":"switching-on","text":"Switching on","level":2},{"id":"what-the-card-shows","text":"What the card shows","level":2},{"id":"bluesky-figures","text":"Bluesky figures","level":2},{"id":"blocking-on-bluesky","text":"Blocking on Bluesky","level":2},{"id":"video","text":"Video","level":2},{"id":"keys-and-backups","text":"Keys and backups","level":2}]
+prev: {"path":"/docs/admin-raising-the-upload-limit","title":"Raising the upload limit"}
+next: {"path":"/docs/admin-the-administration-page","title":"The administration page"}
+---
+
+<p>Every account on this instance can be a Bluesky account as well: this Nextcloud
+is its personal data server (PDS), <code>alice.&lt;host&gt;</code> its handle, and a Bluesky
+relay reads what it publishes. Nothing is asked of the person; the
+administrator switches it on once, on the administration page, after the
+requirements below are met. The design and what each phase delivers is in
+<a href="/docs/atproto">docs/Atproto-Compatibility.md</a>. Once it is on,
+<code>contrib/atproto-live-probe.sh &lt;host&gt; &lt;handle&gt;</code> checks from outside that the
+network can reach everything it needs, and
+<a href="/docs/atproto-live">docs/Atproto-Live-Test.md</a> goes through the rest by hand.</p>
+<p><strong>Requirements</strong>, each a check on the Bluesky card and in the Overview&#39;s setup
+checks, and the card refuses to switch Bluesky on while one fails:</p>
+<h2 id="https">https</h2>
+<p> on the instance host. A PDS is reached by relays and apps on the
+public network, and a plain-http one is not a PDS to them; the one exception is
+a development server nobody else talks to.</p>
+<h2 id="a-wildcard-host-for-the-handles">A wildcard host for the handles</h2>
+<p> Every account&#39;s handle is
+<code>alice.&lt;host&gt;</code> and is resolved by <code>GET https://alice.&lt;host&gt;/.well-known/atproto-did</code>,
+so a DNS record <code>*.&lt;host&gt;</code> must point at this server and the certificate must
+cover it (a Let&#39;s Encrypt wildcard needs the DNS-01 challenge). The
+web-server rules for that host are in <code>contrib/webserver</code> (the handles block
+at the end of each file).</p>
+<h2 id="-host-in-trusted-domains">*.&lt;host&gt; in trusted_domains</h2>
+<p> Nextcloud answers a request for a host it
+does not trust with an error page, before the app sees it:</p>
+<pre><code>php occ config:system:set trusted_domains 3 --value=&#39;*.social.example.com&#39;
+</code></pre>
+<h2 id="the-root-rules">The root rules</h2>
+<p> The DID document names the bare host as the PDS, so
+<code>/xrpc/</code> has to be served at the root exactly as <code>/api/</code> is for Mastodon apps,
+along with <code>/.well-known/did.json</code>. The rules are in the same files:</p>
+<pre><code>RewriteRule ^/?xrpc/com\.atproto\.sync\.subscribeRepos$ ws://127.0.0.1:8787/xrpc/com.atproto.sync.subscribeRepos [P,QSA,L]
+RewriteRule ^/?xrpc/(.*)$ http://127.0.0.1/index.php/apps/social/xrpc/$1 [P,QSA,L]
+RewriteRule ^/?\.well-known/did\.json$ http://127.0.0.1/index.php/apps/social/.well-known/did.json [P,QSA,L]
+</code></pre>
+<p>Apache needs <code>mod_proxy_wstunnel</code> for the first of them; nginx the
+<code>Upgrade</code>/<code>Connection</code> headers the shipped block sets.</p>
+<h2 id="the-firehose-daemon">The firehose daemon</h2>
+<p> <code>occ social:atproto:serve</code> is a long-running process
+that serves the event stream relays subscribe to. It holds at most 256
+connections, 8 from one address, and answers 503 past that. Under systemd:</p>
+<pre><code>[Unit]
+Description=Aloha Social Bluesky firehose
+After=network.target mariadb.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/nextcloud
+ExecStart=/usr/bin/php occ social:atproto:serve --bind 127.0.0.1:8787
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p>In a container, the same command under the container&#39;s supervisor. The daemon
+reports to the card every fifteen seconds; a report older than a minute shows
+as &quot;not running&quot;.</p>
+<h2 id="the-jetstream-listener-optional">The Jetstream listener (optional)</h2>
+<p> With a Jetstream endpoint set on the
+card (<code>wss://jetstream2.us-east.bsky.network</code>, Bluesky&#39;s own, or one you run),
+<code>occ social:atproto:listen</code> brings the posts of the Bluesky accounts people
+here follow within seconds rather than on the poller&#39;s next pass. It is a
+second unit like the one above, with
+<code>ExecStart=/usr/bin/php occ social:atproto:listen</code>. It reports to the card&#39;s
+&quot;Reading Bluesky&quot; part every fifteen seconds; without it, the poller does all
+the reading, as before. Where it got to and its reports are kept in the
+database rather than in the app&#39;s settings, so they cost the rest of the
+server nothing; a value an older version kept in the settings is moved over
+once.</p>
+<h2 id="the-relays">The relays</h2>
+<p> The card&#39;s &quot;Relays carry this server&quot; check asks each
+configured relay how it sees this server: crawled or not, how many of its
+accounts it carries, and whether it throttles or bans it. A relay limits
+how many accounts and events a new server may have; when it throttles,
+the posts of the accounts over the limit do not reach Bluesky, and only
+the relay&#39;s operator can raise the limit. It is a warning, never a reason
+the switch refuses.</p>
+<h2 id="cron">Cron</h2>
+<p> The maintenance job (every five minutes) brings Bluesky up to
+date with the last day&#39;s public posts — a post the listener missed is
+published, an edit within the grace period is replaced, a deleted post&#39;s
+record is removed — resends directory operations, prunes the firehose
+past its window, drops retired keys, and removes Bluesky posts read here
+that their authors deleted there. The ordinary cron requirement
+covers it.</p>
+<h2 id="direct-messages-on-by-default">Direct messages (on by default)</h2>
+<p> The card&#39;s chat service
+(<code>https://api.bsky.chat</code>, Bluesky&#39;s own) is where people&#39;s direct messages
+with Bluesky accounts are kept. With it set, a message from somebody on
+Bluesky arrives in the person&#39;s Messages here, and one written here to
+somebody on Bluesky is sent there; the sync cron reads each account&#39;s
+messages every two minutes while it has any and at least every half hour.
+A Bluesky app signed in here with an app password that allows direct
+messages reaches the same conversations. Empty turns direct messages with
+Bluesky off, both here and in the apps.</p>
+<h2 id="switching-on">Switching on</h2>
+<p> The Bluesky card checks the requirements and flips the switch.
+Then <code>php occ social:atproto:identities</code> gives every existing account its
+identity (new accounts, and any account the command missed, get one on their
+first public post), and <code>php occ social:atproto:crawl</code> tells the relays to
+subscribe. An identity is <code>pending</code> until the PLC directory has taken it —
+at once when the directory answers, else when the maintenance job gets the
+operation through; nothing goes to Bluesky for it before, and the posts
+written meanwhile follow within a day of the directory taking it. From then on every public post of every account goes to Bluesky as
+it is made, edits within five minutes replace the Bluesky copy and later ones
+leave it standing with its link to the current post here, and a deleted post is
+deleted there. Direct, followers-only and unlisted posts never leave. The other
+way, people here follow Bluesky accounts by their bare handle
+(<code>alice.bsky.social</code>) and read them in their home feed; the sync job reads the
+followed authors&#39; feeds from Bluesky&#39;s public AppView, and asks the AppView,
+as each local account, what Bluesky did to it — follows, likes, reposts,
+replies, mentions — which arrive in Activities like anything else. Each
+person can switch their own presence on Bluesky off in Settings → Apps and
+account → Bluesky (&quot;Be on Bluesky&quot;): their account is then deactivated there,
+as Bluesky deactivates one — not shown, nothing published, Bluesky apps signed
+out — and comes back as it was when they switch it on again; what they wrote
+in between stays off Bluesky. Nothing an administrator runs switches it back
+on or makes the identity again: <code>occ social:atproto:identities</code> leaves it as
+it is and shows <code>(deactivated)</code> beside it, and <code>--list</code> shows each identity&#39;s
+state.</p>
+<h2 id="what-the-card-shows">What the card shows</h2>
+<p> The handle host, the PDS endpoint and the instance&#39;s
+<code>did:web</code>; the relays (<code>https://bsky.network</code> by default; &quot;Tell the relays now&quot;
+sends the crawl request again); the PLC directory and the AppView the instance
+talks to (the defaults are Bluesky&#39;s; the interop job points them at its own —
+<code>atproto_appview</code> for public reads, <code>atproto_appview_auth</code> and
+<code>atproto_appview_did</code> for the reads made as a user, which the public AppView
+refuses); how many identities and repositories there are — and how many of
+those identities their owners switched off — how many events the
+replay window holds and the head sequence number; the daemon&#39;s last report;
+the age of the instance rotation key; and the reading side — how many Bluesky
+authors are followed, how many accounts&#39; notifications are asked for, and how
+far behind the slowest of each is. <code>atproto_sync_ceiling</code> (default 200) caps
+the AppView requests one sync pass makes.</p>
+<p>The readiness checks also fetch the public OAuth protected-resource and
+authorization-server documents from the configured PDS origin. They require
+HTTP 200 JSON responses without redirects, one matching authorization server,
+and the AT Protocol OAuth requirements: PAR, DPoP with ES256, authorization
+code and refresh grants, S256, the <code>atproto</code> scope, public and confidential
+client authentication, and the shared authorization and token endpoints. A
+failed check means the public root rewrite is incomplete or the OAuth metadata
+is not suitable for Bluesky sign-in.</p>
+<p>The relay checks distinguish host discovery from repository visibility: each
+configured relay is asked both whether it has crawled the PDS host and whether
+it has synchronized one active local DID. The latter catches a relay that
+knows the host but has not yet indexed the sampled account.</p>
+<h2 id="bluesky-figures">Bluesky figures</h2>
+<p> Beside the card, under Federation, a read-only section
+shows how Bluesky is doing here: the accounts with a Bluesky identity and how
+many of their owners switched it off; the posts written to Bluesky from here
+in the last day and week; the repositories with their records and the size of
+the media in them; how many Bluesky accounts are read and, with a Jetstream
+endpoint set, how far behind its stored cursor is; and the firehose — the
+subscribers the daemon last reported, the newest event and how many events
+are kept for replay. Everything is counted from this server&#39;s own tables, at
+most a minute ago; while Bluesky is off the section says so. The number of
+blocks in the repositories is not shown, because only a count of the whole
+block table could give it.</p>
+<h2 id="blocking-on-bluesky">Blocking on Bluesky</h2>
+<p> The card&#39;s <em>Blocked on Bluesky</em> list (or <code>occ social:atproto:block</code>) blocks a Bluesky account by its DID, or a whole PDS
+host and the hosts under it. A blocked account is not resolved, read or heard
+from, and one that people here follow is removed with its posts — the
+Bluesky counterpart of a domain block. Reports people file about Bluesky
+accounts with <em>forward</em> ticked go to Bluesky&#39;s moderation service
+(<code>atproto_moderation_did</code>, Bluesky&#39;s own by default), sent by this server, not
+in the reporter&#39;s name.</p>
+<h2 id="video">Video</h2>
+<p> A video posted here goes to Bluesky as a Bluesky video: it is sent
+to Bluesky&#39;s video service (<code>atproto_video_service</code>, <code>https://video.bsky.app</code>
+by default, and <code>atproto_video_service_did</code>) in the poster&#39;s name, and the
+post follows once the service has made it, usually within a few minutes.
+A video Bluesky does not take — over 100 MB or three minutes, or past the
+account&#39;s daily limit — goes out as a link to the post here. Set
+<code>atproto_video_service</code> to an empty value to publish every video as a link.</p>
+<h2 id="keys-and-backups">Keys and backups</h2>
+<p> Each account&#39;s signing key and the instance&#39;s rotation and
+service keys are stored sealed with the instance secret, like actor keys. They
+are the identities: a DID whose keys are lost can no longer be updated, and the
+person&#39;s recovery phrase (Settings → Apps and account → Bluesky) is their own way back. Back
+up the database <em>and</em> <code>config.php</code>&#39;s <code>secret</code> together. If the secret changes,
+no key opens any more and nothing can be signed; the Bluesky card and the
+setup check then say how many keys cannot be opened, and
+<code>OC_OLD_SECRET=&lt;previous secret&gt; php occ social:atproto:keys:reseal --old-secret-from-env</code> seals every key again under the new secret while the
+old one is still known. Without the old secret, the keys are lost. After a restore from an
+older backup the firehose sequence goes backwards; run <code>php occ social:atproto:crawl</code> and the relays re-read every repository.
+<code>php occ social:atproto:rotate-key</code> replaces the instance rotation key; the old
+one stays valid for the directory&#39;s 72-hour window.</p>
+<p><strong>Switching off</strong> keeps every identity and repository and stops the daemon&#39;s
+work, the maintenance job and the publisher; the handles stop resolving until
+it is switched on again.</p>

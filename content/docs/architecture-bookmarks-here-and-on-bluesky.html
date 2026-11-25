@@ -1,0 +1,29 @@
+---
+title: "Bookmarks, here and on Bluesky"
+description: "Atproto\\Publisher\\BlueskyBookmarks keeps a person's bookmarks in step with Bluesky apps signed in here. getBookmarks reads the local bookmark timeline and includes the posts that have a…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "bookmarks-here-and-on-bluesky"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-bluesky-custom-feeds-and-lists","title":"Bluesky custom feeds and lists"}
+next: {"path":"/docs/architecture-direct-messages-with-bluesky","title":"Direct messages with Bluesky"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p><code>Atproto\Publisher\BlueskyBookmarks</code> keeps a person&#39;s bookmarks in step with
+Bluesky apps signed in here. <code>getBookmarks</code> reads the local bookmark timeline
+and includes the posts that have a Bluesky record. Their AppView previews are
+fetched in groups of at most 25, including authenticated reads, while the
+response keeps the local bookmark order and pagination cursor. A failed group
+leaves its entries as <code>notFoundPost</code> placeholders and does not prevent the
+remaining groups from being read.</p>
+<p><code>Atproto\Publisher\BlueskyThreadMutes</code> keeps local conversation state and
+Bluesky&#39;s private thread-notification preference in step. An accepted mute or
+unmute from a signed-in Bluesky app resolves its AT URI with
+<code>LocalRecordResolver::postId()</code>, mapping this instance&#39;s mirrored record back
+to the Social post id before updating the local conversation root.
+<code>ActionService</code> sends the same operation to Bluesky when a person changes the
+mute in Social; <code>PostRefs::strongRef()</code> finds the root&#39;s AT URI even when the
+stored post id is a local Social id. Posts remain visible while notifications
+are suppressed. An uncached root has no local thread state to update.</p>

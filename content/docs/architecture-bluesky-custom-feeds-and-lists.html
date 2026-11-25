@@ -1,0 +1,22 @@
+---
+title: "Bluesky custom feeds and lists"
+description: "Atproto\\Reader\\BlueskyFeeds reads getFeed and getListFeed as the viewer and filters posts they cannot see. An AppView page may contain only hidden posts and still include a continuation…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "bluesky-custom-feeds-and-lists"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-who-may-reply","title":"Who may reply"}
+next: {"path":"/docs/architecture-bookmarks-here-and-on-bluesky","title":"Bookmarks, here and on Bluesky"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p><code>Atproto\Reader\BlueskyFeeds</code> reads <code>getFeed</code> and <code>getListFeed</code> as the
+viewer and filters posts they cannot see. An AppView page may contain only
+hidden posts and still include a continuation cursor, so an empty visible
+page does not itself end the timeline. The reader follows up to ten empty
+pages, keeping a separate short-lived retry cursor if that bound is reached;
+the next request resumes from that cursor and a repeated remote cursor is an
+error. Visible-page cursors remain keyed by viewer, feed and last visible
+post in <code>DurableCache</code>, with its database fallback when no memcache is
+configured.</p>

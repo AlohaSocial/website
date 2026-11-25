@@ -1,0 +1,156 @@
+---
+title: "Moderating"
+description: "Reports arrive from two directions: a local user reporting somebody through a client, and a peer instance sending POST /api/v1/reports about one of its own users' complaints. Both land in…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "moderating"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: [{"id":"from-a-pixelfed-admin-app","text":"From a Pixelfed admin app","level":2}]
+prev: {"path":"/docs/admin-external-users","title":"External users"}
+next: {"path":"/docs/admin-configuration","title":"Configuration"}
+---
+
+<p>Reports arrive from two directions: a local user reporting somebody through a
+client, and a peer instance sending <code>POST /api/v1/reports</code> about one of its
+own users&#39; complaints. Both land in the same table, and the administrators (and
+the delegated group) are notified.</p>
+<p>There are five things a moderator can do to an account, in order of weight:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it costs</th>
+<th>Reversible</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Warn</strong></td>
+<td>Nothing. The account is told there is a problem and everything else stays as it is.</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><strong>Mark everything sensitive</strong></td>
+<td>Every post the account makes from now on is marked sensitive, whatever it said. It stays in the timelines and its followers still see it — behind a click.</td>
+<td>yes, completely</td>
+</tr>
+<tr>
+<td><strong>Silence</strong></td>
+<td>The account leaves the public and global timelines. Whoever deliberately follows it still sees it.</td>
+<td>yes, completely</td>
+</tr>
+<tr>
+<td><strong>Take down</strong></td>
+<td>One post is deleted. A local post is deleted everywhere it reached; a remote one only here.</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Suspend</strong></td>
+<td>Everything the account posted here is deleted, its cached actor is dropped, its follows in both directions go, and everything it sends afterwards is refused. A <strong>local</strong> account&#39;s suspension is federated as a <code>Delete</code>.</td>
+<td>the refusal stops; nothing deleted comes back</td>
+</tr>
+</tbody></table></div>
+<p><em>Resolve</em> marks the complaint handled and changes nothing about the account, so
+a report can be closed with any of the four applied, or with none.</p>
+<p><strong>What is recorded.</strong> <code>social_moderation</code> holds what stands <em>now</em> — one row an
+account, replaced by the next decision and gone when it is lifted.
+<code>social_strikes</code> is the history: a warning, a silence, a suspension, a takedown
+and a lift each write a row naming the moderator, and nothing removes one
+except the account itself going. The strike count in the account browser counts
+what stands against the account, so a lift is in the history and not in the
+count.</p>
+<p><strong>Verified accounts.</strong> This server can vouch for accounts — a company verifying
+its own people, a community the accounts it knows — and a verified account
+carries a check beside its name everywhere here, labelled <em>Verified by</em> and a
+name. Moderators verify an account under <strong>Moderation → Verified accounts</strong>
+(by its handle, which lists every verified account, who verified it and when)
+or from the account&#39;s profile menu (<em>Verify account</em>, <em>Remove verification</em>).
+Any account can be verified: one here, one on another Fediverse server, one on
+Bluesky.</p>
+<p>The name after <em>Verified by</em> is the <strong>verifying account</strong>&#39;s, which an
+administrator (not a delegate) chooses in the same section: a local account
+that stands for the server or the organisation. Without one, the checks are
+given in the server&#39;s own name (Theming). With Bluesky switched on, the
+verifying account is given a Bluesky identity, and each verification of an
+account that has one — every local account, every Bluesky account — is also
+published from it as a Bluesky verification, written again by itself when the
+verified account changes its handle or display name. <strong>Bluesky apps show those
+checks only once Bluesky trusts the verifying account as a verifier</strong>, which is
+Bluesky&#39;s decision and not one this server can make (Bluesky&#39;s announcement:
+<a href="https://bsky.social/about/blog/04-21-2025-verification">https://bsky.social/about/blog/04-21-2025-verification</a>); until then they are
+shown here only. A Fediverse account without a Bluesky identity is verified
+here only, and the list says so. Choosing another verifying account moves every
+verification to it in the background; choosing none takes the published ones
+back.</p>
+<p><strong>The audit log.</strong> Suspending, silencing, lifting, taking a post down and
+blocking or unblocking an instance each emit
+<code>OCP\Log\Audit\CriticalActionPerformedEvent</code>, so with core&#39;s <code>admin_audit</code> app
+enabled they land in the audit log beside &quot;user X was added to group Y&quot;, naming
+the moderator who acted. Without that app nothing listens and nothing is
+written.</p>
+<p><strong>Before anybody sees it.</strong> Two rules hold a post back instead of publishing
+it. The spam rules are on by default; first-post review is off until an
+administrator turns it on:</p>
+<ul>
+<li><strong>first-post review</strong> (<code>review_first_post</code>) holds the first post of an
+account that has published nothing here yet. Accounts here are Nextcloud
+users, so a spammer has to be given an account by this server before they can
+post at all — and on an instance that hands accounts to strangers, the
+cheapest thing that can be done about it is that the first thing they write
+is seen by a person. <strong>Off by default</strong>: on the ordinary instance, whose
+accounts are colleagues an administrator created, it held every new person&#39;s
+first post and made their first five minutes look broken — the composer
+closed, the post did not appear, and it existed only in a panel nobody had
+opened yet. Turn it on where registration is open.
+<strong>An administrator&#39;s own posts are never held</strong>: somebody who can empty the
+queue is not somebody to put in it, and the first post on a brand-new
+instance is the administrator&#39;s — held, it made a fresh install look broken,
+because the post did not appear and the only place it existed was a panel
+they had not opened yet.</li>
+<li><strong>autospam</strong> (<code>autospam</code>) holds a post that trips one of a very short list of
+rules: more than five links in a short post, or more than five mentions from
+an account that nobody follows and that follows nobody. There is no wordlist
+and no score — &quot;seven links&quot; is something a moderator can agree or disagree
+with in a second, and &quot;0.82&quot; is not.</li>
+</ul>
+<p>A <strong>direct message is never held</strong>, whatever it says: holding one would put
+private correspondence in front of a moderator who was not written to, for a
+machine&#39;s reason. Nor is a post by an account a decision already stands
+against — that account is being dealt with by the decision.</p>
+<p>Nothing is published, and nothing is deleted, without somebody pressing
+something. A held post is stored as the <em>request</em> the client sent, not as a
+post: it is in no timeline, no profile, no outbox and no search, not even its
+author&#39;s, and their own copy of it is in <strong>Settings → Your posts → Waiting for review</strong>,
+where they can take it back. Approving replays the request down the path an
+immediate post takes and dates it now. Refusing deletes it, tells the author,
+and records a takedown strike. One account may have twenty waiting; past that
+its posts are refused outright, because nobody is going to read the fortieth.</p>
+<p><strong>Instances, not accounts.</strong> <em>Allowed and blocked servers</em> is the instance-wide list.
+In block-list mode (the default, <code>access_type=all_but</code>) everything on it is
+refused, including every subdomain, and blocking a domain queues a purge of
+everything it ever sent. In allow-list mode (<code>none_but</code>) the list is the only
+instances this server will talk to at all — and it is matched exactly, so a
+subdomain of a listed domain is a different instance and is not covered.</p>
+<p>The one thing an entry does cover is <strong>what an allowed instance holds
+elsewhere</strong>. A post&#39;s pictures are fetched from whatever host the post says
+holds them, and that is routinely not the host the post came from: a post on
+<code>mastodon.xyz</code> carries its media on <code>6-28.mastodon.xyz</code>, and object storage or
+a CDN is common besides. Those hosts are judged as the instance that named
+them, because nobody can list the buckets another server keeps its pictures
+in. Judging them on their own refused every picture from every allowed
+instance, so allow-list mode federated text and nothing else. An instance that is a nuisance
+rather than a menace can be <em>silenced</em> instead with <code>occ social:fediverse silence</code>: its accounts leave the public timelines and stay readable for the
+people who follow them.</p>
+<hr>
+<h2 id="from-a-pixelfed-admin-app">From a Pixelfed admin app</h2>
+<p>The administration screens of Pixelfed&#39;s official app call Pixelfed&#39;s own
+<code>/api/admin/*</code> routes, and this instance answers them — behind the same gate
+as everything above, and through the same service, so a takedown from the app
+is the same takedown as one from this page. Users, open reports and the
+instances this server federates with are all there; Pixelfed&#39;s <code>unlisted</code> on
+an instance is the silence tier and its <code>banned</code> the deny list. Its <strong>autospam</strong>
+screen draws this instance&#39;s own review queue, with <em>not spam</em> publishing a held
+post and <em>delete</em> refusing it. What this instance does not have — per-account
+&quot;unlisted&quot; or &quot;content warning&quot; flags, switches that flip from the app — is
+answered as absent or refused with a reason, never as a 200 that changed
+nothing. The
+routes and their answers are in <a href="/docs/api">API.md</a>.</p>

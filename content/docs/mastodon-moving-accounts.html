@@ -1,0 +1,23 @@
+---
+title: "Moving accounts"
+description: "The Fediverse account-move protocol is supported where the source and target servers support ActivityPub Move and alsoKnownAs. A move redirects the follow relationship; it does not…"
+group: "mastodon"
+groupTitle: "Mastodon compatibility"
+anchor: "moving-accounts"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Mastodon-Compatibility.md"
+toc: []
+prev: {"path":"/docs/mastodon-activitypub-federation","title":"ActivityPub federation"}
+next: {"path":"/docs/mastodon-pixelfed-and-other-servers","title":"Pixelfed and other servers"}
+---
+
+<p>The Fediverse account-move protocol is supported where the source and target
+servers support ActivityPub <code>Move</code> and <code>alsoKnownAs</code>. A move redirects the
+follow relationship; it does not transfer the old server&#39;s database, keys,
+post identifiers or full archive. Aloha Social&#39;s export/import tools can bring
+supported account data and media into a local account, but imported posts use
+local identifiers. See <a href="/docs/moving">Moving.md</a>.</p>
+<p>Replacing an existing Mastodon instance while keeping its domain, actor URLs,
+keys and post IDs is a different migration problem and is not supported by a
+normal account move. Aloha Social&#39;s ActivityPub identities are minted under
+its own URL space. Do not change the configured public URL after identities
+have been federated; see <a href="/docs/admin-the-address-aloha-social-is-set-up-for#the-address-aloha-social-is-set-up-for">Admin.md</a>.</p>

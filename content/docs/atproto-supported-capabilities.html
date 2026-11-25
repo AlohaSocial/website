@@ -1,0 +1,45 @@
+---
+title: "Supported capabilities"
+description: "Implemented behavior: Local accounts can have a did:plc; assigned and verified custom handles are resolved; profiles and ordered profile links are served"
+group: "atproto"
+groupTitle: "Bluesky / AT Protocol"
+anchor: "supported-capabilities"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
+toc: [{"id":"identity","text":"Identity","level":2},{"id":"repository","text":"Repository","level":2},{"id":"posts","text":"Posts","level":2},{"id":"other-records","text":"Other records","level":2},{"id":"client-authentication","text":"Client authentication","level":2},{"id":"xrpc","text":"XRPC","level":2},{"id":"reading","text":"Reading","level":2},{"id":"synchronization","text":"Synchronization","level":2},{"id":"chat-and-notifications","text":"Chat and notifications","level":2},{"id":"moderation","text":"Moderation","level":2},{"id":"account-migration","text":"Account migration","level":2}]
+prev: {"path":"/docs/atproto","title":"Bluesky and AT Protocol compatibility"}
+next: {"path":"/docs/atproto-how-posting-works","title":"How posting works"}
+---
+
+<h2 id="identity">Identity</h2>
+<p><strong>Implemented behavior: </strong>Local accounts can have a <code>did:plc</code>; assigned and verified custom handles are resolved; profiles and ordered profile links are served</p>
+<p>PLC directory and DNS/HTTPS handle proofs must be reachable and valid. ActivityPub identity remains separate.</p>
+<h2 id="repository">Repository</h2>
+<p><strong>Implemented behavior: </strong>Signed local repositories, commits, records and blobs; repository export/import and account moves</p>
+<p>Writes are deliberately allow-listed; this is not arbitrary storage for every AT Protocol Lexicon.</p>
+<h2 id="posts">Posts</h2>
+<p><strong>Implemented behavior: </strong>Public posts, replies, embeds, images/galleries, video, self-labels, edits, deletes and supported reply/quote rules</p>
+<p>The social model and publication pipeline define supported post records. Long text or unsupported embeds may be mapped or refused; inspect the specific write path.</p>
+<h2 id="other-records">Other records</h2>
+<p><strong>Implemented behavior: </strong>Supported profile links, lists and list items, starter packs, feed records, thread gates and post gates can be retained or processed</p>
+<p>Keeping a record does not mean Aloha provides a native editor or operates the referenced feed generator.</p>
+<h2 id="client-authentication">Client authentication</h2>
+<p><strong>Implemented behavior: </strong>PDS sessions, app passwords and OAuth are available for supported clients and permissions</p>
+<p>OAuth scopes and permission sets are checked. General Nextcloud account password/email administration is not delegated to XRPC.</p>
+<h2 id="xrpc">XRPC</h2>
+<p><strong>Implemented behavior: </strong>PDS methods are handled locally; supported <code>app.bsky.*</code> and <code>chat.bsky.*</code> methods not hosted locally are proxied to configured services</p>
+<p>Proxying depends on AppView/Chat service authentication and availability. A successful response does not prove feed indexing.</p>
+<h2 id="reading">Reading</h2>
+<p><strong>Implemented behavior: </strong>Profiles, author feeds, threads, custom feeds, lists, starter packs, search/discovery and interactions are available through supported local and proxied paths</p>
+<p>AppView results can lag behind the PDS or omit content according to its policies.</p>
+<h2 id="synchronization">Synchronization</h2>
+<p><strong>Implemented behavior: </strong>Relay firehose, background polling and optional Jetstream listening can ingest remote activity</p>
+<p>Cron, relay configuration and optional daemons must be running. A stopped or delayed source can leave the local view stale.</p>
+<h2 id="chat-and-notifications">Chat and notifications</h2>
+<p><strong>Implemented behavior: </strong>Supported Bluesky chat methods are proxied; local conversation and notification state is synchronized where implemented</p>
+<p>Chat service is separate from the PDS and requires its own service-auth configuration. Verify live behavior with the checklist.</p>
+<h2 id="moderation">Moderation</h2>
+<p><strong>Implemented behavior: </strong>Supported labels, blocks/mutes, reports and moderation-list behavior are integrated with local controls</p>
+<p>Labeler and AppView decisions remain external; not every moderation method has a local UI.</p>
+<h2 id="account-migration">Account migration</h2>
+<p><strong>Implemented behavior: </strong>Supported flows can bring an account and repository here or move one away, including supported Bridgy Fed twins</p>
+<p>Migration is a multi-step protocol operation. Follow the UI/commands and keep backups; it is not a generic identity takeover.</p>

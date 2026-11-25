@@ -1,0 +1,31 @@
+---
+title: "Raising the upload limit"
+description: "A client is told, and held to, the smaller of Aloha Social's own ceilings and PHP's. PHP's is the smaller of upload_max_filesize and post_max_size; its own default is 2 MB and 8 MB. A…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "raising-the-upload-limit"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-videos-do-not-play-elsewhere","title":"Videos do not play elsewhere"}
+next: {"path":"/docs/admin-bluesky","title":"Bluesky"}
+parent: "admin-the-setup-checks"
+---
+
+<p>A client is told, and held to, the smaller of Aloha Social&#39;s own ceilings and
+PHP&#39;s. PHP&#39;s is the smaller of <code>upload_max_filesize</code> and <code>post_max_size</code>; its
+own default is 2 MB and 8 MB. A refused upload leaves a warning in the
+Nextcloud log saying which of the two it went over (<code>file upload refused: larger than this server accepts, over upload_max_filesize</code>, or <code>… the request body is over post_max_size</code>).</p>
+<p>Raise both, with <code>post_max_size</code> a little above <code>upload_max_filesize</code> so the
+rest of the form fits beside the file, wherever this PHP reads its settings:
+the <code>php.ini</code> of the PHP-FPM pool or Apache module, a <code>.user.ini</code> in
+Nextcloud&#39;s directory (PHP-FPM, picked up within five minutes), or
+<code>php_value</code> lines in Nextcloud&#39;s <code>.htaccess</code> (Apache with <code>mod_php</code>). For
+videos up to 2 GB:</p>
+<pre><code class="language-ini">upload_max_filesize = 2G
+post_max_size = 2050M
+</code></pre>
+<p>Restart PHP-FPM or Apache after editing <code>php.ini</code>. A reverse proxy or web
+server in front has a body limit of its own (<code>client_max_body_size</code> in nginx,
+<code>LimitRequestBody</code> in Apache) that refuses a larger request before PHP sees
+it. A refusal there never reaches Nextcloud&#39;s log.</p>
+<hr>

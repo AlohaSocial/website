@@ -1,0 +1,61 @@
+---
+title: "social:counts:refresh"
+description: "Ask where each remote post lives — its own server, or the AppView for a post read from Bluesky — what its counts are right now, and store what it says. Local posts of the last seven days…"
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-counts-refresh"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-cache-refresh","title":"social:cache:refresh"}
+next: {"path":"/docs/occ-social-starter-packs-refresh","title":"social:starter-packs:refresh"}
+parent: "occ-cache"
+---
+
+<p>Ask where each remote post lives — its own server, or the AppView for a post
+read from Bluesky — what its counts are right now, and store what it says. Local
+posts of the last seven days that went to Bluesky are asked about too, for the
+likes and reposts there whose notification never arrived.</p>
+<pre><code>php occ social:counts:refresh [-f|--force] [-l|--limit LIMIT]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-f</code>, <code>--force</code></td>
+<td>none</td>
+<td>Ask about every post, remote ones of any age, rather than only those of the last seven days not asked about in the last <code>RemoteCountService::TTL</code> (7200) seconds</td>
+</tr>
+<tr>
+<td><code>-l</code>, <code>--limit</code></td>
+<td>required</td>
+<td>Stop after this many remote posts, and as many local posts on Bluesky. <code>0</code>, the default, means all that are due, which is what a backfill wants</td>
+</tr>
+</tbody></table></div>
+<p>A post&#39;s counts were a snapshot of the moment it was imported and nothing ever
+looked again, so a status sitting at two likes an hour ago still reads as two.
+This asks each post&#39;s origin server for the <code>likes</code> and <code>shares</code> totals of its
+own document and replaces the stored figure with what comes back — the answer
+is only taken if the document&#39;s <code>id</code> is the one that was asked for, and a post
+that answers with nothing keeps the count it had and is asked about again at
+the next window rather than every pass.</p>
+<p>The stated total is split as <code>stated - local</code> before it is stored, so what is
+displayed stays the origin&#39;s number while the likes, boosts and replies made
+here keep counting on top of it. Without <code>--force</code> only the remote posts of
+the last seven days not asked about within the window are, as in the cron&#39;s
+pass; with it every remote post is, however old, which is the backfill after a
+version that never refreshed counts at all. A post whose server answers that it
+is not there (404) or gone (410) is not asked about again for thirty days.</p>
+<p>Reply counts are the limit of this: ActivityPub documents publish
+<code>replies.totalItems</code> on almost no server, so the reply figure is what this
+instance holds and not a number the origin supplies.</p>
+<p>The cron (<code>OCA\Social\Cron\Cache</code>) runs the same work on its own schedule for
+at most a minute per pass, <code>RemoteCountService::BATCH</code> posts at a time, and the
+posts people look at are asked about again as they are seen (every quarter of
+an hour while a post is less than a day old, every six hours after that; see
+<strong>Counts where a post lives</strong> in Architecture.md), so this command is for the
+other moments. It prints <code>N post(s) asked, M answered with a count</code>.</p>

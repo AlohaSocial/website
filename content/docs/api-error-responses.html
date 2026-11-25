@@ -1,0 +1,43 @@
+---
+title: "Error Responses"
+description: "on failure (fail()) — the exception class and message go to the log, never into the response, since several callers are public pages. The HTTP status is whatever the caller passed — the…"
+group: "api"
+groupTitle: "API reference"
+anchor: "error-responses"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"client-api-status-codes","text":"Client API status codes","level":2},{"id":"401","text":"401","level":2},{"id":"403","text":"403","level":2},{"id":"404","text":"404","level":2},{"id":"422","text":"422","level":2},{"id":"429","text":"429","level":2},{"id":"502","text":"502","level":2},{"id":"500","text":"500","level":2}]
+prev: {"path":"/docs/api-async-queue","title":"Async Queue"}
+next: {"path":"/docs/api-numeric-status-identifiers","title":"Numeric status identifiers"}
+---
+
+<p>There is no single error format; three shapes exist.</p>
+<p><strong>1. <code>TNCDataResponse</code> envelope</strong> (<code>LocalController</code>, <code>ConfigController</code>, <code>ActivityPubController</code>, <code>OStatusController</code>, <code>NavigationController</code> — everything using the trait):</p>
+<pre><code class="language-json">{&quot;result&quot;: {}, &quot;status&quot;: 1}
+</code></pre>
+<p>on success (<code>success()</code>; <code>more</code> keys are merged in at the top level), and</p>
+<pre><code class="language-json">{&quot;status&quot;: -1, &quot;error&quot;: &quot;request failed&quot;}
+</code></pre>
+<p>on failure (<code>fail()</code>) — the exception class and message go to the log, never into the response, since several callers are public pages. The HTTP status is whatever the caller passed — the default is <strong>500</strong>, callers also use 404, and <code>Config#remote</code> deliberately returns the failure envelope with HTTP 200. Failures are logged as warnings unless the caller disables it. The one failure that says more is a reader who has not set up their account here: <code>failFor()</code> answers it <strong>403</strong> <code>{&quot;status&quot;: -1, &quot;error&quot;: &quot;...&quot;, &quot;code&quot;: &quot;account-not-set-up&quot;, &quot;setup_url&quot;: &quot;...&quot;}</code>, not logged. One related helper bypasses the envelope: <code>activityPubSuccess()</code> returns the object as-is with HTTP 200 and <code>Content-Type: application/ld+json; profile=&quot;https://www.w3.org/ns/activitystreams&quot;</code>.</p>
+<p><strong>2. <code>MastodonApiController</code> and <code>TagController</code> errors</strong> — a bare object, never the envelope:</p>
+<pre><code class="language-json">{&quot;error&quot;: &quot;the access_token was revoked&quot;}
+</code></pre>
+<p>from the private <code>error()</code> helper of each, which maps the failure to a status a client can act on — see the table below. <code>TagController</code> maps the same four cases it can raise: 403 for a token whose scope is too narrow, 401 for no or stale credentials (<code>Bearer error=&quot;invalid_token&quot;</code>), 422 for something that is not a hashtag, and 500 for anything else — with the message withheld, since these are public routes. Failures raised with no message of their own get a wording that fits the status (<code>the access_token is invalid</code>, <code>not found</code>, <code>the request could not be processed</code>, <code>request failed</code>) rather than <code>{&quot;error&quot;: &quot;&quot;}</code>. <code>mediaOpen()</code> is the one route that does not go through it: a missing or non-public document is a 404, any other failure a 400.</p>
+<p>Every handler catches <code>Throwable</code>, not <code>Exception</code>. A <code>TypeError</code> — an empty or truncated JSON body was the way to raise one, on seven public endpoints — used to escape as a Nextcloud HTML error page, with a stack trace where debug is on, to a client that can only read JSON.</p>
+<p><strong>3. <code>OAuthController</code> errors</strong> — <code>{&quot;error&quot;: &quot;&lt;RFC 6749 name&gt;&quot;, &quot;error_description&quot;: &quot;...&quot;}</code> with HTTP 400 (<code>unsupported_grant_type</code>, <code>invalid_request</code> for a missing code, <code>invalid_grant</code>) or HTTP 401 (<code>invalid_client</code> for an unknown <code>client_id</code>; a wrong secret or a spent code answers with the reason as <code>error</code>).</p>
+<h2 id="client-api-status-codes">Client API status codes</h2>
+<p><code>MastodonApiController::error()</code> keeps Mastodon&#39;s <code>{&quot;error&quot;: &quot;...&quot;}</code> body and maps the failure to a status a client can act on. Every failure used to be a 401, which a client reads as a revoked token: a deleted status, a mistyped timeline name, a database hiccup and a slow remote all logged the reader out of their client.</p>
+<h2 id="401">401</h2>
+<p>No credential, or one that is no longer valid (<code>ClientNotFoundException</code>, <code>AccountDoesNotExistException</code>). Carries <code>WWW-Authenticate: Bearer error=&quot;invalid_token&quot;</code>.</p>
+<h2 id="403">403</h2>
+<p>A Nextcloud session or app password whose user has not set up their account here (<code>AccountNotSetUpException</code>): <code>{&quot;error&quot;, &quot;code&quot;: &quot;account-not-set-up&quot;, &quot;setup_url&quot;}</code>, see <a href="/docs/api-authentication#authentication">Authentication</a>. An account that moved away, writing or following from here (<code>AccountMovedException</code>): its followers were sent to the new account, so the post or the follow would reach nobody, and Mastodon locks a moved account the same way. Undoing the move lifts it. A valid token whose grant does not cover the route (<code>InsufficientScopeException</code>, tested ahead of the list because it extends <code>ClientException</code>). Sent <strong>without</strong> <code>WWW-Authenticate</code>: PHP rewrites the status of any response carrying that header to 401, so <code>Bearer error=&quot;insufficient_scope&quot;</code> made every scope refusal arrive as a 401, which a client reads as a dead token and answers by signing the user out. Also a fediverse access rule (<code>UnauthorizedFediverseException</code>).</p>
+<h2 id="404">404</h2>
+<p>The thing asked for is not here: <code>StreamNotFoundException</code>, <code>CacheActorDoesNotExistException</code>, <code>ActorDoesNotExistException</code>, <code>ItemNotFoundException</code>, <code>CacheDocumentDoesNotExistException</code>, <code>HashtagDoesNotExistException</code>, <code>ReportNotFoundException</code>, <code>FollowNotFoundException</code>, <code>InstanceDoesNotExistException</code>, <code>OCP\Files\NotFoundException</code>, and a remote that answered with nothing (<code>RequestContentException</code>).</p>
+<h2 id="422">422</h2>
+<p>The request was understood and refused, and retrying it unchanged cannot help: <code>InvalidActionException</code> (which now also covers a body that claims to be JSON and is not, and a <code>visibility</code> this app does not know), <code>UnknownProbeException</code>, <code>InvalidResourceException</code>, <code>InvalidResourceEntryException</code>, <code>InvalidHandleException</code>, <code>ItemUnknownException</code>, <code>CacheContentMimeTypeException</code>, <code>ClientException</code>.</p>
+<h2 id="429">429</h2>
+<p><code>TooManyRequestsException</code>, and the <code>#[AnonRateLimit]</code> / <code>#[UserRateLimit]</code> limits on the write, search, account and timeline routes.</p>
+<h2 id="502">502</h2>
+<p>Another server let us down: <code>RequestNetworkException</code>, <code>RequestServerException</code>, <code>RequestResultNotJsonException</code>, <code>RequestResultSizeException</code>.</p>
+<h2 id="500">500</h2>
+<p>Anything unrecognised. The body is always <code>{&quot;error&quot;: &quot;internal server error&quot;}</code> and the real message is logged with its stack trace — these routes are all <code>#[PublicPage]</code>, and echoing <code>getMessage()</code> published whatever the failure happened to name.</p>
+<p>Successful Mastodon-compatible responses are <strong>not</strong> wrapped: the client API controllers return the object or array directly with HTTP 200. HTTP status codes in use across the app are 200, 303 (the actor-header and OAuth authorization redirects — <code>RedirectResponse</code>&#39;s default), 400, 401, 403, 404, 422, 429, 500, 502 and 503 (a refused inbox delivery whose signature could not be checked); no endpoint returns 201 or 204.</p>

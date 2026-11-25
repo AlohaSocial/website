@@ -1,0 +1,196 @@
+---
+title: "Events this app publishes"
+description: "The app listens to Nextcloud's events and, until now, published none of its own — so nothing else on the server could know that somebody had posted. An Activity entry, a Talk message, a…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "events-this-app-publishes"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: [{"id":"user-events","text":"User Events","level":2},{"id":"group-events","text":"Group Events","level":2},{"id":"webfinger-nodeinfo-host-meta","text":"WebFinger / NodeInfo / host-meta","level":2},{"id":"contacts-menu","text":"Contacts Menu","level":2},{"id":"background-jobs","text":"Background Jobs","level":2},{"id":"background-jobs-2","text":"Background Jobs","level":2},{"id":"background-jobs-3","text":"Background Jobs","level":2},{"id":"background-jobs-4","text":"Background Jobs","level":2},{"id":"background-jobs-5","text":"Background Jobs","level":2},{"id":"background-jobs-6","text":"Background Jobs","level":2},{"id":"background-jobs-7","text":"Background Jobs","level":2},{"id":"background-jobs-8","text":"Background Jobs","level":2},{"id":"background-jobs-9","text":"Background Jobs","level":2},{"id":"background-jobs-10","text":"Background Jobs","level":2},{"id":"background-jobs-11","text":"Background Jobs","level":2},{"id":"background-jobs-12","text":"Background Jobs","level":2},{"id":"background-jobs-13","text":"Background Jobs","level":2},{"id":"background-jobs-14","text":"Background Jobs","level":2},{"id":"background-jobs-15","text":"Background Jobs","level":2},{"id":"background-jobs-16","text":"Background Jobs","level":2},{"id":"background-jobs-17","text":"Background Jobs","level":2},{"id":"background-jobs-18","text":"Background Jobs","level":2},{"id":"background-jobs-19","text":"Background Jobs","level":2},{"id":"background-jobs-20","text":"Background Jobs","level":2},{"id":"background-jobs-21","text":"Background Jobs","level":2},{"id":"background-jobs-22","text":"Background Jobs","level":2},{"id":"background-jobs-23","text":"Background Jobs","level":2},{"id":"background-jobs-24","text":"Background Jobs","level":2},{"id":"background-jobs-25","text":"Background Jobs","level":2},{"id":"background-jobs-26","text":"Background Jobs","level":2},{"id":"background-jobs-27","text":"Background Jobs","level":2},{"id":"background-jobs-28","text":"Background Jobs","level":2},{"id":"background-jobs-29","text":"Background Jobs","level":2},{"id":"background-jobs-30","text":"Background Jobs","level":2},{"id":"background-jobs-31","text":"Background Jobs","level":2},{"id":"repair-step","text":"Repair step","level":2},{"id":"repair-step-2","text":"Repair step","level":2},{"id":"repair-step-3","text":"Repair step","level":2},{"id":"repair-step-4","text":"Repair step","level":2},{"id":"repair-step-5","text":"Repair step","level":2},{"id":"repair-step-6","text":"Repair step","level":2},{"id":"repair-step-7","text":"Repair step","level":2},{"id":"repair-step-8","text":"Repair step","level":2}]
+prev: {"path":"/docs/architecture-replies-as-comments-in-files","title":"Replies as comments in Files"}
+next: {"path":"/docs/architecture-account-export-and-import","title":"Account export and import"}
+parent: "architecture-integration-points"
+---
+
+<p>The app listens to Nextcloud&#39;s events and, until now, published none of its own
+— so nothing else on the server could know that somebody had posted. An
+Activity entry, a Talk message, a Flow rule or an integration of somebody&#39;s own
+had nothing to subscribe to, and would have had to poll this app&#39;s client API
+from inside the same server to find out.</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Dispatched from</th>
+<th>Carries</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OCA\Social\Events\PostPublishedEvent</code></td>
+<td><code>PostService::createPost()</code></td>
+<td>the <code>Stream</code> as stored, and <code>getAuthorId()</code></td>
+<td>after the post is stored and addressed, <strong>before</strong> it is delivered</td>
+</tr>
+<tr>
+<td><code>OCA\Social\Events\PostEditedEvent</code></td>
+<td><code>PostService::editPost()</code></td>
+<td>the <code>Stream</code> as edited, and <code>getAuthorId()</code></td>
+<td>after the edit and its revision are stored, <strong>before</strong> the <code>Update</code> is delivered</td>
+</tr>
+<tr>
+<td><code>OCA\Social\Events\PostDeletedEvent</code></td>
+<td><code>StreamService::deleteLocalItem()</code></td>
+<td>the post as it last was</td>
+<td>after the row is gone and the <code>Delete</code> is queued</td>
+</tr>
+</tbody></table></div>
+<p>All three are <strong>local posts only</strong>. Everything that arrives from elsewhere arrives
+through the inbox, in volume, and an event per federated post would be a
+firehose nobody asked for — that is a separate event with a separate name if
+anybody ever wants one.</p>
+<p>A listener must not wait for <em>delivery</em>: delivery is a queue and other people&#39;s
+servers, and a listener that waited on it would be waiting on the internet. The
+publish event says the post exists and has been addressed, which is the thing a
+listener can act on.</p>
+<p>Subscribe as usual:</p>
+<pre><code class="language-php">$context-&gt;registerEventListener(PostPublishedEvent::class, MyListener::class);
+</code></pre>
+<h2 id="user-events">User Events</h2>
+<p><strong>Class: </strong><code>UserDeletedListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>UserDeletedEvent</code>)</p>
+<p>Deletes the Aloha Social account of a deleted Nextcloud user through <code>AccountService::deleteActor()</code>: the actor is tombstoned, app authorizations and approved device codes are revoked, what belongs to it is dropped and a <code>Delete</code> is federated. A user who never opened Aloha Social has nothing here and is skipped; a failure is logged rather than thrown, since the Nextcloud user is already gone</p>
+<h2 id="group-events">Group Events</h2>
+<p><strong>Class: </strong><code>GroupListListener</code> · <strong>Registered in: </strong><code>Application::register()</code> (on <code>UserAddedEvent</code>, <code>UserRemovedEvent</code>, <code>GroupDeletedEvent</code>, <code>GroupChangedEvent</code>)</p>
+<p>Keeps the group lists in step with the groups; never fails the group operation, a failure is logged and the cron&#39;s reconcile settles it</p>
+<h2 id="webfinger-nodeinfo-host-meta">WebFinger / NodeInfo / host-meta</h2>
+<p><strong>Class: </strong><code>WebfingerHandler</code> · <strong>Registered in: </strong><code>Application::register()</code></p>
+<p>ActivityPub discovery at the server root</p>
+<h2 id="contacts-menu">Contacts Menu</h2>
+<p><strong>Class: </strong><code>ContactsMenuProvider</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>&quot;Follow %s on Aloha Social&quot; entry linking to the actor page</p>
+<h2 id="background-jobs">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\Cache</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>12-minute interval, <code>MAX_DURATION</code> of 300 seconds: reaps deleted actors, refreshes local and remote actor caches, caches documents, recomputes hashtag trends, closes polls, prunes remote statuses past retention (bounded to 5000 per run), sweeps cached remote actors nobody refers to (bounded to 500), syncs the timelines of the remote actors a local account follows (<code>getRemoteActorsToSync()</code> — accepted follows only, because a synced outbox feeds its followers&#39; home timelines and nothing else reads it; its own batch — the refresh now stamps what it touched, so a shared selection would leave the sync nothing to do on a small instance), verifies profile links, reconciles group lists, finds out which servers the Discover page may ask (<code>FediverseDirectoryService::refresh()</code>) deletes the expired rows of <code>social_durable_cache</code>, forgets who was counted watching a video on the days before today (<code>VideoViewService::forgetEarlierDays()</code>), and sweeps the OAuth tables (<code>ClientService::sweep()</code>: authorizations idle past the token TTL, and app registrations nobody authorized within seven days — <code>social_client.last_update</code> moving off <code>creation</code> at the first authorization is what marks one as used). The budget is threaded through the steps and into the three loops that make a request per remote actor — the actor refresh and the details refresh each get at most <code>REMOTE_ACTOR_SECONDS</code> (90) of it and take batch after batch of <code>SYNC_BATCH</code> until then (<code>CacheActorService::walkDue()</code>), where one batch of fifty a pass could not keep the ten-day lifetime past about 60,000 cached actors; a step that has no time left is skipped and named in the log, and the next run <strong>starts with the first step it skipped</strong> (<code>cache_cron_start</code>), so the tail of the list is not the part that never runs</p>
+<h2 id="background-jobs-2">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\Queue</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>12-minute interval: drains the outbound request queue and the inbound stream queue, each on a budget of its own (240 and 120 seconds)</p>
+<h2 id="background-jobs-3">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\BlocklistSync</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Daily: re-reads the block lists an administrator follows (<code>BlocklistSubscriptionService::fetchEnabled()</code>); one app-setting read and nothing else while no source is on</p>
+<h2 id="background-jobs-4">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\StarterPackSources</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Daily: reads the starter packs the <code>starter_pack_sources</code> app value names (<code>CollectionPackService::refresh()</code>) — the fediverse&#39;s collections, checking every member&#39;s <code>featureAuthorization</code>, and Bluesky&#39;s suggested starter packs while Bluesky is on — and stores them; a source that cannot be reached keeps what was read from it last time. One run at a time (<code>setAllowParallelRuns(false)</code>), reading for at most <code>MAX_DURATION</code> (300 seconds); what it did not get to keeps what was read last time</p>
+<h2 id="background-jobs-5">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ActorCleanup</code> · <strong>Registered in: </strong>queued by <code>PersonInterface::delete()</code></p>
+<p>Finishes detaching a deleted account from the posts that addressed it, when there are more of them than one inbox request should rewrite. Not in <code>appinfo/info.xml</code>, for the same reason <code>Cron\DomainPurge</code> is not: it is meaningless without an argument. Re-queues itself while rows remain</p>
+<h2 id="background-jobs-6">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\SyncRemoteTimeline</code> · <strong>Registered in: </strong>queued by <code>RemoteFetchQueue::syncTimeline()</code> or <code>fillTimeline()</code></p>
+<p>Reads one bounded page of a remote account&#39;s outbox after its profile was opened. The first page is refreshed at most every 15 minutes; later pages resume from the durable outbox cursor only when scrolling reaches the end of locally stored posts. A failed page leaves the cursor in place for retry. Not in <code>appinfo/info.xml</code>, for the same reason as <code>Cron\DomainPurge</code>. The followed accounts are synced by <code>Cron\Cache</code> regardless</p>
+<h2 id="background-jobs-7">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ResolveActor</code> · <strong>Registered in: </strong>queued by <code>RemoteFetchQueue::resolveActors()</code> and <code>resolveAccounts()</code></p>
+<p>Fetches and caches one remote actor a page named and did not have, with the actor id (or, from <code>resolveAccounts()</code>, a <code>user@host</code> handle) as its argument; not in <code>appinfo/info.xml</code>, for the same reason as <code>Cron\DomainPurge</code>. A failure is logged and dropped: the next page that names the actor queues it again</p>
+<h2 id="background-jobs-8">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\DomainPurge</code> · <strong>Registered in: </strong>queued by <code>FediverseService::addAddress()</code></p>
+<p>Queued with a domain when one is added to the deny list, never registered in <code>appinfo/info.xml</code> — a job listed there is added once at install time with no argument, and this one is meaningless without a domain. Runs 10 batches of <code>DomainPurgeService</code> per pass and re-queues itself while anything of the domain is left</p>
+<h2 id="background-jobs-9">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\SearchIndex</code> · <strong>Registered in: </strong>queued by <code>Version1000Date20261008000401</code></p>
+<p>Adds the posts stored before <code>social_search_term</code> existed to it, 500 at a time in nid order for up to a minute per run, from the cursor in the <code>search_index_cursor</code> app setting; re-queues itself until a chunk comes back short, then sets <code>search_index_ready</code> and the search stops scanning. A chunk that fails twice at the same cursor (<code>search_index_failing</code>) is indexed one post at a time, and the post a chunk of one fails on is logged by nid, counted in <code>search_index_skipped</code> (shown by the &quot;index repairs&quot; setup check) and passed over, so no post holds the index back for good. Not in <code>appinfo/info.xml</code>: it is a one-off</p>
+<h2 id="background-jobs-10">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ThreadRoots</code> · <strong>Registered in: </strong>queued by <code>Version1000Date20261016100400</code></p>
+<p>Gives the direct messages stored before <code>social_stream.root_prim</code> existed the root of their thread, reading <code>social_stream</code> 2000 posts at a time in nid order for up to a minute per run from the cursor in the <code>thread_roots_cursor</code> app setting; a message that already has a root is passed over and one that fails is logged and passed over, so a repeated run changes nothing it already did; re-queues itself until a chunk comes back short. Not in <code>appinfo/info.xml</code>: it is a one-off</p>
+<h2 id="background-jobs-11">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\CompactStoredCopies</code> · <strong>Registered in: </strong>queued by <code>Version1000Date20261012000100</code></p>
+<p>Takes out of the rows stored before it the copies nothing reads back: the decoded <code>object</code> beside each <code>cache</code> item&#39;s <code>content</code>, and the whole post or actor in a notification&#39;s <code>details</code>. One walk of <code>social_stream</code> by nid, 500 rows a page and 40 pages a run, re-queued with the nid it reached until a page comes back short. Not in <code>appinfo/info.xml</code>: it is a one-off</p>
+<h2 id="background-jobs-12">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\InterestHides</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Daily: forgets the &quot;less like this&quot; hides older than twice the For you window (the reach of a photo or video ranking), which can no longer keep anything out of the feed</p>
+<h2 id="background-jobs-13">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\MediaSweep</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Daily: removes the cached documents (rows and files) whose post, cached actor or story is gone, once they are 30 days old, page after page of 500 in nid order — each page read after the last row of the one before, so a row that would not go is not read again — for up to <code>SECONDS</code> (120) per run; one page a day fell behind any prune or purge that orphaned more. Then records the type of up to 500 documents stored before the type was</p>
+<h2 id="background-jobs-14">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ExpiredStories</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Hourly: deletes the stories (24-hour shorts) whose day is up, at most 500 per run. The read filter on <code>expires_at</code> is the other half of the guarantee; this is what stops the rows and pictures outliving it</p>
+<h2 id="background-jobs-15">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ScheduledPosts</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>5-minute interval: publishes the scheduled posts whose time has come, at most 50 per run. Shorter than the other two jobs on purpose — a post may be published up to one cron period late, and a period longer than the five minutes&#39; notice the API demands would promise a precision the app cannot keep</p>
+<h2 id="background-jobs-16">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\NotificationDigests</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>5-minute interval, for the same reason as <code>ScheduledPosts</code>: visits the users flagged by <code>NotificationDeliveryService</code> (at most 1000 per run, 240 seconds), and for each raises the digests that have fallen due since their last one — the digest times in digest mode, the end of the quiet window in either mode — with the due time as the cut rather than the moment the job ran, so a late job reports the window the user asked for and the next window starts where it ended. At most four per user per run; a user with no clock yet gets one started rather than a digest of everything since 1970</p>
+<h2 id="background-jobs-17">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoMaintenance</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>5-minute interval, only while Bluesky is on: reconciles the last day&#39;s public posts with their Bluesky records (publishes what the listener missed, replaces an edit within the grace period, removes the record of a deleted post; the newest 100 posts and post records written here, and the next 100 of the rest of the day from where the last run stopped, the position in <code>social_durable_cache</code>), resends directory operations the PLC refused, prunes the firehose past its replay window, drops retired instance keys, checks a bounded page of stored Bluesky posts against the AppView and the author&#39;s PDS (<code>DeletionSweep</code>; each cycle snapshots its highest NID, retries inconclusive per-post checks in the next cycle, and persists its cursor in <code>atproto_delete_cursor</code>), checks custom handles once a day (<code>CustomHandleService::recheck()</code>, dropping one that failed seven checks in a row), and picks up account moves whose job stopped (<code>StaleMoves</code>: a running move not written to for an hour, with no job queued and none holding its lock, is queued again once, then failed with <code>move-interrupted</code> — or, moving here at the follows or the posts, done)</p>
+<h2 id="background-jobs-18">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoHealthCheck</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>15-minute interval, only while Bluesky is on: refreshes cached checks of public OAuth protected-resource and authorization-server discovery (JSON origin, one authorization server, PAR, DPoP/ES256, grants, S256, scopes and client-auth methods), public PLC DID resolution, AppView profile and newest-post visibility, relay host status and one active local repo per relay, and the firehose reverse-proxy WebSocket handshake; reports missing external indexing as a warning because relays and AppViews converge asynchronously</p>
+<h2 id="background-jobs-19">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoSync</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>2-minute interval, only while Bluesky is on: reads the newest page of each due watch (<code>social_atproto_watch</code>) from the public AppView and stores what is new, then asks the AppView&#39;s notifications for each due local account (<code>social_atproto_notify_cursor</code>); both within the request ceiling, both backed off after empty reads</p>
+<h2 id="background-jobs-20">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoVideo</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>1-minute interval, only while Bluesky is on and a video service is set: sends up to three queued videos to Bluesky&#39;s video service in their accounts&#39; names, asks after the jobs being made, and publishes each post whose video has ended — with the video, or as a link (<code>social_atproto_video</code>)</p>
+<h2 id="background-jobs-21">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\FillFollowedTags</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>15-minute interval: reads the new posts with ten of the hashtags people here follow from every network (<code>FollowedTagsFill</code>), the ones read longest ago first — see <strong>Hashtags and searches beyond this server</strong></p>
+<h2 id="background-jobs-22">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\Transcode</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>15-minute interval, one video per run: re-encodes a stored video that is not an H.264 MP4 into one (<code>video_transcode</code>), the sweep behind <code>Cron\TranscodeBeforeDelivery</code>, which converts the video a held post is waiting on; a no-op without ffmpeg</p>
+<h2 id="background-jobs-23">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\VideoPosters</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>15-minute interval: makes the poster frames of up to five stored videos that have none (<code>VideoPosterBackfill</code>), in nid order from the <code>poster_backfill_cursor</code> app setting, each video once, and rewrites the attachment copies of the posts carrying each; does nothing while the server has no ffmpeg, so the cursor waits for it</p>
+<h2 id="background-jobs-24">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\Ladder</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>30-minute interval, one video per run, only while <code>video_ladder</code> is on: writes a stored MP4 at the ladder of smaller sizes as HLS (<code>video_ladder_heights</code>)</p>
+<h2 id="background-jobs-25">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\GifPack</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>15-minute interval, a few pictures per run, only while <code>gif_pack</code> is on: fetches the first screenful of the animated emoji into appdata before anybody opens the picker, then does nothing but one appdata listing</p>
+<h2 id="background-jobs-26">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\MediaSweep</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Daily, 500 rows of each kind per run: deletes the stored files whose parent — the post, the cached actor or the story — is gone for more than <code>DAYS</code> (30), and fills in the media type of rows stored before it was recorded, without which a client hides the attachment</p>
+<h2 id="background-jobs-27">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\Index</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>5-minute interval: repairs missing rows of the stream side indexes (recipients, tags) for posts stored before they existed, incrementally and without truncating anything</p>
+<h2 id="background-jobs-28">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ExternalSignups</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Hourly: forgets registrations whose email was never confirmed and invitations that expired or were used up, since a pending registration reserves its handle and its email address</p>
+<h2 id="background-jobs-29">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\ModerationLists</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>6-hour interval: reads again the shared mute and block lists people here subscribe to (<code>ModerationListService::refresh()</code>), so a list that grew is applied here</p>
+<h2 id="background-jobs-30">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoPublish</code> · <strong>Registered in: </strong>queued by <code>AtprotoPostListener</code> and <code>AccountService</code></p>
+<p>One post or profile at a time: publish, edit, delete, profile — the work the listener queues on the post events, done off the request — and the likes, reposts, direct messages and conversation changes queued the same way. Not in <code>appinfo/info.xml</code>: meaningless without its argument. A failure that may pass (a service down, a lock that timed out) queues the job again with the attempt count in its argument, on <code>Backoff::bluesky()</code> (<code>tries^4 + 30</code> seconds, eight attempts, about 80 minutes in all), and the last attempt is logged as given up at error level; a failure no attempt would change (what the job is of is gone, a 4xx other than 408/425/429, a record that does not fit its lexicon, sealed keys) is logged and left. A like or repost undone before its job runs writes nothing. The maintenance job is the backstop for a post whose job failed or was never queued</p>
+<h2 id="background-jobs-31">Background Jobs</h2>
+<p><strong>Class: </strong><code>Cron\AtprotoMove</code> · <strong>Registered in: </strong>queued by <code>MoveAwayService</code>, <code>MoveInService</code> and <code>InboundMoveService</code></p>
+<p>One move of a Bluesky account, the steps left of it: away — the repository, the blobs, the preferences, the DID, the activation; here — the repository, the blobs, the preferences, the follows, then, once the person entered the e-mailed code, the DID and the posts into the timeline; moved here by the other side — the follows and the posts, once the account is active. Not in <code>appinfo/info.xml</code>: meaningless without its argument. A step that fails stops it, and the person starts it again from there; a job that dies is noticed by <code>AtprotoMaintenance</code> (<code>StaleMoves</code>). The job holds the move&#39;s lock (<code>ILockingProvider</code>, <code>AtprotoMove::lockOf()</code>) while it runs, so a second job queued for the same move leaves it to the first; what it writes when a step fails is written only while the move is still <code>running</code> (<code>AtprotoMoveRequest::updateIfRunning()</code>), so a move called off meanwhile stays called off</p>
+<h2 id="repair-step">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\EncryptPrivateKeys</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Seals legacy plaintext actor private keys with ICrypto, once. A row it cannot process is named and skipped rather than aborting <code>occ upgrade</code> with the instance in maintenance mode</p>
+<h2 id="repair-step-2">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\BackfillRemoteVisibility</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Backfills the empty visibility of remote statuses stored before estimation landed (public/unlisted set-based, followers/direct per author), idempotent</p>
+<h2 id="repair-step-3">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\CacheFeaturedCollections</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Rebuilds the cached copy of every local actor when something the cache carries has changed — the <code>featured</code> URL, the display name. Gated on a <code>VERSION</code> marker rather than re-running on every upgrade, and it counts the local actors before loading any</p>
+<h2 id="repair-step-4">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\InstallBackfills</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code> (install)</p>
+<p>Runs, when the app is installed, the backfills Nextcloud skips there: it runs an app&#39;s migrations schema-only on install, so no <code>postSchemaChange()</code> does, and the flags those raise stayed down for good on an instance installed after them. It calls the <code>fill()</code> of <code>Version1000Date20260917000001</code> (<code>dest_nid_filled</code>, the home timeline&#39;s fast path) and <code>Version1000Date20261013100500</code> (<code>stream_archived_filled</code>, <code>stream_media_kind_filled</code>), which find the tables empty and raise their flags at once, and queues <code>Cron\SearchIndex</code> (<code>search_index_ready</code>) and <code>Cron\StreamAuthorHosts</code> (<code>stream_author_hosts_filled</code>) as <code>Version1000Date20261008000401</code> and <code>Version1000Date20261008000503</code> do, which raise theirs on their first run</p>
+<h2 id="repair-step-5">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\BackfillStreamPostFields</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Fills in <code>social_stream.tags</code>, <code>language</code>, <code>updated</code>, <code>quote</code> and <code>quote_authorization</code> for the rows stored before those columns existed, by re-reading each row&#39;s wire object through <code>Stream::importFromDatabase()</code> — one parser, not a second copy of it. Pages on the primary key, writes only the rows that disagree, and is gated on a marker so it is not a full scan of the largest table on every later upgrade</p>
+<h2 id="repair-step-6">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\ClearAvatarHeaders</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Removes the header the old avatar fallback stored in the source document of a cached local actor: an <code>image</code> that is the account&#39;s icon, or Nextcloud&#39;s avatar route of its handle at any size. A cache rebuild read it back from there, so it never went away by itself; until this has run <code>Person::getHeader()</code> reads such a header as none. Local rows only, paged on the primary key, gated on a marker</p>
+<h2 id="repair-step-7">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\RepublishBlueskyProfiles</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Queues one <code>AtprotoPublish</code> <code>profile</code> job per active Bluesky identity, once, while Bluesky is on: the profiles published before named the account by its username rather than by the name it federates (<code>RecordMapper::displayNameOf()</code>). Gated on a marker</p>
+<h2 id="repair-step-8">Repair step</h2>
+<p><strong>Class: </strong><code>Migration\RepublishAvatarAddresses</code> · <strong>Registered in: </strong><code>appinfo/info.xml</code></p>
+<p>Queues <code>Cron\RepublishAvatars</code> once (gated on a marker). The job walks the local accounts, 50 a run, each run queueing the next from where it got to, and for every account whose username is not its login — the only ones whose old icon address, Nextcloud&#39;s <code>/avatar/{uid}/…</code>, named something not public — re-caches it and sends its followers an actor <code>Update</code> (<code>AccountService::republishActor()</code>), so their servers read the icon at this app&#39;s avatar route of the username. Team accounts, channels and deleted accounts are skipped</p>
+<p>The four timeline tiles (home, mentions, direct, bookmarks) extend
+<code>Dashboard\TimelineWidget</code>, which resolves the viewer, builds the <code>ProbeOptions</code>
+and turns a stream row into a tile row; a subclass supplies the probe, the
+<code>/timeline/{path}</code> it opens and its empty-state wording. A row&#39;s <code>sinceId</code> is
+the stream <code>nid</code>, which is what the widget feeds back to <code>ProbeOptions::setSince()</code>
+on the next poll — <code>setMinId()</code> would return the oldest matching rows instead of
+the newest. A boost renders as the post it repeats, subtitled with who boosted
+it; a boost or notification whose subject did not resolve has no row.</p>
+<p>The occ commands are registered in <code>appinfo/info.xml</code>. <code>lib/Command/</code> also holds <code>SocialCommand.php</code>, the base class all of them extend — it declares <code>--output</code> and the writers that honour it, in place of the server&#39;s private <code>OC\Core\Command\Base</code> — and <code>ExtendedBase.php</code>, a shared base several of them extend. Neither calls <code>setName()</code>, so neither registers a command of its own. See <code>docs/OCC-Commands.md</code>.</p>
+<hr>

@@ -1,0 +1,24 @@
+---
+title: "social:atproto:crawl"
+description: "Ask the configured relays to subscribe to this instance's firehose now."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-crawl"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-block","title":"social:atproto:block"}
+next: {"path":"/docs/occ-social-atproto-rotate-key","title":"social:atproto:rotate-key"}
+parent: "occ-queue-management"
+---
+
+<p>Ask the configured relays to subscribe to this instance&#39;s firehose now.</p>
+<pre><code>php occ social:atproto:crawl
+</code></pre>
+<p>Sends <code>com.atproto.sync.requestCrawl</code> to every relay in <code>atproto_relays</code>. A relay
+keeps the subscription from then on. Maintenance also requests the initial crawl
+after Bluesky is enabled and requests a new crawl after the firehose has been
+unreachable longer than its 72-hour replay window. If a relay accepted the
+request but an active repository or profile is still missing from relay/AppView
+checks after an hour, maintenance retries at most every six hours. Failed
+initial requests retry after 15 minutes. Use this command when an administrator
+wants to request a crawl immediately.</p>

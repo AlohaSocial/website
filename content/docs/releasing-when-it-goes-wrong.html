@@ -1,0 +1,23 @@
+---
+title: "When it goes wrong"
+description: "Versioning, build, signing and App Store release workflow."
+group: "releasing"
+groupTitle: "Releasing"
+anchor: "when-it-goes-wrong"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Releasing.md"
+toc: []
+prev: {"path":"/docs/releasing-what-the-release-changes-elsewhere","title":"What the release changes elsewhere"}
+---
+
+<ul>
+<li><em>The build job failed after the release was published.</em> Fix on <code>main</code>,
+delete the GitHub release and the tag (<code>gh release delete vX.Y.Z --cleanup-tag</code>), bump the version and release again. Nothing reached the
+App Store: the publish job never ran.</li>
+<li><em>The upload was refused.</em> The job log carries the App Store&#39;s answer —
+usually a signature that does not match the registered certificate, a
+version already published, or a <code>max-version</code> the App Store does not know.
+The GitHub release stays; fix, bump and release again rather than editing
+the release in place, because the App Store keys on the version number.</li>
+<li><em>A published version is broken.</em> The App Store has no &quot;unpublish&quot;; release
+a fix with a higher version number.</li>
+</ul>

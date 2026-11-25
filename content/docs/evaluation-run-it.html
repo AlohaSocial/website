@@ -1,0 +1,28 @@
+---
+title: "Run it"
+description: "The committed synthetic-v1.json fixture contains 12 synthetic reader scenarios and 33 synthetic posts spanning ActivityPub and ATProto sources, languages, formats, follow-graph sizes and…"
+group: "evaluation"
+groupTitle: "For You evaluation"
+anchor: "run-it"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/ForYouEvaluation.md"
+toc: []
+prev: {"path":"/docs/evaluation","title":"For You offline evaluation"}
+next: {"path":"/docs/evaluation-compared-variants-and-metrics","title":"Compared variants and metrics"}
+---
+
+<p>From the app root:</p>
+<pre><code class="language-sh">composer run recommendations:evaluate
+</code></pre>
+<p>To evaluate another JSON fixture and write the report to a file:</p>
+<pre><code class="language-sh">php tools/recommendations/evaluate.php path/to/dataset.json report.json
+</code></pre>
+<p>The committed <code>synthetic-v1.json</code> fixture contains 12 synthetic reader
+scenarios and 33 synthetic posts spanning ActivityPub and ATProto sources,
+languages, formats, follow-graph sizes and sparse provider availability. It
+includes hidden, unlisted, followers-only, deleted and language-ineligible
+records to exercise hard controls. Example post text and people are not copied
+from live accounts. The Nextcloud and open-source reader scenario includes a
+four-post release-story cluster alongside separate PHP-security, migration,
+and Linux-desktop stories, so its story metrics measure whether the ranker
+uses available alternatives rather than only measuring repetition within one
+story.</p>

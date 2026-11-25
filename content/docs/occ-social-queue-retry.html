@@ -1,0 +1,78 @@
+---
+title: "social:queue:retry"
+description: "Retrying clears the attempt count and sets the row back to standby, so it gets the full run of retries again on the next queue cron (or occ social:queue:process) rather than being…"
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-queue-retry"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-queue-status","title":"social:queue:status"}
+next: {"path":"/docs/occ-development","title":"Development"}
+parent: "occ-queue-management"
+---
+
+<p>Put queued deliveries back on standby, or drop them.</p>
+<pre><code>php occ social:queue:retry [-t|--token TOKEN] [--min-tries N] [-i|--instance HOST]
+                           [--limit N] [--stream] [--flush] [-f|--force]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-t</code>, <code>--token</code></td>
+<td>optional</td>
+<td>Act on one delivery only, by the token <code>social:queue:status</code> prints</td>
+</tr>
+<tr>
+<td><code>--min-tries</code></td>
+<td>int (1)</td>
+<td>Without a token, act on the rows that have already failed at least this many times</td>
+</tr>
+<tr>
+<td><code>-i</code>, <code>--instance</code></td>
+<td>hostname</td>
+<td>Act on the deliveries for one host only, including the ones already given up on. Cannot be combined with <code>--stream</code>, which holds what came in rather than what was going out</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>int (500)</td>
+<td>How many rows one run touches at most; run it again to work through the rest</td>
+</tr>
+<tr>
+<td><code>--stream</code></td>
+<td>none</td>
+<td>Act on the inbound stream queue (<code>social_stream_queue</code>) instead of the outbound delivery queue</td>
+</tr>
+<tr>
+<td><code>--flush</code></td>
+<td>none</td>
+<td>Delete the matching rows instead of queueing them again</td>
+</tr>
+<tr>
+<td><code>-f</code>, <code>--force</code></td>
+<td>none</td>
+<td>Do not ask for confirmation (required with <code>--no-interaction</code>)</td>
+</tr>
+</tbody></table></div>
+<p>Retrying clears the attempt count and sets the row back to standby, so it gets the
+full run of retries again on the next queue cron (or <code>occ social:queue:process</code>)
+rather than being abandoned on its next failure. <code>--flush</code> deletes the rows: those
+activities are never delivered, which is what you want for a delivery that will
+never succeed — a peer that is gone, or an activity it refuses.</p>
+<p>Rows that already succeeded are never touched, so a retry cannot send an activity
+twice. Rows that were <em>abandoned</em> are: they are exactly what this command is for,
+and they are still in the table for seven days after the drain gave up on them.
+<code>--instance</code> is the form that answers <code>social:queue:status</code>, which names the
+hosts this instance has stopped delivering to:</p>
+<pre><code>php occ social:queue:retry --instance gone.example
+</code></pre>
+<p>The host is matched in PHP — it lives inside the JSON <code>instance</code> column — so the
+table is read in pages of 1000 rows until <code>--limit</code> matching rows are found.</p>
+<p>The command prints how many rows matched, across how many delivery tokens
+and with what spread of attempt counts, and asks before it changes anything.</p>
+<hr>

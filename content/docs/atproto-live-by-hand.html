@@ -1,0 +1,100 @@
+---
+title: "By hand"
+description: "Tick each line, and note the time of any failure, so the server log can be read beside it."
+group: "atproto-live"
+groupTitle: "Bluesky live-host checks"
+anchor: "by-hand"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Live-Test.md"
+toc: [{"id":"3-1-identity","text":"3.1 Identity","level":2},{"id":"3-2-posting","text":"3.2 Posting","level":2},{"id":"3-3-who-may-reply-who-may-quote","text":"3.3 Who may reply, who may quote","level":2},{"id":"3-4-what-comes-in","text":"3.4 What comes in","level":2},{"id":"3-5-reading-bluesky","text":"3.5 Reading Bluesky","level":2},{"id":"3-6-bluesky-apps-signed-in-here","text":"3.6 Bluesky apps signed in here","level":2},{"id":"3-6a-direct-messages-here","text":"3.6a Direct messages here","level":2},{"id":"3-7-blocks","text":"3.7 Blocks","level":2},{"id":"3-8-staying-in-step","text":"3.8 Staying in step","level":2},{"id":"3-9-what-only-the-real-network-can-answer","text":"3.9 What only the real network can answer","level":2},{"id":"3-10-moving-last-and-with-throwaway-accounts-only","text":"3.10 Moving, last and with throwaway accounts only","level":2}]
+prev: {"path":"/docs/atproto-live-from-outside-the-probe","title":"From outside: the probe"}
+next: {"path":"/docs/atproto-live-afterwards","title":"Afterwards"}
+---
+
+<p>Tick each line, and note the time of any failure, so the server log can be read beside it.</p>
+<h2 id="3-1-identity">3.1 Identity</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <code>@alice.&lt;host&gt;</code> is found by search in the Bluesky app, shows her name, bio, avatar and banner, and has no &quot;invalid handle&quot; warning.</li>
+<li><input disabled="" type="checkbox"> Alice changes her avatar in Nextcloud. Within minutes the new one is shown on Bluesky, and on a Mastodon account that follows her.</li>
+<li><input disabled="" type="checkbox"> A custom handle, if a test domain is available: set it in Settings → Bluesky → Handle. The Bluesky app then shows the new handle, and <code>alice.&lt;host&gt;</code> still resolves to her.</li>
+</ul>
+<h2 id="3-2-posting">3.2 Posting</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Each of these, posted publicly by alice, appears in her Bluesky profile looking as it does here:<ul>
+<li>a text post with a link, a hashtag and a mention of <code>@tester.bsky.social</code>;</li>
+<li>a post with three pictures and alt text;</li>
+<li>a video (it plays in the Bluesky app);</li>
+<li>a post longer than 300 characters (cut, with a link back).</li>
+</ul>
+</li>
+<li><input disabled="" type="checkbox"> The link card shows its picture.</li>
+<li><input disabled="" type="checkbox"> An edit within the first minutes replaces the post on Bluesky. A delete removes it.</li>
+<li><input disabled="" type="checkbox"> A reply to the tester&#39;s post appears in that thread. A quote of it shows the quoted post.</li>
+</ul>
+<h2 id="3-3-who-may-reply-who-may-quote">3.3 Who may reply, who may quote</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Alice posts with &quot;Who can reply: People who follow me&quot;. The Bluesky app shows that replies are limited. The tester, who does not follow alice, cannot reply there.</li>
+<li><input disabled="" type="checkbox"> Alice changes it to &quot;Nobody&quot;, then to &quot;Anybody&quot;, from the post&#39;s menu. The Bluesky app follows each change after a reload.</li>
+<li><input disabled="" type="checkbox"> Alice sets &quot;Who may quote it: Nobody but me&quot;. The Bluesky app shows quoting as disabled.</li>
+<li><input disabled="" type="checkbox"> Bob, here, cannot reply to alice&#39;s &quot;Nobody&quot; post. The reason is shown.</li>
+<li><input disabled="" type="checkbox"> The tester closes one of their posts to replies and another to quotes, in the Bluesky app. Alice&#39;s reply and alice&#39;s quote are each refused, with the reason.</li>
+</ul>
+<h2 id="3-4-what-comes-in">3.4 What comes in</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The tester follows alice. Alice&#39;s Activities show the follow, and her followers list shows the tester.</li>
+<li><input disabled="" type="checkbox"> The tester likes, reposts, replies to and quotes alice&#39;s post, and mentions her. Each one reaches alice&#39;s Activities.</li>
+<li><input disabled="" type="checkbox"> Alice follows the tester. The tester&#39;s new post appears in alice&#39;s home timeline.</li>
+<li><input disabled="" type="checkbox"> Alice rings the bell on the tester&#39;s profile. The tester&#39;s next post reaches her notifications.</li>
+</ul>
+<h2 id="3-5-reading-bluesky">3.5 Reading Bluesky</h2>
+<ul>
+<li><input disabled="" type="checkbox"> With a Jetstream endpoint set and <code>occ social:atproto:listen</code> running, a new post by an account alice follows appears in her home timeline within seconds. The card&#39;s &quot;Jetstream listener&quot; line says it is connected.</li>
+<li><input disabled="" type="checkbox"> A custom feed (&quot;Discover&quot;, or any feed) opens as a timeline. A list does too.</li>
+<li><input disabled="" type="checkbox"> A starter pack link (<code>https://bsky.app/starter-pack/...</code>), pasted into search, opens here, and &quot;Follow all&quot; follows everybody in it.</li>
+<li><input disabled="" type="checkbox"> Discover shows Bluesky&#39;s trending topics and suggested accounts. The real AppView answers both; the dev one answers neither.</li>
+<li><input disabled="" type="checkbox"> A Bluesky account with Bluesky&#39;s blue check shows the check here.</li>
+<li><input disabled="" type="checkbox"> A link to a Bluesky feed, list or starter pack in a post shows as a card.</li>
+</ul>
+<h2 id="3-6-bluesky-apps-signed-in-here">3.6 Bluesky apps signed in here</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Alice makes an app password in Settings → Bluesky. In the Bluesky app, signing in with hosting provider <code>https://&lt;host&gt;</code>, the handle <code>alice.&lt;host&gt;</code> and that password works. Posting from there shows up here.</li>
+<li><input disabled="" type="checkbox"> Signing in with OAuth works the same way (the app&#39;s sign-in without a password).</li>
+<li><input disabled="" type="checkbox"> With an app password made with &quot;Allow direct messages&quot;, the Bluesky app&#39;s chat opens, and a message to the tester arrives.</li>
+</ul>
+<h2 id="3-6a-direct-messages-here">3.6a Direct messages here</h2>
+<p>The development network has no chat service, so these lines are the only test of the chat bridge against Bluesky&#39;s.</p>
+<ul>
+<li><input disabled="" type="checkbox"> The tester follows alice and alice follows the tester. Alice writes the tester a direct message from Messages here. It arrives in the tester&#39;s Bluesky chat, without the <code>@</code> address, its link clickable.</li>
+<li><input disabled="" type="checkbox"> The tester answers in the Bluesky app. Within two minutes the answer is in alice&#39;s Messages, in the same conversation, with a notification.</li>
+<li><input disabled="" type="checkbox"> The tester deletes a message in the Bluesky app. It is gone here after the next read.</li>
+<li><input disabled="" type="checkbox"> The tester follows bob. Bob, here, writes one message to the tester and to a Mastodon account. The tester gets it on Bluesky, the Mastodon account over ActivityPub.</li>
+<li><input disabled="" type="checkbox"> Alice, signed in to a Bluesky app here, writes the tester from that app. Within two minutes the message is in alice&#39;s Messages here, as hers, in the same conversation, and the tester gets it once.</li>
+<li><input disabled="" type="checkbox"> The tester writes alice; alice opens the conversation here. In alice&#39;s Bluesky app it shows read. The tester writes again; alice reads it in the Bluesky app; it is read here after the next read.</li>
+<li><input disabled="" type="checkbox"> With &quot;Who may send you direct messages&quot; at Everybody, a Bluesky account alice does not follow writes her. It is among the requests in her Bluesky app, and in her Messages here. Alice answers it here: the conversation is accepted in her Bluesky app.</li>
+<li><input disabled="" type="checkbox"> Alice sets the setting to People you follow. That stranger writes again in the old conversation: here the message is in Messages but does not notify, and the stranger waits among her requests.</li>
+<li><input disabled="" type="checkbox"> Another stranger writes alice; she dismisses them from the requests here. The request is gone from her Bluesky app.</li>
+<li><input disabled="" type="checkbox"> Alice sets &quot;Who may send you direct messages&quot; to Nobody here. Her Bluesky app&#39;s chat settings show &quot;No one&quot;; a stranger on Bluesky cannot write her. She sets &quot;Everyone&quot; in the Bluesky app; the setting here says Everybody.</li>
+</ul>
+<h2 id="3-7-blocks">3.7 Blocks</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Alice blocks the tester here, with &quot;Publish my blocks of Bluesky accounts&quot; off. The tester notices nothing.</li>
+<li><input disabled="" type="checkbox"> Alice turns the switch on. The tester can no longer reply to or quote alice in the Bluesky app.</li>
+<li><input disabled="" type="checkbox"> Alice unblocks the tester. Both work again.</li>
+</ul>
+<h2 id="3-8-staying-in-step">3.8 Staying in step</h2>
+<ul>
+<li><input disabled="" type="checkbox"> After a day, the admin page shows the relay connected, with a lag of seconds.</li>
+<li><input disabled="" type="checkbox"> The probe still passes, with the relay at the same rev as the PDS, or one behind just after a post.</li>
+<li><input disabled="" type="checkbox"> The daemon is restarted. Posts made while it was down reach Bluesky afterwards.</li>
+</ul>
+<h2 id="3-9-what-only-the-real-network-can-answer">3.9 What only the real network can answer</h2>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Push.</strong> Alice signs in to the Bluesky phone app here (§3.6) and allows notifications. The tester likes one of her posts: the phone shows a push notification. (The app registers through this server, <code>app.bsky.notification.registerPush</code>, passed on to the AppView.)</li>
+<li><input disabled="" type="checkbox"> <strong>Age assurance.</strong> In a region where Bluesky asks for it, the Bluesky app signed in here shows Bluesky&#39;s age check and not an error. (<code>app.bsky.ageassurance.*</code> is passed on to the AppView like any <code>app.bsky.*</code> call; note what the app shows.)</li>
+<li><input disabled="" type="checkbox"> <strong>Limits.</strong> Alice writes 30 short public posts within a few minutes. All 30 are on her Bluesky profile within ten minutes, and the probe&#39;s relay line still says <code>active</code>. Note the relay&#39;s <code>accountCount</code> beside the number of identities (<code>occ social:atproto:identities --list | wc -l</code>): a relay counts only accounts it has seen events from.</li>
+<li><input disabled="" type="checkbox"> After a day, the admin card&#39;s &quot;Relays carry this server&quot; check is green.</li>
+</ul>
+<h2 id="3-10-moving-last-and-with-throwaway-accounts-only">3.10 Moving, last and with throwaway accounts only</h2>
+<ul>
+<li><input disabled="" type="checkbox"> A throwaway Bluesky account moves here: Migration → &quot;Bring your Bluesky account here&quot;, signed in as a fresh Nextcloud account. Its followers on Bluesky still follow it, and its posts are in its timeline.</li>
+<li><input disabled="" type="checkbox"> It moves away again, to bsky.social, from the Migration page.</li>
+</ul>

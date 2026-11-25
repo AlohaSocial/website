@@ -1,0 +1,148 @@
+---
+title: "Post / Note Management"
+description: "--to and --hashtag each accept only one value. In addition, PostService::fixRecipientAndHashtags() scans the content for @mentions and #hashtags and adds those too."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "post-note-management"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: [{"id":"social-note-create","text":"social:note:create","level":2},{"id":"social-note-boost","text":"social:note:boost","level":2},{"id":"social-note-like","text":"social:note:like","level":2}]
+prev: {"path":"/docs/occ-account-management","title":"Account Management"}
+next: {"path":"/docs/occ-timeline-and-stream","title":"Timeline & Stream"}
+---
+
+<h2 id="social-note-create"><code>social:note:create</code></h2>
+<p>Create a note (post) as a given user and federate it.</p>
+<pre><code>php occ social:note:create [-r|--replyTo REPLYTO] [-t|--to TO] [-y|--type TYPE] [-g|--hashtag HASHTAG] &lt;user_id&gt; &lt;content&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user_id</code></td>
+<td>Yes</td>
+<td>Nextcloud user ID of the author</td>
+</tr>
+<tr>
+<td><code>content</code></td>
+<td>Yes</td>
+<td>Content of the post</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-r</code>, <code>--replyTo</code></td>
+<td>optional</td>
+<td>Id of the post this one replies to</td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>--to</code></td>
+<td>optional</td>
+<td>A single mentioned account</td>
+</tr>
+<tr>
+<td><code>-y</code>, <code>--type</code></td>
+<td>optional</td>
+<td>Visibility: <code>public</code>, <code>unlisted</code>, <code>followers</code> (Mastodon&#39;s <code>private</code> is accepted as a synonym) or <code>direct</code>. Anything else — including omitting the option — becomes <strong><code>direct</code></strong>, the most restrictive option, because <code>Post::setType()</code> maps a value it does not know through <code>Stream::visibilityFromClient()</code>. Note the option&#39;s own <code>--help</code> text still says &quot;public (default)&quot;, which is not what happens.</td>
+</tr>
+<tr>
+<td><code>-g</code>, <code>--hashtag</code></td>
+<td>optional</td>
+<td>A single hashtag, without the leading <code>#</code></td>
+</tr>
+</tbody></table></div>
+<p><code>--to</code> and <code>--hashtag</code> each accept only one value. In addition,
+<code>PostService::fixRecipientAndHashtags()</code> scans the
+content for <code>@mentions</code> and <code>#hashtags</code> and adds those too.</p>
+<p>Prints the resulting activity as pretty JSON followed by <code>token: &lt;request token&gt;</code>
+(written with <code>echo</code>, so <code>--output json</code> does not change it).</p>
+<hr>
+<h2 id="social-note-boost"><code>social:note:boost</code></h2>
+<p>Boost (<code>Announce</code>) a note, or undo a boost.</p>
+<pre><code>php occ social:note:boost [--unboost] &lt;user_id&gt; &lt;note_id&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user_id</code></td>
+<td>Yes</td>
+<td>Nextcloud user ID boosting the note</td>
+</tr>
+<tr>
+<td><code>note_id</code></td>
+<td>Yes</td>
+<td>Id of the note</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--unboost</code></td>
+<td>none</td>
+<td>Undo the boost instead of creating one</td>
+</tr>
+</tbody></table></div>
+<p>Prints the activity as pretty JSON plus <code>token: &lt;request token&gt;</code>.</p>
+<hr>
+<h2 id="social-note-like"><code>social:note:like</code></h2>
+<p>Like a note, or undo a like.</p>
+<pre><code>php occ social:note:like [--unlike] &lt;user_id&gt; &lt;note_id&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>user_id</code></td>
+<td>Yes</td>
+<td>Nextcloud user ID liking the note</td>
+</tr>
+<tr>
+<td><code>note_id</code></td>
+<td>Yes</td>
+<td>Id of the note</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--unlike</code></td>
+<td>none</td>
+<td>Undo the like instead of creating one</td>
+</tr>
+</tbody></table></div>
+<p>Prints the activity as pretty JSON plus <code>token: &lt;request token&gt;</code>.</p>
+<hr>

@@ -1,0 +1,112 @@
+---
+title: "How Aloha Social protects you"
+description: "The defaults, filters, queues and moderation tools that keep your timeline calm — and the switches that change them."
+path: "/protect"
+toc: [{"id":"the-defaults-that-are-already-on","text":"The defaults that are already on","level":2},{"id":"filtering-before-anything-reaches-you","text":"Filtering, before anything reaches you","level":2},{"id":"before-anybody-sees-it","text":"Before anybody sees it","level":2},{"id":"for-moderators","text":"For moderators","level":2},{"id":"under-the-hood","text":"Under the hood","level":2},{"id":"where-to-go-next","text":"Where to go next","level":2}]
+---
+
+<p>Aloha Social gives people controls over feeds, notifications and unwanted content. These are design goals, not guarantees about mental-health outcomes or how other people behave.</p>
+<p>The product choices described below are controls available in the app. Their effects depend on how people and server operators use them.</p>
+<h2 id="the-defaults-that-are-already-on">The defaults that are already on</h2>
+<p><strong>No scoreboard by default.</strong> Like, boost and follower counts are hidden unless you turn them on. My Feed is chronological; the optional For You feed is ranked and explains why recommendations appear.</p>
+<p><strong>Calm notifications.</strong> Every new account starts with the calm policy:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Who is writing to you</th>
+<th>On a new account</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>People you do not follow</td>
+<td>Held for review</td>
+</tr>
+<tr>
+<td>People who do not follow you</td>
+<td>Allowed</td>
+</tr>
+<tr>
+<td>Accounts under 30 days old</td>
+<td>Held for review</td>
+</tr>
+<tr>
+<td>Private mentions you did not ask for</td>
+<td>Held for review</td>
+</tr>
+<tr>
+<td>Accounts this server limited</td>
+<td>Held for review</td>
+</tr>
+</tbody></table></div>
+<p>A held notification is stored and never raised: no bell, no push, no mail, and it does not count towards a digest. The person can still write to you — their message waits in Activities, under a line that says how many people are waiting, until you accept or dismiss it. Accepting puts them on your always-allowed list; nobody is ever told they were held.</p>
+<p><strong>Quiet hours and digests.</strong> Notifications are collected and delivered at the times you choose, so the phone does not light up at three in the morning.</p>
+<p><strong>Photos lose their location.</strong> Exif, XMP, IPTC and GPS data are stripped from every image before it is stored or sent, without re-encoding it.</p>
+<p><strong>No ad or map service.</strong> The app includes no advertising or third-party analytics code and does not need an external map or GIF service. Federation and configured integrations still communicate with remote servers. The 881 built-in emoji are served from your server.</p>
+<p><strong>AI labels.</strong> A setting can hide posts that identify themselves as AI-generated; it cannot identify unlabeled content.</p>
+<h2 id="filtering-before-anything-reaches-you">Filtering, before anything reaches you</h2>
+<p><strong>Filtered words</strong> apply to every timeline this app draws. A matching post is folded behind the filter&#39;s name or taken out altogether, and a filter can expire on its own. Filters are yours: they are stored on the server, visible to nobody else, and you can have as many as you like with different rules.</p>
+<p><strong>Mute a conversation</strong> from any post in a thread. Notifications for that thread stop entirely — bell, push and mail — and the thread stops appearing in Activities. The posts stay on every timeline, so you can still read what you choose to read. Unmuting restores what arrived meanwhile without ringing for it.</p>
+<p><strong>Hide a whole server.</strong> A per-user domain block takes out everything from one domain, for you, without an administrator being involved.</p>
+<p><strong>Hide somebody&#39;s boosts</strong>, or ask to be told when they post — both sit beside the bell on their profile.</p>
+<p><strong>Block and mute.</strong> Blocking severs the relationship in both directions and hides somebody everywhere. Muting hides them from your timelines and optionally your notifications, for an hour, a day, seven days, thirty, or until you lift it — and they are never told.</p>
+<h2 id="before-anybody-sees-it">Before anybody sees it</h2>
+<p>Two rules hold a post back on the server side instead of publishing it:</p>
+<ul>
+<li><strong>First-post review</strong> holds the first post of an account that has published nothing yet. Administrators&#39; own posts are never held. It is off on a server where administrators created the accounts, and on where registration is open.</li>
+<li><strong>Autospam</strong> holds a post that trips a deliberately short list of rules: more than five links in a short post, or more than five mentions from an account nobody follows and that follows nobody. There is no wordlist and no score — &quot;seven links&quot; is something a moderator can agree or disagree with in a second.</li>
+</ul>
+<p><strong>A direct message is never held.</strong> Holding one would put private correspondence in front of a moderator who was not written to, for a machine&#39;s reason.</p>
+<p>A held post is stored as the request the client sent, not as a post: it is in no timeline, no profile, no outbox and no search — not even its author&#39;s. Their own copy sits in Settings, where they can take it back.</p>
+<h2 id="for-moderators">For moderators</h2>
+<p>Five actions, in order of weight, all reversible except the last two:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Warn</strong></td>
+<td>Nothing. The account is told there is a problem.</td>
+</tr>
+<tr>
+<td><strong>Mark everything sensitive</strong></td>
+<td>Every future post is shown behind a click.</td>
+</tr>
+<tr>
+<td><strong>Silence</strong></td>
+<td>The account leaves the public and global timelines. Deliberate followers still see it.</td>
+</tr>
+<tr>
+<td><strong>Take down</strong></td>
+<td>One post is deleted, everywhere it reached.</td>
+</tr>
+<tr>
+<td><strong>Suspend</strong></td>
+<td>Everything posted here is deleted, follows go both ways, and further sends are refused.</td>
+</tr>
+</tbody></table></div>
+<p>Every action names the moderator who took it. With Aloha&#39;s audit app enabled they land in the audit log beside every other administrative action. The strike history is never rewritten by a lift.</p>
+<p>Domain blocks work the same way at the level of a server, and clean up what a blocked server already sent.</p>
+<p>The <a href="/docs/admin-moderating">administration guide</a> documents moderation, and the <a href="/features/safety">safety feature page</a> shows the controls as a person meets them.</p>
+<h2 id="under-the-hood">Under the hood</h2>
+<p>A page of detail for the technically curious — the <a href="https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md#security">security section of the architecture document</a> records all of it, with the class and method names:</p>
+<ul>
+<li>every outbound delivery is signed with the sending actor&#39;s key, and inbound ones are verified against the request target, host, date and digest, with a replay window</li>
+<li>inbound deliveries are rate-limited twice — once by source address, once by verified origin — and bodies are capped at 1 MiB</li>
+<li>actor private keys are encrypted at rest with the instance secret, so a database dump alone is not enough to impersonate anybody</li>
+<li>client secrets, authorization codes and access tokens are stored hashed</li>
+<li>outbound requests refuse private, loopback and otherwise reserved addresses, and re-check on every redirect</li>
+<li>JSON-LD contexts are served from the copies shipped with the app, never fetched for signature work</li>
+<li>an attachment from another server cannot overwrite a document this server owns</li>
+</ul>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="/features/safety">The safety feature page</a> — the same controls as you meet them in the app</li>
+<li><a href="/docs/notify-reader-controls">Who may reach you</a> — the notification policy in detail</li>
+<li><a href="/privacy">Privacy policy</a> — what is stored, what leaves the server, and why</li>
+<li><a href="/gdpr">GDPR / DSGVO compliance</a> — your rights and the software&#39;s data minimisation</li>
+<li><a href="/rules">Rules for using Aloha Social</a> — what is expected of people here</li>
+<li><a href="/wellbeing">Well-being in Aloha</a> — the research and design behind these choices</li>
+</ul>

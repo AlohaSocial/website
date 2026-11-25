@@ -1,0 +1,37 @@
+---
+title: "System configuration"
+description: "And one of Nextcloud's own that matters here: allow_local_remote_servers, which must be on for an instance to federate with anything on a private address. That is a development arrangement."
+group: "admin"
+groupTitle: "Administration"
+anchor: "system-configuration"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-per-account","title":"Per account"}
+next: {"path":"/docs/admin-commands-by-task","title":"Commands by task"}
+parent: "admin-configuration"
+---
+
+<p>Two <code>config.php</code> values, neither documented anywhere else:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>social.checkssl</code></td>
+<td><code>true</code></td>
+<td>Whether the WebFinger setup check verifies the certificate it is offered. Set it to <code>false</code> on an instance using a certificate the server itself does not trust. It affects the probe only — federation still verifies.</td>
+</tr>
+<tr>
+<td><code>social.tests</code></td>
+<td><em>(unset)</em></td>
+<td>Enables <code>GET /apps/social/test/{account}/</code>, a WebFinger self-test. Leave it unset outside development.</td>
+</tr>
+</tbody></table></div>
+<p>And one of Nextcloud&#39;s own that matters here: <code>allow_local_remote_servers</code>,
+which must be on for an instance to federate with anything on a private
+address. That is a development arrangement.</p>
+<hr>

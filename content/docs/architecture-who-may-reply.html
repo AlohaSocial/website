@@ -1,0 +1,39 @@
+---
+title: "Who may reply"
+description: "The author of a post written here says who may reply to it: everybody (the default), nobody, or any combination of their followers, the accounts they follow, the accounts the post mentions…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "who-may-reply"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-hidden-replies","title":"Hidden replies"}
+next: {"path":"/docs/architecture-bluesky-custom-feeds-and-lists","title":"Bluesky custom feeds and lists"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>The author of a post written here says who may reply to it: everybody (the
+default), nobody, or any combination of their followers, the accounts they
+follow, the accounts the post mentions and the members of up to five of
+their lists (<code>Stream::normalizeReplyRule()</code>, kept in the post&#39;s details as
+<code>reply_rule</code>, e.g. <code>followers,list:12</code>, so no column is needed). A reply is
+let through when any part lets it through; a list&#39;s members are checked as
+they are now, and snapshotted for what other servers are told
+(<code>ReplyRuleService::snapshotListMembers()</code>). <code>ReplyRuleService::refusal()</code> is the
+one rule, applied wherever a reply comes from: <code>PostService</code> refuses one
+written here with the reason before anything is sent, and <code>NoteInterface</code>
+does not keep one that arrives from another server or from Bluesky. The
+author always may. A follow counts once it is accepted.</p>
+<p>The rule goes out with the post: to peers as
+<code>interactionPolicy.canReply.automaticApproval</code> (GoToSocial&#39;s field, which it
+holds its own users to), to Bluesky as an <code>app.bsky.feed.threadgate</code> under the
+post&#39;s key (<code>RecordMapper::threadgate()</code>, a rule for each part). A list a rule
+names is published as a Bluesky curate list (<code>Atproto\Publisher\BlueskyLists</code>,
+<code>app.bsky.graph.list</code> and a <code>listitem</code> for each member with a Bluesky identity),
+kept in step as members are added or removed and withdrawn with the list, so
+the threadgate&#39;s <code>listRule</code> can name it; it stays published while a
+threadgate names it, even when the list is private. A change later
+(<code>PUT /api/v1/statuses/{nid}/interaction_policy</code> with <code>reply_policy</code>) is
+forward-only, like the quote policy: replies already made stay. It
+re-snapshots the stored source, as the quote policy does, and rewrites the
+threadgate in one commit (<code>Publisher::updateGates()</code>), which a quote-policy
+change now uses for the postgate too.</p>

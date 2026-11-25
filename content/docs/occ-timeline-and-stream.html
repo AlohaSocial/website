@@ -1,0 +1,195 @@
+---
+title: "Timeline & Stream"
+description: "The three bounds are taken as the decimal strings they are typed as, so a status id wider than a PHP integer is not rounded; one that is not a decimal integer fails with --<option> must be…"
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "timeline-and-stream"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: [{"id":"social-timeline","text":"social:timeline","level":2},{"id":"social-details","text":"social:details","level":2},{"id":"social-stream-prune","text":"social:stream:prune","level":2}]
+prev: {"path":"/docs/occ-post-note-management","title":"Post / Note Management"}
+next: {"path":"/docs/occ-queue-management","title":"Queue Management"}
+---
+
+<h2 id="social-timeline"><code>social:timeline</code></h2>
+<p>Print a timeline as seen by a given local viewer.</p>
+<pre><code>php occ social:timeline [--local] [--min_id MIN] [--max_id MAX] [--since SINCE] [--limit N] [--account ACCOUNT] [--crop N] &lt;userId&gt; &lt;timeline&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>userId</code></td>
+<td>Yes</td>
+<td>Nextcloud user whose view is used. Fails with <code>Unknown user</code> if unknown.</td>
+</tr>
+<tr>
+<td><code>timeline</code></td>
+<td>Yes</td>
+<td>See the table of supported values below</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--local</code></td>
+<td>none</td>
+<td>off</td>
+<td>Restrict to local content</td>
+</tr>
+<tr>
+<td><code>--min_id</code></td>
+<td>required</td>
+<td><code>0</code></td>
+<td>Pagination bound: a status id (<code>nid</code>); rows newer than it</td>
+</tr>
+<tr>
+<td><code>--max_id</code></td>
+<td>required</td>
+<td><code>0</code></td>
+<td>Pagination bound: a status id (<code>nid</code>); rows older than it</td>
+</tr>
+<tr>
+<td><code>--since</code></td>
+<td>required</td>
+<td><code>0</code></td>
+<td>Pagination bound: a status id (<code>nid</code>); rows newer than it</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td>required</td>
+<td><code>5</code></td>
+<td>Number of items</td>
+</tr>
+<tr>
+<td><code>--account</code></td>
+<td>required</td>
+<td><code>&#39;&#39;</code></td>
+<td>A <strong>local</strong> account, resolved with <code>CacheActorService::getFromLocalAccount()</code>; used as the account filter</td>
+</tr>
+<tr>
+<td><code>--crop</code></td>
+<td>required</td>
+<td><code>0</code></td>
+<td>Truncate the printed content to N characters (<code>0</code> = no cropping)</td>
+</tr>
+</tbody></table></div>
+<p>The three bounds are taken as the decimal strings they are typed as, so a status id wider than a PHP integer is not rounded; one that is not a decimal integer fails with <code>--&lt;option&gt; must be a status id</code>.</p>
+<p>Supported <code>timeline</code> values (the <code>switch</code> in <code>StreamRequest::getTimeline()</code>):</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>home</code></td>
+<td>Own posts plus posts of followed accounts</td>
+</tr>
+<tr>
+<td><code>public</code></td>
+<td>Public timeline</td>
+</tr>
+<tr>
+<td><code>direct</code></td>
+<td>Direct messages</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>Posts of one account (combine with <code>--account</code>)</td>
+</tr>
+<tr>
+<td><code>favourites</code></td>
+<td>Liked posts</td>
+</tr>
+<tr>
+<td><code>bookmarks</code></td>
+<td>Posts the viewer bookmarked</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>Notifications (rendered in the notification format)</td>
+</tr>
+<tr>
+<td><code>#&lt;tag&gt;</code></td>
+<td>A leading <code>#</code> selects the hashtag timeline for <code>&lt;tag&gt;</code></td>
+</tr>
+</tbody></table></div>
+<p>Matching is case-insensitive. <code>ProbeOptions</code> also defines <code>followers</code> and
+<code>following</code>, but <code>getTimeline()</code> has no case for them and silently returns an
+empty list. Any other value behaves the same way.</p>
+<p>Output is a table (<code>Nid</code>, <code>Id</code>, <code>Source</code>, <code>Type</code>, <code>Author</code>, <code>Content</code>).
+<code>--output json</code> switches this command to a JSON dump of the streams.</p>
+<hr>
+<h2 id="social-details"><code>social:details</code></h2>
+<p>Print who can see one stream item and which timelines it lands on.</p>
+<pre><code>php occ social:details [--json] &lt;streamId&gt;
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>streamId</code></td>
+<td>Yes</td>
+<td>Id of the stream item. Fails with <code>Unknown item</code> if it does not exist.</td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--json</code></td>
+<td>none</td>
+<td>Dump the details object as pretty JSON</td>
+</tr>
+</tbody></table></div>
+<p>Without <code>--json</code> it prints the item id, author and type, then <code>Affected Timelines</code>
+with the <code>Home</code> viewers, the <code>Direct</code> viewers, and the <code>Public</code> / <code>Federated</code> flags.
+This command uses its own <code>--json</code> flag; the inherited <code>--output</code> option is ignored.</p>
+<p>Note the command name is <code>social:details</code>, not <code>social:stream:details</code>, even though
+the class is <code>OCA\Social\Command\StreamDetails</code>.</p>
+<hr>
+<h2 id="social-stream-prune"><code>social:stream:prune</code></h2>
+<p>Deletes remote statuses older than the retention period, together with their
+recipient/action/tag rows and cached attachments.</p>
+<pre><code class="language-bash">php occ social:stream:prune [-d|--days DAYS] [--dry-run]
+</code></pre>
+<ul>
+<li>Without <code>--days</code>, the <code>retention_days</code> app setting decides the period; <code>0</code>
+(the default) disables status retention and no status is touched.</li>
+<li>Two sweeps run on every call whatever <code>retention_days</code> says: the queue rows
+nothing will act on again (exhausted deliveries, finished cache items) are
+purged, and in-app notification rows older than <code>notification_retention_days</code>
+(default 90; <code>0</code> keeps them) are deleted. The notification count is printed
+on its own line.</li>
+<li><code>--dry-run</code> only counts what would be deleted, including the notifications.</li>
+<li>A status is kept when a local user liked, boosted, replied to or bookmarked
+it, when a local user follows its author, when a local status replies to it
+or boosts it, or when it is a direct message. Local content is never touched.</li>
+<li>The same pruning runs from the <code>Cron\Cache</code> background job (bounded to 5000
+statuses per run) whenever <code>retention_days</code> is greater than 0; the admin can
+change the period in the Aloha Social section of the administration settings.</li>
+</ul>
+<hr>

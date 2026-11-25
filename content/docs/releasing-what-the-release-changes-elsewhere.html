@@ -1,0 +1,27 @@
+---
+title: "What the release changes elsewhere"
+description: "Versioning, build, signing and App Store release workflow."
+group: "releasing"
+groupTitle: "Releasing"
+anchor: "what-the-release-changes-elsewhere"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Releasing.md"
+toc: []
+prev: {"path":"/docs/releasing-every-release","title":"Every release"}
+next: {"path":"/docs/releasing-when-it-goes-wrong","title":"When it goes wrong"}
+---
+
+<ul>
+<li><strong>The upgrade workflow.</strong> <code>upgrade.yml</code>&#39;s &quot;latest&quot; legs (<code>Upgrade on sqlite</code>, <code>Upgrade on pgsql</code>) install whatever GitHub marks as the latest
+release — the attached tarball, or the tag&#39;s source when a release has
+none — seed it with data, replace it with the checkout and run <code>occ upgrade</code>, then compare the schema with a fresh install&#39;s and run the
+integration suite. From the night after the release, the migrations are
+tested against that version&#39;s schema; the <code>v0.10.0</code> legs keep covering the
+oldest schema the squash has to bring up.</li>
+<li><strong>The changelog check.</strong> <code>DocumentationTest</code> requires the top heading of
+<code>CHANGELOG.md</code> to be at or after the newest <code>v*</code> tag wherever git can list
+the tags, so a tag cut without step 2 fails the unit suite on every full
+checkout.</li>
+<li><strong>The version bumps</strong> continue on <code>main</code> as before; the next release&#39;s
+changelog section covers everything since <code>v0.24.1</code> until a tag after that
+exists, and from the next tag on, everything since that tag.</li>
+</ul>

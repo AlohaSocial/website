@@ -1,0 +1,51 @@
+---
+title: "social:media:usage"
+description: "Report what the app's media occupies on disk, split into what was uploaded here and what was cached off other servers."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-media-usage"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-media-strip-metadata","title":"social:media:strip-metadata"}
+next: {"path":"/docs/occ-federation","title":"Federation"}
+parent: "occ-cache"
+---
+
+<p>Report what the app&#39;s media occupies on disk, split into what was uploaded here
+and what was cached off other servers.</p>
+<pre><code>php occ social:media:usage
+</code></pre>
+<p>No options of its own. <code>--output=json</code> (or <code>json_pretty</code>) prints the same
+figures as a structure, for a monitoring script.</p>
+<p>The two halves are very different things: an upload is the only copy there is,
+and a cached remote file is a copy that can be thrown away and fetched again.
+Each half is broken down into attachments and the avatars and headers of
+accounts. Every row of <code>social_cache_doc</code> is walked and the size of each stored
+copy — the original and the resized one — is read from appdata, file by file,
+rather than taken from anything the row claims:</p>
+<pre><code>12043 document row(s) in social_cache_doc
+
+Uploaded here                   842 files     2.1 GiB
+  attachments                   808 files     2.0 GiB
+  avatars and headers            34 files    41.3 MiB
+Cached from other servers     19664 files     8.7 GiB
+  attachments                 15912 files     8.4 GiB
+  avatars and headers          3752 files   311.0 MiB
+
+Total on disk                 20506 files    10.8 GiB
+</code></pre>
+<p>Three counts are printed after the total when they are not zero: copies that are
+<em>streamed</em> (a pointer at a file on the server that holds it, so no bytes here),
+copies served from Nextcloud&#39;s own avatar store rather than by this app, and
+copies a row names that are <strong>not in appdata</strong> — reported rather than counted as
+zero bytes, because a cached remote one is simply fetched again when it is next
+asked for.</p>
+<p>No quota accounting: this is what is on disk, not what anybody is allowed. It
+also does not walk appdata looking for files no row names — the path of a copy
+is derived from its own name, so finding an orphan means listing a four-level
+tree with a directory per file, and there is no safe way to delete a file this
+app cannot name.</p>
+<p>The number to read it against is <code>cache_actor_days</code> (default 180), which is how
+long a cached remote account nobody here refers to survives before the cache
+cron evicts it with its avatar; <code>occ config:app:set social cache_actor_days --value 0</code> turns that sweep off.</p>
+<hr>

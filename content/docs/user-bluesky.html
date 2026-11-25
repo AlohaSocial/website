@@ -1,0 +1,107 @@
+---
+title: "Bluesky"
+description: "If the administrator has switched Bluesky on, your account is a Bluesky account too, hosted here: your handle there is yourname.<this server>, and anybody on Bluesky who looks it up sees…"
+group: "user"
+groupTitle: "User guide"
+anchor: "bluesky"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/User-Guide.md"
+toc: []
+prev: {"path":"/docs/user-managing-your-account","title":"Managing your account"}
+next: {"path":"/docs/user-keyboard-shortcuts","title":"Keyboard shortcuts"}
+parent: "user-managing-your-account"
+---
+
+<p>If the administrator has switched Bluesky on, your account is a Bluesky account
+too, hosted here: your handle there is <code>yourname.&lt;this server&gt;</code>, and anybody on
+Bluesky who looks it up sees your profile and your public posts, can follow you
+and like, reply to and quote what you wrote. Nothing is asked of you — no
+Bluesky account, no password, no switch.</p>
+<p>Every <strong>public</strong> post goes to Bluesky as you publish it. Bluesky posts hold 300
+characters, so a longer post is cut at a word before 280 and the rest is a link
+to the post here; the composer tells you so under the counter. The first four
+pictures go with it, with their descriptions; a content warning becomes a
+warning label and a &quot;Content warning:&quot; line; a poll becomes its question and
+options with a link to vote here. These added words are in the language of
+your post. An edit within five minutes replaces the Bluesky copy; a
+later one leaves the Bluesky copy as it was, with its link leading to the
+current text here. Deleting a post deletes it there too. Followers-only,
+unlisted and direct posts never go to Bluesky, which the audience menu in the
+composer says beside each of them, and a reply to a post that is not on
+Bluesky goes out as a post with a link to what it answers.</p>
+<p>Your profile page shows both handles under your name, each with a Copy button,
+and the Bluesky one leads to your profile on bsky.app. <strong>Settings → Apps and
+account → Bluesky</strong> shows the handle and the DID — the permanent identifier your Bluesky
+account has — and offers a <strong>recovery phrase</strong>: twelve words that are a key of
+your own on that identifier: on an identifier this server made, it ranks
+second, after the server&#39;s; on one you brought here, your own keys rank first,
+and they keep their places whatever the server changes later. They are shown once
+and never stored, so write them down; &quot;Create a new recovery phrase&quot; replaces
+them, and the old words stop working. You will not need the phrase in ordinary
+use. What it can do: the key it stands for can sign a change to your identifier
+at the PLC directory without this server — give it another signing key, point it
+at another Bluesky server, drop this server&#39;s key. That is how you take your
+Bluesky account with you if this server is ever gone. <strong>Download the recovery
+tool</strong> keeps one HTML page that does it in your browser, step by step, from a
+saved copy and without this server; open it with your words and the download
+below (<a href="/docs/moving-if-this-server-goes-away#if-this-server-goes-away">Moving.md</a>; the <code>goat</code>
+command-line tool can do the same). Anyone who has the words can do the same,
+so keep them where only you can find them.</p>
+<p>Other Bluesky tools do not read the words themselves, so the same dialog also
+shows the key they stand for: the private key in the form the <code>goat</code> command-line
+tool takes (<code>z…</code>) and as hex, and the public key (<code>did:key:…</code>) that your
+identifier lists. Keep the words; the key lines are the same secret written
+differently, and the words can be turned back into them offline
+(<a href="/docs/atproto">how</a>).
+The server&#39;s key ranks above yours: for 72 hours the server can undo a change
+made with the phrase, a move to another server included.</p>
+<p><strong>Who controls your Bluesky identifier</strong>, in the same section, lists the keys
+that can change where your identifier points, as the PLC directory has them,
+highest first: this server, your recovery phrase, or a key this server does not
+know. For 72 hours after a change, a key ranking above the one that made it can
+undo it; while that is so, the panel says until when and by which key.</p>
+<p><strong>Download your Bluesky account</strong>, in the same section, gives you the account as
+files after your password: your repository (every post, like, follow and the
+profile, in the CAR format other Bluesky servers import), the pictures and videos,
+the history of your identifier from the PLC directory, and a README with the
+steps to move the account with your recovery phrase, even when this server is gone;
+it carries the recovery tool too. The archive from the <strong>Migration</strong> page holds the same files
+under <code>social/bluesky/</code>.</p>
+<p>The post menu&#39;s <em>Delivery status</em> shows whether a post is on Bluesky and opens
+it there.</p>
+<p><strong>Reading Bluesky.</strong> Type a Bluesky handle — <code>alice.bsky.social</code>, no <code>@</code> —
+into search, the follow box or the composer&#39;s mention picker: the account
+appears with a butterfly badge next to its name, its profile page is
+<code>/@alice.bsky.social</code>, and following it is accepted at once (Bluesky has no
+follow requests). Their posts then come into your home feed within minutes,
+badged but otherwise ordinary: like, boost, reply and quote them as you would
+any post — a like or boost reaches Bluesky, a reply lands in their thread
+there, and a quote shows their post inside yours. Pictures and standard video
+embeds use the usual gallery and player. Audio is playable in the post; files
+from supported third-party Bluesky embeds appear as named downloads. Such files
+are streamed from the public PDS when opened, rather than fetched while the
+feed loads. A post they delete on
+Bluesky disappears here too, once the server&#39;s regular check reaches it. If you limit who may quote a post
+of yours (followers only, or nobody), nobody on Bluesky can quote it —
+Bluesky has no &quot;followers only&quot;. <em>Open on Bluesky</em> in the post menu leads to the post on bsky.app. When
+somebody on Bluesky follows you, likes, boosts, answers or mentions you, it
+shows in Activities like anything else, under your notification policy.</p>
+<p><strong>Labels and reports.</strong> Bluesky&#39;s moderation service labels posts, and its
+labels always apply here: a post it hides never arrives, and adult or
+upsetting pictures come with a warning. Under <em>Settings → Blocking → Bluesky
+labelers</em> you can add other labelers by their handle and choose, label by
+label, whether it does nothing, shows a warning, or hides the post. When you
+report a Bluesky account or post, <em>Also report to Bluesky&#39;s moderation
+service</em> passes the report on — sent by this server, not in your name.</p>
+<p><strong>Bluesky apps.</strong> You can use the Bluesky app, or any other Bluesky client,
+with this account. In <em>Settings → Apps and account → Bluesky</em> make an
+<strong>app password</strong> and copy it — it is shown once. In the app, choose to sign in with
+a different hosting provider, give this server&#39;s address, then your Bluesky
+handle and the app password. This is not your Nextcloud password; never enter
+that in a Bluesky client. What you post, like or follow there happens
+here too, as if you had done it in Aloha Social; blocks stay here and cannot
+be made from the app. Revoking the app password signs the app out.</p>
+<p><strong>Pausing.</strong> <em>Be on Bluesky</em> in Settings → Apps and account → Bluesky switches
+your presence there off, after asking: nothing new is published, Bluesky is told the
+account is inactive, Bluesky apps are signed out, and what you had posted comes back
+when you switch it on again — same handle, same identity. What you write while it is
+off never reaches Bluesky.</p>

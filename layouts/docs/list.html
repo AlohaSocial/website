@@ -1,0 +1,97 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict
+  "eyebrow" "Documentation"
+  "title" "Everything, on its own page."
+  "lede" "The whole Aloha Social documentation, split into three shelves: guides for the people using Aloha, guides for the people running a server, and reference for the people building on it.") }}
+
+<nav aria-label="Documentation sections" class="border-y border-line bg-surface">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <ul class="flex flex-wrap gap-x-8 gap-y-2 py-4">
+      {{ range hugo.Data.docs.categories }}
+      <li><a href="#{{ .id }}" class="text-[14px] font-semibold text-ink-strong transition hover:text-coral">{{ .title }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</nav>
+
+{{ range hugo.Data.docs.categories }}
+<section id="{{ .id }}" aria-label="{{ .title }}" class="scroll-mt-24 py-12 sm:py-16">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">{{ .label }}</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">{{ .title }}</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">{{ .lede }}</p>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {{ range .groups }}
+      {{ $group := index (where hugo.Data.docs.groups "id" .) 0 }}
+      {{ with $group }}
+      <article class="card flex flex-col p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-4">
+          <div class="grid size-11 place-items-center rounded-xl bg-coral-soft text-coral">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-5") }}</div>
+          <span class="pill">{{ len .pages }} pages</span>
+        </div>
+        <h3 class="mt-4 text-[1.35rem] font-semibold text-ink-strong">
+          <a href="{{ index .pages 0 }}" class="transition hover:text-coral">{{ .title }}</a>
+        </h3>
+        <p class="mt-2 text-[14.5px] leading-relaxed text-muted">{{ .description }}</p>
+        <ul class="mt-4 flex-1 space-y-1.5 border-t border-line pt-4">
+          {{ $rest := after 1 .pages }}
+          {{ range first 6 $rest }}
+          {{ $page := index (where hugo.Data.docs.pages "path" .) 0 }}
+          {{ with $page }}
+          <li>
+            <a href="{{ .path }}" class="group flex items-center justify-between gap-3 text-[14px] text-ink transition hover:text-coral">
+              <span class="truncate">{{ .title }}</span>
+              {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5 shrink-0 text-muted transition-transform group-hover:translate-x-1") }}
+            </a>
+          </li>
+          {{ end }}
+          {{ end }}
+          {{ if gt (len $rest) 6 }}
+          <li class="pt-1 text-[13px] text-muted">…and {{ sub (len $rest) 6 }} more pages in this section.</li>
+          {{ end }}
+        </ul>
+        <a href="{{ index .pages 0 }}" class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral">Open section {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5") }}</a>
+      </article>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="border-y border-line bg-surface py-14 sm:py-16">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">Elsewhere on this site</span>
+      <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">Guides that live outside the reference.</h2>
+      <p class="mt-5 text-[17px] leading-relaxed text-muted">Installation, federation, finding a server and the rest of the site’s own guides.</p>
+    </div>
+    {{ $outside := slice
+      (dict "href" "/get-started" "title" "Get started" "description" "An account, a first post, and the people to follow.")
+      (dict "href" "/install" "title" "Installation guide" "description" "Requirements, App Store or source, verification.")
+      (dict "href" "/activitypub" "title" "ActivityPub federation" "description" "How servers talk to each other, and what federates.")
+      (dict "href" "/activitypub/federation" "title" "Federation guide" "description" "Relays, directories, discovery and what breaks federation.")
+      (dict "href" "/servers" "title" "Find a server" "description" "Browse public servers and choose one to join.")
+      (dict "href" "/clients" "title" "Apps and downloads" "description" "The web, Android and Apple apps.")
+      (dict "href" "/admins" "title" "Administration overview" "description" "A short tour for the person running a server.")
+      (dict "href" "/developers" "title" "Developer hub" "description" "Repositories, endpoints and the source.")
+      (dict "href" "/why" "title" "Why Aloha Social" "description" "Thirty reasons, grouped and linked.")
+    }}
+    <ul class="mt-8 grid gap-x-8 border-t border-line sm:grid-cols-2">
+      {{ range $outside }}
+      <li class="border-b border-line">
+        <a href="{{ .href }}" class="flex items-baseline justify-between gap-4 py-4 transition hover:text-coral">
+          <span>
+            <span class="block text-[15.5px] font-semibold text-ink-strong">{{ .title }}</span>
+            <span class="mt-0.5 block text-[13.5px] text-muted">{{ .description }}</span>
+          </span>
+          {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5 shrink-0 text-muted") }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

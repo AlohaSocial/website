@@ -1,0 +1,175 @@
+---
+title: "GDPR / DSGVO compliance"
+description: "The GDPR rights, legal bases and controller duties in one place — how this project's website and software handle personal data under Regulation (EU) 2016/679."
+path: "/gdpr"
+toc: [{"id":"who-is-accountable-for-what","text":"Who is accountable for what","level":2},{"id":"legal-bases-art-6-gdpr","text":"Legal bases (Art. 6 GDPR)","level":2},{"id":"your-rights-in-practice-arts-1522","text":"Your rights in practice (Arts. 15–22)","level":2},{"id":"privacy-by-design-art-25","text":"Privacy by design (Art. 25)","level":2},{"id":"data-processing-agreement-art-28","text":"Data Processing Agreement (Art. 28)","level":2},{"id":"data-protection-officer-art-37","text":"Data Protection Officer (Art. 37)","level":2},{"id":"international-transfers-chapter-v","text":"International transfers (Chapter V)","level":2},{"id":"retention","text":"Retention","level":2},{"id":"supervisory-authority-and-contact","text":"Supervisory authority and contact","level":2},{"id":"official-sources","text":"Official sources","level":2}]
+---
+
+<p>The General Data Protection Regulation (Regulation (EU) 2016/679, &quot;GDPR&quot; in English, &quot;DSGVO&quot; in German) governs how personal data may be processed in the EU. This page collects where the obligations fall: what <strong>this website</strong> does, what <strong>the software</strong> does, and what <strong>you</strong> have to do when you operate a server.</p>
+<p>For the concrete data processed on this website, read the <a href="/privacy">privacy policy</a>.</p>
+<hr>
+<h2 id="who-is-accountable-for-what">Who is accountable for what</h2>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>You visit aloha.social</th>
+<th>You run your own server</th>
+<th>You use someone else&#39;s server</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The project is the controller; processing is minimal and described in the <a href="/privacy">privacy policy</a>.</td>
+<td><strong>You are the controller.</strong> The project ships the software; it never sees your data.</td>
+<td>That server&#39;s operator is the controller; their terms and rules apply.</td>
+</tr>
+<tr>
+<td>Ask via the <a href="/imprint">imprint</a>.</td>
+<td>Fulfil duties with the <a href="/docs/admin">admin guide</a> and <a href="/admin-responsibilities">admin responsibilities</a>.</td>
+<td>Ask them directly — see <a href="/servers">find a server</a>.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="legal-bases-art-6-gdpr">Legal bases (Art. 6 GDPR)</h2>
+<p>The software needs a legal basis for each processing operation. The common cases:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Processing</th>
+<th>Legal basis</th>
+<th>Where it happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Storing and delivering posts</td>
+<td>Art. 6 (1) (a) — consent of the person who posts, or Art. 6 (1) (f) for public content</td>
+<td>Your server</td>
+</tr>
+<tr>
+<td>Delivering posts to other servers in the network</td>
+<td>Art. 6 (1) (f) — the server federation works only if content it accepts is delivered; every post you make is addressed to the world</td>
+<td>Your server → other servers</td>
+</tr>
+<tr>
+<td>Login and account security</td>
+<td>Art. 6 (1) (b) — performance of a contract with the account holder</td>
+<td>Your server</td>
+</tr>
+<tr>
+<td>Logs, backups, abuse prevention</td>
+<td>Art. 6 (1) (c) / (f) — legal obligation and legitimate interest in a secure service</td>
+<td>Your server, its hosting</td>
+</tr>
+<tr>
+<td>Notifications you switched on</td>
+<td>Art. 6 (1) (a) / (b) — depending on the type of notification</td>
+<td>Your server</td>
+</tr>
+<tr>
+<td>Moderation and appeals</td>
+<td>Art. 6 (1) (c) / (f) — where the law or legitimate interests require action against abuse</td>
+<td>Your server, audit log</td>
+</tr>
+<tr>
+<td>This website&#39;s server logs</td>
+<td>Art. 6 (1) (f) — operating a secure website</td>
+<td><a href="/imprint">Website hosting</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>Special categories (Art. 9)</strong> are not processed by design: do not post health, biometric or similar data about other people.</p>
+<hr>
+<h2 id="your-rights-in-practice-arts-1522">Your rights in practice (Arts. 15–22)</h2>
+<p>The controller of the server holding your data must answer these requests. With Aloha Social they are supported by the product itself:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Article</th>
+<th>How it is served</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Access</td>
+<td>Art. 15</td>
+<td>Export your data — the full export from the settings</td>
+</tr>
+<tr>
+<td>Rectification</td>
+<td>Art. 16</td>
+<td>Edit your profile and posts yourself</td>
+</tr>
+<tr>
+<td>Erasure</td>
+<td>Art. 17</td>
+<td>Account deletion that also federates deletion where technically possible</td>
+</tr>
+<tr>
+<td>Restriction</td>
+<td>Art. 18</td>
+<td>Suspended accounts are frozen rather than processed</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Art. 20</td>
+<td>Export in machine-readable form; move to another server</td>
+</tr>
+<tr>
+<td>Objection</td>
+<td>Art. 21</td>
+<td>For legitimate-interest processing such as federation</td>
+</tr>
+<tr>
+<td>Withdraw consent</td>
+<td>Art. 7 (3)</td>
+<td>Revoke notifications and similar at any time</td>
+</tr>
+<tr>
+<td>Complaint</td>
+<td>Art. 77</td>
+<td>To your supervisory authority — no need to ask the controller first</td>
+</tr>
+</tbody></table></div>
+<p>Requests about <strong>this website</strong> go through the contact channels in the <a href="/imprint">imprint</a>.</p>
+<hr>
+<h2 id="privacy-by-design-art-25">Privacy by design (Art. 25)</h2>
+<p>The software implements data minimisation instead of relying on policy promises:</p>
+<ul>
+<li><strong>No advertising or third-party analytics code in the app.</strong> Federation and configured integrations exchange data with remote servers; operators should document those flows.</li>
+<li><strong>Metadata stripped.</strong> Uploads lose EXIF, GPS and camera data before they are stored; visible timestamps are rounded and photo maps are opt-in.</li>
+<li><strong>Minimal accounts.</strong> No phone number, no address book upload, birthday or gender fields.</li>
+<li><strong>Encryption at rest.</strong> Private/public account keys are encrypted with the instance secret; delivery tokens are stored hashed.</li>
+<li><strong>Hidden engagement.</strong> Like and boost counts are hidden by default.</li>
+<li><strong>Records of processing.</strong> Moderator actions are written to the audit log, supporting the Art. 30 record.</li>
+</ul>
+<p>The security reference: <a href="https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md#security">architecture document</a>. The product summary: <a href="/protect">How Aloha protects you</a>.</p>
+<hr>
+<h2 id="data-processing-agreement-art-28">Data Processing Agreement (Art. 28)</h2>
+<p>The project <strong>does not process personal data on behalf of your deployment</strong> — you install the software and run it on your infrastructure. There is no processor relationship between the project and you, so no DPA with the project is needed for the software itself.</p>
+<p>Processing by third parties on your side (hosting, mail delivery, push notifications) is your affair: each of those is a processor or a separate controller and needs its own contract or legal basis. Check the <a href="/docs/admin">admin guide</a> for which services the standard configuration contacts.</p>
+<hr>
+<h2 id="data-protection-officer-art-37">Data Protection Officer (Art. 37)</h2>
+<p>No Data Protection Officer is appointed for this project website; enquiries go through the <a href="/imprint">imprint</a>. Whether <em>your</em> deployment needs one is your assessment — it depends on scale and the kind of processing you do. Appointing one is optional once the conditions in Art. 37 are met.</p>
+<hr>
+<h2 id="international-transfers-chapter-v">International transfers (Chapter V)</h2>
+<ul>
+<li><strong>This website:</strong> processing happens with the hosting provider described in the <a href="/imprint">imprint</a>; transfers outside the EU/EEA rely on the safeguards of Chapter V.</li>
+<li><strong>Your server:</strong> federation is international by nature — posts you publish are delivered to servers in other countries, each of which is an independent controller. The legal basis for delivery is your decision to publish publicly (Art. 6 (1) (a) / (f)); the receiving server becomes responsible for its own copy.</li>
+</ul>
+<hr>
+<h2 id="retention">Retention</h2>
+<ul>
+<li><strong>This website:</strong> server logs as configured by the host, normally one to seven days (<a href="/privacy">privacy policy</a>).</li>
+<li><strong>Your server:</strong> keep only what you need. The <a href="/docs/admin">audit log</a> and backup windows are configurable; anything else is your retention schedule to write down in your Art. 30 record.</li>
+</ul>
+<hr>
+<h2 id="supervisory-authority-and-contact">Supervisory authority and contact</h2>
+<ul>
+<li><strong>This website:</strong> complaint right under Art. 77 with the authority responsible for the operator named in the <a href="/imprint">imprint</a> — for an operator in Aachen, the <a href="https://www.ldi.nrw.de/">LDI Nordrhein-Westfalen</a>.</li>
+<li><strong>Your server:</strong> the authority of the Member State where your main establishment is — in Germany, that is the state authority where you are based.</li>
+</ul>
+<hr>
+<h2 id="official-sources">Official sources</h2>
+<ul>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">Full text of Regulation (EU) 2016/679</a></li>
+<li><a href="https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en">EDPB guidelines and documents</a></li>
+</ul>
+<p><em>This page explains the regulation and the software&#39;s support for it. It is not legal advice for your specific deployment.</em></p>

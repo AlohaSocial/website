@@ -1,0 +1,36 @@
+---
+title: "What to watch"
+description: "Administration → Social → For You includes an independent Ranked For You recommendations switch. It is off by default. Enabling it makes the ranked timeline available; it does not…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "what-to-watch"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: [{"id":"ranked-for-you-recommendations-switch","text":"Ranked For You recommendations switch","level":2}]
+prev: {"path":"/docs/admin-running-a-large-instance","title":"Running a large instance"}
+next: {"path":"/docs/admin-empty-application-after-installing-development-dependencies","title":"Empty application after installing development dependencies"}
+---
+
+<ul>
+<li><strong>Administration → Overview.</strong> The setup checks above are there precisely so
+that an administrator who never opens Aloha Social still hears about it.</li>
+<li><strong>The delivery queue.</strong> A rising count of failing deliveries against one host
+is that instance&#39;s problem; a rising count against all of them is this one&#39;s.</li>
+<li><strong><code>social.log</code> / the Nextcloud log.</strong> Signature verification failures on
+inbound requests, and <code>could not federate</code> warnings on outbound ones.</li>
+<li><strong>Disk.</strong> Cached remote attachments are the largest thing this app stores.
+<code>retention_days</code> is what bounds them; on an instance that federates widely,
+leaving it at <code>0</code> means keeping every picture anybody here ever scrolled
+past.</li>
+<li><strong>The audit log</strong>, if <code>admin_audit</code> is enabled: every moderation decision,
+with the moderator who took it.</li>
+</ul>
+<h2 id="ranked-for-you-recommendations-switch">Ranked For You recommendations switch</h2>
+<p>Administration → Social → For You includes an independent <strong>Ranked For You
+recommendations</strong> switch. It is off by default. Enabling it makes the ranked
+timeline available; it does not automatically opt readers into behavioral
+learning. The feed can draw on learned signals, post content, freshness, follows
+and discovery, so it does not require readers to choose topics. Readers cannot
+currently add topics manually or request a topic-specific feed. That is a
+separate product capability and should not be implied by the ranking switch.
+Turn the switch off to disable the ranked timeline. See
+<a href="/docs/for-you">For-You.md</a> for the data and consent model.</p>

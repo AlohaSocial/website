@@ -1,0 +1,64 @@
+---
+title: "Moderation and federation"
+description: "all_but — federate with everyone except the listed instances (block list). none_but — federate only with the listed ones (allow list)."
+group: "admin"
+groupTitle: "Administration"
+anchor: "moderation-and-federation"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: [{"id":"access-type","text":"access_type","level":2},{"id":"access-list","text":"access_list","level":2},{"id":"silenced-list","text":"silenced_list","level":2},{"id":"retention-days","text":"retention_days","level":2},{"id":"notification-retention-days","text":"notification_retention_days","level":2},{"id":"notification-policy-defaults","text":"notification_policy_defaults","level":2},{"id":"federate-blocks","text":"federate_blocks","level":2},{"id":"publish-video-objects","text":"publish_video_objects","level":2},{"id":"starter-pack-sources","text":"starter_pack_sources","level":2},{"id":"network-stats","text":"network_stats","level":2},{"id":"rules","text":"rules","level":2},{"id":"verification-account","text":"verification_account","level":2},{"id":"review-first-post","text":"review_first_post","level":2},{"id":"review-posts","text":"review_posts","level":2},{"id":"autospam","text":"autospam","level":2},{"id":"ai-tags","text":"ai_tags","level":2},{"id":"blocklist-sources","text":"blocklist_sources","level":2}]
+prev: {"path":"/docs/admin-server-settings","title":"Server settings"}
+next: {"path":"/docs/admin-external-users-2","title":"External users"}
+parent: "admin-configuration"
+---
+
+<h2 id="access-type">access_type</h2>
+<p><strong>Default: </strong><code>all_but</code></p>
+<p><code>all_but</code> — federate with everyone except the listed instances (block list). <code>none_but</code> — federate only with the listed ones (allow list).</p>
+<h2 id="access-list">access_list</h2>
+<p><strong>Default: </strong><code>[]</code></p>
+<p>The instances on that list, as a JSON array of hostnames. An entry covers every subdomain of itself. Managed from the settings page and by <code>occ social:fediverse</code>.</p>
+<h2 id="silenced-list">silenced_list</h2>
+<p><strong>Default: </strong><code>[]</code></p>
+<p>Instances whose accounts are kept out of the public and global timelines but stay readable for whoever follows them. The middle tier a block does not have.</p>
+<h2 id="retention-days">retention_days</h2>
+<p><strong>Default: </strong><code>0</code></p>
+<p>Remote statuses older than this that no local user interacted with, follows the author of, or replied below are deleted, with their cached attachments. <code>0</code> disables it. Local content is never touched.</p>
+<h2 id="notification-retention-days">notification_retention_days</h2>
+<p><strong>Default: </strong><code>90</code></p>
+<p>In-app notification rows older than this are deleted by the same prune, whether or not <code>retention_days</code> is set. <code>0</code> keeps them for good.</p>
+<h2 id="notification-policy-defaults">notification_policy_defaults</h2>
+<p><strong>Default: </strong><em>(calm)</em></p>
+<p>What the notification policy of a <strong>new</strong> local account starts as, as JSON with the five keys of Mastodon&#39;s policy, each <code>accept</code> or <code>filter</code>. Unset, it is the calm policy: people the account does not follow, accounts younger than 30 days, private mentions it did not ask for and accounts this server limited are <strong>held for review</strong> (no bell, push or mail; they wait in the account&#39;s requests), everyone else gets through. Read once, when the account is created — the first-run screen, <code>occ social:account:create</code>, an external user&#39;s sign-up and every other path go through the same <code>AccountService::createActor()</code> — so changing it <strong>never touches an existing account</strong>; accounts from before this setting existed keep receiving everything until their owner chooses. Written through <code>GET</code>/<code>POST /apps/social/admin/notification-policy</code> (administrators only, not delegates; any value but <code>accept</code> or <code>filter</code> is refused with a 422, because an administrator decides what waits for review, never what is thrown away), whose current value the settings page receives as <code>notificationPolicyDefaults</code>.</p>
+<h2 id="federate-blocks">federate_blocks</h2>
+<p><strong>Default: </strong><code>1</code></p>
+<p>Whether a user&#39;s own blocks are federated to the blocked account&#39;s instance. <code>0</code> keeps them local.</p>
+<h2 id="publish-video-objects">publish_video_objects</h2>
+<p><strong>Default: </strong><code>0</code></p>
+<p>Whether a post that is a video is federated as an ActivityPub <code>Video</code> (PeerTube&#39;s shape) rather than a <code>Note</code> with an attachment. Off by default: Pixelfed&#39;s inbox handles only <code>Note</code>s and silently drops a <code>Video</code>, so with this on no video posted here reaches a Pixelfed follower. Mastodon draws both shapes; PeerTube draws only the <code>Video</code>. Turn it on for an instance whose audience is on PeerTube.</p>
+<h2 id="starter-pack-sources">starter_pack_sources</h2>
+<p><strong>Default: </strong>unset</p>
+<p>Where starter packs are read in from, as a JSON array: a handle (<code>&quot;user@host&quot;</code>) reads every public collection of that account, an <code>https://</code> address reads that one collection, and <code>&quot;bluesky:suggested&quot;</code> reads Bluesky&#39;s suggested starter packs while Bluesky is on. Unset reads the collections @Gargron curates on mastodon.social (<code>Gargron@mastodon.social</code>) and Bluesky&#39;s suggestions; <code>[]</code> reads none and removes what was read. Read once a day, or now with <code>occ social:starter-packs:refresh</code>. Only collections marked discoverable and not sensitive are offered, and only the members whose own server authorized their inclusion (FEP-7aa9), at most 50 a pack. An account you silenced or suspended, one on a server you block or silence, and a Bluesky account you block is left out of every pack, and a pack by such a curator is not offered. A server that does not answer on the day keeps what was read from it last time. The <code>starter_packs</code> value set to <code>[]</code> hides these packs too.</p>
+<h2 id="network-stats">network_stats</h2>
+<p><strong>Default: </strong><code>1</code></p>
+<p>Whether the statistics page may ask <a href="https://fedidb.com">FediDB</a> how big the fediverse is — servers, accounts, accounts that posted in the last month — to show beside the number of servers this one federates with. One request every six hours for the whole instance, carrying no account, no query and nothing about this instance; a survey that does not answer is left alone for half an hour. Set it to <code>0</code> and the section is absent rather than zeroed: an instance that makes no outbound request to draw a page is a legitimate thing to want. The same value governs the <strong>growth</strong> section below it, which asks <a href="https://fediverse.observer">Fediverse Observer</a> for the last two years month by month — FediDB publishes a snapshot and no history, so the shape over time comes from a second survey, once a day. The two do not agree about the totals, because they crawl different servers and count dormant accounts differently, so the page keeps them apart and names each: a page that averaged them would produce a number neither survey would stand behind.</p>
+<h2 id="rules">rules</h2>
+<p><strong>Default: </strong><em>(empty)</em></p>
+<p>The instance rules shown by <code>/api/v1/instance/rules</code>, one per line.</p>
+<h2 id="verification-account">verification_account</h2>
+<p><strong>Default: </strong><em>(empty)</em></p>
+<p>The local account this server verifies accounts in the name of, by actor id; set under Moderation → Verified accounts (administrators only). See <a href="/docs/admin-moderating#moderating">Moderating</a>.</p>
+<h2 id="review-first-post">review_first_post</h2>
+<p><strong>Default: </strong><code>0</code></p>
+<p>Hold the first post of an account that has published nothing here yet, for a moderator to see before it goes out. Off by default; turn it on where accounts are handed to strangers. An administrator&#39;s own posts are never held — a moderator waiting on themselves is a circle, and on a new instance the first post is theirs.</p>
+<h2 id="review-posts">review_posts</h2>
+<p><strong>Default: </strong><code>1</code></p>
+<p>How many posts an account must have had published before its posts stop being held. <code>1</code> is first-post review as it has always meant. An account graduates by having that many posts approved — a person having looked at it that many times, which is the only measure of trust here that is not a guess. Capped at 20.</p>
+<h2 id="autospam">autospam</h2>
+<p><strong>Default: </strong><code>1</code></p>
+<p>Hold a post that trips one of the spam rules — more than five links in a short post, or more than five mentions from an account nobody follows and that follows nobody. Nothing is ever refused by the rules, only shown to a person.</p>
+<h2 id="ai-tags">ai_tags</h2>
+<p><strong>Default: </strong><em>(empty)</em></p>
+<p>Hashtags that label a post as <strong>made with AI</strong>, comma-separated, added to the built-in list (<code>#aigenerated</code>, <code>#aigeneratedart</code>, <code>#generatedbyai</code>, <code>#genai</code>, <code>#generativeai</code>, <code>#madewithai</code>, <code>#midjourney</code>, <code>#stablediffusion</code>, <code>#dalle</code>, <code>#dalle3</code>, <code>#sora</code>, <code>#fluxai</code>, <code>#comfyui</code>). Compared without the <code>#</code> and without regard to case; a built-in tag cannot be removed. The generic topic tag <code>#AI</code> is always ignored, even if listed here; tags such as <code>#aiart</code>, <code>#aiimage</code>, <code>#aiphoto</code> and <code>#aivideo</code> are not built in but an administrator can add them. A reader who turns on <strong>Hide posts made with AI</strong> under Settings → Blocking is shown no post carrying one of these tags, and no post whose picture states machine-generation provenance in its metadata (IPTC <code>DigitalSourceType</code> of <code>trainedAlgorithmicMedia</code> or <code>compositeWithTrainedAlgorithmicMedia</code>, in XMP or inside a C2PA manifest — read when the picture is stored, before the metadata is stripped). <strong>What this can and cannot do:</strong> it recognises <em>labels</em> — a hashtag the author or their tool added, a provenance mark a generator wrote into the file — and nothing else. A generated post that carries neither is not recognised; a real photograph tagged <code>#ai</code> by its author is not mistaken for generated. There is no classifier here and there should not be one.</p>
+<h2 id="blocklist-sources">blocklist_sources</h2>
+<p><strong>Default: </strong><code>[]</code></p>
+<p>The published block lists this instance follows, as JSON: one object per source with its id, where it is fetched from, which format it is in, whether it is on, and what the last run did. Empty until an administrator turns one on under <strong>Block lists</strong>; <code>Cron\BlocklistSync</code> re-reads the sources that are on daily. See <a href="/docs/admin-commands-by-task#commands-by-task">following a published list</a>.</p>

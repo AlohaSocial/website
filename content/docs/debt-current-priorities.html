@@ -1,0 +1,24 @@
+---
+title: "Current priorities"
+description: "Aloha Social documentation."
+group: "project"
+groupTitle: "Documentation"
+anchor: "current-priorities"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Technical-Debt.md"
+toc: []
+prev: {"path":"/docs/debt-maintenance-items-with-ongoing-cost","title":"Maintenance items with ongoing cost"}
+next: {"path":"/docs/debt-what-this-document-does-not-claim","title":"What this document does not claim"}
+---
+
+<ol>
+<li>Keep the API and integration matrix accurate as features evolve; clearly mark
+partial client parity and remote-service dependencies.</li>
+<li>Continue reducing legacy compatibility code only when real usage and upgrade
+evidence support removal.</li>
+<li>Preserve migration and repository invariants across SQLite, MySQL and
+PostgreSQL, including upgrades from supported releases.</li>
+<li>Extend performance measurements to meaningful direct-message data and
+representative profile/feed shapes, and retain run artifacts for comparison.</li>
+<li>Use live interoperability checks for DNS, TLS, proxying, background jobs and
+public indexing; unit tests cannot validate those deployment conditions.</li>
+</ol>

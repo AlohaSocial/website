@@ -1,0 +1,20 @@
+---
+title: "social:queue:process"
+description: "Process both queues once: the outbound request queue (federation delivery) and the stream queue (caching of not-yet-resolved incoming objects)."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-queue-process"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-keys-reseal","title":"social:atproto:keys:reseal"}
+next: {"path":"/docs/occ-social-queue-status","title":"social:queue:status"}
+parent: "occ-queue-management"
+---
+
+<p>Process both queues once: the outbound request queue (federation delivery) and the
+stream queue (caching of not-yet-resolved incoming objects).</p>
+<pre><code>php occ social:queue:process
+</code></pre>
+<p>No arguments or options. Prints how many items are in each queue, how many are
+processable right now, and a <code>.</code> per processed item.</p>
+<hr>

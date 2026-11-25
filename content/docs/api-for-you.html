@@ -1,0 +1,63 @@
+---
+title: "For you"
+description: "These additive routes are controlled by the separate instance-wide rec_v4_enabled switch in Administration → Social → For you. It defaults to off. The web feed learns interests…"
+group: "api"
+groupTitle: "API reference"
+anchor: "for-you"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
+toc: [{"id":"for-you-recommendation-preferences","text":"For You recommendation preferences","level":2},{"id":"get-api-v1-recommendations-preferences","text":"GET /api/v1/recommendations/preferences","level":2},{"id":"put-api-v1-recommendations-learning","text":"PUT /api/v1/recommendations/learning","level":2},{"id":"post-api-v1-recommendations-signals","text":"POST /api/v1/recommendations/signals","level":2},{"id":"post-api-v1-recommendations-reset","text":"POST /api/v1/recommendations/reset","level":2},{"id":"post-api-v1-recommendations-feedback","text":"POST /api/v1/recommendations/feedback","level":2},{"id":"delete-api-v1-recommendations-feedback-feedbackid","text":"DELETE /api/v1/recommendations/feedback/{feedbackId}","level":2},{"id":"get-api-v1-recommendations-context-postid","text":"GET /api/v1/recommendations/context/{postId}","level":2},{"id":"get-api-v1-recommendations-export","text":"GET /api/v1/recommendations/export","level":2},{"id":"get-api-v1-recommendations-timeline","text":"GET /api/v1/recommendations/timeline","level":2},{"id":"get-put-admin-recommendations","text":"GET/PUT /admin/recommendations","level":2},{"id":"get-admin-recommendations-discovery","text":"GET /admin/recommendations/discovery","level":2},{"id":"get-api-v1-interests","text":"GET /api/v1/interests","level":2},{"id":"post-api-v1-interests-reset","text":"POST /api/v1/interests/reset","level":2},{"id":"put-api-v1-interests-settings","text":"PUT /api/v1/interests/settings","level":2},{"id":"post-api-v1-interests-signals","text":"POST /api/v1/interests/signals","level":2},{"id":"post-api-v1-interests-less-nid","text":"POST /api/v1/interests/less/{nid}","level":2},{"id":"delete-api-v1-interests-less-nid","text":"DELETE /api/v1/interests/less/{nid}","level":2},{"id":"get-api-v1-timelines-interests","text":"GET /api/v1/timelines/interests","level":2}]
+prev: {"path":"/docs/api-followed-hashtags","title":"Followed hashtags"}
+next: {"path":"/docs/api-polls","title":"Polls"}
+parent: "api-mastodon-compatible-api"
+---
+
+<h2 id="for-you-recommendation-preferences">For You recommendation preferences</h2>
+<p>These additive routes are controlled by the separate instance-wide <code>rec_v4_enabled</code> switch in Administration → Social → For you. It defaults to off. The web feed learns interests automatically; readers do not choose topics. The API exposes no topic catalog, topic preference write, or topic-specific feed route. Behavioural learning has a separate per-account consent setting and defaults to off. All state is scoped to the authenticated Nextcloud account. Updates use optimistic revisions and a stale write returns <strong>409</strong> with the current owner state.</p>
+<h2 id="get-api-v1-recommendations-preferences">GET /api/v1/recommendations/preferences</h2>
+<p><strong>Parameters: </strong><code>read:accounts</code></p>
+<h2 id="put-api-v1-recommendations-learning">PUT /api/v1/recommendations/learning</h2>
+<p><strong>Parameters: </strong><code>write:accounts</code>; <code>if_revision</code>, <code>mode</code> (<code>off</code>, <code>on</code>, <code>paused</code>)</p>
+<h2 id="post-api-v1-recommendations-signals">POST /api/v1/recommendations/signals</h2>
+<p><strong>Parameters: </strong><code>write:statuses</code>; at most 100 events with UUID <code>event_id</code> and integer current <code>generation</code></p>
+<h2 id="post-api-v1-recommendations-reset">POST /api/v1/recommendations/reset</h2>
+<p><strong>Parameters: </strong><code>write:accounts</code>; <code>if_revision</code>, optional <code>scope</code> (<code>learning</code>, <code>all</code>)</p>
+<h2 id="post-api-v1-recommendations-feedback">POST /api/v1/recommendations/feedback</h2>
+<p><strong>Parameters: </strong><code>write:statuses</code>; <code>event_id</code>, visible <code>post_id</code>, <code>kind</code></p>
+<h2 id="delete-api-v1-recommendations-feedback-feedbackid">DELETE /api/v1/recommendations/feedback/{feedbackId}</h2>
+<p><strong>Parameters: </strong><code>write:statuses</code></p>
+<h2 id="get-api-v1-recommendations-context-postid">GET /api/v1/recommendations/context/{postId}</h2>
+<p><strong>Parameters: </strong><code>read:statuses</code></p>
+<h2 id="get-api-v1-recommendations-export">GET /api/v1/recommendations/export</h2>
+<p><strong>Parameters: </strong><code>read:accounts</code></p>
+<h2 id="get-api-v1-recommendations-timeline">GET /api/v1/recommendations/timeline</h2>
+<p><strong>Parameters: </strong><code>read:statuses</code>; optional <code>limit</code> (1–50), opaque <code>cursor</code>, and <code>media</code> (<code>photos</code>, <code>videos</code>, <code>shorts</code>, <code>media</code>)</p>
+<h2 id="get-put-admin-recommendations">GET/PUT /admin/recommendations</h2>
+<p><strong>Parameters: </strong>administrator, CSRF; PUT accepts any subset of <code>enabled</code>, <code>remoteDiscoveryPaused</code>, <code>learningPaused</code>, <code>forceLegacyFeed</code></p>
+<h2 id="get-admin-recommendations-discovery">GET /admin/recommendations/discovery</h2>
+<p><strong>Parameters: </strong>administrator, CSRF; optional <code>hours</code> (1–168, defaults to 24)</p>
+<p>An ancestor <code>HIDE</code> is inherited by descendants and cannot be overridden in this foundation release. A child choice overrides an inherited soft value. The catalog and persistence layer perform no remote requests.</p>
+<p>For ranked timeline statuses, <code>interest.explanation</code> is bound to the immutable feed snapshot and is present only on this personalized timeline. It contains a primary reason, selected non-sensitive topic IDs, additional signals that actually affected ranking, the local cached-candidate source and ActivityPub/ATProto representation, selection stage and re-ranking note, plus profile, policy, explanation, and algorithm versions and the snapshot creation time. It contains no raw scores or event history. The client localizes the topic names and explanation, and labels it as recorded when the feed was loaded; it must not treat the explanation as an authorization decision.</p>
+<p>Legacy hashtag-interest routes remain available to the web client. They expose the reader&#39;s own learned profile and controls, but do not let clients add, pin, move, or delete individual topics. New For You learning and feedback use the <code>/api/v1/recommendations/</code> routes above.</p>
+<h2 id="get-api-v1-interests">GET /api/v1/interests</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read:accounts</code> scope) · <strong>Parameters: </strong>—</p>
+<p>The reader&#39;s learning settings, ranked hashtag interests, nearby candidates, thin-profile flag, and configured cap.</p>
+<h2 id="post-api-v1-interests-reset">POST /api/v1/interests/reset</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:accounts</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Clears the reader&#39;s learned hashtag profile and reading baseline, then returns the current state.</p>
+<h2 id="put-api-v1-interests-settings">PUT /api/v1/interests/settings</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:accounts</code> scope) · <strong>Parameters: </strong>Any of <code>learning</code>, <code>paused</code>, <code>languages</code> (up to 20 language codes), <code>noticeAcknowledged</code></p>
+<p>Saves only the named settings and returns the current state, including <code>instancePaused</code> when the administrator has globally stopped behavioral learning.</p>
+<h2 id="post-api-v1-interests-signals">POST /api/v1/interests/signals</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:statuses</code> scope), 30 a minute · <strong>Parameters: </strong>Up to 100 <code>{status_id, kind, ms, context}</code> events</p>
+<p>Records eligible reading signals from posts the viewer can see. The server reads hashtags from the stored post; the client cannot supply them. Answers <strong>204</strong>, including when learning is paused.</p>
+<h2 id="post-api-v1-interests-less-nid">POST /api/v1/interests/less/{nid}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:statuses</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Hides a visible post from the legacy interest feed and reduces its hashtags&#39; learned weight. Answers <code>{}</code>.</p>
+<h2 id="delete-api-v1-interests-less-nid">DELETE /api/v1/interests/less/{nid}</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>write:statuses</code> scope) · <strong>Parameters: </strong>—</p>
+<p>Undoes a recorded “less like this” action and restores its learned weight. Repeating the undo is safe. Answers <code>{}</code>.</p>
+<h2 id="get-api-v1-timelines-interests">GET /api/v1/timelines/interests</h2>
+<p><strong>Auth: </strong>public, no-csrf (viewer required, <code>read:statuses</code> scope), 300 a minute · <strong>Parameters: </strong><code>limit</code>, <code>max_id</code>, <code>offset</code>, <code>media</code>, <code>only_media</code>, <code>only_short</code></p>
+<p>The compatibility timeline ranked from learned interests and existing fallback sources. Visibility, mute, block, language and keyword filters apply as on other timelines.</p>
+<p><strong>Paging a ranked feed.</strong> The next page of a ranking is not “older than the last post”, so the ranking is made once, kept for an hour (each read extends it) and cut into pages. <code>max_id</code> is the last post of the previous page, which is what every Mastodon client sends, and the <code>Link</code> header&#39;s <code>next</code> names it; there is no <code>prev</code>. A request with no cursor ranks afresh. Where no ranking is kept — it expired, or the instance has no memory cache — it is made again and the cursor looked up in it; a cursor that is no longer in it ends the feed.</p>
+<p><strong>Learning from actions.</strong> A favourite, a boost, a bookmark and a reply teach the reader&#39;s interests wherever they come from, a Mastodon app included (<code>ActionService</code>, <code>PostService</code>). Reading-time signals come from the web interface.</p>

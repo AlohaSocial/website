@@ -1,0 +1,27 @@
+---
+title: "Empty application after installing development dependencies"
+description: "A running Nextcloud should use Social's production Composer autoloader. Development packages such as Psalm pull in Amp versions that may collide with the Mail app's Amp functions during…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "empty-application-after-installing-development-dependencies"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-what-to-watch","title":"What to watch"}
+---
+
+<p>A running Nextcloud should use Social&#39;s production Composer autoloader. Development
+packages such as Psalm pull in Amp versions that may collide with the Mail app&#39;s
+Amp functions during Nextcloud startup. A typical fatal error is
+<code>Cannot redeclare function Amp\delay()</code>. This can affect even <code>status.php</code>.</p>
+<p>From the Social app directory, regenerate the runtime autoloader without
+development packages:</p>
+<pre><code class="language-sh">composer dump-autoload --no-dev --no-scripts
+</code></pre>
+<p>For a production installation, install the production dependencies directly with
+<code>composer install --no-dev --prefer-dist --no-interaction</code>. The dump command repairs
+the local autoloader when the packages are already installed; it does not update
+the lock file or remove packages. Run development checks in a development checkout
+or restore the development autoloader there with <code>composer dump-autoload --dev</code>.
+Do not leave that development autoloader active in a shared running Nextcloud.</p>
+<p>Afterward verify <code>/status.php</code>, <code>occ status</code>, and the Social page in a browser.
+A successful Webpack build alone does not exercise Nextcloud bootstrap.</p>

@@ -1,0 +1,31 @@
+---
+title: "Switching off Bluesky"
+description: "A person may switch their own presence on Bluesky off (D23 of the Bluesky specification, §4.6; Settings → Apps and account → Bluesky, POST /api/v1/social/bluesky/state).…"
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "switching-off-bluesky"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: []
+prev: {"path":"/docs/architecture-lists-here-and-on-bluesky","title":"Lists, here and on Bluesky"}
+next: {"path":"/docs/architecture-shared-lists-to-mute-or-block","title":"Shared lists to mute or block"}
+parent: "architecture-what-a-poll-costs"
+---
+
+<p>A person may switch their own presence on Bluesky off (D23 of the Bluesky
+specification, §4.6; <strong>Settings → Apps and account → Bluesky</strong>, <code>POST /api/v1/social/bluesky/state</code>). <code>Atproto\Identity\PresenceService</code> does it
+with what a move away already uses: <code>IdentityService::deactivate()</code> sets the
+identity <code>deactivated</code> and puts <code>#account active: false</code> on the firehose, so
+the relay and the AppView stop showing the account, and the sync and repository
+reads answer <code>RepoDeactivated</code>. Everything that writes for the person checks
+<code>Identity::isActive()</code> — the <code>Publisher</code> (posts, edits, gates, records,
+profile), <code>ChatSender</code> — and so do the sign-ins of Bluesky apps
+(<code>SessionService</code>, <code>AuthorizationServer</code>), whose sessions are ended at once,
+and the notification and chat pollers, which drop the account&#39;s cursor. What
+asks the AppView in the person&#39;s name takes <code>IdentityService::activeForActor()</code>
+and reads anonymously without it, so reading Bluesky goes on. A delete still
+goes to the repository. <code>IdentityService::forActor()</code> returns the row as it
+is, so nothing makes the identity again. Switching back on
+(<code>IdentityService::activate()</code>) puts <code>#account active: true</code>, <code>#identity</code> and a
+<code>#sync</code> of the head commit on the firehose, and keeps the time in the user value
+<code>atproto_on_since</code>; <code>PresenceService::writtenWhileOff()</code> keeps the publisher&#39;s
+reconcile pass from publishing what was written before it.</p>

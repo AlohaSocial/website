@@ -1,0 +1,55 @@
+---
+title: "social:atproto:plc"
+description: "This app's log of PLC directory operations beside what the directory holds, or the resend of what never got through."
+group: "occ"
+groupTitle: "OCC commands"
+anchor: "social-atproto-plc"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
+toc: []
+prev: {"path":"/docs/occ-social-atproto-identities","title":"social:atproto:identities"}
+next: {"path":"/docs/occ-social-atproto-resolve","title":"social:atproto:resolve"}
+parent: "occ-queue-management"
+---
+
+<p>This app&#39;s log of PLC directory operations beside what the directory holds, or
+the resend of what never got through.</p>
+<pre><code>php occ social:atproto:plc [DID] [--repair]
+</code></pre>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>did</code></td>
+<td>No</td>
+<td>The DID or handle to show; none with <code>--repair</code></td>
+</tr>
+</tbody></table></div>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--repair</code></td>
+<td>none</td>
+<td>Send every operation the directory never confirmed again</td>
+</tr>
+</tbody></table></div>
+<p>Each row of the log says when the operation was sent and confirmed, or when it
+was given up on (<code>dead</code>) and what the directory said (<code>reason</code>). <code>--repair</code> is
+what the maintenance job does every five minutes: for each DID with a pending
+operation it compares the log with the directory&#39;s audit log — an operation
+the directory holds is confirmed, one it nullified is dead, one it holds that
+this log does not is taken into the log — then sends the pending operations in
+order, each built on the directory&#39;s latest confirmed operation and signed
+again when that moved. One the directory refuses is dead and never sent again;
+the next one follows the confirmed operation instead. One the directory could
+not be asked about (unreachable, a 5xx, a 429) waits, with everything behind it.</p>

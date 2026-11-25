@@ -1,0 +1,22 @@
+---
+title: "What the benchmark covers"
+description: "occ social:benchmark seeds plausible actors, posts, recipients, hashtags, notifications and search terms, runs an ANALYZE, then times the query and hydration path for each probe. The…"
+group: "performance"
+groupTitle: "Documentation"
+anchor: "what-the-benchmark-covers"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Performance.md"
+toc: []
+prev: {"path":"/docs/performance-latest-ci-query-snapshot","title":"Latest CI query snapshot"}
+next: {"path":"/docs/performance-running-a-comparable-local-benchmark","title":"Running a comparable local benchmark"}
+---
+
+<p><code>occ social:benchmark</code> seeds plausible actors, posts, recipients, hashtags,
+notifications and search terms, runs an <code>ANALYZE</code>, then times the query and
+hydration path for each probe. The <a href="https://github.com/AlohaSocial/social/blob/master/.github/workflows/perf-nightly.yml">nightly workflow</a>
+runs it on both supported CI database families and keeps the JSON reports as
+90-day artifacts. A probe over its explicit ceiling or its configured baseline
+factor fails that job.</p>
+<p>The benchmark is read-focused. It does not measure ActivityPub delivery,
+remote outbox imports, Bluesky relay/AppView indexing, cron backlog, media
+transcoding, first paint, or production latency. The direct-message dataset is
+currently empty. These are known coverage gaps, not known performance failures.</p>

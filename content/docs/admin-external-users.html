@@ -1,0 +1,101 @@
+---
+title: "External users"
+description: "People without an account on this server can register one themselves, when an administrator switches it on. They log in through the normal login page and reach Aloha Social and nothing…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "external-users"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-the-administration-page","title":"The administration page"}
+next: {"path":"/docs/admin-moderating","title":"Moderating"}
+---
+
+<p>People without an account on this server can register one themselves, when
+an administrator switches it on. They log in through the normal login page
+and reach Aloha Social and nothing else. It is off by default, and the three cards
+are in the <strong>Sign-ups</strong> group of the administration page, for
+administrators proper only: who may have an account here is not a
+moderator&#39;s decision.</p>
+<p><strong>Registration.</strong> The switch <em>Let people register</em>, the maximum number of
+external accounts (registration closes when that many exist, with a message
+saying so), the megabytes of media each may upload, and the minimum age a
+person confirms. <em>Who gets an account</em> is anybody who registers, anybody an
+administrator approves, or only the holders of an invitation link; an
+invitation admits its holder in every mode, without approval. With <em>Confirm
+the email address</em> on, which is the default, the account is made when the
+link in the confirmation email is followed, so the server needs working
+mail. The form also asks to accept the server rules (the <strong>Server rules</strong> section) and
+links the privacy policy and legal notice set in Administration → Theming.
+The additional registration and privacy information box is plain text shown
+on the introduction page and beside the form. It starts with a translated
+template and can be adapted for this instance. <em>Require registrants to accept
+this notice</em> adds a required checkbox. When enabled, Aloha Social records the text
+version, the time and the accepted text with the account. The record remains
+for the lifetime of that account and is removed when the account is deleted.
+Pending records transfer the acknowledgement to the account when it is made;
+rejected records are removed, and unconfirmed registrations expire after 24
+hours. These
+settings provide an audit trail, not legal advice or a guarantee that a notice
+is sufficient for a particular jurisdiction. The operator remains responsible
+for local policies and any consent required.
+<em>Usernames nobody may register</em> adds to a built-in list (<code>admin</code>, <code>root</code>,
+<code>support</code>, <code>social</code>, <code>postmaster</code> and similar). Email domains on the access
+block list are refused here as they are for every account.</p>
+<p>The form does not tell whoever fills it in whether an email address is
+already registered here, or whether a username is the login of a Nextcloud
+user without an Aloha Social account. Either is answered like a new
+registration, with &quot;check your email&quot;, and the email goes to that address
+instead: <em>You already have an account</em>, or <em>Choose another username</em>. Such a
+registration counts towards the limit of registrations per address like any
+other. With <em>Confirm the email address</em> off a new registration is answered
+differently, so there the answers can be told apart.</p>
+<p><em>Require two-factor authentication</em> is Nextcloud&#39;s own mandatory two-factor
+setting for the <code>social-external</code> group, the same one as in Administration →
+Security; changing it asks for your password. With it on, external users set
+up a second factor when they first log in.</p>
+<p>Where Aloha Social is enabled for some groups only, external users are let in by
+adding <code>social-external</code> to them. Switching registration on does that, and
+the card warns and offers a button when the restriction leaves them out.</p>
+<p><strong>Waiting and invited.</strong> The registrations waiting for approval, with
+<em>Approve</em>, which makes the account and emails the person, and <em>Reject</em>, which
+deletes the registration and emails them, with a reason if you give one.
+Below it, the invitation links: a note to remember who each is for, how many
+registrations it admits (0 for any number) and how many days it works (0 for
+ever). <em>Let everybody here send invitation links</em> also gives every user an
+<em>Invite people</em> section in their Aloha Social settings, single-use links that work
+for a week, at most ten open at a time.</p>
+<p><strong>External accounts.</strong> Every external account with its email and verification
+status, enabled or disabled status, registration source, when it registered
+and last logged in, media usage, and the version and time of any accepted
+registration notice. Search matches the username and display name. Sort by username or registration
+date, newest or oldest. Filters cover account status, registration source and
+date, login activity, minimum media usage and notice acceptance. The list is paged and scans at most a
+bounded number of candidates per request.
+<em>Disable</em> and
+<em>Enable</em> are Nextcloud&#39;s own. <em>Promote</em> makes one an ordinary account of this
+server with the same username, password, two-factor setup and Aloha Social
+account; from then on the groups and apps you give them apply, and there is
+no way back. <em>Delete</em> removes the account and its Aloha Social account, the way
+deleting any Nextcloud user does. Both ask for your password. External users
+also appear on the Users page, with <em>Aloha Social</em> as their backend and in the
+<code>social-external</code> group.</p>
+<p><strong>Guests app.</strong> Aloha Social&#39;s self-registered accounts use Aloha Social&#39;s own <code>Social</code>
+user backend and the <code>social-external</code> group. They are distinct from accounts
+created by the <a href="https://github.com/nextcloud/guests">Guests app</a>, which uses
+the <code>Guests</code> backend and <code>guest_app</code> group. Aloha Social&#39;s account restrictions and
+collaborator filtering target only its own backend, so they do not classify a
+Guests-app account as an Aloha Social external account. The two apps can be installed
+together, but the Guests app controls which Nextcloud apps its accounts may
+open: add <code>social</code> to its app whitelist if those accounts should use Aloha Social.
+This setting does not grant a Guests account the Aloha Social-only restrictions;
+Guests accounts remain governed by the Guests app and Nextcloud group policy.</p>
+<p>What an external user reaches: Aloha Social, logging in and out, their personal
+settings for their details, language, security, appearance and
+notifications, and their notifications. Everything else is refused before it
+runs, including every app installed later, and WebDAV, CalDAV and CardDAV are
+refused altogether, so Nextcloud&#39;s desktop and mobile clients and Talk do not
+work for them; Mastodon apps do. Nobody outside Aloha Social finds them in the
+share dialog, the contacts menu, the user status list or the system address
+book. See <a href="/docs/architecture-external-users#external-users">Architecture.md</a> for how.</p>
+<p><code>occ social:reset</code> refuses to run while external accounts exist: their logins
+are rows of this app.</p>

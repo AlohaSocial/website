@@ -1,0 +1,29 @@
+---
+title: "How posting works"
+description: "Public local posts can be published to the ActivityPub network and the native AT Protocol repository as separate writes. Each side has its own identity, records, delivery, deletion and…"
+group: "atproto"
+groupTitle: "Bluesky / AT Protocol"
+anchor: "how-posting-works"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
+toc: []
+prev: {"path":"/docs/atproto-supported-capabilities","title":"Supported capabilities"}
+next: {"path":"/docs/atproto-deliberate-limits","title":"Deliberate limits"}
+---
+
+<p>Public local posts can be published to the ActivityPub network and the native
+AT Protocol repository as separate writes. Each side has its own identity,
+records, delivery, deletion and indexing behavior. ActivityPub visibility
+choices that are not public are not published as public Bluesky posts.</p>
+<p>Bluesky clients can write through <code>com.atproto.repo.createRecord</code>,
+<code>putRecord</code>, <code>deleteRecord</code> and <code>applyWrites</code> for supported collections.
+Conditional writes are checked against the repository under its write lock.
+Post updates preserve the record URI where supported. External link embeds,
+record embeds, combined media and supported profile-link records are mapped
+explicitly; unsupported record types are not accepted as if they were valid
+social posts. The supported collection and embed handling is defined in
+<code>lib/Atproto/Client/WriteService.php</code> and
+<code>lib/Atproto/Publisher/RecordMapper.php</code>.</p>
+<p>The AT Protocol does not make an uploaded post instantly visible in every
+Bluesky surface. The sequence is: PDS commit, relay crawl, AppView indexing,
+then client refresh. A relay&#39;s acceptance or a local XRPC success only proves
+the earlier step. Use the live checklist to distinguish those states.</p>

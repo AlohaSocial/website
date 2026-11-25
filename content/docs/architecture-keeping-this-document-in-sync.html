@@ -1,0 +1,52 @@
+---
+title: "Keeping this document in sync"
+description: "This file, docs/API.md and docs/OCC-Commands.md describe the current implementation. They must be updated in the same change as the code they describe."
+group: "architecture"
+groupTitle: "Architecture"
+anchor: "keeping-this-document-in-sync"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+toc: [{"id":"remote-outbox-reference-imports-and-reply-edits","text":"Remote outbox reference imports and reply edits","level":2},{"id":"public-profile-navigation-preferences","text":"Public profile navigation preferences","level":2}]
+prev: {"path":"/docs/architecture-supporting-two-nextcloud-versions","title":"Supporting two Nextcloud versions"}
+---
+
+<p>This file, <code>docs/API.md</code> and <code>docs/OCC-Commands.md</code> describe the current implementation. They must be updated in the same change as the code they describe.</p>
+<p><code>tests/DocumentationTest.php</code> mechanically enforces the parts that can be checked, in both directions where that is possible:</p>
+<ul>
+<li>the registered occ commands, <strong>and every option and argument each of them declares</strong> — a documented flag that does not exist, and an existing flag nobody documented, both fail;</li>
+<li>the HTTP routes the app registers — the <code>#[FrontpageRoute]</code> attributes on the controllers, read by reflection the way the server reads them, plus what is left in <code>appinfo/routes.php</code> — against the route tables of <code>docs/API.md</code>;</li>
+<li>the repair steps of <code>appinfo/info.xml</code> against the integration table above;</li>
+<li>the tables declared in <code>CoreRequestBuilder</code> against the schema table above;</li>
+<li>the supported Nextcloud and PHP version ranges, and the app version stated at the top of this file, against <code>appinfo/info.xml</code>;</li>
+<li>two claims of <em>absence</em>, which is the direction the rest of it is blind in: a sentence saying there is no <code>/some/route</code> must be true, and a symbol the docs call &quot;commented out&quot; may not be called by live code. The false claim that key-pair rotation was unavailable, published six lines after the flag that performs it, is what these were written for.</li>
+</ul>
+<p>Everything else is on the author of the change. In particular nothing can check a paragraph of prose against the behaviour it describes, so a feature described in words the &quot;not implemented&quot; guard does not recognise, or a mechanism described plausibly and wrongly, still gets through.</p>
+<h2 id="remote-outbox-reference-imports-and-reply-edits">Remote outbox reference imports and reply edits</h2>
+<p><code>RemoteOutboxPageReader::resolveEntry()</code> resolves URI-only collection entries and
+referenced <code>Create</code> / <code>Update</code> objects on the actor origin. The per-page budget is
+six reference requests with a three-second request timeout. The caller advances
+its cursor only past consumed entries; budget exhaustion leaves the pending entry
+for the continuation. Failed requests are isolated, with the first page eligible
+for a later fresh profile refresh. A remote object must return the exact requested
+ID. Embedded foreign boost content is replaced with its object ID before parsing:
+<code>AnnounceInterface</code> verifies the boosting activity and its normal cache queue
+retrieves the original post. Existing visibility restrictions and duplicate-boost
+handling remain in that handler.</p>
+<p>For native ATProto post replacements, <code>WriteService</code> maps changed reply references
+into <code>PostService::editPost()</code>. The service checks readability, blocking and reply
+gates, rejects audience widening and cycles, and resets the old conversation and
+approval state. <code>StreamRequest::update()</code> writes local parent columns alongside
+the source snapshot; both parent counts are refreshed before the repository
+batch commits. This uses the same conditional-write lock as other post changes.</p>
+<h2 id="public-profile-navigation-preferences">Public profile navigation preferences</h2>
+<p><code>Model\ProfileLayout</code> validates the public default and visible tabs. <code>AccountService</code>
+reads and writes the existing per-user <code>profile_layout</code> config and rebuilds the
+actor cache; no new permission store or content query is introduced. <code>Person</code>
+exports the selection through the local account API and the optional native
+ActivityPub presentation extension. <code>LocalController::accountProfileLayout()</code>
+requires the current Nextcloud account and CSRF protection. Invalid defaults
+return 422. The parent Profile view supplies the same preference to its existing
+child views and resolves unspecified entry URLs with <code>router.replace</code>; explicit
+tab links remain authoritative. Public page state carries the configured cloud
+address without running signed-in setup, and local public lookups use bare
+usernames rather than generated remote handles. Guest views do not use private
+read-marker endpoints.</p>

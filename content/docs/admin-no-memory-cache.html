@@ -1,0 +1,32 @@
+---
+title: "No memory cache"
+description: "APCu (memcache.local = \\OC\\Memcache\\APCu) is enough for all of it on a single web server; Redis is what several need."
+group: "admin"
+groupTitle: "Administration"
+anchor: "no-memory-cache"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-the-post-tables-keep-growing","title":"The post tables keep growing"}
+next: {"path":"/docs/admin-videos-do-not-play-elsewhere","title":"Videos do not play elsewhere"}
+parent: "admin-the-setup-checks"
+---
+
+<p>Without <code>memcache.local</code> or <code>memcache.distributed</code> in <code>config.php</code>, every cache
+Aloha Social asks Nextcloud for is one that forgets each write. Nextcloud&#39;s own check
+already says a memcache would be faster; this one is there because, for this
+app, some of what is lost is protection:</p>
+<ul>
+<li><strong>Kept in the database instead</strong> (<code>social_durable_cache</code>, expired rows
+deleted by <code>Cron\Cache</code>): the inbox throttle (<code>inbox_throttle</code>), the
+records of Linked Data signatures and of signed requests already accepted,
+which are what refuse a replayed activity, the <code>Idempotency-Key</code> record that
+keeps a client&#39;s retried post from being published twice, and the
+statistics page&#39;s fifteen-minute copy. All of it works; each costs a few
+queries.</li>
+<li><strong>Always in the database</strong>, memcache or not: the per-server delivery
+breaker (<code>social_host_breaker</code>), which every process and the cron share.</li>
+<li><strong>Worked out again on every request</strong>: the network figures, peer trends
+and follow suggestions.</li>
+</ul>
+<p>APCu (<code>memcache.local = \OC\Memcache\APCu</code>) is enough for all of it on a
+single web server; Redis is what several need.</p>

@@ -1,0 +1,23 @@
+---
+title: "ActivityPub federation"
+description: "Mastodon peers communicate with Aloha Social through signed ActivityPub activities and WebFinger actor discovery. Supported posts, visibility, interactions, media, polls, edits and…"
+group: "mastodon"
+groupTitle: "Mastodon compatibility"
+anchor: "activitypub-federation"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Mastodon-Compatibility.md"
+toc: []
+prev: {"path":"/docs/mastodon-mastodon-clients","title":"Mastodon clients"}
+next: {"path":"/docs/mastodon-moving-accounts","title":"Moving accounts"}
+---
+
+<p>Mastodon peers communicate with Aloha Social through signed ActivityPub
+activities and WebFinger actor discovery. Supported posts, visibility,
+interactions, media, polls, edits and deletions are handled by the shared
+ActivityPub implementation, not by a Mastodon-only transport. See
+<a href="/docs/federation">Federation-Compatibility.md</a> for outbox imports,
+object types and remaining remote-profile boundaries.</p>
+<p>Federation is asynchronous. A post accepted locally may still be waiting in
+Nextcloud&#39;s delivery queue, refused by the remote server, or not displayed by a
+particular Mastodon view. Check the delivery queue and the remote server&#39;s
+response before describing a delivery as accepted. See
+<a href="/docs/admin-deliveries-are-stuck#deliveries-are-stuck">Admin.md — delivery troubleshooting</a>.</p>

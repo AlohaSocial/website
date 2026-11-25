@@ -1,0 +1,146 @@
+---
+title: "Mastodon apps cannot connect"
+description: "A Mastodon app is given a domain and builds https://<domain>/api/v1/... from it. Not one of them accepts a path, and Aloha Social's routes live under /index.php/apps/social, so out of the…"
+group: "admin"
+groupTitle: "Administration"
+anchor: "mastodon-apps-cannot-connect"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
+toc: []
+prev: {"path":"/docs/admin-the-setup-checks","title":"The setup checks"}
+next: {"path":"/docs/admin-webfinger-does-not-answer","title":"WebFinger does not answer"}
+parent: "admin-the-setup-checks"
+---
+
+<p>A Mastodon app is given a domain and builds <code>https://&lt;domain&gt;/api/v1/...</code> from
+it. Not one of them accepts a path, and Aloha Social&#39;s routes live under
+<code>/index.php/apps/social</code>, so out of the box adding this instance to an app
+fails at its first request with nothing in the log to show for it. The web
+interface and federation with other servers are unaffected.</p>
+<p>An administrator opening Aloha Social sees this at the top of the app, with the
+Apache rules to paste, until the web server answers; it is the same check as
+in <strong>Administration → Overview</strong>, and it goes quiet within five minutes of the
+rules being in place.</p>
+<p>Nextcloud only lets a short list of apps claim URLs at the root of the domain,
+and Aloha Social is not on it, so this has to be done in the web server. Ready-made
+rules are in <a href="https://github.com/AlohaSocial/social/blob/master/contrib/webserver"><code>contrib/webserver/</code></a>: include
+<code>apache-social-root.conf</code> from the <code>&lt;VirtualHost&gt;</code> that serves Nextcloud, or
+<code>nginx-social-root.conf</code> from its <code>server</code> block, and reload. For Apache that
+is:</p>
+<pre><code class="language-apache">ProxyPreserveHost On
+RequestHeader set X-Forwarded-Proto &quot;https&quot;
+
+RewriteEngine On
+RewriteRule ^/?api/(.*)$   http://127.0.0.1/index.php/apps/social/api/$1   [P,QSA,L]
+RewriteRule ^/?oauth/(.*)$ http://127.0.0.1/index.php/apps/social/oauth/$1 [P,QSA,L]
+RewriteRule ^/?\.well-known/host-meta$ http://127.0.0.1/index.php/.well-known/host-meta [P,QSA,L]
+RewriteRule ^/?\.well-known/oauth-authorization-server$ http://127.0.0.1/index.php/apps/social/.well-known/oauth-authorization-server [P,QSA,L]
+RewriteRule ^/?\.well-known/oauth-protected-resource$ http://127.0.0.1/index.php/apps/social/.well-known/oauth-protected-resource [P,QSA,L]
+</code></pre>
+<p><code>mod_proxy</code>, <code>mod_proxy_http</code>, <code>mod_rewrite</code> and <code>mod_headers</code> have to be enabled. This cannot
+go in an <code>.htaccess</code> file, because <code>ProxyPreserveHost</code> is not allowed there and
+without it the app is handed <code>Host: 127.0.0.1</code> and refuses the request as an
+untrusted domain.</p>
+<p><strong>Check what <code>127.0.0.1:80</code> actually serves.</strong> These rules proxy to plain HTTP
+on the loopback address, which only works if something there serves <em>this</em>
+Nextcloud. A server whose virtual hosts are all on <code>:443</code> — what a
+certbot-managed config looks like once the HTTP ones have been commented out —
+has no <code>:80</code> virtual host for the domain at all, so the request falls through
+to the main server and its <code>DocumentRoot</code>, and every proxied request answers
+404 from there.</p>
+<p>That 404 is indistinguishable from having no rules at all, which is the trap:
+the rules are correct, they fire, and the warning stays up. The way to tell them
+apart is that an Apache error page names the port it came from —</p>
+<pre><code>/api/v1/instance  →  &quot;Server at example.com Port 80&quot;    the rules fired, the target is wrong
+/login            →  &quot;Server at example.com Port 443&quot;   served by the HTTPS vhost itself
+</code></pre>
+<p>— and <code>apachectl -S</code> will show no <code>*:80</code> section. The app says which of the two
+it is as well: the warning carries what the probe got back.</p>
+<p>The fix is to give the proxy something to land on. A loopback-only listener
+keeps plain HTTP off the public interface:</p>
+<pre><code class="language-apache">Listen 127.0.0.1:8081
+
+&lt;VirtualHost 127.0.0.1:8081&gt;
+    ServerName example.com
+    DocumentRoot /path/to/nextcloud
+    &lt;Directory /path/to/nextcloud&gt;
+        Options FollowSymLinks
+        AllowOverride All
+        Require ip 127.0.0.1
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;
+</code></pre>
+<p>then point the three rules at <code>http://127.0.0.1:8081</code> instead. <code>AllowOverride All</code> is not optional here: Nextcloud&#39;s own <code>.htaccess</code> is what hands the
+<code>Authorization</code> header to PHP, so without it the client API answers <em>the
+access_token was revoked</em> for every signed-in request — see below.</p>
+<p>They map three things onto the app:</p>
+<div class="md-table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/api/…</code></td>
+<td>every client call, from <code>/api/v1/instance</code> onwards</td>
+</tr>
+<tr>
+<td><code>/oauth/…</code></td>
+<td>registering the app, the consent screen, the token</td>
+</tr>
+<tr>
+<td><code>/.well-known/host-meta</code></td>
+<td>some clients ask for it before anything else</td>
+</tr>
+<tr>
+<td><code>/.well-known/oauth-authorization-server</code></td>
+<td>RFC 8414 discovery; a Mastodon 4.3 client asks for it before it registers anything, and reads a 404 as &quot;not a server I can sign in to&quot;</td>
+</tr>
+<tr>
+<td><code>/.well-known/oauth-protected-resource</code></td>
+<td>OAuth-capable Bluesky clients ask which authorization server accounts here use; the authorization-server document describes AT Protocol OAuth alongside the separate Mastodon OAuth API</td>
+</tr>
+</tbody></table></div>
+<p><strong>Use an internal rewrite, not a redirect.</strong> Nextcloud routes on the address
+the request arrived at, so a plain internal rewrite to <code>/index.php/apps/social</code>
+reaches PHP but not the route, and answers 404. Sending a redirect instead does
+reach the route, but many HTTP clients drop the <code>Authorization</code> header when
+they follow one, so every signed-in request then answers 401. The Apache rules
+therefore proxy internally (<code>mod_proxy</code>, <code>mod_proxy_http</code> and <code>ProxyPreserveHost On</code>), which keeps both the address and the header.</p>
+<p>Apache also has to hand the <code>Authorization</code> header to PHP. Nextcloud&#39;s own
+<code>.htaccess</code> does that, but only where <code>AllowOverride</code> lets it be read; with
+<code>AllowOverride None</code> the rule never runs and every request from a signed-in app
+answers <code>the access_token was revoked</code>. The shipped rules set it themselves for
+the same reason.</p>
+<p><strong>The discovery document describes the addresses it was reached at.</strong> RFC 8414
+requires the <code>issuer</code> in <code>/.well-known/oauth-authorization-server</code> to be the URL
+the document was fetched from, minus the well-known suffix. A client that asks
+the domain root and is told the issuer is <code>https://cloud.example/index.php/apps/social/</code>
+has been handed a mismatch and rejects it — before it opens a browser, so
+nothing here sees it fail. So while the rewrite is working, the document
+advertises the root addresses the client used; where it is not, it advertises
+the app&#39;s own, which is the only reachable answer. Which of the two it is comes
+from the check below, read from its cache — an internal proxy hands PHP the app
+path either way, so the request itself cannot say.</p>
+<p><strong><code>X-Forwarded-Proto</code> is not optional.</strong> <code>mod_proxy</code> sends <code>X-Forwarded-For</code> and
+<code>X-Forwarded-Host</code> by itself and stops there, and the rules above proxy to plain
+HTTP — so without that header Nextcloud believes every proxied request arrived
+over <code>http</code> and builds every absolute URL it answers with accordingly. A client
+is then handed <code>http://</code> addresses for avatars, posts and the instance
+thumbnail, on a site that is <code>https</code>. An <strong>iOS client refuses them outright</strong>
+(App Transport Security), and its sign-in stops dead after registering the app,
+with nothing in any log to show for it. The nginx rules set the equivalent
+(<code>proxy_set_header X-Forwarded-Proto $scheme</code>) and always did.</p>
+<p>The symptom is visible without a client: <code>/api/v2/instance</code> fetched through the
+root answers a <code>thumbnail.url</code> beginning <code>http://</code>, where the same document
+fetched at <code>/index.php/apps/social/api/v2/instance</code> begins <code>https://</code>.</p>
+<p><strong>Add <code>127.0.0.1</code> to <code>trusted_proxies</code>.</strong> Client requests reach PHP from the
+proxy afterwards, so without it every app in the world shares one address for
+rate limiting, brute-force protection and the log — one client tripping a limit
+locks out all of them. The real address arrives in <code>X-Forwarded-For</code>, which
+Apache&#39;s <code>mod_proxy</code> sends by itself and the nginx rules set explicitly.</p>
+<p>The check probes <code>/api/v1/instance</code> at the address Aloha Social is configured for,
+then at the host the request came in on, then at the server&#39;s base URL, and
+reads the answer rather than only its status, so a login page or a catch-all
+<code>index</code> at the root does not pass for a client API. A success is remembered for
+an hour and a failure for five minutes.</p>

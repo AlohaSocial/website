@@ -1,0 +1,51 @@
+---
+title: "Your Bluesky account"
+description: "If this server puts you on Bluesky too, your Bluesky account is a second account of the same person, and it can move on its own."
+group: "moving"
+groupTitle: "Moving an account"
+anchor: "your-bluesky-account"
+source: "https://github.com/AlohaSocial/social/blob/master/docs/Moving.md"
+toc: []
+prev: {"path":"/docs/moving-moving-away","title":"Moving away"}
+next: {"path":"/docs/moving-if-this-server-goes-away","title":"If this server goes away"}
+---
+
+<p>If this server puts you on Bluesky too, your Bluesky account is a second
+account of the same person, and it can move on its own.</p>
+<p><strong>Moving it to another Bluesky server.</strong> In <em>Migration → Move
+your Bluesky account away</em>, name the server, the handle you want there (one
+ending in a domain that server gives out), an e-mail address and a password
+for the account there. The account is made there at once; your posts,
+pictures and settings are copied in the background; then your account is
+pointed at the new server and switched on there. Your followers on Bluesky
+follow you there without doing anything.</p>
+<ul>
+<li><strong>Who controls the account afterwards.</strong> You, with your recovery phrase if
+you made one, and the new server. This server keeps no say. Without a
+recovery phrase only the new server controls the account, and the page
+asks you to confirm that before the move starts.</li>
+<li><strong>Posts you write here during the move</strong> wait, and go along right before
+your account is pointed at the new server.</li>
+<li><strong>Missing pictures.</strong> Before the switch the new server is asked whether
+everything arrived. If pictures or videos are missing, the move waits for
+you: copy again, or switch without them.</li>
+<li><strong>Calling it off.</strong> Until your account is pointed at the new server you can
+call the move off. The account made at the new server stays there,
+switched off; delete it there. Once the switch happened, the move can only
+be finished: <em>Try again</em> goes on from where it stopped.</li>
+<li><strong>Telling your other followers.</strong> You can ask for one public post, or a
+profile field <em>Also at</em>, saying where your Bluesky account went. Both are
+ordinary posts and fields, yours to edit or delete.</li>
+</ul>
+<p><strong>Following the same people without moving.</strong> If your Bluesky account lives
+elsewhere and stays there, you can still follow from here everyone it
+follows: give its handle, and the people it follows are followed from your
+account here in the background (its follows are public, so no password is
+asked). Your Bluesky followers do not come along; only a move brings them.</p>
+<p><strong>Moving your Fediverse account away</strong> leaves the Bluesky account behind on
+this server, and a moved account posts nothing more here. So the move asks
+what becomes of it: switch it off (the default — it is shown as inactive on
+Bluesky; your handle stays yours and Settings can switch it on again), keep
+it as it is, or say that it moves too — which is only possible once its own
+move above is done or under way. <code>occ social:account:move</code> takes the same
+choice as <code>--bluesky</code>.</p>
