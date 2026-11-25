@@ -3,7 +3,7 @@
   "eyebrow" "ActivityPub"
   "title" "The protocol, step by step."
   "lede" "Aloha Social does not have a private protocol with a bridge to the fediverse. It implements ActivityPub and the parts of the Mastodon client API it needs, and the wire traffic is the same traffic Mastodon and Pixelfed exchange."
-  "actions" `<a href="https://www.w3.org/TR/activitypub/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">The specification</a><a href="/activitypub/native" class="btn btn-outline">Native integration</a>`) }}
+  "actions" `<a href="https://www.w3.org/TR/activitypub/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">The specification</a><a href="/activitypub/native/" class="btn btn-outline">Native integration</a>`) }}
 
 <section class="py-16 sm:py-20">
   <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-16 lg:px-12">
@@ -169,7 +169,7 @@
           same idea in the other direction: a Move that carries followers
           across.
         </p>
-        <a href="/activitypub/federation" class="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">Federation and compatibility {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+        <a href="/activitypub/federation/" class="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">Federation and compatibility {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
       </div>
     </div>
   </div>
@@ -210,14 +210,14 @@
 </section>
 
 {{ partial "related-pages.html" (dict "links" (slice
-  (dict "href" "/activitypub/federation" "label" "Federation guide" "note" "Relays, directories and discovery.")
-  (dict "href" "/activitypub/native" "label" "How Aloha is built" "note" "Accounts, groups, storage and jobs.")
-  (dict "href" "/server" "label" "How the server works" "note" "Signing, delivery and retention.")
-  (dict "href" "/docs/mastodon" "label" "Mastodon compatibility" "note" "Which routes and behaviours map."))) }}
+  (dict "href" "/activitypub/federation/" "label" "Federation guide" "note" "Relays, directories and discovery.")
+  (dict "href" "/activitypub/native/" "label" "How Aloha is built" "note" "Accounts, groups, storage and jobs.")
+  (dict "href" "/server/" "label" "How the server works" "note" "Signing, delivery and retention.")
+  (dict "href" "/docs/mastodon/" "label" "Mastodon compatibility" "note" "Which routes and behaviours map."))) }}
 
 {{ partial "cta-band.html" (dict
   "title" "Read it running on your own server."
   "body" "Every activity this page describes is visible in your server's logs and storage. Install the app and watch the first one go out."
-  "primary" (dict "label" "Installation guide" "href" "/install")
-  "secondary" (dict "label" "Hosting model" "href" "/activitypub/native")) }}
+  "primary" (dict "label" "Installation guide" "href" "/install/")
+  "secondary" (dict "label" "Hosting model" "href" "/activitypub/native/")) }}
 {{ end }}

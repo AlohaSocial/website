@@ -16,7 +16,7 @@
   var results = [];
   var active = 0;
 
-  var STARTERS = ["/", "/get-started", "/why", "/features", "/docs", "/servers", "/clients", "/install"];
+  var STARTERS = ["/", "/get-started/", "/why/", "/features/", "/docs/", "/servers/", "/clients/", "/install/"];
   var DEFAULT_LIMIT = 8;
 
   var normalise = function (value) {

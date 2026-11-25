@@ -63,15 +63,15 @@
     ],
     "docs": [
       {
-        "href": "/docs/user-writing-a-post",
+        "href": "/docs/user-writing-a-post/",
         "label": "Everything the composer carries"
       },
       {
-        "href": "/docs/user-writing-a-post",
+        "href": "/docs/user-writing-a-post/",
         "label": "Writing a post, step by step"
       },
       {
-        "href": "/docs/start",
+        "href": "/docs/start/",
         "label": "Getting started"
       }
     ]
@@ -144,15 +144,15 @@
     ],
     "docs": [
       {
-        "href": "/docs/for-you",
+        "href": "/docs/for-you/",
         "label": "How the For You feed is built"
       },
       {
-        "href": "/docs/user-reading",
+        "href": "/docs/user-reading/",
         "label": "Reading: feeds, media and threads"
       },
       {
-        "href": "/docs/user-keyboard-shortcuts",
+        "href": "/docs/user-keyboard-shortcuts/",
         "label": "Keyboard shortcuts"
       }
     ]
@@ -198,11 +198,11 @@
     ],
     "docs": [
       {
-        "href": "/docs/user-reading",
+        "href": "/docs/user-reading/",
         "label": "Threads and reading posts"
       },
       {
-        "href": "/docs/user-writing-a-post",
+        "href": "/docs/user-writing-a-post/",
         "label": "Replying to a post"
       }
     ]
@@ -243,15 +243,15 @@
     ],
     "docs": [
       {
-        "href": "/docs/user-finding-and-following-people",
+        "href": "/docs/user-finding-and-following-people/",
         "label": "Directories, starter packs and trends"
       },
       {
-        "href": "/docs/user-finding-and-following-people",
+        "href": "/docs/user-finding-and-following-people/",
         "label": "Finding and following people"
       },
       {
-        "href": "/docs/atproto",
+        "href": "/docs/atproto/",
         "label": "Bluesky, and what carries over"
       }
     ]
@@ -300,15 +300,15 @@
     ],
     "docs": [
       {
-        "href": "/docs/user-managing-your-account",
+        "href": "/docs/user-managing-your-account/",
         "label": "Managing your account"
       },
       {
-        "href": "/docs/user-writing-a-post",
+        "href": "/docs/user-writing-a-post/",
         "label": "Writing a post"
       },
       {
-        "href": "/docs/moving",
+        "href": "/docs/moving/",
         "label": "Moving an account"
       }
     ]
@@ -359,15 +359,15 @@
     ],
     "docs": [
       {
-        "href": "/protect",
+        "href": "/protect/",
         "label": "How Aloha protects you"
       },
       {
-        "href": "/docs/notify",
+        "href": "/docs/notify/",
         "label": "Who may reach you, and requests"
       },
       {
-        "href": "/rules",
+        "href": "/rules/",
         "label": "Rules for using Aloha Social"
       }
     ]
@@ -427,11 +427,11 @@
     ],
     "docs": [
       {
-        "href": "/docs/notify",
+        "href": "/docs/notify/",
         "label": "Notification policy, page by page"
       },
       {
-        "href": "/docs/user-filtering-out-words",
+        "href": "/docs/user-filtering-out-words/",
         "label": "Muting and filtering"
       }
     ]
@@ -499,15 +499,15 @@
     ],
     "docs": [
       {
-        "href": "/nextcloud",
+        "href": "/nextcloud/",
         "label": "Why it runs in your workspace"
       },
       {
-        "href": "/docs/user-filtering-out-words",
+        "href": "/docs/user-filtering-out-words/",
         "label": "Safety and privacy"
       },
       {
-        "href": "/activitypub/native",
+        "href": "/activitypub/native/",
         "label": "How the app talks to the fediverse"
       }
     ]

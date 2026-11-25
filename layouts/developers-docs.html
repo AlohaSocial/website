@@ -8,10 +8,10 @@
   <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
     <div class="grid gap-5 sm:grid-cols-2" data-stagger>
       {{ $chapters := slice
-        (dict "index" "01" "href" "/developers/docs/protocol" "title" "Protocol" "lede" "How one post becomes a signed activity, leaves this server and is accepted by a stranger's." "inside" (slice "Actors, activities, objects, inboxes and collections" "Eight steps from pressing Post to a reply arriving" "The three checks a receiver makes before storing"))
-        (dict "index" "02" "href" "/developers/docs/federation" "title" "Federation" "lede" "What this server accepts from others, what it sends, and where the network stops." "inside" (slice "Compatibility matrix: Mastodon, Pixelfed, PeerTube, Misskey" "Relays, directories and how a remote server finds you" "What is never federated, and the honest limits"))
-        (dict "index" "03" "href" "/developers/docs/api" "title" "Client API" "lede" "The routes the web, Android and Apple apps use — and the authentication each one accepts." "inside" (slice "OAuth and app registration" "Timelines, statuses, media and notifications" "Error shapes and pagination"))
-        (dict "index" "04" "href" "/developers/docs/operations" "title" "Operations" "lede" "Workers, cron, retention, storage and the commands that repair a federation queue." "inside" (slice "Background jobs and delivery workers" "Backups, upgrades and integrity checks" "What to watch in production"))
+        (dict "index" "01" "href" "/developers/docs/protocol/" "title" "Protocol" "lede" "How one post becomes a signed activity, leaves this server and is accepted by a stranger's." "inside" (slice "Actors, activities, objects, inboxes and collections" "Eight steps from pressing Post to a reply arriving" "The three checks a receiver makes before storing"))
+        (dict "index" "02" "href" "/developers/docs/federation/" "title" "Federation" "lede" "What this server accepts from others, what it sends, and where the network stops." "inside" (slice "Compatibility matrix: Mastodon, Pixelfed, PeerTube, Misskey" "Relays, directories and how a remote server finds you" "What is never federated, and the honest limits"))
+        (dict "index" "03" "href" "/developers/docs/api/" "title" "Client API" "lede" "The routes the web, Android and Apple apps use — and the authentication each one accepts." "inside" (slice "OAuth and app registration" "Timelines, statuses, media and notifications" "Error shapes and pagination"))
+        (dict "index" "04" "href" "/developers/docs/operations/" "title" "Operations" "lede" "Workers, cron, retention, storage and the commands that repair a federation queue." "inside" (slice "Background jobs and delivery workers" "Backups, upgrades and integrity checks" "What to watch in production"))
       }}
       {{ range $chapters }}
       <article class="card card-hover flex flex-col p-7">
@@ -34,5 +34,5 @@
   "title" "The code is the rest of the documentation."
   "body" "Every chapter points at a real module. Clone the repository, run the checks and read the source next to the guide."
   "primary" (dict "label" "Server repository" "href" site.Params.server "external" true)
-  "secondary" (dict "label" "Developer hub" "href" "/developers")) }}
+  "secondary" (dict "label" "Developer hub" "href" "/developers/")) }}
 {{ end }}

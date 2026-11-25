@@ -6,8 +6,8 @@ groupTitle: "API reference"
 anchor: "authentication"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
 toc: [{"id":"which-credentials-a-route-takes","text":"Which credentials a route takes","level":2}]
-prev: {"path":"/docs/api-overview","title":"Overview"}
-next: {"path":"/docs/api-mastodon-compatible-api","title":"Mastodon-compatible API"}
+prev: {"path":"/docs/api-overview/","title":"Overview"}
+next: {"path":"/docs/api-mastodon-compatible-api/","title":"Mastodon-compatible API"}
 ---
 
 <p>Two mechanisms exist, and which one applies depends on the controller:</p>
@@ -52,7 +52,7 @@ next: {"path":"/docs/api-mastodon-compatible-api","title":"Mastodon-compatible A
 <p>A route added later that touches the person&#39;s files belongs in this table and in <code>WEB_SESSION_ONLY</code>. Nextcloud&#39;s own APIs — WebDAV (remote.php/dav/files/…), previews, the capabilities, app passwords and push registration through the notifications app — take Nextcloud&#39;s credentials by nature and are not this app&#39;s routes.</p>
 <p>One token route reaches further with the session: <code>DELETE /api/v1/authorized_apps/{id}</code> lets a bearer token revoke only its own authorization, and signing <em>another</em> app out takes the Nextcloud session.</p>
 <p>Note that many client API endpoints are annotated <code>@PublicPage</code> but call <code>initViewer(true)</code> internally, which throws when there is neither a session nor a valid bearer token; those return HTTP 401 with <code>{&quot;error&quot;: &quot;the access_token was revoked&quot;}</code>.</p>
-<p><strong>A Nextcloud user who has not set up their account here.</strong> Accounts are made when the person chooses a username — on the app&#39;s setup page, or on the sign-in page an app opens (<a href="/docs/api-oauth#oauth">OAuth</a>). Until then, every client route that acts for an account and is reached with that person&#39;s Nextcloud session or app password (<code>OCS-APIRequest: true</code>) answers <strong>403</strong> with</p>
+<p><strong>A Nextcloud user who has not set up their account here.</strong> Accounts are made when the person chooses a username — on the app&#39;s setup page, or on the sign-in page an app opens (<a href="/docs/api-oauth/#oauth">OAuth</a>). Until then, every client route that acts for an account and is reached with that person&#39;s Nextcloud session or app password (<code>OCS-APIRequest: true</code>) answers <strong>403</strong> with</p>
 <pre><code class="language-json">{&quot;error&quot;: &quot;Your account is not set up yet. Open Aloha Social in a web browser and choose your username, then try again.&quot;, &quot;code&quot;: &quot;account-not-set-up&quot;, &quot;setup_url&quot;: &quot;https://cloud.example/index.php/apps/social/&quot;}
 </code></pre>
 <p><code>setup_url</code> is the absolute address of the app&#39;s setup page. 403 rather than 401, because the sign-in is fine and a client reads a 401 as its sign-in having ended; it is also what Mastodon answers for a login that is not usable yet (an unconfirmed email address, a sign-up pending approval). The web app says it in the person&#39;s language (<code>src/utils/serverError.js</code>). A route anybody may read answers such a caller as it answers anybody. A bearer token never gets this answer: no token is issued without an account, so one whose account is gone is a 401 like a revoked one, and an app token (<code>client_credentials</code>) still answers 401 <code>this token belongs to an app and names no account</code> where a route acts for an account. The admin API needs no account of the administrator&#39;s, and the Bluesky XRPC sign-in takes a Bluesky identity and an app password from the account&#39;s settings, neither of which exists before the account.</p>

@@ -138,9 +138,9 @@ If you do nothing else, do these:
 
 ## Further Reading
 
-- [Installation guide](/install) — getting to a federating server
-- [Administration guide](/docs/admin) — moderation, config, scale
-- [Configuration reference](/docs/configuration) — every setting explained
-- [How Aloha protects you](/protect) — the user-facing safety features
-- [Privacy policy](/privacy) — what is stored, what leaves, what is stripped
-- [GDPR / DSGVO compliance](/gdpr) — legal bases, rights, and what a controller owes
+- [Installation guide](/install/) — getting to a federating server
+- [Administration guide](/docs/admin/) — moderation, config, scale
+- [Configuration reference](/docs/configuration/) — every setting explained
+- [How Aloha protects you](/protect/) — the user-facing safety features
+- [Privacy policy](/privacy/) — what is stored, what leaves, what is stripped
+- [GDPR / DSGVO compliance](/gdpr/) — legal bases, rights, and what a controller owes

@@ -5,10 +5,10 @@ group: "admin"
 groupTitle: "Administration"
 anchor: "the-setup-checks"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
-sections: [{"path":"/docs/admin-mastodon-apps-cannot-connect","title":"Mastodon apps cannot connect","description":"A Mastodon app is given a domain and builds https://<domain>/api/v1/... from it. Not one of them accepts a path, and Aloha Social's routes live under /index.php/apps/social, so out of the…","children":[{"path":"/docs/admin-webfinger-does-not-answer","title":"WebFinger does not answer"},{"path":"/docs/admin-the-address-aloha-social-is-set-up-for","title":"The address Aloha Social is set up for"},{"path":"/docs/admin-the-delivery-job-has-not-run","title":"The delivery job has not run"},{"path":"/docs/admin-deliveries-are-stuck","title":"Deliveries are stuck"},{"path":"/docs/admin-posts-the-index-repairs-skipped","title":"Posts the index repairs skipped"},{"path":"/docs/admin-the-post-tables-keep-growing","title":"The post tables keep growing"},{"path":"/docs/admin-no-memory-cache","title":"No memory cache"},{"path":"/docs/admin-videos-do-not-play-elsewhere","title":"Videos do not play elsewhere"},{"path":"/docs/admin-raising-the-upload-limit","title":"Raising the upload limit"}]}]
+sections: [{"path":"/docs/admin-mastodon-apps-cannot-connect/","title":"Mastodon apps cannot connect","description":"A Mastodon app is given a domain and builds https://<domain>/api/v1/... from it. Not one of them accepts a path, and Aloha Social's routes live under /index.php/apps/social, so out of the…","children":[{"path":"/docs/admin-webfinger-does-not-answer/","title":"WebFinger does not answer"},{"path":"/docs/admin-the-address-aloha-social-is-set-up-for/","title":"The address Aloha Social is set up for"},{"path":"/docs/admin-the-delivery-job-has-not-run/","title":"The delivery job has not run"},{"path":"/docs/admin-deliveries-are-stuck/","title":"Deliveries are stuck"},{"path":"/docs/admin-posts-the-index-repairs-skipped/","title":"Posts the index repairs skipped"},{"path":"/docs/admin-the-post-tables-keep-growing/","title":"The post tables keep growing"},{"path":"/docs/admin-no-memory-cache/","title":"No memory cache"},{"path":"/docs/admin-videos-do-not-play-elsewhere/","title":"Videos do not play elsewhere"},{"path":"/docs/admin-raising-the-upload-limit/","title":"Raising the upload limit"}]}]
 toc: []
-prev: {"path":"/docs/admin-before-it-federates","title":"Before it federates"}
-next: {"path":"/docs/admin-mastodon-apps-cannot-connect","title":"Mastodon apps cannot connect"}
+prev: {"path":"/docs/admin-before-it-federates/","title":"Before it federates"}
+next: {"path":"/docs/admin-mastodon-apps-cannot-connect/","title":"Mastodon apps cannot connect"}
 ---
 
 <p>Aloha Social registers its own checks in <strong>Administration → Overview</strong>, beside
@@ -27,14 +27,14 @@ client is held to it: an upload over it is refused with a 422 naming the limit
 (<code>the file is larger than this server accepts (2 MB)</code>), and a warning in the
 Nextcloud log names the setting it went over. To let the app&#39;s own ceiling
 apply, raise both PHP values; see
-<a href="/docs/admin-raising-the-upload-limit#raising-the-upload-limit">Raising the upload limit</a>.</p>
+<a href="/docs/admin-raising-the-upload-limit/#raising-the-upload-limit">Raising the upload limit</a>.</p>
 <p><strong>Aloha Social: video conversion.</strong> Whether the videos posted here will play
 anywhere else. A warning when <strong>ffmpeg is missing</strong>: iPhone <code>.mov</code> videos and
 HEVC videos are then stored and sent as they were uploaded, and will not play
 on other servers — Pixelfed refuses anything that is not an MP4 — or in Chrome
 and Firefox. Information, not a warning, when ffmpeg is there and
 <code>video_transcode</code> has been switched off, because that is a decision. See
-<a href="/docs/admin-videos-do-not-play-elsewhere#videos-do-not-play-elsewhere">Videos do not play elsewhere</a>.</p>
+<a href="/docs/admin-videos-do-not-play-elsewhere/#videos-do-not-play-elsewhere">Videos do not play elsewhere</a>.</p>
 <p><strong>Aloha Social: reachable by other servers.</strong> Whether the strict peers will talk to
 this instance at all. Federation does not fail all at once: a plain-HTTP
 instance, or one on a private address, federates happily with a permissive
@@ -53,8 +53,8 @@ posts stored by an older version got past every one of them. <code>Cron\Index</c
 gives each post its timeline and hashtag rows and <code>Cron\SearchIndex</code> puts its
 words into the content search; a post that keeps failing is passed over rather
 than holding every post after it back, and this check counts what was passed
-over. See <a href="/docs/admin-posts-the-index-repairs-skipped#posts-the-index-repairs-skipped">Posts the index repairs skipped</a>.</p>
+over. See <a href="/docs/admin-posts-the-index-repairs-skipped/#posts-the-index-repairs-skipped">Posts the index repairs skipped</a>.</p>
 <p><strong>Aloha Social: table growth.</strong> A warning when retention is off and the post
 tables have grown past the size where that starts to cost: more than a million
 posts, or about thirty million words in the search index. See
-<a href="/docs/admin-the-post-tables-keep-growing#the-post-tables-keep-growing">The post tables keep growing</a>.</p>
+<a href="/docs/admin-the-post-tables-keep-growing/#the-post-tables-keep-growing">The post tables keep growing</a>.</p>

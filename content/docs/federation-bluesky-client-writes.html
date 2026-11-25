@@ -6,14 +6,14 @@ groupTitle: "Federation compatibility"
 anchor: "bluesky-client-writes"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Federation-Compatibility.md"
 toc: [{"id":"editing-reply-targets","text":"Editing reply targets","level":2},{"id":"ordered-profile-links","text":"Ordered profile links","level":2}]
-prev: {"path":"/docs/federation-activitypub-profiles","title":"ActivityPub profiles"}
-next: {"path":"/docs/federation-confirmed-remaining-gaps","title":"Confirmed remaining gaps"}
+prev: {"path":"/docs/federation-activitypub-profiles/","title":"ActivityPub profiles"}
+next: {"path":"/docs/federation-confirmed-remaining-gaps/","title":"Confirmed remaining gaps"}
 ---
 
 <p>The existing PDS surface already supports sessions, OAuth, repository writes,
 identity resolution, custom handles, blob uploads, preferences and AppView/Chat
-proxying. See <a href="/docs/atproto">ATProto compatibility</a> and the
-<a href="/docs/api">XRPC API</a> for their boundaries.</p>
+proxying. See <a href="/docs/atproto/">ATProto compatibility</a> and the
+<a href="/docs/api/">XRPC API</a> for their boundaries.</p>
 <p>Both <code>createRecord</code> and <code>putRecord</code> now import <code>app.bsky.embed.gallery</code> through
 the same owned-upload path as images, including galleries beside a quoted record
 in <code>recordWithMedia</code>. Galleries accept up to ten images; the older images embed

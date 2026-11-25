@@ -6,8 +6,8 @@ groupTitle: "Administration"
 anchor: "running-a-large-instance"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
 toc: []
-prev: {"path":"/docs/admin-commands-by-task","title":"Commands by task"}
-next: {"path":"/docs/admin-what-to-watch","title":"What to watch"}
+prev: {"path":"/docs/admin-commands-by-task/","title":"Commands by task"}
+next: {"path":"/docs/admin-what-to-watch/","title":"What to watch"}
 ---
 
 <p>Everything below is optional and nothing on a small instance needs any of it.
@@ -32,7 +32,7 @@ across runs: a dead server costs one timeout per wait, not one per row. An
 instance whose accounts are followed across tens of thousands of servers still
 outgrows that with a popular post, and <code>occ social:worker</code> is the same delivery
 in a loop that does not stop; <strong>several may run at once</strong>, see
-<a href="/docs/occ">OCC-Commands.md</a> for a systemd unit. The worker still delivers
+<a href="/docs/occ/">OCC-Commands.md</a> for a systemd unit. The worker still delivers
 one row at a time, so it is more processes, not wider ones, that add capacity.</p>
 <p><strong>Watch the cron actually finish.</strong> The steps are budgeted at 300 seconds a pass
 and resume where they stopped, so a pass that runs out of time is normal. A pass

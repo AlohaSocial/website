@@ -6,7 +6,7 @@ description: What this website logs, what it never collects, how long anything i
 
 # Privacy Policy
 
-**No ads. No analytics. No profiling.** This page is the full policy for aloha.social: what is processed, on what legal basis, for how long, and how to reach us. The app's data handling is described in [How Aloha protects you](/protect).
+**No ads. No analytics. No profiling.** This page is the full policy for aloha.social: what is processed, on what legal basis, for how long, and how to reach us. The app's data handling is described in [How Aloha protects you](/protect/).
 
 *Effective 12 October 2026.*
 
@@ -14,9 +14,9 @@ description: What this website logs, what it never collects, how long anything i
 
 ## Who is responsible
 
-The **controller** for this website is the operator named in the [imprint](/imprint) — the Aloha Social project, acting on behalf of the community.
+The **controller** for this website is the operator named in the [imprint](/imprint/) — the Aloha Social project, acting on behalf of the community.
 
-- **Contact:** through the project's public issue tracker at [github.com/AlohaSocial/website/issues](https://github.com/AlohaSocial/website/issues), or the contact details published in the [imprint](/imprint).
+- **Contact:** through the project's public issue tracker at [github.com/AlohaSocial/website/issues](https://github.com/AlohaSocial/website/issues), or the contact details published in the [imprint](/imprint/).
 - **Scope:** this policy covers **aloha.social**, the project's own website. It does not cover servers that run the Aloha Social software — on those, the operator of that server is the controller, and this site is not involved.
 
 ---
@@ -37,7 +37,7 @@ aloha.social is a **statically generated website**. There are no accounts, no fo
 
 ## Cookies and local storage
 
-This website sets **no cookies**. The single item stored on your device is the theme preference in local storage, which is technically necessary and not a cookie. The full breakdown, including how to delete it, is on the [cookie policy](/cookies) page.
+This website sets **no cookies**. The single item stored on your device is the theme preference in local storage, which is technically necessary and not a cookie. The full breakdown, including how to delete it, is on the [cookie policy](/cookies/) page.
 
 ---
 
@@ -75,7 +75,7 @@ Because this website processes so little, most of these requests concern your br
 
 **Automated decision-making and profiling:** none. Nothing on this website evaluates you, scores you or decides anything about you.
 
-**Supervisory authority:** you may complain to the authority responsible for the controller named in the [imprint](/imprint). For an operator in Aachen that is the [Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen](https://www.ldi.nrw.de/).
+**Supervisory authority:** you may complain to the authority responsible for the controller named in the [imprint](/imprint/). For an operator in Aachen that is the [Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen](https://www.ldi.nrw.de/).
 
 ---
 
@@ -88,7 +88,7 @@ On a server running Aloha Social, **you are the controller** and this website ha
 - **Erasure and portability** — full export, account moves, deletion that federates.
 - **Records of moderation** — every moderator action is written to the audit log.
 
-The operational duties are described in [Admin responsibilities](/admin-responsibilities), the settings in the [administration guide](/docs/admin), and the overview of how the software protects people in [How Aloha protects you](/protect). The [GDPR page](/gdpr) collects the legal bases and rights in one place.
+The operational duties are described in [Admin responsibilities](/admin-responsibilities/), the settings in the [administration guide](/docs/admin/), and the overview of how the software protects people in [How Aloha protects you](/protect/). The [GDPR page](/gdpr/) collects the legal bases and rights in one place.
 
 ---
 

@@ -10,7 +10,7 @@
       "Newcomers create an account right where they already are.")
     "image" "/img/readme/home.png" "alt" "Aloha Social running in a web browser" "width" 1360 "height" 565
     "caption" "The Aloha Social web interface." "chromeless" false
-    "cta" "Install Aloha Social" "href" "/install" "external" false)
+    "cta" "Install Aloha Social" "href" "/install/" "external" false)
   (dict "id" "platform-android" "nav" "Android" "eyebrow" "Native app"
     "title" "Aloha for Android runs on phones, tablets and foldables."
     "body" "A native client written to Material Design. It speaks the Mastodon client API — so it works with GoToSocial, Akkoma and the rest — and Aloha Social is its primary target, where it uses the photo, video, Shorts, news and story extensions the server publishes."
@@ -135,7 +135,7 @@
         can connect to it.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/install" class="btn btn-primary">Install Aloha Social</a>
+        <a href="/install/" class="btn btn-primary">Install Aloha Social</a>
         <a href="{{ site.Params.server }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Aloha Social source code {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
       </div>
     </div>
@@ -162,6 +162,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Install Aloha Social and open it anywhere."
   "body" "The web app ships with the app, and the native apps for Android and every Apple platform sign in with the same account. Set up the server first, then point every device at it."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "Read compatibility notes" "href" "/docs/mastodon")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "Read compatibility notes" "href" "/docs/mastodon/")) }}
 {{ end }}

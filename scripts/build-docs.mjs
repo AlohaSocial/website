@@ -342,7 +342,13 @@ const uniqueSlug = (slug) => {
   return candidate;
 };
 
+/* Clean URLs: Hugo publishes every page as <route>/index.html, so every
+   internal path we hand out carries the trailing slash the server expects. */
+const cleanUrl = (pathname) =>
+  pathname === "/" || pathname.endsWith("/") ? pathname : `${pathname}/`;
+
 const pushPage = (page) => {
+  page.path = cleanUrl(page.path);
   if (usedPaths.has(page.path)) throw new Error(`duplicate path ${page.path}`);
   usedPaths.add(page.path);
   pages.push(page);
@@ -585,7 +591,7 @@ if (fs.existsSync(PAGES_DIR)) {
       usedPaths.add(pagePath);
       pages.push({
         slug,
-        path: pagePath,
+        path: cleanUrl(pagePath),
         title,
         group: front.group ?? "start",
         baseDepth: 1,
@@ -599,7 +605,7 @@ if (fs.existsSync(PAGES_DIR)) {
     }
 
     staticPages.push({
-      path: pagePath,
+      path: cleanUrl(pagePath),
       title,
       description,
       baseDepth: 1,
@@ -1113,11 +1119,12 @@ const docPages = ordered.map((page) => ({
 }));
 
 for (const manual of MANUAL_DOCS) {
-  if (usedPaths.has(manual.path)) continue;
-  usedPaths.add(manual.path);
+  const manualPath = cleanUrl(manual.path);
+  if (usedPaths.has(manualPath)) continue;
+  usedPaths.add(manualPath);
   docPages.push({
     slug: manual.path.replace(/^\//, ""),
-    path: manual.path,
+    path: manualPath,
     title: manual.title,
     description: manual.description,
     group: manual.group,
@@ -1213,7 +1220,7 @@ for (const page of docPages) {
 }
 
 for (const page of staticPages) {
-  const slug = page.path.replace(/^\//, "");
+  const slug = page.path.replace(/^\/+/, "").replace(/\/+$/, "");
   writeContent(`content/${slug}.html`, frontmatter({
     title: page.title,
     description: page.description,

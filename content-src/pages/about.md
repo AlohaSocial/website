@@ -26,7 +26,7 @@ Aloha Social runs inside the workspace you already have, not as another service 
 2. **The data stays where the organisation's data already is.** Posts live next to the files, calendar and chat, on infrastructure the organisation controls and backs up under its own rules.
 3. **It is part of the workspace.** Posts appear in unified search, links unfurl in Talk, Text and Deck, and notifications use the in-app bell and mail digest.
 
-Read [why it runs in your workspace](/nextcloud) for the full list.
+Read [why it runs in your workspace](/nextcloud/) for the full list.
 
 ## The team
 
@@ -51,7 +51,7 @@ There is no closed core and no proprietary cloud service. Everything the app doe
 
 - **Developed in the open.** Issues, pull requests and design decisions are discussed on GitHub. Large changes are specified in the repository's `docs/` directory before they are built.
 - **Tested in layers.** CI runs unit suites and build checks; integration and protocol interoperability jobs cover configured Nextcloud and remote-service paths.
-- **Documented from the code.** Upstream reference chapters on this site are generated from the repository's Markdown docs and link back to their source; the complete index is at [/docs](/docs).
+- **Documented from the code.** Upstream reference chapters on this site are generated from the repository's Markdown docs and link back to their source; the complete index is at [/docs](/docs/).
 - **Federated, with clear protocol boundaries.** ActivityPub connects to the Fediverse. Optional native AT Protocol hosting can connect to Bluesky when the administrator enables and configures it; the two protocols keep separate identities and data flows.
 
 ## What it costs
@@ -61,6 +61,6 @@ The server app is free software under AGPL-3.0-or-later; the Android and Apple c
 ## Take part
 
 - **Report a bug or ask for a feature** — [open an issue](https://github.com/AlohaSocial/social/issues).
-- **Contribute code or translations** — see the [contributing guide](/docs/contributing).
-- **Run it for your organisation** — the [installation guide](/install) covers Aloha 34 to 36 with PHP 8.3 to 8.5.
-- **Use the brand** — logos, colours and the press boilerplate are on the [brand page](/brand).
+- **Contribute code or translations** — see the [contributing guide](/docs/contributing/).
+- **Run it for your organisation** — the [installation guide](/install/) covers Aloha 34 to 36 with PHP 8.3 to 8.5.
+- **Use the brand** — logos, colours and the press boilerplate are on the [brand page](/brand/).

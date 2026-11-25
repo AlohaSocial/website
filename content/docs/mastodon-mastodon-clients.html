@@ -6,8 +6,8 @@ groupTitle: "Mastodon compatibility"
 anchor: "mastodon-clients"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Mastodon-Compatibility.md"
 toc: [{"id":"streaming","text":"Streaming","level":2},{"id":"intentional-differences","text":"Intentional differences","level":2}]
-prev: {"path":"/docs/mastodon","title":"Mastodon client and federation compatibility"}
-next: {"path":"/docs/mastodon-activitypub-federation","title":"ActivityPub federation"}
+prev: {"path":"/docs/mastodon/","title":"Mastodon client and federation compatibility"}
+next: {"path":"/docs/mastodon-activitypub-federation/","title":"ActivityPub federation"}
 ---
 
 <p>The client API supports common account and profile operations, timelines,
@@ -24,13 +24,13 @@ request shapes and any endpoint that is partial or unavailable.</p>
 <p>The app is mounted inside Nextcloud, so a web-server rule is required for those
 root paths. The Apache/nginx examples and setup check are in
 <a href="https://github.com/AlohaSocial/social/blob/master/contrib/webserver/"><code>contrib/webserver/</code></a> and
-<a href="/docs/admin-mastodon-apps-cannot-connect#mastodon-apps-cannot-connect">Admin.md — Mastodon apps cannot connect</a>.
+<a href="/docs/admin-mastodon-apps-cannot-connect/#mastodon-apps-cannot-connect">Admin.md — Mastodon apps cannot connect</a>.
 Browser-based clients also depend on the documented CORS behavior.</p>
 <h2 id="streaming">Streaming</h2>
 <p>Streaming is optional and separate from ordinary REST requests. The
 administrator must run <code>occ social:mastodon:stream</code> as a managed service and
 proxy the streaming route as a WebSocket where applicable. Supported WebSocket
-and SSE streams, health checks and authorization are documented in <a href="/docs/api">API.md —
+and SSE streams, health checks and authorization are documented in <a href="/docs/api/">API.md —
 Streaming</a>. If the daemon or proxy is unavailable, clients
 should use REST polling; a successful REST request does not prove that the
 stream is connected.</p>

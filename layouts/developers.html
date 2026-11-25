@@ -3,7 +3,7 @@
   "eyebrow" "For developers"
   "title" "Read the guides. Check the source."
   "lede" "Aloha Social and its clients are open source under their respective licences: the server app uses AGPL-3.0-or-later, while the Android and Apple clients use MIT. Read the guides here, then read the code."
-  "actions" (printf `<a href="%s" target="_blank" rel="noopener noreferrer" class="btn btn-primary">AlohaSocial on GitHub</a><a href="/developers/docs/api" class="btn btn-outline">API reference</a>` site.Params.github)) }}
+  "actions" (printf `<a href="%s" target="_blank" rel="noopener noreferrer" class="btn btn-primary">AlohaSocial on GitHub</a><a href="/developers/docs/api/" class="btn btn-outline">API reference</a>` site.Params.github)) }}
 
 <section class="py-16 sm:py-20">
   <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -41,13 +41,13 @@
       <p class="eyebrow">A step-by-step local development guide</p>
       <ol class="mt-4 grid gap-3 sm:grid-cols-2">
         {{ $steps := slice
-          (dict "label" "Review the source and contribution guidelines" "href" "/docs/contributing" "description" "Read the repository, license and contribution process.")
-          (dict "label" "Prepare a local development environment" "href" "/install#source" "description" "Set up an Aloha Social development instance, PHP/Composer and Node/npm.")
-          (dict "label" "Install dependencies and run a build" "href" "/install#source" "description" "Use the lockfiles and verify the production build.")
-          (dict "label" "Understand the architecture and protocol" "href" "/developers/docs/protocol" "description" "Trace data flow and federation before making changes.")
-          (dict "label" "Explore the API and OCC commands" "href" "/developers/docs/api" "description" "Find existing interfaces and diagnostic tools.")
-          (dict "label" "Test changes and check compatibility" "href" "/developers/docs/operations" "description" "Run tests and installation checks, and review affected versions.")
-          (dict "label" "Document the patch and prepare a contribution" "href" "/docs/contributing" "description" "Explain the change clearly and prepare it for review.")
+          (dict "label" "Review the source and contribution guidelines" "href" "/docs/contributing/" "description" "Read the repository, license and contribution process.")
+          (dict "label" "Prepare a local development environment" "href" "/install/#source" "description" "Set up an Aloha Social development instance, PHP/Composer and Node/npm.")
+          (dict "label" "Install dependencies and run a build" "href" "/install/#source" "description" "Use the lockfiles and verify the production build.")
+          (dict "label" "Understand the architecture and protocol" "href" "/developers/docs/protocol/" "description" "Trace data flow and federation before making changes.")
+          (dict "label" "Explore the API and OCC commands" "href" "/developers/docs/api/" "description" "Find existing interfaces and diagnostic tools.")
+          (dict "label" "Test changes and check compatibility" "href" "/developers/docs/operations/" "description" "Run tests and installation checks, and review affected versions.")
+          (dict "label" "Document the patch and prepare a contribution" "href" "/docs/contributing/" "description" "Explain the change clearly and prepare it for review.")
         }}
         {{ range $i, $step := $steps }}
         <li>
@@ -82,8 +82,8 @@
           "Pagination and error shapes that Mastodon clients already handle"
           "ActivityPub delivery goes to remote peers; optional AT Protocol reads may use configured AppView and Chat services")) }}
         <div class="mt-7 flex flex-wrap gap-3">
-          <a href="/developers/docs/api" class="btn btn-primary">API reference {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
-          <a href="/docs/occ" class="btn btn-outline">OCC commands {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+          <a href="/developers/docs/api/" class="btn btn-primary">API reference {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+          <a href="/docs/occ/" class="btn btn-outline">OCC commands {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
         </div>
       </div>
 
@@ -140,14 +140,14 @@
 </section>
 
 {{ partial "related-pages.html" (dict "links" (slice
-  (dict "href" "/admins" "label" "For administrators" "note" "Moderation, federation limits, retention and logs.")
-  (dict "href" "/server" "label" "How the server works" "note" "Outgoing, incoming, follows and the network.")
-  (dict "href" "/docs" "label" "Documentation" "note" "Every guide, in one list.")
-  (dict "href" "/why" "label" "30 reasons it is special" "note" "What the release sets out to do."))) }}
+  (dict "href" "/admins/" "label" "For administrators" "note" "Moderation, federation limits, retention and logs.")
+  (dict "href" "/server/" "label" "How the server works" "note" "Outgoing, incoming, follows and the network.")
+  (dict "href" "/docs/" "label" "Documentation" "note" "Every guide, in one list.")
+  (dict "href" "/why/" "label" "30 reasons it is special" "note" "What the release sets out to do."))) }}
 
 {{ partial "cta-band.html" (dict
   "title" "Clone it and run it locally."
   "body" "Aloha Social is distributed as an app you install on your own server. Review its compatibility requirements and setup instructions before building or installing it."
   "primary" (dict "label" "Server repository" "href" site.Params.server "external" true)
-  "secondary" (dict "label" "Installation guide" "href" "/install")) }}
+  "secondary" (dict "label" "Installation guide" "href" "/install/")) }}
 {{ end }}

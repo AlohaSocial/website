@@ -40,13 +40,13 @@
       <p class="eyebrow">Administrator setup checklist</p>
       <ol class="mt-4 grid gap-3 sm:grid-cols-2">
         {{ $steps := slice
-          (dict "label" "Verify the installation and supported versions" "href" "/install" "description" "Check compatibility and complete the installation steps.")
-          (dict "label" "Check the public URL and WebFinger" "href" "/install#webfinger" "description" "The public address must match the address used to build account IDs.")
-          (dict "label" "Verify client access and API routes" "href" "/install#web-server" "description" "Make sure compatible apps can reach the /api and /oauth endpoints.")
-          (dict "label" "Start cron or a delivery worker" "href" "/developers/docs/operations" "description" "Run background jobs and process outgoing deliveries reliably.")
-          (dict "label" "Set moderation, community rules and federation policy" "href" "/docs/admin-moderation-and-federation" "description" "Decide how to handle community rules and remote servers before opening registration.")
-          (dict "label" "Plan how servers find each other" "href" "/activitypub/federation" "description" "Relays, directories and discovery — the federation guide.")
-          (dict "label" "Review reports, queues and storage regularly" "href" "/developers/docs/operations" "description" "Monitor delivery failures, moderation reports and storage growth.")
+          (dict "label" "Verify the installation and supported versions" "href" "/install/" "description" "Check compatibility and complete the installation steps.")
+          (dict "label" "Check the public URL and WebFinger" "href" "/install/#webfinger" "description" "The public address must match the address used to build account IDs.")
+          (dict "label" "Verify client access and API routes" "href" "/install/#web-server" "description" "Make sure compatible apps can reach the /api and /oauth endpoints.")
+          (dict "label" "Start cron or a delivery worker" "href" "/developers/docs/operations/" "description" "Run background jobs and process outgoing deliveries reliably.")
+          (dict "label" "Set moderation, community rules and federation policy" "href" "/docs/admin-moderation-and-federation/" "description" "Decide how to handle community rules and remote servers before opening registration.")
+          (dict "label" "Plan how servers find each other" "href" "/activitypub/federation/" "description" "Relays, directories and discovery — the federation guide.")
+          (dict "label" "Review reports, queues and storage regularly" "href" "/developers/docs/operations/" "description" "Monitor delivery failures, moderation reports and storage growth.")
           (dict "label" "Test backups and recovery" "href" "#" "description" "Make sure the database, app files and configuration can be restored.")
         }}
         {{ range $i, $step := $steps }}
@@ -78,7 +78,7 @@
         "Filtered words, applied to every timeline this app draws"
         "Notification policy, digests and quiet hours"
         "Migration in and out, without losing followers")) }}
-      <a href="/features/safety" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">Safety, in detail {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="/features/safety/" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">Safety, in detail {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
     </div>
   </div>
 </section>
@@ -109,14 +109,14 @@
 </section>
 
 {{ partial "related-pages.html" (dict "links" (slice
-  (dict "href" "/server" "label" "How the server works" "note" "Signing, delivery, queues and retention.")
-  (dict "href" "/activitypub" "label" "ActivityPub and federation" "note" "What travels, and what the far side decides.")
-  (dict "href" "/developers" "label" "Developer hub" "note" "API, protocol, operations and architecture.")
-  (dict "href" "/why" "label" "30 reasons it is special" "note" "The release key points, in order."))) }}
+  (dict "href" "/server/" "label" "How the server works" "note" "Signing, delivery, queues and retention.")
+  (dict "href" "/activitypub/" "label" "ActivityPub and federation" "note" "What travels, and what the far side decides.")
+  (dict "href" "/developers/" "label" "Developer hub" "note" "API, protocol, operations and architecture.")
+  (dict "href" "/why/" "label" "30 reasons it is special" "note" "The release key points, in order."))) }}
 
 {{ partial "cta-band.html" (dict
   "title" "Set up Aloha Social for your community."
   "body" "Install it on Aloha 34 to 36, configure federation and client routing, then test the service before opening registration."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
   "secondary" (dict "label" "Admin guide" "href" site.Params.docsAdmin)) }}
 {{ end }}

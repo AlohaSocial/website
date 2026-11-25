@@ -4,7 +4,7 @@
   "eyebrow" (printf "Why Aloha Social · %d reasons" $reasons.count)
   "title" "Thirty reasons it is special."
   "lede" $reasons.pitch
-  "actions" `<a href="/protect" class="btn btn-primary">How Aloha protects you</a><a href="/get-started" class="btn btn-outline">Get started</a><a href="https://github.com/AlohaSocial/social" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source code</a>`) }}
+  "actions" `<a href="/protect/" class="btn btn-primary">How Aloha protects you</a><a href="/get-started/" class="btn btn-outline">Get started</a><a href="https://github.com/AlohaSocial/social" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source code</a>`) }}
 
 <section class="border-b border-line bg-surface py-12 sm:py-14">
   <div class="mx-auto grid w-full max-w-7xl gap-6 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:px-12">
@@ -20,7 +20,7 @@
         other people behave or what remote servers do with public posts.
       </p>
     </div>
-    <a href="/protect" class="btn btn-primary">Explore safety and privacy {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    <a href="/protect/" class="btn btn-primary">Explore safety and privacy {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
   </div>
 </section>
 
@@ -118,8 +118,8 @@
         {{ end }}
       </ul>
       <div class="mt-5 flex flex-col gap-2 border-t border-line pt-4">
-        <a href="/brand" class="inline-flex min-h-8 items-center gap-1.5 text-[14px] font-semibold text-coral">Logos and brand assets {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5") }}</a>
-        <a href="/features" class="inline-flex min-h-8 items-center gap-1.5 text-[14px] font-semibold text-coral">See the features in detail {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5") }}</a>
+        <a href="/brand/" class="inline-flex min-h-8 items-center gap-1.5 text-[14px] font-semibold text-coral">Logos and brand assets {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5") }}</a>
+        <a href="/features/" class="inline-flex min-h-8 items-center gap-1.5 text-[14px] font-semibold text-coral">See the features in detail {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5") }}</a>
       </div>
     </aside>
   </div>
@@ -133,10 +133,10 @@
       <p class="mt-4 max-w-xl text-[16px] leading-relaxed text-muted">Defaults reduce unnecessary pressure; the optional ranked feed explains recommendations and keeps learning controls visible.</p>
     </div>
     {{ $cards := slice
-      (dict "title" "How Aloha protects you" "body" "Calm notifications, filtered words, mute, block, moderation tools and the defaults that keep your timeline peaceful." "href" "/protect")
-      (dict "title" "Privacy in Aloha Social" "body" "What is stored, what leaves your server, what is stripped from photos, and the two switches worth knowing." "href" "/privacy")
-      (dict "title" "Rules for using Aloha" "body" "The baseline expectations, what the software enforces, and how to report problems." "href" "/rules")
-      (dict "title" "Well-being in Aloha" "body" "The research behind the design: why hiding counts, batching notifications and removing friction matters." "href" "/wellbeing")
+      (dict "title" "How Aloha protects you" "body" "Calm notifications, filtered words, mute, block, moderation tools and the defaults that keep your timeline peaceful." "href" "/protect/")
+      (dict "title" "Privacy in Aloha Social" "body" "What is stored, what leaves your server, what is stripped from photos, and the two switches worth knowing." "href" "/privacy/")
+      (dict "title" "Rules for using Aloha" "body" "The baseline expectations, what the software enforces, and how to report problems." "href" "/rules/")
+      (dict "title" "Well-being in Aloha" "body" "The research behind the design: why hiding counts, batching notifications and removing friction matters." "href" "/wellbeing/")
     }}
     <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
       {{ range $cards }}
@@ -154,6 +154,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Ready to run your own?"
   "body" "Aloha Social is an app you install on your own server. Set it up in minutes, invite your organisation, and every account on it reaches the open social web."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "Read the docs" "href" "/docs")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "Read the docs" "href" "/docs/")) }}
 {{ end }}

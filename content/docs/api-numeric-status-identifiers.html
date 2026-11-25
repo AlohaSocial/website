@@ -6,12 +6,12 @@ groupTitle: "API reference"
 anchor: "numeric-status-identifiers"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/API.md"
 toc: [{"id":"atproto-post-reply-replacement","text":"ATProto post reply replacement","level":2},{"id":"remote-profile-synchronization-metadata","text":"Remote profile synchronization metadata","level":2},{"id":"event-card-status-metadata","text":"Event card status metadata","level":2},{"id":"visual-media-timeline-filter","text":"Visual media timeline filter","level":2}]
-prev: {"path":"/docs/api-error-responses","title":"Error Responses"}
+prev: {"path":"/docs/api-error-responses/","title":"Error Responses"}
 ---
 
 <p>Status <code>nid</code> values are exposed as decimal strings wherever the API carries IDs or pagination cursors. This preserves their exact value on 32-bit PHP, where generated IDs can be larger than <code>PHP_INT_MAX</code>; clients should keep IDs as strings and must not parse them through a fixed-width signed integer. Their numeric order is the timeline order, so <code>min_id</code>, <code>max_id</code>, and <code>since_id</code> continue to work as before.</p>
 <h2 id="atproto-post-reply-replacement">ATProto post reply replacement</h2>
-<p><code>com.atproto.repo.putRecord</code> supports replacing or omitting <code>reply</code> on an existing local <code>app.bsky.feed.post</code>. Omission removes its parent; unchanged references preserve the existing relationship. Parent access, reply permissions, audience and cycle checks apply before persistence. The Social row and ATProto repository use the existing conditional-write transaction. See <a href="/docs/federation-bluesky-client-writes#editing-reply-targets">federation compatibility</a>.</p>
+<p><code>com.atproto.repo.putRecord</code> supports replacing or omitting <code>reply</code> on an existing local <code>app.bsky.feed.post</code>. Omission removes its parent; unchanged references preserve the existing relationship. Parent access, reply permissions, audience and cycle checks apply before persistence. The Social row and ATProto repository use the existing conditional-write transaction. See <a href="/docs/federation-bluesky-client-writes/#editing-reply-targets">federation compatibility</a>.</p>
 <h2 id="remote-profile-synchronization-metadata">Remote profile synchronization metadata</h2>
 <p>For an authenticated read of <code>GET /api/v1/accounts/{account}/statuses</code> for a
 remote ActivityPub actor, <code>X-Social-Profile-Sync-State</code> is one of <code>pending</code>,
@@ -31,7 +31,7 @@ those posts. A stalled check is not a declaration that the remote account is emp
 Unknown values are omitted. ICS downloads include the corresponding STATUS and a
 valid LAST-MODIFIED when the post has been updated. Calendar import confirms its
 outcome through <code>imported: true</code>; <code>already_imported: true</code> identifies an existing
-stable-UID copy and does not mean that copy was updated. See <a href="/docs/events">Events.md</a>
+stable-UID copy and does not mean that copy was updated. See <a href="/docs/events/">Events.md</a>
 for timezone, content-warning, import and attendance boundaries.</p>
 <h2 id="visual-media-timeline-filter">Visual media timeline filter</h2>
 <p>The Social <code>media_type</code> extension accepts <code>visual</code> in addition to <code>image</code>, <code>video</code>

@@ -58,7 +58,7 @@ The app **chooses the server on your device** — no data about you is sent anyw
 
 ### In the web app
 
-- Browse servers at **[/servers](/servers)** or **[/servers/list](/servers/list)**
+- Browse servers at **[/servers](/servers/)** or **[/servers/list](/servers/list/)**
 - Search for people from your account — your server queries curated providers
 - Discover starter packs on the Discover page
 
@@ -135,7 +135,7 @@ Your server can:
 
 ## Learn more
 
-- [Find a server](/servers) — Browse current public listings
-- [Get started](/get-started) — Your first account and post
-- [How Aloha Social works](/activitypub/native) — The hosting model
-- [Administration overview](/admins) — Running a server
+- [Find a server](/servers/) — Browse current public listings
+- [Get started](/get-started/) — Your first account and post
+- [How Aloha Social works](/activitypub/native/) — The hosting model
+- [Administration overview](/admins/) — Running a server

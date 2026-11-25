@@ -73,7 +73,7 @@ Every action names the moderator who took it. With Aloha's audit app enabled the
 
 Domain blocks work the same way at the level of a server, and clean up what a blocked server already sent.
 
-The [administration guide](/docs/admin-moderating) documents moderation, and the [safety feature page](/features/safety) shows the controls as a person meets them.
+The [administration guide](/docs/admin-moderating/) documents moderation, and the [safety feature page](/features/safety/) shows the controls as a person meets them.
 
 ## Under the hood
 
@@ -89,9 +89,9 @@ A page of detail for the technically curious — the [security section of the ar
 
 ## Where to go next
 
-- [The safety feature page](/features/safety) — the same controls as you meet them in the app
-- [Who may reach you](/docs/notify-reader-controls) — the notification policy in detail
-- [Privacy policy](/privacy) — what is stored, what leaves the server, and why
-- [GDPR / DSGVO compliance](/gdpr) — your rights and the software's data minimisation
-- [Rules for using Aloha Social](/rules) — what is expected of people here
-- [Well-being in Aloha](/wellbeing) — the research and design behind these choices
+- [The safety feature page](/features/safety/) — the same controls as you meet them in the app
+- [Who may reach you](/docs/notify-reader-controls/) — the notification policy in detail
+- [Privacy policy](/privacy/) — what is stored, what leaves the server, and why
+- [GDPR / DSGVO compliance](/gdpr/) — your rights and the software's data minimisation
+- [Rules for using Aloha Social](/rules/) — what is expected of people here
+- [Well-being in Aloha](/wellbeing/) — the research and design behind these choices

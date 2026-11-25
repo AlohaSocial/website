@@ -6,8 +6,8 @@ groupTitle: "OCC commands"
 anchor: "installation-and-maintenance"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/OCC-Commands.md"
 toc: [{"id":"social-check-install","text":"social:check:install","level":2},{"id":"social-reset","text":"social:reset","level":2}]
-prev: {"path":"/docs/occ-external-users","title":"External Users"}
-next: {"path":"/docs/occ-exit-codes","title":"Exit Codes"}
+prev: {"path":"/docs/occ-external-users/","title":"External Users"}
+next: {"path":"/docs/occ-exit-codes/","title":"Exit Codes"}
 ---
 
 <h2 id="social-check-install"><code>social:check:install</code></h2>
@@ -42,7 +42,7 @@ next: {"path":"/docs/occ-exit-codes","title":"Exit Codes"}
 <ul>
 <li>runs <code>CheckService::checkInstallationStatus()</code>,</li>
 <li>removes the follows and the notes whose accounts are no longer cached, walking both tables 200 rows at a time, and prints how many it removed,</li>
-<li>runs the four checks that Administration → Overview shows (<code>lib/SetupChecks/</code>) and prints each with its severity: whether <code>.well-known/webfinger</code> answers for an account of this instance, whether the address Aloha Social builds ids from still matches the one the server reports, whether the delivery job has run lately, and whether anything in the outbound queue is stuck. A check that fails links to <a href="/docs/admin">Admin.md</a>,</li>
+<li>runs the four checks that Administration → Overview shows (<code>lib/SetupChecks/</code>) and prints each with its severity: whether <code>.well-known/webfinger</code> answers for an account of this instance, whether the address Aloha Social builds ids from still matches the one the server reports, whether the delivery job has run lately, and whether anything in the outbound queue is stuck. A check that fails links to <a href="/docs/admin/">Admin.md</a>,</li>
 <li>prints a verdict line — <code>all N checks passed</code>, or <code>M of N checks reported an error</code> — and <strong>exits 1</strong> when any check reported an error, so the command can stand in a deployment script</li>
 <li>prints the current app configuration as pretty JSON.</li>
 </ul>

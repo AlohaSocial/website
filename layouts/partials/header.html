@@ -1,8 +1,8 @@
 {{- $nav := slice
-  (dict "label" "Why Aloha" "href" "/why")
-  (dict "label" "Features" "href" "/features")
-  (dict "label" "Documentation" "href" "/docs")
-  (dict "label" "Get started" "href" "/get-started")
+  (dict "label" "Why Aloha" "href" "/why/")
+  (dict "label" "Features" "href" "/features/")
+  (dict "label" "Documentation" "href" "/docs/")
+  (dict "label" "Get started" "href" "/get-started/")
 -}}
 <header class="sticky top-0 z-50">
   <div id="site-head" class="border-b border-transparent bg-canvas/85 backdrop-blur-sm transition-colors duration-300">
@@ -30,7 +30,7 @@
         <button type="button" data-search-open aria-label="Search the site (Ctrl K)" title="Search (Ctrl K)" class="grid size-9 place-items-center rounded-full border border-line bg-surface/70 text-muted transition hover:border-coral hover:text-coral">
           {{ partial "icon.html" (dict "name" "search" "class" "size-4") }}
         </button>
-        <a href="/clients" aria-label="Apps and downloads" title="Apps and downloads" class="btn-primary inline-flex h-9 items-center justify-center gap-2 rounded-full px-3 text-[13.5px] font-semibold transition sm:px-4">
+        <a href="/clients/" aria-label="Apps and downloads" title="Apps and downloads" class="btn-primary inline-flex h-9 items-center justify-center gap-2 rounded-full px-3 text-[13.5px] font-semibold transition sm:px-4">
           {{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}
           <span class="sr-only sm:not-sr-only">Apps &amp; downloads</span>
         </a>

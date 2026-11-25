@@ -6,8 +6,8 @@ groupTitle: "Administration"
 anchor: "before-it-federates"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
 toc: []
-prev: {"path":"/docs/admin","title":"Administering Aloha Social"}
-next: {"path":"/docs/admin-the-setup-checks","title":"The setup checks"}
+prev: {"path":"/docs/admin/","title":"Administering Aloha Social"}
+next: {"path":"/docs/admin-the-setup-checks/","title":"The setup checks"}
 ---
 
 <p>Aloha Social is a fediverse server that happens to live inside Nextcloud, so the
@@ -20,7 +20,7 @@ post id and WebFinger answer from those copies. It never reads the system value
 again. Set <code>overwrite.cli.url</code> — and get it right — before anyone opens Aloha Social;
 changing the server&#39;s address afterwards is the single most expensive mistake
 available here, because the old address is inside every id already federated.
-See <a href="/docs/admin-the-address-aloha-social-is-set-up-for#the-address-aloha-social-is-set-up-for"><em>the address Aloha Social is set up for</em></a>.</p>
+See <a href="/docs/admin-the-address-aloha-social-is-set-up-for/#the-address-aloha-social-is-set-up-for"><em>the address Aloha Social is set up for</em></a>.</p>
 <p><strong><code>.well-known</code> redirects.</strong> Another server looking for <code>@alice@example.com</code>
 asks <code>https://example.com/.well-known/webfinger</code>. Nextcloud serves that from
 <code>/index.php/.well-known/webfinger</code>, and the redirect from the domain root is
@@ -43,7 +43,7 @@ that look like nothing else.</p>
 not <em>Webcron</em>. Everything this instance sends leaves through <code>Cron\Queue</code>,
 which runs every 12 minutes; with AJAX jobs, delivery happens only when
 somebody happens to load a page, and on a quiet instance that can be hours.
-See <a href="/docs/admin-the-delivery-job-has-not-run#the-delivery-job-has-not-run"><em>the delivery job has not run</em></a>.</p>
+See <a href="/docs/admin-the-delivery-job-has-not-run/#the-delivery-job-has-not-run"><em>the delivery job has not run</em></a>.</p>
 <p><strong>Outbound HTTP.</strong> The server must be able to reach the rest of the fediverse
 over HTTPS. Requests to local and private addresses are refused unless
 Nextcloud&#39;s <code>allow_local_remote_servers</code> is on, which is a development setting

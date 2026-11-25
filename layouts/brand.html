@@ -148,7 +148,7 @@
         {{ end }}
       </ul>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/why" class="btn btn-primary">30 reasons it is special {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+        <a href="/why/" class="btn btn-primary">30 reasons it is special {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
         <a href="{{ site.Params.server }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source code {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
       </div>
     </div>
@@ -164,7 +164,7 @@
         </div>
         {{ end }}
       </dl>
-      <a href="/why#proof" class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral">All proof points {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="/why/#proof" class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral">All proof points {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
     </div>
   </div>
 </section>
@@ -173,5 +173,5 @@
   "title" "Found what you need?"
   "body" "The repository carries every file in its original form, including the ones this page does not show."
   "primary" (dict "label" "Logos repository" "href" site.Params.logos "external" true)
-  "secondary" (dict "label" "Back to features" "href" "/features")) }}
+  "secondary" (dict "label" "Back to features" "href" "/features/")) }}
 {{ end }}

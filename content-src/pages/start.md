@@ -7,7 +7,7 @@ group: start
 
 # Getting started with Aloha Social
 
-Everything on this page happens in the Aloha Social app inside your workspace. If your organisation has not set up Aloha Social yet, the [installation guide](/install) is the page to send your administrator — it takes about ten minutes.
+Everything on this page happens in the Aloha Social app inside your workspace. If your organisation has not set up Aloha Social yet, the [installation guide](/install/) is the page to send your administrator — it takes about ten minutes.
 
 ## Before you start
 
@@ -36,7 +36,7 @@ Every step can be skipped. Once closed it stays closed, and **Settings → Help 
 
 ## Step 3 — Follow a handful of people
 
-A timeline with nobody in it tells you nothing. The introduction offers a starting set, and [Discover](/docs/user-finding-and-following-people) searches across several fediverse directories at once — the results name which directory answered, so a short list is never mistaken for an empty fediverse.
+A timeline with nobody in it tells you nothing. The introduction offers a starting set, and [Discover](/docs/user-finding-and-following-people/) searches across several fediverse directories at once — the results name which directory answered, so a short list is never mistaken for an empty fediverse.
 
 Three things worth knowing:
 
@@ -55,7 +55,7 @@ Open the composer and write. The four things worth deciding on that first post:
 | **Alt text** | The composer asks before a picture without a description goes out. A nudge, never a refusal. |
 | **Language** | Labels the post so readers and translation know what to expect. |
 
-Anything up to 120 characters can go out drawn big on colour as a short text post. Pictures, video, polls, files and scheduled posts all live behind the same toolbar — see the [Write feature page](/features/write).
+Anything up to 120 characters can go out drawn big on colour as a short text post. Pictures, video, polls, files and scheduled posts all live behind the same toolbar — see the [Write feature page](/features/write/).
 
 ## Step 5 — Change these four settings
 
@@ -68,7 +68,7 @@ Everything works with the defaults, but these four are worth two minutes:
 
 ## Where to go next
 
-- [The full user guide](/docs/user) — posting, reading, following, filtering and your account, topic by topic.
-- [Keyboard shortcuts](/docs/user-keyboard-shortcuts) — `j`, `k`, `l`, `f`, `b`, and `?` for the whole list.
-- [Moving an account](/docs/moving) — bringing your posts and follows from another server.
-- [Apps and downloads](/clients) — the web app today, and the apps for iPhone, Android and desktop.
+- [The full user guide](/docs/user/) — posting, reading, following, filtering and your account, topic by topic.
+- [Keyboard shortcuts](/docs/user-keyboard-shortcuts/) — `j`, `k`, `l`, `f`, `b`, and `?` for the whole list.
+- [Moving an account](/docs/moving/) — bringing your posts and follows from another server.
+- [Apps and downloads](/clients/) — the web app today, and the apps for iPhone, Android and desktop.

@@ -73,6 +73,6 @@ Being inside Aloha doesn't make it a walled garden:
 
 **Requirements:** Aloha 34–36, PHP 8.3–8.5. Install from the App Store or build from source. AGPL-3.0 licensed, developed in the open.
 
-- **You run it** → [Installation guide](/install)
-- **You use it** → [Get started](/get-started)
-- **You want details** → [Admin guide](/docs/admin) • [Architecture](https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md)
+- **You run it** → [Installation guide](/install/)
+- **You use it** → [Get started](/get-started/)
+- **You want details** → [Admin guide](/docs/admin/) • [Architecture](https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md)

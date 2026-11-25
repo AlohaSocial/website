@@ -6,15 +6,15 @@ groupTitle: "Administration"
 anchor: "per-account"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
 toc: [{"id":"app-settings","text":"app_settings","level":2},{"id":"external-signup-notice-version","text":"external_signup_notice_version","level":2},{"id":"external-signup-notice-accepted","text":"external_signup_notice_accepted","level":2},{"id":"external-signup-notice-snapshot","text":"external_signup_notice_snapshot","level":2},{"id":"handle-publish-failed","text":"handle_publish_failed","level":2},{"id":"keyboard-shortcuts","text":"keyboard_shortcuts","level":2}]
-prev: {"path":"/docs/admin-external-users-2","title":"External users"}
-next: {"path":"/docs/admin-system-configuration","title":"System configuration"}
+prev: {"path":"/docs/admin-external-users-2/","title":"External users"}
+next: {"path":"/docs/admin-system-configuration/","title":"System configuration"}
 parent: "admin-configuration"
 ---
 
 <p>User values under the app <code>social</code>, written by the app for one account and
 read back by it; <code>occ user:setting &lt;user&gt; social &lt;key&gt;</code> shows them. The For
 you learning switches a reader sets for themselves are listed in
-<a href="/docs/for-you">For-You.md</a>.</p>
+<a href="/docs/for-you/">For-You.md</a>.</p>
 <h2 id="app-settings">app_settings</h2>
 <p><strong>Default: </strong><em>(unset)</em></p>
 <p>The Pixelfed app&#39;s own switches for this account, as JSON (<code>updated_at</code> and the <code>common</code> groups), stored for <code>/api/v1.1/compose/settings</code> the way Pixelfed stores them so that a reinstalled app finds itself as it was left. Only Pixelfed&#39;s own switches are kept; the server interprets none of them.</p>

@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $groupID := .Params.group }}
 {{ $groupTitle := .Params.groupTitle | default "Documentation" }}
-{{ $currentPath := strings.TrimSuffix ".html" .RelPermalink }}
+{{ $currentPath := .RelPermalink }}
 {{ partial "page-header.html" (dict "eyebrow" $groupTitle "title" .Title "lede" .Description "compact" true) }}
 
 <section class="py-9 sm:py-11">
@@ -51,7 +51,7 @@
 
       <nav aria-label="Documentation" class="lg:pb-2">
         <div class="card p-4 sm:p-5">
-          <a href="/docs" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[14px] font-semibold text-ink-strong transition hover:text-coral">
+          <a href="/docs/" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[14px] font-semibold text-ink-strong transition hover:text-coral">
             {{ partial "icon.html" (dict "name" "layout-list" "class" "size-4 text-coral") }}
             All documentation
           </a>

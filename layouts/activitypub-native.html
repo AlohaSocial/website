@@ -21,7 +21,7 @@
   "eyebrow" "Hosting model"
   "title" "Aloha Social works with your existing service."
   "lede" "Aloha Social is installed as an app on a compatible Aloha. It uses that platform for accounts, permissions, storage and background jobs, while adding ActivityPub accounts, federation and moderation tools."
-  "actions" (printf `<a href="/activitypub" class="btn btn-primary">The protocol</a><a href="%s" class="btn btn-outline">Architecture notes</a>` site.Params.docsArchitecture)) }}
+  "actions" (printf `<a href="/activitypub/" class="btn btn-primary">The protocol</a><a href="%s" class="btn btn-outline">Architecture notes</a>` site.Params.docsArchitecture)) }}
 
 <section class="py-16 sm:py-20">
   <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:px-12">
@@ -113,8 +113,8 @@
         app release notes before an upgrade.
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
-        <a href="/install" class="btn btn-primary">Install Aloha Social {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
-        <a href="/admins" class="btn btn-outline">For administrators</a>
+        <a href="/install/" class="btn btn-primary">Install Aloha Social {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+        <a href="/admins/" class="btn btn-outline">For administrators</a>
       </div>
     </div>
   </div>
@@ -123,6 +123,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Prepare the service before inviting people."
   "body" "Confirm that your server and PHP versions match the Aloha Social release, then run the installation and federation checks."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "Federation" "href" "/activitypub/federation")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "Federation" "href" "/activitypub/federation/")) }}
 {{ end }}

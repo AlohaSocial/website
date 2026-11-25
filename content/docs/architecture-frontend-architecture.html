@@ -5,10 +5,10 @@ group: "architecture"
 groupTitle: "Architecture"
 anchor: "frontend-architecture"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
-sections: [{"path":"/docs/architecture-entry-bundles","title":"Entry bundles","description":"The OStatus bundle and src/views/OStatus.vue are therefore dead code today: OStatusController::subscribe() and followRemote() both render the main template, so remote-follow lands in the…","children":[{"path":"/docs/architecture-store","title":"Store"},{"path":"/docs/architecture-routes-and-views","title":"Routes and views"},{"path":"/docs/architecture-components","title":"Components"},{"path":"/docs/architecture-direct-messages","title":"Direct messages"}]}]
+sections: [{"path":"/docs/architecture-entry-bundles/","title":"Entry bundles","description":"The OStatus bundle and src/views/OStatus.vue are therefore dead code today: OStatusController::subscribe() and followRemote() both render the main template, so remote-follow lands in the…","children":[{"path":"/docs/architecture-store/","title":"Store"},{"path":"/docs/architecture-routes-and-views/","title":"Routes and views"},{"path":"/docs/architecture-components/","title":"Components"},{"path":"/docs/architecture-direct-messages/","title":"Direct messages"}]}]
 toc: []
-prev: {"path":"/docs/architecture-reading-a-timeline","title":"Reading a timeline"}
-next: {"path":"/docs/architecture-entry-bundles","title":"Entry bundles"}
+prev: {"path":"/docs/architecture-reading-a-timeline/","title":"Reading a timeline"}
+next: {"path":"/docs/architecture-entry-bundles/","title":"Entry bundles"}
 ---
 
 <p>The user interface is a <strong>Vue 3</strong> front end using Vue Router, Pinia, <code>@nextcloud/vue</code> components, <code>@nextcloud/axios</code>, DOMPurify (via <code>src/utils/sanitizeHtml.js</code>), and the Twemoji pictures of <code>@discordapp/twemoji</code>, which the build copies into <code>img/twemoji/</code>.</p>

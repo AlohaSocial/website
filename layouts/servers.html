@@ -4,7 +4,7 @@
   "eyebrow" "Directory"
   "title" "Find an Aloha Social server."
   "lede" "Aloha Social runs on Aloha servers operated by organisations, communities and individuals. Most are private to the people they were built for — here is how to find yours."
-  "actions" `<a href="/servers/list" class="btn btn-primary">Go to the server list</a><a href="/directory" class="btn btn-outline">Aloha Directory</a><a href="#how" class="btn btn-outline">How to find one</a><a href="/install" class="btn btn-outline">Install Aloha Social</a>`) }}
+  "actions" `<a href="/servers/list/" class="btn btn-primary">Go to the server list</a><a href="/directory/" class="btn btn-outline">Aloha Directory</a><a href="#how" class="btn btn-outline">How to find one</a><a href="/install/" class="btn btn-outline">Install Aloha Social</a>`) }}
 
 <section id="how" class="border-b border-line py-16 sm:py-20">
   <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -15,9 +15,9 @@
     </div>
 
     {{ $ways := slice
-      (dict "icon" "book-open" "title" "Ask your organisation" "body" "If your school, company or community runs a server of its own, it can run Aloha Social too. One question is usually all it takes — and there is no new account or password to hand out." "label" "Show them the setup guide" "href" "/install")
-      (dict "icon" "monitor" "title" "Search from where you already are" "body" "Already on Mastodon or Pixelfed? Search for @you@your.cloud, follow it and reply from the app you use every day. Bluesky discovery is available only when the server operator has enabled and configured native AT Protocol hosting." "label" "See what federates" "href" "/activitypub")
-      (dict "icon" "shield-check" "title" "Run your own" "body" "Install the app on Aloha 34 to 36 with PHP 8.3 to 8.5, run the federation checks, and you have a social network server in an afternoon." "label" "Install Aloha Social" "href" "/install")
+      (dict "icon" "book-open" "title" "Ask your organisation" "body" "If your school, company or community runs a server of its own, it can run Aloha Social too. One question is usually all it takes — and there is no new account or password to hand out." "label" "Show them the setup guide" "href" "/install/")
+      (dict "icon" "monitor" "title" "Search from where you already are" "body" "Already on Mastodon or Pixelfed? Search for @you@your.cloud, follow it and reply from the app you use every day. Bluesky discovery is available only when the server operator has enabled and configured native AT Protocol hosting." "label" "See what federates" "href" "/activitypub/")
+      (dict "icon" "shield-check" "title" "Run your own" "body" "Install the app on Aloha 34 to 36 with PHP 8.3 to 8.5, run the federation checks, and you have a social network server in an afternoon." "label" "Install Aloha Social" "href" "/install/")
     }}
     <div class="mt-10 grid gap-5 sm:grid-cols-3" data-stagger>
       {{ range $ways }}
@@ -169,7 +169,7 @@
       <p class="mt-5 max-w-xl text-[16.5px] leading-relaxed text-muted">Send the server address, its registration policy, the languages it speaks and who moderates it. The repository is where a listing is requested — please do not send accounts or private data.</p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="{{ site.Params.server }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open project repository {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
-        <a href="/admins" class="btn btn-outline">What admins are asked</a>
+        <a href="/admins/" class="btn btn-outline">What admins are asked</a>
       </div>
     </div>
     <div class="card p-7">
@@ -187,6 +187,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Want to run an Aloha Social server?"
   "body" "Aloha Social is installed on Aloha 34 to 36 with PHP 8.3 to 8.5. Install it, run the checks, and your server joins the open social web."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "How the server works" "href" "/server")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "How the server works" "href" "/server/")) }}
 {{ end }}

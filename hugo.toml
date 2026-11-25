@@ -3,7 +3,6 @@ locale = "en"
 defaultContentLanguage = "en"
 title = "Aloha Social"
 enableRobotsTXT = true
-uglyURLs = true
 disableKinds = ["taxonomy", "term", "RSS"]
 ignoreFiles = ["^pages/", "^upstream/"]
 
@@ -28,13 +27,13 @@ ignoreFiles = ["^pages/", "^upstream/"]
   apple = "https://github.com/AlohaSocial/Apple"
   android = "https://github.com/AlohaSocial/Android"
   appStore = "https://apps.nextcloud.com/apps/social"
-  docsUser = "/docs/user"
-  docsAdmin = "/docs/admin"
-  docsApi = "/developers/docs/api"
-  docsOcc = "/docs/occ"
-  docsMastodon = "/docs/mastodon"
-  docsAtproto = "/docs/atproto"
-  docsMoving = "/docs/moving"
+  docsUser = "/docs/user/"
+  docsAdmin = "/docs/admin/"
+  docsApi = "/developers/docs/api/"
+  docsOcc = "/docs/occ/"
+  docsMastodon = "/docs/mastodon/"
+  docsAtproto = "/docs/atproto/"
+  docsMoving = "/docs/moving/"
   docsArchitecture = "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
 
 [security]

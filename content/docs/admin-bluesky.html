@@ -6,8 +6,8 @@ groupTitle: "Administration"
 anchor: "bluesky"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
 toc: [{"id":"https","text":"https","level":2},{"id":"a-wildcard-host-for-the-handles","text":"A wildcard host for the handles","level":2},{"id":"-host-in-trusted-domains","text":"*.<host> in trusted_domains","level":2},{"id":"the-root-rules","text":"The root rules","level":2},{"id":"the-firehose-daemon","text":"The firehose daemon","level":2},{"id":"the-jetstream-listener-optional","text":"The Jetstream listener (optional)","level":2},{"id":"the-relays","text":"The relays","level":2},{"id":"cron","text":"Cron","level":2},{"id":"direct-messages-on-by-default","text":"Direct messages (on by default)","level":2},{"id":"switching-on","text":"Switching on","level":2},{"id":"what-the-card-shows","text":"What the card shows","level":2},{"id":"bluesky-figures","text":"Bluesky figures","level":2},{"id":"blocking-on-bluesky","text":"Blocking on Bluesky","level":2},{"id":"video","text":"Video","level":2},{"id":"keys-and-backups","text":"Keys and backups","level":2}]
-prev: {"path":"/docs/admin-raising-the-upload-limit","title":"Raising the upload limit"}
-next: {"path":"/docs/admin-the-administration-page","title":"The administration page"}
+prev: {"path":"/docs/admin-raising-the-upload-limit/","title":"Raising the upload limit"}
+next: {"path":"/docs/admin-the-administration-page/","title":"The administration page"}
 ---
 
 <p>Every account on this instance can be a Bluesky account as well: this Nextcloud
@@ -15,10 +15,10 @@ is its personal data server (PDS), <code>alice.&lt;host&gt;</code> its handle, a
 relay reads what it publishes. Nothing is asked of the person; the
 administrator switches it on once, on the administration page, after the
 requirements below are met. The design and what each phase delivers is in
-<a href="/docs/atproto">docs/Atproto-Compatibility.md</a>. Once it is on,
+<a href="/docs/atproto/">docs/Atproto-Compatibility.md</a>. Once it is on,
 <code>contrib/atproto-live-probe.sh &lt;host&gt; &lt;handle&gt;</code> checks from outside that the
 network can reach everything it needs, and
-<a href="/docs/atproto-live">docs/Atproto-Live-Test.md</a> goes through the rest by hand.</p>
+<a href="/docs/atproto-live/">docs/Atproto-Live-Test.md</a> goes through the rest by hand.</p>
 <p><strong>Requirements</strong>, each a check on the Bluesky card and in the Overview&#39;s setup
 checks, and the card refuses to switch Bluesky on while one fails:</p>
 <h2 id="https">https</h2>

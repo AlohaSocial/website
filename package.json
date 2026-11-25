@@ -9,7 +9,7 @@
     "predev": "npm run docs && npm run css",
     "dev": "hugo server --port 3000 --disableFastRender",
     "prebuild": "npm run docs && npm run css",
-    "build": "hugo --minify --gc",
+    "build": "hugo --minify --gc --cleanDestinationDir",
     "start": "hugo server --port 3000",
     "check": "node scripts/check-links.mjs",
     "test": "npm run build && npm run check"

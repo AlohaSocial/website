@@ -6,8 +6,8 @@ groupTitle: "Bluesky / AT Protocol"
 anchor: "operations-and-verification"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Atproto-Compatibility.md"
 toc: []
-prev: {"path":"/docs/atproto-deliberate-limits","title":"Deliberate limits"}
-next: {"path":"/docs/atproto-account-recovery-phrase","title":"Account recovery phrase"}
+prev: {"path":"/docs/atproto-deliberate-limits/","title":"Deliberate limits"}
+next: {"path":"/docs/atproto-account-recovery-phrase/","title":"Account recovery phrase"}
 ---
 
 <p>The administrator must configure the PDS host and public endpoints, PLC access,
@@ -16,8 +16,8 @@ route must reach Social through the web-server configuration shipped in
 <code>contrib/webserver/</code>. Configure system cron for background work; optionally run
 <code>occ social:atproto:serve</code> for the firehose and <code>occ social:atproto:listen</code> for
 Jetstream. The exact setup checks and service requirements are in
-<a href="/docs/admin-bluesky#bluesky">Admin.md</a> and <a href="/docs/occ">OCC-Commands.md</a>.</p>
+<a href="/docs/admin-bluesky/#bluesky">Admin.md</a> and <a href="/docs/occ/">OCC-Commands.md</a>.</p>
 <p>The codebase includes unit, integration and protocol interoperability tests.
 These do not establish live public relay/AppView indexing. For a production-like
-check, use <a href="/docs/atproto-live">Atproto-Live-Test.md</a> with test accounts and
+check, use <a href="/docs/atproto-live/">Atproto-Live-Test.md</a> with test accounts and
 record which service acknowledged each step.</p>

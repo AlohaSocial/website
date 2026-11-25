@@ -3,7 +3,7 @@
   "eyebrow" "Federation"
   "title" "Talking to the rest of the network."
   "lede" "Federation is not a feature you switch on — it is a set of promises about what your server will accept, what it will send, and how it behaves when the far side is unhelpful. Here is what this one promises."
-  "actions" `<a href="/activitypub" class="btn btn-primary">The protocol</a><a href="/servers" class="btn btn-outline">Find a server</a>`) }}
+  "actions" `<a href="/activitypub/" class="btn btn-primary">The protocol</a><a href="/servers/" class="btn btn-outline">Find a server</a>`) }}
 
 <section class="py-16 sm:py-20">
   <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
@@ -136,7 +136,7 @@
         "A review queue before anything goes out to your users"
         "Every action recorded against the administrator who took it"
         "Reports can be forwarded to the instance that hosts the account, anonymised and signed as this server rather than as the person who complained")) }}
-      <a href="/admins" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">The administrator’s view {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="/admins/" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">The administrator’s view {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
     </div>
 
     <div class="card p-7" data-reveal="">
@@ -175,7 +175,7 @@
       </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="{{ site.Params.docsMoving }}" class="btn btn-primary">Moving your account {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") }}</a>
-        <a href="/activitypub/native" class="btn btn-outline">Native integration</a>
+        <a href="/activitypub/native/" class="btn btn-outline">Native integration</a>
       </div>
     </div>
 
@@ -198,6 +198,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Point your existing identity at the network."
   "body" "Installing Aloha Social gives each eligible account a Fediverse address that other compatible services can discover."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "Find a server" "href" "/servers")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "Find a server" "href" "/servers/")) }}
 {{ end }}

@@ -5,9 +5,9 @@ comes home to the inbox.
 
 The full reference lives in the generated documentation:
 
-- [Architecture](/docs/architecture) — the data model, routing and federation flows.
-- [API reference](/docs/api) — the route-by-route reference for the app's registered API.
-- [Federation compatibility](/docs/federation) — implemented remote behaviour across ActivityPub and AT Protocol.
+- [Architecture](/docs/architecture/) — the data model, routing and federation flows.
+- [API reference](/docs/api/) — the route-by-route reference for the app's registered API.
+- [Federation compatibility](/docs/federation/) — implemented remote behaviour across ActivityPub and AT Protocol.
 
-Start with [ActivityPub](/activitypub) for the eight-step walkthrough, then read
-[the server](/server) for signing, queues and retention.
+Start with [ActivityPub](/activitypub/) for the eight-step walkthrough, then read
+[the server](/server/) for signing, queues and retention.

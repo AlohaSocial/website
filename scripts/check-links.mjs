@@ -2,9 +2,10 @@
 /**
  * Check every internal link and asset reference in the built site.
  *
- * Scans public/**\/*.html for href/src attributes that point inside the site
- * and verifies that a file exists for each of them. External links, anchors,
- * mailto: and tel: are ignored.
+ * Pages are published as `<route>/index.html`, so a page link must end in a
+ * trailing slash: `/why/`, not `/why` (which only works through a server
+ * redirect) and not `/why.html`. Anything else counts as a broken reference.
+ * External links, anchors, mailto: and tel: are ignored.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -31,22 +32,32 @@ function walk(dir) {
    Upstream documentation links to them, and there is no page to build. */
 const APP_PATHS = [/^\/(login|logout|apps\/|index\.php\/|ocs\/)/];
 
-const exists = (target) => {
-  const clean = decodeURIComponent(target.split("#")[0].split("?")[0]);
-  if (!clean.startsWith("/")) return true;
-  if (APP_PATHS.some((pattern) => pattern.test(clean))) return true;
-  const rel = clean.replace(/^\//, "");
-  const candidates = rel === ""
-    ? ["index.html"]
-    : [rel, `${rel}.html`, path.join(rel, "index.html")];
-  return candidates.some((candidate) => {
-    const file = path.join(PUBLIC, candidate);
-    try {
-      return fs.statSync(file).isFile();
-    } catch {
-      return false;
-    }
-  });
+const stat = (target) => {
+  try {
+    return fs.statSync(path.join(PUBLIC, target));
+  } catch {
+    return null;
+  }
+};
+
+const verdict = (target) => {
+  let clean;
+  try {
+    clean = decodeURIComponent(target.split("#")[0].split("?")[0]);
+  } catch {
+    return "malformed";
+  }
+  if (!clean.startsWith("/")) return "ok";
+  if (APP_PATHS.some((pattern) => pattern.test(clean))) return "ok";
+
+  const rel = clean.slice(1);
+  if (rel && stat(rel)?.isFile()) return "ok";
+  if (!rel && stat("index.html")?.isFile()) return "ok";
+
+  if (rel && stat(rel)?.isDirectory() && stat(path.join(rel, "index.html"))?.isFile())
+    return clean.endsWith("/") ? "ok" : "missing-trailing-slash";
+
+  return "missing";
 };
 
 const pages = walk(PUBLIC);
@@ -60,12 +71,13 @@ for (const page of pages) {
     const target = match[1] ?? match[2] ?? match[3];
     if (!target.startsWith("/") || target.startsWith("//")) continue;
     checked += 1;
-    if (!exists(target)) broken.push({ page: relative, target });
+    const result = verdict(target);
+    if (result !== "ok") broken.push({ page: relative, target, result });
   }
 }
 
-for (const { page, target } of broken.slice(0, 60)) {
-  console.error(`  ${page} → ${target}`);
+for (const { page, target, result } of broken.slice(0, 60)) {
+  console.error(`  ${page} → ${target} (${result})`);
 }
 
 if (broken.length) {

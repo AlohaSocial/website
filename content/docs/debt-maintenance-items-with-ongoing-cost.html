@@ -6,8 +6,8 @@ groupTitle: "Documentation"
 anchor: "maintenance-items-with-ongoing-cost"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Technical-Debt.md"
 toc: [{"id":"compatibility-surfaces-must-be-maintained-deliberately","text":"Compatibility surfaces must be maintained deliberately","level":2},{"id":"schema-history-is-an-upgrade-contract","text":"Schema history is an upgrade contract","level":2},{"id":"deprecated-helpers-still-need-a-caller-by-caller-plan","text":"Deprecated helpers still need a caller-by-caller plan","level":2},{"id":"performance-evidence-is-stronger-but-not-production-evidence","text":"Performance evidence is stronger, but not production evidence","level":2}]
-prev: {"path":"/docs/debt-current-snapshot","title":"Current snapshot"}
-next: {"path":"/docs/debt-current-priorities","title":"Current priorities"}
+prev: {"path":"/docs/debt-current-snapshot/","title":"Current snapshot"}
+next: {"path":"/docs/debt-current-priorities/","title":"Current priorities"}
 ---
 
 <h2 id="compatibility-surfaces-must-be-maintained-deliberately">Compatibility surfaces must be maintained deliberately</h2>
@@ -17,8 +17,8 @@ The legacy hashtag-interest API remains alongside the ranked For You API for
 compatibility, and an administrator can still force that legacy feed. This
 creates duplicated behavior and documentation. Keep the surfaces clearly
 labelled; any retirement needs usage evidence, a migration path and an API
-compatibility decision. See <a href="/docs/api">API.md</a>,
-<a href="/docs/integrations">Integrations.md</a> and <a href="/docs/for-you">For-You.md</a>.</p>
+compatibility decision. See <a href="/docs/api/">API.md</a>,
+<a href="/docs/integrations/">Integrations.md</a> and <a href="/docs/for-you/">For-You.md</a>.</p>
 <p>Remote behavior is also configuration-dependent: ActivityPub delivery and
 profile imports rely on Nextcloud background work; Mastodon clients need root
 rewrite rules; AT Protocol hosting needs reachable PLC, relay, AppView and
@@ -30,8 +30,8 @@ than describing a successful local route as proof of federation.</p>
 fresh installs. Do not squash or reorder migrations based solely on the current
 schema fixture: an older supported app version may have applied a different
 subset. Update the schema fixture and exercise upgrade paths when changing
-storage. See <a href="/docs/architecture">Architecture.md</a> and
-<a href="/docs/feature">tests/Integration/README.md</a>.</p>
+storage. See <a href="/docs/architecture/">Architecture.md</a> and
+<a href="/docs/feature/">tests/Integration/README.md</a>.</p>
 <h2 id="deprecated-helpers-still-need-a-caller-by-caller-plan">Deprecated helpers still need a caller-by-caller plan</h2>
 <p>There are 11 <code>@deprecated</code> markers today. They include older query-builder
 helpers and traits/interfaces retained for compatibility. The count alone does
@@ -43,7 +43,7 @@ documented.</p>
 <p>A nightly benchmark now seeds 100,000 posts and times timeline/search queries
 on MySQL and PostgreSQL. The most recent successful run available during this
 review is dated 2026-10-27 and is documented in
-<a href="/docs/performance">Performance.md</a>. It uses app version 0.26.278, one patch before
+<a href="/docs/performance/">Performance.md</a>. It uses app version 0.26.278, one patch before
 this checkout&#39;s 0.26.279. The benchmark does not measure remote delivery,
 AppView indexing, background queue delay, real user profiles, populated direct
 messages or browser rendering. Treat the figures as a repeatable query baseline,

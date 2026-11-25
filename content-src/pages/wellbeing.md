@@ -57,7 +57,7 @@ Settings includes a control for hiding posts that identify themselves as AI-gene
 Your data is never locked in:
 - Full export in standard format (Mastodon-compatible)
 - Account move to another server, with automatic redirect for followers
-- Import supported posts, follows and account data from the sources listed in the current [migration guide](/docs/moving)
+- Import supported posts, follows and account data from the sources listed in the current [migration guide](/docs/moving/)
 
 ## Moderation that protects people
 
@@ -72,7 +72,7 @@ Aloha Social runs on your organisation's Aloha. There's no ad server to feed, so
 
 ## Further reading
 
-- [How Aloha Social protects you](/protect) — the full list of safety and privacy features
-- [Privacy policy](/privacy) — what is stored, what leaves your server, and why
-- [Rules for using Aloha Social](/rules) — community guidelines and moderation
-- [Why Aloha Social](/why) — 30 reasons it's different
+- [How Aloha Social protects you](/protect/) — the full list of safety and privacy features
+- [Privacy policy](/privacy/) — what is stored, what leaves your server, and why
+- [Rules for using Aloha Social](/rules/) — community guidelines and moderation
+- [Why Aloha Social](/why/) — 30 reasons it's different

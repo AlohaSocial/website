@@ -35,7 +35,7 @@ Germany
 - **Project enquiries and issues:** [github.com/AlohaSocial/website/issues](https://github.com/AlohaSocial/website/issues)
 - **Legal and privacy enquiries:** info@nextcloud.com (subject line "Aloha Social")
 
-We answer requests promptly; requests under Arts. 15–22 GDPR are handled as described in the [privacy policy](/privacy).
+We answer requests promptly; requests under Arts. 15–22 GDPR are handled as described in the [privacy policy](/privacy/).
 
 ---
 
@@ -79,15 +79,15 @@ This website does **not** use:
 - External content delivery networks or social media embeds
 - Third-party fonts at runtime — webfonts are downloaded once at build time and served from this domain
 
-All content is served directly from this domain. Full details: [cookie policy](/cookies).
+All content is served directly from this domain. Full details: [cookie policy](/cookies/).
 
 ---
 
 ## Data processing
 
-This website sets no cookies and runs no analytics; the only item stored on your device is your theme preference in local storage. See the [privacy policy](/privacy) for the full policy, the [cookie policy](/cookies) for the inventory, and the [GDPR page](/gdpr) for your rights.
+This website sets no cookies and runs no analytics; the only item stored on your device is your theme preference in local storage. See the [privacy policy](/privacy/) for the full policy, the [cookie policy](/cookies/) for the inventory, and the [GDPR page](/gdpr/) for your rights.
 
-If you install Aloha Social on your own server, **you are the data controller** for your instance. See [Admin responsibilities](/admin-responsibilities) for your duties.
+If you install Aloha Social on your own server, **you are the data controller** for your instance. See [Admin responsibilities](/admin-responsibilities/) for your duties.
 
 ---
 
@@ -99,12 +99,12 @@ If you install Aloha Social on your own server, **you are the data controller** 
 - **Bluesky, AT Protocol** — trademarks of Bluesky Social PBC
 - **ActivityPub** — W3C Recommendation
 
-Trademarks are used to identify the projects concerned; no affiliation or endorsement is implied. Brand assets: [brand page](/brand).
+Trademarks are used to identify the projects concerned; no affiliation or endorsement is implied. Brand assets: [brand page](/brand/).
 
 ---
 
 ## Liability
 
-This website provides information about the Aloha Social project. The software and the information on this site are provided "as is" without warranty of any kind; the scope of liability is defined in the [terms of service](/terms).
+This website provides information about the Aloha Social project. The software and the information on this site are provided "as is" without warranty of any kind; the scope of liability is defined in the [terms of service](/terms/).
 
 External links are provided for convenience. We are not responsible for the content of external sites.

@@ -8,7 +8,7 @@
   <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
     <div class="grid gap-6 lg:grid-cols-2" data-stagger>
       {{ range hugo.Data.features }}
-      <a href="/features/{{ .slug }}" class="group card card-hover flex flex-col overflow-hidden">
+      <a href="/features/{{ .slug }}/" class="group card card-hover flex flex-col overflow-hidden">
         <div class="relative h-48 overflow-hidden border-b border-line bg-surface-2">
           <img src="{{ .image }}" alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
           <span class="absolute top-4 left-4 rounded-full bg-canvas/90 px-2.5 py-1 font-mono text-[11px] tracking-widest text-coral backdrop-blur">{{ .index }}</span>
@@ -28,7 +28,7 @@
 
     <div class="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-7 sm:flex-row sm:items-center sm:justify-between" data-reveal="">
       <p class="max-w-2xl text-[15.5px] leading-relaxed text-muted">For setup steps, account guidance and version-specific details, read the user guide, administrator guide and compatibility notes.</p>
-      <a href="/docs/user" class="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-coral">Read the user guide {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="/docs/user/" class="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-coral">Read the user guide {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
     </div>
   </div>
 </section>
@@ -36,6 +36,6 @@
 {{ partial "cta-band.html" (dict
   "title" "Install Aloha Social for your community."
   "body" "Posts, photos, Shorts and video channels in one app on your server — with no advertising code and engagement counts hidden by default."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "30 reasons it is special" "href" "/why")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "30 reasons it is special" "href" "/why/")) }}
 {{ end }}

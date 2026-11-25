@@ -6,13 +6,13 @@ groupTitle: "Documentation"
 anchor: "running-a-comparable-local-benchmark"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Performance.md"
 toc: []
-prev: {"path":"/docs/performance-what-the-benchmark-covers","title":"What the benchmark covers"}
-next: {"path":"/docs/performance-current-performance-risks-to-investigate","title":"Current performance risks to investigate"}
+prev: {"path":"/docs/performance-what-the-benchmark-covers/","title":"What the benchmark covers"}
+next: {"path":"/docs/performance-current-performance-risks-to-investigate/","title":"Current performance risks to investigate"}
 ---
 
 <p>Use a disposable development Nextcloud database: seeding writes 100,000 rows
 and is not suitable for a production instance. The command and cleanup options
-are documented in <a href="/docs/occ">OCC-Commands.md</a>.</p>
+are documented in <a href="/docs/occ/">OCC-Commands.md</a>.</p>
 <pre><code class="language-sh">php occ social:benchmark --viewer=admin --actors=2000 --notes=100000 \
   --follows=300 --seed-only --force --no-interaction
 php occ social:benchmark --viewer=admin --time-only --runs=5 --output=json_pretty

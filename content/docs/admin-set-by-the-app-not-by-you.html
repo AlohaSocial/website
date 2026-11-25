@@ -6,8 +6,8 @@ groupTitle: "Administration"
 anchor: "set-by-the-app-not-by-you"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
 toc: [{"id":"cloud-url","text":"cloud_url","level":2},{"id":"social-url","text":"social_url","level":2},{"id":"social-address","text":"social_address","level":2},{"id":"service","text":"service","level":2},{"id":"installed-version","text":"installed_version","level":2},{"id":"media-usage","text":"media_usage","level":2},{"id":"directory-known","text":"directory_known","level":2},{"id":"polls-swept","text":"polls_swept","level":2},{"id":"stream-author-hosts-filled","text":"stream_author_hosts_filled","level":2},{"id":"story-secret","text":"story_secret","level":2},{"id":"cache-cron-start","text":"cache_cron_start","level":2},{"id":"poster-backfill-cursor","text":"poster_backfill_cursor","level":2},{"id":"client-api-root","text":"client_api_root","level":2},{"id":"client-api-scheme","text":"client_api_scheme","level":2},{"id":"dest-nid-filled","text":"dest_nid_filled","level":2},{"id":"atproto-firehose-status","text":"atproto_firehose_status","level":2},{"id":"atproto-crawl-accepted","text":"atproto_crawl_accepted","level":2},{"id":"atproto-crawl-attempted","text":"atproto_crawl_attempted","level":2},{"id":"atproto-crawl-results","text":"atproto_crawl_results","level":2},{"id":"atproto-delete-cursor","text":"atproto_delete_cursor","level":2},{"id":"atproto-delete-max-nid","text":"atproto_delete_max_nid","level":2},{"id":"atproto-detach-cursor","text":"atproto_detach_cursor","level":2},{"id":"stream-archived-filled","text":"stream_archived_filled","level":2},{"id":"stream-media-kind-filled","text":"stream_media_kind_filled","level":2},{"id":"retention-checked","text":"retention_checked","level":2},{"id":"index-skipped","text":"index_skipped","level":2},{"id":"search-index-skipped","text":"search_index_skipped","level":2},{"id":"search-index-failing","text":"search_index_failing","level":2}]
-prev: {"path":"/docs/admin-configuration","title":"Configuration"}
-next: {"path":"/docs/admin-server-settings","title":"Server settings"}
+prev: {"path":"/docs/admin-configuration/","title":"Configuration"}
+next: {"path":"/docs/admin-server-settings/","title":"Server settings"}
 parent: "admin-configuration"
 ---
 
@@ -87,7 +87,7 @@ parent: "admin-configuration"
 <p>How far today&#39;s retention walk has judged the old remote posts, as <code>day|creation|id_prim</code>. Each run carries on from it, so a post retention keeps is looked at once a day; the first run of a new day starts again from the oldest post. Deleting it restarts the walk.</p>
 <h2 id="index-skipped">index_skipped</h2>
 <p><strong>Default: </strong><em>(unset)</em></p>
-<p>How many posts the timeline index repair (<code>Cron\Index</code>) gave up on; shown by the <em>index repairs</em> setup check. See <a href="/docs/admin-posts-the-index-repairs-skipped#posts-the-index-repairs-skipped">Posts the index repairs skipped</a>.</p>
+<p>How many posts the timeline index repair (<code>Cron\Index</code>) gave up on; shown by the <em>index repairs</em> setup check. See <a href="/docs/admin-posts-the-index-repairs-skipped/#posts-the-index-repairs-skipped">Posts the index repairs skipped</a>.</p>
 <h2 id="search-index-skipped">search_index_skipped</h2>
 <p><strong>Default: </strong><em>(unset)</em></p>
 <p>How many posts the search backfill (<code>Cron\SearchIndex</code>) left out of the word index; shown by the same check.</p>

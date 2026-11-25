@@ -106,14 +106,14 @@
 </section>
 
 {{ partial "related-pages.html" (dict "links" (slice
-  (dict "href" "/activitypub" "label" "ActivityPub" "note" "The eight steps from Post to reply.")
-  (dict "href" "/admins" "label" "For administrators" "note" "Moderation, queues and the audit log.")
-  (dict "href" "/developers/docs/operations" "label" "Operations" "note" "Workers, storage, retention and upgrades.")
-  (dict "href" "/why" "label" "30 reasons it is special" "note" "The release key points, in order."))) }}
+  (dict "href" "/activitypub/" "label" "ActivityPub" "note" "The eight steps from Post to reply.")
+  (dict "href" "/admins/" "label" "For administrators" "note" "Moderation, queues and the audit log.")
+  (dict "href" "/developers/docs/operations/" "label" "Operations" "note" "Workers, storage, retention and upgrades.")
+  (dict "href" "/why/" "label" "30 reasons it is special" "note" "The release key points, in order."))) }}
 
 {{ partial "cta-band.html" (dict
   "title" "Set up Aloha Social for your server."
   "body" "Review the release requirements, configure WebFinger and client routing, then verify federation before inviting users."
-  "primary" (dict "label" "Install Aloha Social" "href" "/install")
-  "secondary" (dict "label" "Browse the features" "href" "/features")) }}
+  "primary" (dict "label" "Install Aloha Social" "href" "/install/")
+  "secondary" (dict "label" "Browse the features" "href" "/features/")) }}
 {{ end }}
