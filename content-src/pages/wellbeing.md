@@ -41,6 +41,14 @@ The optional **For You** feed ranks eligible posts from the data available to th
 
 A subtle marker shows where you've already read. This prevents doomscrolling — the mindless pull-to-refresh loop that consumes hours. When you reach the marker, you know you're caught up. You can stop.
 
+## A nudge to take a break
+
+After 30 minutes of scrolling, Aloha Social suggests a break. A calm screen asks **Time for a break?** and says how long you have been at it. It has one button, **Keep scrolling**, which takes you straight back to where you were. Nothing is locked and nothing is counted against you.
+
+Only time with the app in the foreground counts, and ten minutes away starts the count afresh. You choose the length in your own settings: off, or 15, 30, 45, 60, 90 or 120 minutes. On an Aloha Social server the choice is saved with your account and follows you from app to app; with other servers, each app keeps it on the device. There is no administrator setting for it: the choice is yours.
+
+The reminder works the same on the web, in the Android app, in the Apple apps for iPhone, iPad, Mac and Apple Vision Pro, and in the desktop app. The [user guide](/docs/user-time-for-a-break/) has the details.
+
 ## AI content labeling
 
 Settings includes a control for hiding posts that identify themselves as AI-generated. It depends on posts carrying the relevant label and cannot identify unlabeled AI content.

@@ -5,7 +5,7 @@ group: "admin"
 groupTitle: "Administration"
 anchor: "per-account"
 source: "https://github.com/AlohaSocial/social/blob/master/docs/Admin.md"
-toc: [{"id":"app-settings","text":"app_settings","level":2},{"id":"external-signup-notice-version","text":"external_signup_notice_version","level":2},{"id":"external-signup-notice-accepted","text":"external_signup_notice_accepted","level":2},{"id":"external-signup-notice-snapshot","text":"external_signup_notice_snapshot","level":2},{"id":"handle-publish-failed","text":"handle_publish_failed","level":2},{"id":"keyboard-shortcuts","text":"keyboard_shortcuts","level":2}]
+toc: [{"id":"app-settings","text":"app_settings","level":2},{"id":"break-reminder-minutes","text":"break_reminder_minutes","level":2},{"id":"external-signup-notice-version","text":"external_signup_notice_version","level":2},{"id":"external-signup-notice-accepted","text":"external_signup_notice_accepted","level":2},{"id":"external-signup-notice-snapshot","text":"external_signup_notice_snapshot","level":2},{"id":"handle-publish-failed","text":"handle_publish_failed","level":2},{"id":"keyboard-shortcuts","text":"keyboard_shortcuts","level":2}]
 prev: {"path":"/docs/admin-external-users-2/","title":"External users"}
 next: {"path":"/docs/admin-system-configuration/","title":"System configuration"}
 parent: "admin-configuration"
@@ -18,6 +18,9 @@ you learning switches a reader sets for themselves are listed in
 <h2 id="app-settings">app_settings</h2>
 <p><strong>Default: </strong><em>(unset)</em></p>
 <p>The Pixelfed app&#39;s own switches for this account, as JSON (<code>updated_at</code> and the <code>common</code> groups), stored for <code>/api/v1.1/compose/settings</code> the way Pixelfed stores them so that a reinstalled app finds itself as it was left. Only Pixelfed&#39;s own switches are kept; the server interprets none of them.</p>
+<h2 id="break-reminder-minutes">break_reminder_minutes</h2>
+<p><strong>Default: </strong><em>(unset)</em></p>
+<p>After how many minutes of continuous use the apps suggest a break: each person&#39;s own choice under <strong>Settings → Reading → Break reminder</strong> (or from an Aloha Social app), 30 while unset, <code>0</code> off. There is no server-wide setting.</p>
 <h2 id="external-signup-notice-version">external_signup_notice_version</h2>
 <p><strong>Default: </strong><em>(unset)</em></p>
 <p>The version of the signup notice an external user accepted, when <code>external_signup_notice_required</code> was on at registration. Removed with the account.</p>
