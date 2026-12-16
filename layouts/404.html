@@ -1,15 +1,21 @@
-{{ define "main" }}
-<section class="mx-auto flex w-full max-w-7xl flex-col items-start px-5 py-24 sm:px-8 lg:px-12">
-  <span class="eyebrow">404</span>
-  <h1 class="mt-5 text-[2.6rem] leading-[1.05] tracking-[-0.03em] text-ink-strong sm:text-[3.4rem]">This page is not here.</h1>
-  <p class="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
-    The address may have changed, or the page may never have existed. Documentation,
-    features and the getting-started guide are all one click away.
-  </p>
-  <div class="mt-8 flex flex-wrap gap-3">
-    <a href="/" class="btn btn-primary">Back to the start</a>
-    <a href="/docs/" class="btn btn-outline">Documentation</a>
-    <a href="/features/" class="btn btn-quiet">Browse features</a>
+{{- define "main" }}
+<section class="relative overflow-hidden">
+  <div class="bg-dots pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden="true"></div>
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="240" height="240" class="flower flower-1">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="96" height="96" class="flower flower-2">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3">
+  <div style="min-height:70vh" class="relative flex items-center">
+  {{ partial "ui/container-open.html" (dict "class" "relative flex flex-col items-center justify-center py-20 text-center") }}
+    <span class="blob tint-sea">{{ partial "icon.html" (dict "name" "search" "class" "size-6") }}</span>
+    <p class="mt-8 font-brand leading-none font-semibold tracking-[-0.04em] text-coral" style="font-size:5rem">404</p>
+    <h1 class="mt-4 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "notfound_title" }}</h1>
+    <p class="mt-4 max-w-md text-[16.5px] leading-relaxed text-muted">{{ T "notfound_body" }}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+      <a href="{{ partial "clean-url.html" site.Home.RelPermalink }}" class="btn btn-primary">{{ partial "icon.html" (dict "name" "home" "class" "size-4") }}{{ T "notfound_home" }}</a>
+      <a href="{{ relLangURL "/features" }}" class="btn btn-outline">{{ T "explore_features" }}</a>
+    </div>
+    <p class="mt-10"><span class="sticker tint-sun">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ T "notfound_sticker" }}</span></p>
+  </div>
   </div>
 </section>
-{{ end }}
+{{- end }}

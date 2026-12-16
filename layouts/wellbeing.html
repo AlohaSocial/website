@@ -1,0 +1,46 @@
+{{- define "main" }}
+{{- /* Well-being: a ranked list of what Aloha Social does for people, most impactful first.
+       The points, intro and further reading live in the page's front matter. */ -}}
+{{ partial "ui/page-header.html" (dict
+  "eyebrow" "Aloha Social"
+  "title" (.Title | htmlEscape)
+  "lede" (.Params.lede | htmlEscape)
+  "sticker" .Params.sticker
+  "tint" .Params.tint) }}
+
+<section class="py-12 sm:py-16">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="max-w-3xl">
+      <p class="eyebrow">{{ .Params.order_note }}</p>
+      <ol class="mt-4" data-stagger>
+        {{- range $i, $p := .Params.points }}
+        <li class="grid gap-3 border-b border-line py-7 sm:grid-cols-[3.5rem_minmax(0,1fr)] sm:gap-6">
+          <span class="reason-num tint-{{ index (slice "coral" "sea" "sun") (mod (add $i 1) 3) }}" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+          <div class="min-w-0">
+            <h2 class="text-[1.2rem] leading-snug text-ink-strong sm:text-[1.4rem]">{{ $p.title }}</h2>
+            <p class="mt-2.5 text-[15.5px] leading-relaxed text-muted">{{ $p.body | markdownify }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-line py-16 sm:py-20" aria-labelledby="further-heading">
+  {{ partial "ui/container-open.html" dict }}
+    <h2 id="further-heading" class="text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong">{{ .Params.further_title }}</h2>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {{- range $i, $c := .Params.further }}
+      {{- $external := hasPrefix $c.href "http" }}
+      <a href="{{ $c.href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }} class="tint-card group min-h-52 tint-{{ index (slice "coral" "sun" "sea") $i }}">
+        <span class="blob">{{ partial "icon.html" (dict "name" $c.icon "class" "size-6" "stroke" 2) }}</span>
+        <h3 class="mt-5 text-[1.3rem] leading-tight text-ink-strong">{{ $c.title }}</h3>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-muted">{{ $c.body }}</p>
+        <span class="mt-auto pt-4 text-coral">{{ partial "icon.html" (dict "name" (cond $external "arrow-up-right" "arrow-right") "class" "size-4") }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

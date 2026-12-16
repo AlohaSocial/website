@@ -1,0 +1,29 @@
+{{- /* The links come from the language's menus.footer in hugo.toml. */ -}}
+<footer class="wave-top bg-deepsea text-sand">
+  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 py-10 sm:py-12">
+    <nav aria-label="{{ T "nav_footer" }}" class="mb-10">
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-2">
+        {{- range site.Menus.footer }}
+        <li><a href="{{ .URL }}" class="text-[14px] leading-relaxed text-sand/75 hover:text-white transition-colors">{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+
+    <div class="border-t border-sand/15 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        {{ partial "brand-logo.html" (dict "height" 28 "onDark" true) }}
+        <p class="text-[13.5px] text-sand/75">{{ T "footer_tagline" }}</p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center text-[13px] text-sand/60">
+        <a href="{{ hugo.Data.site.SITE.server }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          {{ T "footer_source" }}
+          {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-3") }}
+        </a>
+        <span>·</span>
+        <span>{{ T "footer_free" }}</span>
+        <span>·</span>
+        <span>{{ T "footer_copyright" }}</span>
+      </div>
+    </div>
+  </div>
+</footer>

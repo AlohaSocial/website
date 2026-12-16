@@ -1,0 +1,72 @@
+---
+title: Aloha Social
+layout: home
+# "How it works": what the organisation running a server decides.
+inside:
+  - term: Who can join
+    note: Sign-up can be open, need approval or work by invitation. Members, customers or the public can get a social-only account.
+  - term: Moderation
+    note: Warn, mark sensitive, silence, take down or suspend. Every action names the moderator and is kept in an audit log.
+  - term: Where data lives
+    note: Posts, media and statistics stay on the organisation's own server, under its own backup and retention rules.
+  - term: Free to leave
+    note: Everyone can export all their posts and media, or move their account to another server and take their followers along.
+# Compatible services and networks that work with Aloha Social
+compatibleServices:
+  - name: ActivityPub
+    description: Fediverse identities and federated content
+  - name: Mastodon
+    description: Follow, reply and use Mastodon apps
+  - name: Pixelfed
+    description: Photos and stories
+  - name: PeerTube
+    description: Video channels in both directions
+  - name: GoToSocial
+    description: ActivityPub interoperability
+  - name: Akkoma
+    description: ActivityPub interoperability
+  - name: Bluesky
+    description: Optional, when the administrator sets it up
+  - name: Eurosky
+    description: Optional, when the administrator sets it up
+# Why-Aloha-Social highlights, linked to their reasons on /why.
+highlights:
+  - href: /why#big-picture
+    icon: key-round
+    title: One login, nothing new to learn
+    body: Everyone on your server gets a social address like @you@your.cloud and signs in with the login they already have, including single sign-on and two-factor.
+  - href: /why#calm-social-media
+    icon: bell
+    title: Calm by design
+    body: No like or follower counts, no buzzing from strangers, and a “For you” feed that tells you why each post is there.
+  - href: /why#privacy-by-default
+    icon: lock
+    title: Private by default
+    body: No ads, no tracking code, no map or GIF services. Photos lose their location data before anyone else sees them.
+  - href: /why#organisations
+    icon: users
+    title: Made for organisations
+    body: Team accounts, social-only sign-ups for outsiders, and moderation with a full audit log.
+# Where each kind of visitor should go.
+pathways:
+  - icon: users
+    title: I want to use it
+    body: Join through your organisation or community, or ask them to set it up.
+    href: /get-started
+    label: Get started
+  - icon: server
+    title: I run a server
+    body: Install the app, connect it to the Fediverse, and moderate it day to day.
+    href: /docs/admin
+    label: For administrators
+  - icon: code2
+    title: I build on it
+    body: The client API, federation protocol, operations and architecture, all in the open.
+    href: https://github.com/AlohaSocial/social/tree/main/docs
+    label: For developers
+  - icon: shield-check
+    title: I want the details
+    body: How a post travels, what the server signs, and what it keeps.
+    href: https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md
+    label: How it works
+---

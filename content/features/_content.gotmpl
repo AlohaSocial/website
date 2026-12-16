@@ -1,0 +1,23 @@
+{{- /* One page per feature, rendered by layouts/feature.html, in every language:
+       data/features.json for English, data/features_<lang>.json (features_de.json)
+       for the others. The page text around the data comes from i18n/<lang>.yaml. */ -}}
+{{- .EnableAllLanguages -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $data := index hugo.Data (printf "features_%s" $lang) | default hugo.Data.features -}}
+{{- range $data.FEATURES }}
+  {{- $.AddPage (dict
+    "path" .slug
+    "kind" "page"
+    "title" (printf "%s — %s" .nav .title)
+    "description" .lede
+    "layout" "feature"
+    "params" (dict
+      "slug" .slug
+      "og" (dict "title" (T "feature_og_title" (dict "Name" .nav)) "description" .lede "image" "/brand/og-aloha-social.png")
+      "cta" (dict
+        "title" (T "feature_cta_title")
+        "body" (T "feature_cta_body")
+        "primary" (dict "label" (T "get_started") "href" (relLangURL "/get-started"))
+        "secondary" (dict "label" (T "feature_cta_all") "href" (relLangURL "/features"))))
+  ) }}
+{{- end }}

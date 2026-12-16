@@ -1,515 +1,446 @@
-[
-  {
-    "slug": "write",
-    "nav": "Write",
-    "index": "01",
-    "title": "Compose posts with clear audience and media controls.",
-    "lede": "Choose public, unlisted, followers-only or direct visibility for each post. Replies inherit the original post's audience, so check who will receive a message before sending it.",
-    "image": "/img/readme/composer.jpg",
-    "alt": "The Aloha Social composer with the audience picker, attachment toolbar and scheduling",
-    "width": 1360,
-    "height": 900,
-    "facts": [
-      {
-        "value": "2 GB",
-        "label": "video ceiling, streamed in chunks"
-      },
-      {
-        "value": "881",
-        "label": "animated emoji, no tracker"
-      },
-      {
-        "value": "4",
-        "label": "supported post audiences"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Say who sees it",
-        "body": "Choose public, unlisted, followers-only or direct visibility for each post. A reply keeps the original post's audience and is addressed to the conversation. Posts also carry a language label."
-      },
-      {
-        "heading": "Pictures, video and audio",
-        "body": "JPEG, PNG, GIF, WebP, AVIF and HEIC/HEIF images, plus common video and audio formats, are supported subject to Aloha and server limits. Videos are uploaded in chunks with an app-level ceiling of 2 GB; actual limits can be lower.",
-        "bullets": [
-          "Where ffmpeg is installed, supported .mov or HEVC videos can be converted to H.264 MP4. Conversion is optional and availability depends on server configuration.",
-          "An H.264 MP4 is never re-encoded, so nothing is lost twice.",
-          "PDF, text, Markdown, CSV, ZIP, EPUB, ODF and Office files ride on a post too, drawn as a card you press to download.",
-          "Videos posted to a channel are published as real PeerTube channel videos, so the same video reaches both audiences."
-        ]
-      },
-      {
-        "heading": "Image privacy and accessibility",
-        "body": "Images are stripped of Exif, XMP, IPTC and GPS metadata before storage or delivery. Image adjustments include crop and colour controls. The composer prompts for alt text when a picture has none; it does not block the post if you continue without it.",
-        "bullets": [
-          "A post carrying an undescribed picture says so before it goes. A nudge, never a refusal.",
-          "Click or drag a crosshair to say where the subject is, so a square crop never cuts somebody's head off. It federates, so other servers crop it correctly too.",
-          "Blurhash placeholders keep a timeline from jumping as pictures load."
-        ]
-      },
-      {
-        "heading": "Polls, warnings and quotes",
-        "body": "Create polls with up to four options and add a content warning. Quote posts carry the original author’s permission; remote quote support varies between services. Custom emoji appear remotely where the receiving service supports their ActivityPub markup.",
-        "bullets": [
-          "The picker includes 881 Noto animated emoji served by the host installation; it does not load them from Giphy or Tenor.",
-          "Anything up to 120 characters can go out drawn big on colour as a card, with the words still searchable in the post.",
-          "/dice, /flip and /pick are played when the post goes out and posted as plain text, so a Mastodon reader sees the same result."
-        ]
-      },
-      {
-        "heading": "Send it later",
-        "body": "Pick a time at least five minutes out and Post becomes Schedule. The waiting posts are listed in Settings, each with a way to cancel one."
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/user-writing-a-post/",
-        "label": "Everything the composer carries"
-      },
-      {
-        "href": "/docs/user-writing-a-post/",
-        "label": "Writing a post, step by step"
-      },
-      {
-        "href": "/docs/start/",
-        "label": "Getting started"
-      }
-    ]
-  },
-  {
-    "slug": "read",
-    "nav": "Read",
-    "index": "02",
-    "title": "Choose between followed, local and federated timelines.",
-    "lede": "Switch between posts from accounts you follow, posts from your server and posts it has discovered from other servers. Photos and videos have their own views.",
-    "image": "/img/readme/dark.jpg",
-    "alt": "The Aloha Social timeline in dark mode",
-    "width": 1360,
-    "height": 900,
-    "facts": [
-      {
-        "value": "0",
-        "label": "scores shown by default"
-      },
-      {
-        "value": "j k l f b",
-        "label": "keyboard, and ? for the list"
-      },
-      {
-        "value": "30 s",
-        "label": "polling without notify_push"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "For You, with reasons you can inspect",
-        "body": "An optional ranked feed built from eligible posts already available to the server, followed accounts, content signals, freshness and feedback. It can also use bounded discovery and cached remote feeds when local candidates are sparse.",
-        "bullets": [
-          "Recommendation explanations are limited to the For You context; ordinary timelines do not carry them.",
-          "Post menus offer reversible feedback such as hiding a post or seeing less of similar content.",
-          "Behavioral learning has a separate consent control; learned data is private to the account and is not federated.",
-          "Administrators control availability, and readers can pause or reset learning and export supported data."
-        ]
-      },
-      {
-        "heading": "Shorts and vertical video",
-        "body": "Shorts are brief vertical videos that can be shared as regular posts or set to expire after 24 hours. Their visibility and how they appear on remote services depend on the selected audience and compatibility of those services.",
-        "bullets": [
-          "The full-screen feed lets viewers move through vertical video posts.",
-          "Temporary Shorts are intended for followers and expire after a day.",
-          "Remote story-style display depends on whether the receiving service supports it."
-        ]
-      },
-      {
-        "heading": "Photos, videos and remote media",
-        "body": "Browse image and video posts in dedicated views. PeerTube videos play inline with chapters and “continue watching”, and every channel has an RSS feed for podcast apps.",
-        "bullets": [
-          "Remote video chapters and playback progress are displayed where the remote server sends them.",
-          "Photos and videos have their own views, with trending pictures and videos beside the trends.",
-          "Video channels federate with PeerTube in both directions — published out, played back in."
-        ]
-      },
-      {
-        "heading": "Less of a scoreboard",
-        "body": "Like, boost and follower counts are hidden by default; you can choose to show them. My Feed remains chronological. The optional For You feed ranks eligible candidates, explains recommendations and provides separate controls for feedback and consented learning."
-      },
-      {
-        "heading": "Control what reaches you",
-        "body": "Notification policies can hold selected activity for review instead of sending an alert. Digests and quiet hours help you choose when notifications arrive. Block, mute and word filters are available from profiles and posts."
-      },
-      {
-        "heading": "Keyboard and reduced motion",
-        "body": "The web app supports keyboard navigation, and the site respects your device’s reduced-motion preference. Live updates depend on the host server’s push configuration; otherwise the client checks periodically."
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/for-you/",
-        "label": "How the For You feed is built"
-      },
-      {
-        "href": "/docs/user-reading/",
-        "label": "Reading: feeds, media and threads"
-      },
-      {
-        "href": "/docs/user-keyboard-shortcuts/",
-        "label": "Keyboard shortcuts"
-      }
-    ]
-  },
-  {
-    "slug": "converse",
-    "nav": "Converse",
-    "index": "03",
-    "title": "Read a thread and reply in context.",
-    "lede": "Open a post to read its replies in order, follow the conversation and respond to the right message. Notifications and moderation controls are available where you need them.",
-    "image": "/img/readme/thread.png",
-    "alt": "A post opened onto its own page with a threaded conversation beneath it",
-    "width": 1360,
-    "height": 900,
-    "sections": [
-      {
-        "heading": "Threads that hold their shape",
-        "body": "Each reply is followed by the replies to it, oldest first, with a line down its side. A reply whose parent this server does not hold keeps its place in time rather than disappearing, and when the thread shown is shorter than the reply count the page says so."
-      },
-      {
-        "heading": "Reply, react, edit or archive",
-        "body": "Reply, boost, favourite and react with an emoji — which federates as EmojiReact and shows who reacted with what.",
-        "bullets": [
-          "Archive a post: off your profile and out of every timeline, hashtag page and search on this server, with nothing sent to anybody and a way back from Settings.",
-          "Edit it, or delete and write it again — the correction people actually make. What you post next is a new post, and the dialog says so before anything happens.",
-          "The Edited line under a post opens every version of it.",
-          "Bookmark posts you want to return to; saved items remain private to your account."
-        ]
-      },
-      {
-        "heading": "Translation, honestly labelled",
-        "body": "Where the server has a translation provider configured, a post in another language can be translated in place. The interface identifies the provider so readers know they are seeing a machine translation."
-      },
-      {
-        "heading": "Notifications that behave",
-        "body": "A page, not a list of everything: filters across the top, a New line where you left off, and a run of likes of the same post drawn as one card with the faces stacked.",
-        "bullets": [
-          "It marks itself read after it has been in front of you for two seconds, not the instant it renders.",
-          "Five questions decide who may reach you — each answered Allow or Hold for review, with digests and quiet hours beside them.",
-          "Mute a conversation without leaving it; follow-request actions remain available from notifications."
-        ]
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/user-reading/",
-        "label": "Threads and reading posts"
-      },
-      {
-        "href": "/docs/user-writing-a-post/",
-        "label": "Replying to a post"
-      }
-    ]
-  },
-  {
-    "slug": "discover",
-    "nav": "Discover",
-    "index": "04",
-    "title": "Find accounts and topics across the network.",
-    "lede": "Search for people and hashtags using this server and any public directories its operator has enabled. Results identify which directories responded.",
-    "image": "/img/readme/discover.png",
-    "alt": "The Discover page with trending hashtags, starter packs and a cross-server search",
-    "width": 1360,
-    "height": 900,
-    "sections": [
-      {
-        "heading": "Search other servers' directories",
-        "body": "Type a name, a handle or a subject. It uses the APIs those servers publish for strangers to read, holds no credentials for any of them, aggregates nothing and stores nobody. Directories that did not answer are named under the results, so a short list is never mistaken for an empty Fediverse."
-      },
-      {
-        "heading": "People you already know",
-        "body": "Where profile fields are available, Aloha Social can use them to suggest people from the same organisation. The server operator controls the account and directory settings."
-      },
-      {
-        "heading": "Starter packs and trends",
-        "bullets": [
-          "Starter packs — a named handful of accounts with one button that follows all of them. Administrators curate their own.",
-          "Trending hashtags ranked over a window you choose from one hour to ten days. The busiest hour and the busiest ten days are genuinely different lists.",
-          "What other servers are talking about, and a box that finds a hashtag across them — ranked by how many servers named a tag, not by adding up counts from instances that differ in size by four orders of magnitude.",
-          "Trending pictures and videos."
-        ],
-        "body": "A small server's own trending list is what the few people on it posted today, and a new one's is empty. This asks other servers the same question and says whose answer it is — “busy on mastodon.social and misskey.io” rather than a number from nowhere."
-      },
-      {
-        "heading": "Explore, and search",
-        "body": "The sidebar links to followed hashtags, lists and local trends. Search covers people, hashtags and posts visible to your account. Availability of unified search results depends on the server’s search integration."
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/user-finding-and-following-people/",
-        "label": "Directories, starter packs and trends"
-      },
-      {
-        "href": "/docs/user-finding-and-following-people/",
-        "label": "Finding and following people"
-      },
-      {
-        "href": "/docs/atproto/",
-        "label": "Bluesky, and what carries over"
-      }
-    ]
-  },
-  {
-    "slug": "profile",
-    "nav": "Profile",
-    "index": "05",
-    "title": "Profiles, collections and account tools.",
-    "lede": "Add a banner, bio and profile details; links can be verified when the page you name links back. Profiles also provide access to posts and account tools.",
-    "image": "/img/readme/profile.jpg",
-    "alt": "An Aloha Social profile with banner, bio, verified links and a grid of posts",
-    "width": 1360,
-    "height": 900,
-    "sections": [
-      {
-        "heading": "Verified links",
-        "body": "A profile field naming a web page earns the tick when that page links back with rel=\"me\" — from an <a> anywhere on it or a <link> in its head. The editor says which of your fields are verified and when each was last proved, and hands you the line to paste on the far end."
-      },
-      {
-        "heading": "Featured hashtags and highlights",
-        "body": "Up to ten tags pinned under the bio, saying what the account is about in its own words. The editor starts from the tags you already post with most rather than an empty box. Highlights is a twelve-week posting chart and the tags somebody keeps coming back to."
-      },
-      {
-        "heading": "Collections and team accounts",
-        "bullets": [
-          "Collections — Pixelfed's albums — as a tab of the profile: a shelf of the account's collections, each a page of its posts drawn as the profile grid.",
-          "Team accounts can be connected to a group, so the group’s membership determines who can post from the shared identity.",
-          "Who wrote each post is recorded and shown to the team and to moderators, and to nobody else."
-        ],
-        "body": "A team account is an actor like any other: followable from Mastodon and Pixelfed, moderatable, with its own followers."
-      },
-      {
-        "heading": "Private account statistics",
-        "body": "Review activity for the last 30 days beside the previous 30 days, including estimated reach, interactions, likes and boosts. The report includes per-post details and can be exported as CSV or JSON; it is generated for the account owner.",
-        "bullets": [
-          "See which post formats, days, times and hashtags performed best, along with follower activity.",
-          "Figures are calculated from data available to this server; read the report’s notes about what it can measure.",
-          "Export the report as CSV or JSON for your own records."
-        ]
-      },
-      {
-        "heading": "Archives and account moves",
-        "body": "Aloha Social documents importing posts and follows from supported services, and exporting an archive in a Mastodon-compatible layout. An account move can notify followers when both servers support ActivityPub migration; imported posts are copies, not moved originals. Check the current guide before relying on a migration or export format."
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/user-managing-your-account/",
-        "label": "Managing your account"
-      },
-      {
-        "href": "/docs/user-writing-a-post/",
-        "label": "Writing a post"
-      },
-      {
-        "href": "/docs/moving/",
-        "label": "Moving an account"
-      }
-    ]
-  },
-  {
-    "slug": "safety",
-    "nav": "Safety",
-    "index": "06",
-    "title": "Choose how to protect your attention and account.",
-    "lede": "Block or mute accounts, filter words, review who can reach you and report content. Available privacy controls depend on server settings and remote-service support.",
-    "image": "/img/readme/settings.png",
-    "alt": "Aloha Social account settings: default visibility, discoverability, filters and migration",
-    "width": 1360,
-    "height": 900,
-    "sections": [
-      {
-        "heading": "Keep personal data on the server",
-        "body": "Aloha Social does not need a third-party GIF or map service for the features described here. Post locations are entered by people rather than looked up through a geocoder. Link previews are fetched by the server and are not federated.",
-        "bullets": [
-          "Exif, XMP, IPTC and GPS metadata are removed from images before storage or delivery.",
-          "Recommendation learning data is account-scoped, stays on the instance and is not federated.",
-          "Private notes about accounts are visible only to the person who wrote them.",
-          "The built-in emoji picker includes 881 Noto animated emoji without using Giphy or Tenor."
-        ]
-      },
-      {
-        "heading": "Block, mute, filter",
-        "bullets": [
-          "Block severs a relationship in both directions and hides somebody everywhere.",
-          "Mute hides them from your timelines and optionally your notifications without them ever knowing — for an hour, a day, seven days, thirty, or until you lift it.",
-          "Filtered words apply to every timeline this app draws, folded behind the filter's name or taken out altogether, and can expire on their own.",
-          "Per-user domain blocks, conversation mute, and hide-their-boosts beside the bell that says tell me when they post."
-        ],
-        "body": "Nobody is told, nothing is deleted, and what is currently being taken away is said at the top of the page rather than left to be noticed as gaps in a conversation."
-      },
-      {
-        "heading": "Who may reach you",
-        "body": "Notification policies can consider whether you follow someone, whether they follow you, whether their account is new, whether a private mention was unsolicited and whether their server is limited. Each category can be allowed or held for review. Defaults depend on account age and server policy."
-      },
-      {
-        "heading": "Report content and filter feeds",
-        "body": "Reports can be sent to the server’s moderators; where forwarding is enabled, reports about remote accounts are relayed without exposing the reporting account’s identity to the remote server. Word filters can hide or fold matching posts. The account settings also include an option to hide posts labelled as AI-generated."
-      },
-      {
-        "heading": "For administrators",
-        "body": "Moderators can review reports, limit or suspend accounts, remove posts and reverse decisions. Actions are recorded with the responsible moderator in the audit log. Operators can configure review queues, domain blocks and retention rules for remote content."
-      }
-    ],
-    "docs": [
-      {
-        "href": "/protect/",
-        "label": "How Aloha protects you"
-      },
-      {
-        "href": "/docs/notify/",
-        "label": "Who may reach you, and requests"
-      },
-      {
-        "href": "/rules/",
-        "label": "Rules for using Aloha Social"
-      }
-    ]
-  },
-  {
-    "slug": "notify",
-    "nav": "Notify",
-    "index": "07",
-    "title": "Notifications that stay quiet until they matter.",
-    "lede": "One page with filters across the top, a New line where you left off, and five questions that decide whether somebody is allowed to ring the bell at all.",
-    "image": "/img/readme/notifications.jpg",
-    "alt": "The notifications page with filters across the top and a New line marking where you left off",
-    "width": 1360,
-    "height": 900,
-    "facts": [
-      {
-        "value": "2 s",
-        "label": "in front of you before it marks itself read"
-      },
-      {
-        "value": "5",
-        "label": "questions deciding who may reach you"
-      },
-      {
-        "value": "0",
-        "label": "third-party services involved"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "A page, not a pile",
-        "body": "Filters across the top — All, Mentions, Favourites, Boosts, Follows, Polls, Edits — and a New line where you left off. A run of likes of the same post is drawn as one card with the faces stacked rather than the same post quoted twelve times.",
-        "bullets": [
-          "It marks itself read after it has been in front of you for two seconds, not the instant it renders, so it stops clearing the badge on your phone for things nobody saw.",
-          "Eight people favourited your post arrives as one line, not eight rows.",
-          "Clients read the same grouping, because it is Mastodon 4.3's grouped notifications."
-        ]
-      },
-      {
-        "heading": "Who may reach you",
-        "body": "Five questions about whoever is writing to you — do I follow them, do they follow me, are they new here, is this a private mention I did not ask for, has this server limited them — each answered Allow or Hold for review, in Settings → Notifications beside the digests and quiet hours.",
-        "bullets": [
-          "A held person can still write: everything they do waits together at the top of Activities and raises no bell, push or mail.",
-          "Decide once — accept and they are allowed until you stop allowing them; dismiss and what they sent is gone.",
-          "New accounts start calm: strangers, brand-new accounts, unsolicited private mentions and limited accounts held.",
-          "Clients read it as Mastodon 4.3's notification policy, so drop stays available."
-        ]
-      },
-      {
-        "heading": "Aloha's own bell rings too",
-        "body": "Mentions, favourites, boosts, new followers, follow requests, edits of posts you boosted and polls you voted in all reach the server’s notifications and its mail digest, each linking into this app rather than out to a remote server.",
-        "bullets": [
-          "A follow request carries Accept and Decline on the bell entry itself.",
-          "Mute a conversation from any post's menu: the thread stays on your timelines and stops notifying you until you unmute it."
-        ]
-      }
-    ],
-    "docs": [
-      {
-        "href": "/docs/notify/",
-        "label": "Notification policy, page by page"
-      },
-      {
-        "href": "/docs/user-filtering-out-words/",
-        "label": "Muting and filtering"
-      }
-    ]
-  },
-  {
-    "slug": "nextcloud",
-    "nav": "Workspace",
-    "index": "08",
-    "title": "It behaves like a native part of your workspace.",
-    "lede": "Share from Files, replies in the Comments tab, link cards in Talk and Deck, dashboard widgets, unified search — and one account, one login, one set of rules.",
-    "image": "/brand/screenshot.png",
-    "alt": "Aloha Social inside the workspace, with the app menu and the surrounding navigation visible",
-    "width": 1918,
-    "height": 930,
-    "facts": [
-      {
-        "value": "1",
-        "label": "account, password and two-factor login"
-      },
-      {
-        "value": "10",
-        "label": "files shareable to the composer at once"
-      },
-      {
-        "value": "0",
-        "label": "second place to edit your display name"
-      }
-    ],
-    "sections": [
-      {
-        "heading": "Share to Aloha Social, from Files",
-        "body": "Select a picture or a video — up to ten — pick Share to Aloha Social from the menu, and the composer opens with them already attached. Nothing is uploaded a second time.",
-        "bullets": [
-          "Public replies to a picture you posted from Files appear in the file's Comments tab, and a comment you write there goes out as your reply.",
-          "Other people's comments on the file stay on your server."
-        ]
-      },
-      {
-        "heading": "Links unfurl, search is unified",
-        "body": "Paste a link to a post or a profile into a Talk message, a Text document or a Deck card and it becomes a card with the author, the text and the first picture — only what anybody could read, because the card is cached once for everyone who sees the link.",
-        "bullets": [
-          "Unified search, so Aloha Social posts turn up where every other search result does.",
-          "Dashboard widgets and an entry in the contacts menu.",
-          "The Activity app lists your follows, mentions, boosts and favourites, and puts them in its digest mail. Activity's own notifications stay off: the bell is the bell."
-        ]
-      },
-      {
-        "heading": "One identity, and one way to end it",
-        "body": "Your display name and avatar come from your Aloha account and are changed there — there is no second place to edit a name that would do nothing on an instance whose accounts come from LDAP.",
-        "bullets": [
-          "Deleting a user takes their Fediverse account with it: tombstoned, dropped, and a Delete federated so other servers drop their copies too.",
-          "Group membership decides who may post from a shared team account.",
-          "Same login, same password, same two-factor authentication you already use for files, calendar and chat."
-        ]
-      },
-      {
-        "heading": "Where the workspace stops and the fediverse starts",
-        "body": "Everything federation-shaped — moderation, deliveries, remote media, retention — is handled by the app, not by a setting you have to find. The administrator gets it under Administration → Aloha Social, and you get your account under Settings.",
-        "bullets": [
-          "Announcements from your administrators arrive at the top of your timeline.",
-          "Announcements, filters and limits are server policy, so a quiet server stays quiet for everybody.",
-          "See what is deliberately not there yet in the project's own README before you rely on it."
-        ]
-      }
-    ],
-    "docs": [
-      {
-        "href": "/nextcloud/",
-        "label": "Why it runs in your workspace"
-      },
-      {
-        "href": "/docs/user-filtering-out-words/",
-        "label": "Safety and privacy"
-      },
-      {
-        "href": "/activitypub/native/",
-        "label": "How the app talks to the fediverse"
-      }
-    ]
-  }
-]
+{
+  "FEATURES": [
+    {
+      "slug": "write",
+      "nav": "Write",
+      "index": "01",
+      "title": "Write a post and choose who sees it.",
+      "lede": "For each post, choose public, unlisted, followers-only or direct. A reply keeps the audience of the post it answers, so a quick look at the audience tells you who will read it.",
+      "image": "/img/readme/composer.jpg",
+      "alt": "The Aloha Social composer, with the audience picker, attachment buttons and scheduling",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 GB",
+          "label": "maximum video size, uploaded piece by piece"
+        },
+        {
+          "value": "881",
+          "label": "animated emoji, served from your own server"
+        },
+        {
+          "value": "4",
+          "label": "audiences to choose from for each post"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Say who sees it",
+          "body": "Choose public, unlisted, followers-only or direct for each post. A reply keeps the original post’s audience and goes to the people in the conversation. Each post also carries a language label."
+        },
+        {
+          "heading": "Pictures, video and audio",
+          "body": "Add photos as JPEG, PNG, GIF, WebP, AVIF or HEIC, along with common video and audio formats. Large videos upload piece by piece, up to 2 GB each. Your server may set a lower limit.",
+          "bullets": [
+            "Videos in .mov or HEVC can be converted to a widely supported MP4 when your server offers it.",
+            "A video that is already a standard MP4 is never re-encoded, so it keeps its full quality.",
+            "Attach documents too. PDF, text, Markdown, CSV, ZIP, EPUB, ODF and Office files appear as a card people can press to download.",
+            "Videos you post to a channel also appear as PeerTube channel videos, so one upload reaches both audiences."
+          ]
+        },
+        {
+          "heading": "Privacy and alt text",
+          "body": "Hidden data in your photos, including GPS location, is removed before they are stored or sent. You can crop a picture and adjust its colour before you post.",
+          "bullets": [
+            "If a picture has no description, you get a gentle reminder to add alt text. It is a nudge, never a refusal.",
+            "Click or drag a crosshair to mark where the subject is, so a square crop never cuts off someone’s head. Other servers receive it too, so they crop it correctly.",
+            "Soft placeholders hold each picture’s place while it loads, so your timeline doesn’t jump."
+          ]
+        },
+        {
+          "heading": "Polls, warnings and quotes",
+          "body": "Ask a question with a poll of up to four options, or add a content warning to a sensitive post. Quote posts respect the original author’s permission. Other servers may show quotes and custom emoji differently.",
+          "bullets": [
+            "The emoji picker has 881 animated Noto emoji, served from your own server rather than from Giphy or Tenor.",
+            "Anything up to 120 characters can go out as big text on a colour card, and the words stay searchable.",
+            "Play a little with /dice, /flip and /pick. The result is settled when the post goes out and shared as plain text, so readers on Mastodon see the same outcome."
+          ]
+        },
+        {
+          "heading": "Send it later",
+          "body": "Pick a time at least five minutes ahead and Post becomes Schedule. Your waiting posts are listed in Settings, where you can cancel any of them."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Everything you can add to a post"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Writing a post, step by step"
+        },
+        {
+          "href": "/get-started",
+          "label": "Getting started"
+        }
+      ]
+    },
+    {
+      "slug": "read",
+      "nav": "Read",
+      "index": "02",
+      "title": "Follow your people, your server or the wider network.",
+      "lede": "Switch between posts from the accounts you follow, posts from people on your server and posts from across other servers. Photos and videos have views of their own.",
+      "image": "/img/readme/dark.jpg",
+      "alt": "The Aloha Social timeline in dark mode",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "0",
+          "label": "like and follower counts shown by default"
+        },
+        {
+          "value": "j k l f b",
+          "label": "keyboard shortcuts; press ? to see them all"
+        },
+        {
+          "value": "30 s",
+          "label": "between checks for new posts when live updates are off"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "For You, and why each post is there",
+          "body": "An optional feed that mixes in posts you might like. It looks at the accounts you follow, what posts are about, how fresh they are and the feedback you give. When your server is quiet, it can bring in posts from other servers too.",
+          "bullets": [
+            "Each For You post tells you why it is there. Your other timelines stay plain.",
+            "Hide a post or ask to see less of something like it, and change your mind any time.",
+            "Learning from what you read needs your consent. What it learns stays private to your account and is never sent to other servers.",
+            "You can pause or reset the learning and export your data. Your administrator decides whether the feed is offered."
+          ]
+        },
+        {
+          "heading": "Shorts and vertical video",
+          "body": "Shorts are brief vertical videos. Share one as a regular post, or let it disappear after 24 hours.",
+          "bullets": [
+            "Watch vertical videos one after another in a full-screen feed.",
+            "Temporary Shorts are for your followers and disappear after a day.",
+            "Other servers may show them differently."
+          ]
+        },
+        {
+          "heading": "Photos and video",
+          "body": "Browse picture and video posts in views of their own. PeerTube videos play right in the timeline, with chapters and “continue watching”. Every channel has an RSS feed you can add to your podcast app.",
+          "bullets": [
+            "Videos from other servers show chapters and your progress too, when those servers share them.",
+            "See trending pictures and videos alongside the trending topics.",
+            "Video channels work with PeerTube both ways: your videos go out, and theirs play here."
+          ]
+        },
+        {
+          "heading": "Less of a scoreboard",
+          "body": "Like, boost and follower counts are hidden by default, so you can share without chasing numbers. You can show them if you like. My Feed stays in time order. For You is optional, explains its choices and lets you give feedback."
+        },
+        {
+          "heading": "Control what reaches you",
+          "body": "Choose which activity waits for you to review instead of sending an alert. Digests and quiet hours let you decide when notifications arrive. You can block, mute or filter words right from a profile or a post."
+        },
+        {
+          "heading": "Keyboard and reduced motion",
+          "body": "Move around the web app with your keyboard. Aloha Social follows your device’s reduced-motion setting. New posts arrive live, and when live updates are not set up, the app checks for them every 30 seconds."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/For-You.md",
+          "label": "How the For You feed works"
+        },
+        {
+          "href": "/docs/user#reading",
+          "label": "Reading: feeds, media and threads"
+        },
+        {
+          "href": "/docs/user#keyboard-shortcuts",
+          "label": "Keyboard shortcuts"
+        }
+      ]
+    },
+    {
+      "slug": "converse",
+      "nav": "Converse",
+      "index": "03",
+      "title": "Follow a conversation and reply in the right place.",
+      "lede": "Open a post to read its replies in order and answer exactly the message you mean. Notifications and moderation tools are there when you need them.",
+      "image": "/img/readme/thread.png",
+      "alt": "A post opened on its own page, with a threaded conversation beneath it",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Threads that hold their shape",
+          "body": "Each reply sits under the post it answers, oldest first, with a line down the side so you can see who is talking to whom. If your server doesn’t have the post a reply answers, the reply keeps its place in time instead of vanishing. When some replies are missing, the page tells you."
+        },
+        {
+          "heading": "Reply, react, edit or archive",
+          "body": "Reply, boost, favourite or react with an emoji, and see who reacted with what.",
+          "bullets": [
+            "Archive a post to take it off your profile and out of timelines, hashtag pages and search on your server. Nobody is notified, and you can bring it back from Settings.",
+            "Edit a post, or delete it and write it again. Before anything happens, the dialog tells you that what you post next is a new post.",
+            "The Edited line under a post opens every version of it.",
+            "Bookmark posts you want to come back to. Only you can see your bookmarks."
+          ]
+        },
+        {
+          "heading": "Translation, honestly labelled",
+          "body": "If your server offers translation, you can translate a post in another language right where it is. Aloha Social names the service, so you know you are reading a machine translation."
+        },
+        {
+          "heading": "Notifications that behave",
+          "body": "One page, not an endless list: filters across the top, a New line where you left off, and a run of likes on the same post shown as one card with the faces stacked.",
+          "bullets": [
+            "A notification counts as read only after it has been on screen for two seconds, not the moment it loads.",
+            "Five questions decide who may reach you. Answer each with Allow or Hold for review, and set digests and quiet hours right beside them.",
+            "Mute a conversation without leaving it, and handle follow requests straight from your notifications."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#reading",
+          "label": "Threads and reading posts"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Replying to a post"
+        }
+      ]
+    },
+    {
+      "slug": "discover",
+      "nav": "Discover",
+      "index": "04",
+      "title": "Find people and topics across the network.",
+      "lede": "Search for people and hashtags on your server and in the public directories your administrator has turned on. The results show which directories answered.",
+      "image": "/img/readme/discover.png",
+      "alt": "The Discover page with trending hashtags, starter packs and a search across servers",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Search other servers’ directories",
+          "body": "Type a name, a handle or a topic. Aloha Social asks other servers’ public directories directly. It needs no account with them and keeps no copy of anyone. Directories that didn’t answer are listed under the results, so a short list never looks like an empty Fediverse."
+        },
+        {
+          "heading": "People you already know",
+          "body": "Aloha Social can suggest people from your own organisation, using the profile details your workspace already has. Your administrator manages these settings."
+        },
+        {
+          "heading": "Starter packs and trends",
+          "bullets": [
+            "Starter packs: a named group of accounts you can follow with one button. Your administrators put together their own.",
+            "Trending hashtags over a time span you choose, from one hour to ten days. The busiest hour and the busiest ten days are genuinely different lists.",
+            "See what other servers are talking about, and find a hashtag across all of them. Tags are ranked by how many servers mention them, so one huge server doesn’t drown out the rest.",
+            "Trending pictures and videos."
+          ],
+          "body": "On a small server, the trending list shows only what a few people posted today, and on a new one it is empty. Aloha Social also asks other servers and tells you whose answer you are seeing: “busy on mastodon.social and misskey.io” rather than a number from nowhere."
+        },
+        {
+          "heading": "Explore and search",
+          "body": "The sidebar takes you to the hashtags you follow, your lists and local trends. Search finds people, hashtags and posts you are allowed to see."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#finding-and-following-people",
+          "label": "Directories, starter packs and trends"
+        },
+        {
+          "href": "/docs/user#finding-and-following-people",
+          "label": "Finding and following people"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
+          "label": "Bluesky, and what carries over"
+        }
+      ]
+    },
+    {
+      "slug": "profile",
+      "nav": "Profile",
+      "index": "05",
+      "title": "A profile in your own words, and tools for your account.",
+      "lede": "Add a banner, a bio and profile details. A link gets a verified tick when the page you name links back. Your posts and account tools are right there on your profile.",
+      "image": "/img/readme/profile.jpg",
+      "alt": "An Aloha Social profile with banner, bio, verified links and a grid of posts",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Verified links",
+          "body": "Add a link to your website or another profile. When that page links back to you, your link gets a tick. The editor shows which links are verified and when each was last checked, and gives you the line to paste on the other page."
+        },
+        {
+          "heading": "Featured hashtags and highlights",
+          "body": "Pin up to ten hashtags under your bio to say what your account is about, in your own words. The editor starts with the tags you already use most, so you never face an empty box. Highlights shows a twelve-week posting chart and the tags you keep coming back to."
+        },
+        {
+          "heading": "Collections and team accounts",
+          "bullets": [
+            "Collections work like Pixelfed albums and have their own tab on your profile. Each one opens as a page of its posts, shown as a grid.",
+            "Connect a team account to a group, and the group’s members can post from the shared account.",
+            "The team and moderators can see who wrote each post. Nobody else can."
+          ],
+          "body": "A team account works like any other account. People on Mastodon and Pixelfed can follow it, moderators can look after it, and it has its own followers."
+        },
+        {
+          "heading": "Private account statistics",
+          "body": "See how your last 30 days compare with the 30 before, including estimated reach, interactions, likes and boosts, with details for each post. The report is just for you.",
+          "bullets": [
+            "Find out which post formats, days, times and hashtags worked best, and how active your followers are.",
+            "Figures come from what your server can see. The report’s notes explain what it can measure.",
+            "Export the report as CSV or JSON for your own records."
+          ]
+        },
+        {
+          "heading": "Archives and account moves",
+          "body": "Import your posts and follows from supported services, and export an archive in a Mastodon-compatible format. When you move to another server, your followers can be told where you went, as long as that server supports it. Imported posts are copies, and the originals stay where they were."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#managing-your-account",
+          "label": "Managing your account"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Writing a post"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Moving.md",
+          "label": "Moving an account"
+        }
+      ]
+    },
+    {
+      "slug": "safety",
+      "nav": "Safety",
+      "index": "06",
+      "title": "Protect your attention and your account.",
+      "lede": "Block or mute accounts, filter words, decide who can reach you and report posts to your moderators.",
+      "image": "/img/readme/settings.png",
+      "alt": "Aloha Social account settings for default visibility, discoverability, filters and moving your account",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Your data stays on your server",
+          "body": "Aloha Social doesn’t need an outside GIF or map service. You add a place to a post by typing it, so nothing is looked up elsewhere. Your server fetches link previews itself and doesn’t pass them on to other servers.",
+          "bullets": [
+            "Hidden photo data, including GPS location, is removed before anything is stored or sent.",
+            "What For You learns stays with your account on your server and is never sent to other servers.",
+            "Private notes about accounts are seen only by you.",
+            "The emoji picker’s 881 animated Noto emoji come from your own server, not from Giphy or Tenor."
+          ]
+        },
+        {
+          "heading": "Block, mute, filter",
+          "bullets": [
+            "Block cuts the connection both ways and hides someone everywhere.",
+            "Mute hides someone from your timelines, and from your notifications if you like, without them ever knowing. Choose an hour, a day, seven days, thirty days or until you lift it.",
+            "Word filters work on every timeline in the app. Matching posts are folded behind the filter’s name or removed altogether, and a filter can expire on its own.",
+            "Block a whole domain just for yourself, mute a conversation or hide someone’s boosts. Or press the bell to hear whenever they post."
+          ],
+          "body": "Nobody is told and nothing is deleted. The top of the page shows what is currently hidden, so you never wonder why a conversation has gaps."
+        },
+        {
+          "heading": "Who may reach you",
+          "body": "Decide how to treat notifications from people you don’t follow, people who don’t follow you, brand-new accounts, private mentions you didn’t ask for and accounts your server has limited. Allow each group, or hold it for review. New accounts start with calm settings."
+        },
+        {
+          "heading": "Report and filter",
+          "body": "Report a post to your server’s moderators. Reports about people on other servers can be passed on without revealing who you are. Word filters hide or fold matching posts, and a setting lets you hide posts labelled as AI-generated."
+        },
+        {
+          "heading": "For administrators",
+          "body": "Moderators can review reports, limit or suspend accounts, remove posts and undo decisions. Every action is recorded in an audit log with the moderator’s name. Administrators set up review queues, domain blocks and how long content from other servers is kept."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security",
+          "label": "Security and privacy in the app"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Who may reach you, and requests"
+        }
+      ]
+    },
+    {
+      "slug": "notify",
+      "nav": "Notify",
+      "index": "07",
+      "title": "Notifications that stay quiet until they matter.",
+      "lede": "One page with filters across the top, a New line where you left off, and five questions that decide who gets to ring your bell at all.",
+      "image": "/img/readme/notifications.jpg",
+      "alt": "The notifications page with filters across the top and a New line marking where you left off",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 s",
+          "label": "on screen before a notification counts as read"
+        },
+        {
+          "value": "5",
+          "label": "questions decide who may reach you"
+        },
+        {
+          "value": "0",
+          "label": "third-party services involved"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "A page, not a pile",
+          "body": "Filters across the top — All, Mentions, Favourites, Boosts, Follows, Polls, Edits — and a New line where you left off. Likes on the same post arrive as one card with the faces stacked, instead of the same post twelve times over.",
+          "bullets": [
+            "A notification counts as read only after two seconds on screen, so the badge on your phone doesn’t clear for things you never saw.",
+            "“Eight people favourited your post” arrives as one line, not eight rows.",
+            "Apps that understand Mastodon’s grouped notifications show them the same way."
+          ]
+        },
+        {
+          "heading": "Who may reach you",
+          "body": "Five questions about whoever is writing to you: do you follow them, do they follow you, are they new here, is this a private mention you didn’t ask for, and has your server limited them? Answer each with Allow or Hold for review in Settings → Notifications, right beside digests and quiet hours.",
+          "bullets": [
+            "Someone on hold can still write to you. Everything they send waits together at the top of Activities, with no bell, push or email.",
+            "Decide once. Accept, and they are allowed until you change your mind. Dismiss, and what they sent is gone.",
+            "New accounts start calm: strangers, brand-new accounts, unsolicited private mentions and limited accounts are held.",
+            "Apps that understand Mastodon’s notification policy can use it too, including its option to drop notifications entirely."
+          ]
+        },
+        {
+          "heading": "Your workspace bell rings too",
+          "body": "Mentions, favourites, boosts, new followers, follow requests, edits to posts you boosted and polls you voted in also reach your workspace’s notifications and its email digest. Each one opens Aloha Social, not a remote server.",
+          "bullets": [
+            "Accept or decline a follow request right from the notification.",
+            "Mute a conversation from any post’s menu. The thread stays in your timelines but stops notifying you until you unmute it."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Notification policy, page by page"
+        },
+        {
+          "href": "/docs/user#filtering-out-words",
+          "label": "Muting and filtering"
+        }
+      ]
+    }
+  ],
+  "FEATURE_SLUGS": [
+    "write",
+    "read",
+    "converse",
+    "discover",
+    "profile",
+    "safety",
+    "notify"
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "FEATURES": [
+    {
+      "slug": "write",
+      "nav": "Schreiben",
+      "index": "01",
+      "title": "Schreib einen Beitrag und wähle, wer ihn sieht.",
+      "lede": "Wähle für jeden Beitrag öffentlich, nicht gelistet, nur Follower oder direkt. Eine Antwort übernimmt das Publikum des Beitrags, auf den sie antwortet, und ein kurzer Blick auf das Publikum zeigt dir, wer sie lesen wird.",
+      "image": "/img/readme/composer.jpg",
+      "alt": "Der Editor von Aloha Social, mit Publikumsauswahl, Schaltflächen für Anhänge und Planung",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 GB",
+          "label": "maximale Videogröße, Stück für Stück hochgeladen"
+        },
+        {
+          "value": "881",
+          "label": "animierte Emoji, direkt von deinem eigenen Server"
+        },
+        {
+          "value": "4",
+          "label": "Publikumsarten zur Wahl für jeden Beitrag"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Sag, wer ihn sieht",
+          "body": "Wähle für jeden Beitrag öffentlich, nicht gelistet, nur Follower oder direkt. Eine Antwort übernimmt das Publikum des ursprünglichen Beitrags und geht an die Leute im Gespräch. Jeder Beitrag trägt außerdem eine Sprachangabe."
+        },
+        {
+          "heading": "Bilder, Video und Audio",
+          "body": "Füge Fotos als JPEG, PNG, GIF, WebP, AVIF oder HEIC hinzu, dazu gängige Video- und Audioformate. Große Videos werden Stück für Stück hochgeladen, bis zu 2 GB pro Video. Dein Server kann eine niedrigere Grenze setzen.",
+          "bullets": [
+            "Videos in .mov oder HEVC können in ein breit unterstütztes MP4 umgewandelt werden, wenn dein Server das anbietet.",
+            "Ein Video, das schon ein Standard-MP4 ist, wird nie neu kodiert und behält seine volle Qualität.",
+            "Häng auch Dokumente an. PDF, Text, Markdown, CSV, ZIP, EPUB, ODF und Office-Dateien erscheinen als Karte, die man zum Herunterladen antippen kann.",
+            "Videos, die du in einem Kanal postest, erscheinen auch als Videos eines PeerTube-Kanals, so erreicht ein Upload beide Publikumsgruppen."
+          ]
+        },
+        {
+          "heading": "Privatsphäre und Alternativtext",
+          "body": "Versteckte Daten in deinen Fotos, einschließlich des GPS-Standorts, werden entfernt, bevor sie gespeichert oder verschickt werden. Du kannst ein Bild zuschneiden und seine Farben anpassen, bevor du postest.",
+          "bullets": [
+            "Wenn ein Bild keine Beschreibung hat, erinnert dich die App freundlich an einen Alternativtext. Das ist ein Anstoß, nie eine Ablehnung.",
+            "Klick oder zieh ein Fadenkreuz dorthin, wo das Motiv ist, damit ein quadratischer Zuschnitt niemandem den Kopf abschneidet. Andere Server bekommen diese Angabe auch und schneiden das Bild richtig zu.",
+            "Sanfte Platzhalter halten jedem Bild den Platz frei, während es lädt, damit deine Timeline nicht springt."
+          ]
+        },
+        {
+          "heading": "Umfragen, Warnungen und Zitate",
+          "body": "Stell eine Frage mit einer Umfrage mit bis zu vier Optionen, oder füge einem heiklen Beitrag eine Inhaltswarnung hinzu. Zitierte Beiträge respektieren die Erlaubnis der ursprünglichen Person. Andere Server zeigen Zitate und eigene Emoji eventuell anders an.",
+          "bullets": [
+            "Die Emoji-Auswahl hat 881 animierte Noto-Emoji, direkt von deinem eigenen Server statt von Giphy oder Tenor.",
+            "Alles bis 120 Zeichen kann als großer Text auf einer Farbkarte rausgehen, und die Wörter bleiben durchsuchbar.",
+            "Spiel ein bisschen mit /dice, /flip und /pick. Das Ergebnis steht fest, wenn der Beitrag rausgeht, und wird als einfacher Text geteilt, sodass Leute auf Mastodon dasselbe Ergebnis sehen."
+          ]
+        },
+        {
+          "heading": "Später senden",
+          "body": "Wähle eine Zeit, die mindestens fünf Minuten in der Zukunft liegt, und aus „Posten“ wird „Planen“. Deine wartenden Beiträge stehen in den Einstellungen, wo du jeden davon abbrechen kannst."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Alles, was du einem Beitrag hinzufügen kannst (Englisch)"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Einen Beitrag schreiben, Schritt für Schritt (Englisch)"
+        },
+        {
+          "href": "/de/get-started",
+          "label": "Loslegen"
+        }
+      ]
+    },
+    {
+      "slug": "read",
+      "nav": "Lesen",
+      "index": "02",
+      "title": "Folge deinen Leuten, deinem Server oder dem ganzen Netz.",
+      "lede": "Wechsle zwischen Beiträgen von Konten, denen du folgst, Beiträgen von Leuten auf deinem Server und Beiträgen von anderen Servern. Fotos und Videos haben eigene Ansichten.",
+      "image": "/img/readme/dark.jpg",
+      "alt": "Die Timeline von Aloha Social im dunklen Modus",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "0",
+          "label": "Like- und Follower-Zahlen, die standardmäßig angezeigt werden"
+        },
+        {
+          "value": "j k l f b",
+          "label": "Tastenkürzel; drück ?, um alle zu sehen"
+        },
+        {
+          "value": "30 s",
+          "label": "zwischen zwei Prüfungen auf neue Beiträge, wenn Live-Updates aus sind"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Für dich, und warum jeder Beitrag da ist",
+          "body": "Ein optionaler Feed, der Beiträge untermischt, die dir gefallen könnten. Er schaut auf die Konten, denen du folgst, worum es in Beiträgen geht, wie frisch sie sind und welches Feedback du gibst. Wenn auf deinem Server wenig los ist, kann er auch Beiträge von anderen Servern holen.",
+          "bullets": [
+            "Jeder Beitrag in „Für dich“ sagt dir, warum er da ist. Deine anderen Timelines bleiben schlicht.",
+            "Blende einen Beitrag aus oder bitte darum, weniger Ähnliches zu sehen, und überleg es dir jederzeit anders.",
+            "Das Lernen aus dem, was du liest, braucht deine Zustimmung. Was der Feed lernt, bleibt privat bei deinem Konto und wird nie an andere Server geschickt.",
+            "Du kannst das Lernen pausieren oder zurücksetzen und deine Daten exportieren. Deine Admins entscheiden, ob der Feed angeboten wird."
+          ]
+        },
+        {
+          "heading": "Shorts und Hochkant-Videos",
+          "body": "Shorts sind kurze Hochkant-Videos. Teile eines als normalen Beitrag, oder lass es nach 24 Stunden verschwinden.",
+          "bullets": [
+            "Schau Hochkant-Videos eins nach dem anderen in einem bildschirmfüllenden Feed.",
+            "Vorübergehende Shorts sind für deine Follower und verschwinden nach einem Tag.",
+            "Andere Server zeigen sie eventuell anders an."
+          ]
+        },
+        {
+          "heading": "Fotos und Video",
+          "body": "Stöbere in Bild- und Videobeiträgen in eigenen Ansichten. PeerTube-Videos laufen direkt in der Timeline, mit Kapiteln und „Weiterschauen“. Jeder Kanal hat einen RSS-Feed, den du in deiner Podcast-App abonnieren kannst.",
+          "bullets": [
+            "Videos von anderen Servern zeigen ebenfalls Kapitel und deinen Fortschritt, wenn diese Server sie teilen.",
+            "Sieh angesagte Bilder und Videos neben den angesagten Themen.",
+            "Videokanäle funktionieren mit PeerTube in beide Richtungen: Deine Videos gehen raus, und ihre laufen hier."
+          ]
+        },
+        {
+          "heading": "Weniger Punktetafel",
+          "body": "Die Zahlen von Likes, Boosts und Followern sind standardmäßig verborgen, damit du teilen kannst, ohne Zahlen hinterherzujagen. Wenn du möchtest, kannst du sie einblenden. Mein Feed bleibt in zeitlicher Reihenfolge. „Für dich“ ist optional, erklärt seine Auswahl und nimmt dein Feedback an."
+        },
+        {
+          "heading": "Bestimme, was dich erreicht",
+          "body": "Wähle, welche Aktivitäten auf deine Prüfung warten, statt dich zu alarmieren. Mit Zusammenfassungen und Ruhezeiten entscheidest du, wann Benachrichtigungen ankommen. Du kannst direkt aus einem Profil oder einem Beitrag heraus blockieren, stummschalten oder Wörter filtern."
+        },
+        {
+          "heading": "Tastatur und reduzierte Bewegung",
+          "body": "Bewege dich mit der Tastatur durch die Web-App. Aloha Social folgt der Einstellung deines Geräts für reduzierte Bewegung. Neue Beiträge kommen live an, und wenn keine Live-Updates eingerichtet sind, prüft die App alle 30 Sekunden auf neue."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/For-You.md",
+          "label": "So funktioniert der Feed „Für dich“ (Englisch)"
+        },
+        {
+          "href": "/docs/user#reading",
+          "label": "Lesen: Feeds, Medien und Threads (Englisch)"
+        },
+        {
+          "href": "/docs/user#keyboard-shortcuts",
+          "label": "Tastenkürzel (Englisch)"
+        }
+      ]
+    },
+    {
+      "slug": "converse",
+      "nav": "Unterhalten",
+      "index": "03",
+      "title": "Folge einem Gespräch und antworte an der richtigen Stelle.",
+      "lede": "Öffne einen Beitrag, um seine Antworten der Reihe nach zu lesen, und antworte genau auf die Nachricht, die du meinst. Benachrichtigungen und Moderationswerkzeuge sind da, wenn du sie brauchst.",
+      "image": "/img/readme/thread.png",
+      "alt": "Ein Beitrag auf seiner eigenen Seite, darunter ein Gespräch als Thread",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Threads, die in Form bleiben",
+          "body": "Jede Antwort steht unter dem Beitrag, auf den sie antwortet, die älteste zuerst, mit einer Linie an der Seite, damit du siehst, wer mit wem redet. Wenn dein Server den Beitrag nicht hat, auf den eine Antwort sich bezieht, behält die Antwort ihren Platz in der Zeit, statt zu verschwinden. Wenn Antworten fehlen, sagt dir die Seite das."
+        },
+        {
+          "heading": "Antworten, reagieren, bearbeiten oder archivieren",
+          "body": "Antworte, booste, favorisiere oder reagiere mit einem Emoji, und sieh, wer womit reagiert hat.",
+          "bullets": [
+            "Archiviere einen Beitrag, um ihn von deinem Profil und aus Timelines, Hashtag-Seiten und der Suche auf deinem Server zu nehmen. Niemand wird benachrichtigt, und du kannst ihn in den Einstellungen zurückholen.",
+            "Bearbeite einen Beitrag, oder lösche ihn und schreib ihn neu. Bevor etwas passiert, sagt dir der Dialog, dass das, was du als Nächstes postest, ein neuer Beitrag ist.",
+            "Die Zeile „Bearbeitet“ unter einem Beitrag öffnet alle seine Versionen.",
+            "Setz Lesezeichen für Beiträge, zu denen du zurückkehren willst. Nur du siehst deine Lesezeichen."
+          ]
+        },
+        {
+          "heading": "Übersetzung, ehrlich gekennzeichnet",
+          "body": "Wenn dein Server Übersetzungen anbietet, kannst du einen Beitrag in einer anderen Sprache direkt an Ort und Stelle übersetzen. Aloha Social nennt den Dienst, damit du weißt, dass du eine maschinelle Übersetzung liest."
+        },
+        {
+          "heading": "Benachrichtigungen, die sich benehmen",
+          "body": "Eine Seite, keine endlose Liste: Filter oben, eine Linie „Neu“ dort, wo du aufgehört hast, und mehrere Likes für denselben Beitrag als eine Karte mit gestapelten Gesichtern.",
+          "bullets": [
+            "Eine Benachrichtigung gilt erst als gelesen, wenn sie zwei Sekunden auf dem Bildschirm war, nicht schon beim Laden.",
+            "Fünf Fragen entscheiden, wer dich erreichen darf. Beantworte jede mit „Erlauben“ oder „Zur Prüfung zurückhalten“, und stell Zusammenfassungen und Ruhezeiten direkt daneben ein.",
+            "Schalte ein Gespräch stumm, ohne es zu verlassen, und bearbeite Folgeanfragen direkt aus deinen Benachrichtigungen."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#reading",
+          "label": "Threads und Beiträge lesen (Englisch)"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Auf einen Beitrag antworten (Englisch)"
+        }
+      ]
+    },
+    {
+      "slug": "discover",
+      "nav": "Entdecken",
+      "index": "04",
+      "title": "Finde Leute und Themen im ganzen Netz.",
+      "lede": "Suche nach Leuten und Hashtags auf deinem Server und in den öffentlichen Verzeichnissen, die deine Admins eingeschaltet haben. Die Ergebnisse zeigen, welche Verzeichnisse geantwortet haben.",
+      "image": "/img/readme/discover.png",
+      "alt": "Die Seite „Entdecken“ mit angesagten Hashtags, Starterpaketen und einer Suche über Server hinweg",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Verzeichnisse anderer Server durchsuchen",
+          "body": "Gib einen Namen, ein Handle oder ein Thema ein. Aloha Social fragt die öffentlichen Verzeichnisse anderer Server direkt. Es braucht dort kein Konto und speichert keine Kopie von irgendwem. Verzeichnisse, die nicht geantwortet haben, stehen unter den Ergebnissen, damit eine kurze Liste nie wie ein leeres Fediverse aussieht."
+        },
+        {
+          "heading": "Leute, die du schon kennst",
+          "body": "Aloha Social kann dir Leute aus deiner eigenen Organisation vorschlagen, anhand der Profilangaben, die dein Workspace schon hat. Deine Admins verwalten diese Einstellungen."
+        },
+        {
+          "heading": "Starterpakete und Trends",
+          "bullets": [
+            "Starterpakete: eine benannte Gruppe von Konten, denen du mit einem Knopfdruck folgst. Deine Admins stellen eigene zusammen.",
+            "Angesagte Hashtags über einen Zeitraum, den du wählst, von einer Stunde bis zu zehn Tagen. Die geschäftigste Stunde und die geschäftigsten zehn Tage sind wirklich unterschiedliche Listen.",
+            "Sieh, worüber andere Server reden, und finde einen Hashtag über alle hinweg. Tags werden danach sortiert, wie viele Server sie erwähnen, damit ein riesiger Server nicht alle anderen übertönt.",
+            "Angesagte Bilder und Videos."
+          ],
+          "body": "Auf einem kleinen Server zeigt die Trendliste nur, was ein paar Leute heute gepostet haben, und auf einem neuen ist sie leer. Aloha Social fragt deshalb auch andere Server und sagt dir, wessen Antwort du siehst: „viel los auf mastodon.social und misskey.io“ statt einer Zahl aus dem Nichts."
+        },
+        {
+          "heading": "Stöbern und suchen",
+          "body": "Die Seitenleiste bringt dich zu den Hashtags, denen du folgst, zu deinen Listen und zu lokalen Trends. Die Suche findet Leute, Hashtags und Beiträge, die du sehen darfst."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#finding-and-following-people",
+          "label": "Verzeichnisse, Starterpakete und Trends (Englisch)"
+        },
+        {
+          "href": "/docs/user#finding-and-following-people",
+          "label": "Leute finden und ihnen folgen (Englisch)"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
+          "label": "Bluesky, und was davon herüberkommt (Englisch)"
+        }
+      ]
+    },
+    {
+      "slug": "profile",
+      "nav": "Profil",
+      "index": "05",
+      "title": "Ein Profil in deinen eigenen Worten, und Werkzeuge für dein Konto.",
+      "lede": "Füge ein Banner, eine Bio und Profilangaben hinzu. Ein Link bekommt einen Verifiziert-Haken, wenn die genannte Seite zurückverlinkt. Deine Beiträge und Kontowerkzeuge sind direkt auf deinem Profil.",
+      "image": "/img/readme/profile.jpg",
+      "alt": "Ein Profil in Aloha Social mit Banner, Bio, verifizierten Links und einem Raster aus Beiträgen",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Verifizierte Links",
+          "body": "Füge einen Link zu deiner Website oder einem anderen Profil hinzu. Wenn diese Seite auf dich zurückverlinkt, bekommt dein Link einen Haken. Der Editor zeigt, welche Links verifiziert sind und wann jeder zuletzt geprüft wurde, und gibt dir die Zeile, die du auf der anderen Seite einfügst."
+        },
+        {
+          "heading": "Hervorgehobene Hashtags und Highlights",
+          "body": "Heft bis zu zehn Hashtags unter deine Bio, um in deinen eigenen Worten zu sagen, worum es bei deinem Konto geht. Der Editor beginnt mit den Tags, die du schon am häufigsten nutzt, damit du nie vor einem leeren Feld sitzt. Highlights zeigt ein Diagramm deiner Beiträge über zwölf Wochen und die Tags, zu denen du immer wieder zurückkehrst."
+        },
+        {
+          "heading": "Sammlungen und Teamkonten",
+          "bullets": [
+            "Sammlungen funktionieren wie Alben in Pixelfed und haben einen eigenen Tab auf deinem Profil. Jede öffnet sich als Seite mit ihren Beiträgen, als Raster dargestellt.",
+            "Verbinde ein Teamkonto mit einer Gruppe, und die Mitglieder der Gruppe können vom gemeinsamen Konto aus posten.",
+            "Das Team und die Moderation sehen, wer welchen Beitrag geschrieben hat. Sonst niemand."
+          ],
+          "body": "Ein Teamkonto funktioniert wie jedes andere Konto. Leute auf Mastodon und Pixelfed können ihm folgen, die Moderation kann sich darum kümmern, und es hat eigene Follower."
+        },
+        {
+          "heading": "Private Kontostatistiken",
+          "body": "Sieh, wie deine letzten 30 Tage im Vergleich zu den 30 davor abschneiden, einschließlich geschätzter Reichweite, Interaktionen, Likes und Boosts, mit Details zu jedem Beitrag. Der Bericht ist nur für dich.",
+          "bullets": [
+            "Finde heraus, welche Beitragsformate, Tage, Uhrzeiten und Hashtags am besten funktioniert haben und wie aktiv deine Follower sind.",
+            "Die Zahlen kommen aus dem, was dein Server sehen kann. Die Hinweise im Bericht erklären, was er messen kann.",
+            "Exportiere den Bericht als CSV oder JSON für deine eigenen Unterlagen."
+          ]
+        },
+        {
+          "heading": "Archive und Kontoumzüge",
+          "body": "Importiere deine Beiträge und gefolgten Konten aus unterstützten Diensten, und exportiere ein Archiv in einem Mastodon-kompatiblen Format. Wenn du auf einen anderen Server umziehst, können deine Follower erfahren, wohin du gegangen bist, sofern dieser Server das unterstützt. Importierte Beiträge sind Kopien, die Originale bleiben, wo sie waren."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/docs/user#managing-your-account",
+          "label": "Dein Konto verwalten (Englisch)"
+        },
+        {
+          "href": "/docs/user#writing-a-post",
+          "label": "Einen Beitrag schreiben (Englisch)"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Moving.md",
+          "label": "Ein Konto umziehen (Englisch)"
+        }
+      ]
+    },
+    {
+      "slug": "safety",
+      "nav": "Sicherheit",
+      "index": "06",
+      "title": "Schütze deine Aufmerksamkeit und dein Konto.",
+      "lede": "Blockiere Konten oder schalte sie stumm, filtere Wörter, entscheide, wer dich erreichen kann, und melde Beiträge an deine Moderation.",
+      "image": "/img/readme/settings.png",
+      "alt": "Kontoeinstellungen von Aloha Social für Standard-Sichtbarkeit, Auffindbarkeit, Filter und Kontoumzug",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Deine Daten bleiben auf deinem Server",
+          "body": "Aloha Social braucht keinen externen GIF- oder Kartendienst. Einen Ort fügst du einem Beitrag hinzu, indem du ihn eintippst, also wird nichts anderswo nachgeschlagen. Dein Server holt Linkvorschauen selbst und gibt sie nicht an andere Server weiter.",
+          "bullets": [
+            "Versteckte Fotodaten, einschließlich des GPS-Standorts, werden entfernt, bevor etwas gespeichert oder verschickt wird.",
+            "Was „Für dich“ lernt, bleibt bei deinem Konto auf deinem Server und wird nie an andere Server geschickt.",
+            "Private Notizen zu Konten siehst nur du.",
+            "Die 881 animierten Noto-Emoji der Emoji-Auswahl kommen von deinem eigenen Server, nicht von Giphy oder Tenor."
+          ]
+        },
+        {
+          "heading": "Blockieren, stummschalten, filtern",
+          "bullets": [
+            "Blockieren trennt die Verbindung in beide Richtungen und blendet jemanden überall aus.",
+            "Stummschalten blendet jemanden aus deinen Timelines aus, auf Wunsch auch aus deinen Benachrichtigungen, ohne dass die Person es je erfährt. Wähle eine Stunde, einen Tag, sieben Tage, dreißig Tage oder bis du es aufhebst.",
+            "Wortfilter wirken auf jede Timeline in der App. Passende Beiträge werden hinter dem Namen des Filters eingeklappt oder ganz entfernt, und ein Filter kann von selbst ablaufen.",
+            "Sperre eine ganze Domain nur für dich, schalte ein Gespräch stumm oder blende die Boosts von jemandem aus. Oder drück die Glocke, um mitzubekommen, wann immer jemand postet."
+          ],
+          "body": "Niemand wird benachrichtigt, und nichts wird gelöscht. Oben auf der Seite steht, was gerade ausgeblendet ist, damit du dich nie fragst, warum ein Gespräch Lücken hat."
+        },
+        {
+          "heading": "Wer dich erreichen darf",
+          "body": "Entscheide, wie Benachrichtigungen von Leuten behandelt werden, denen du nicht folgst, von Leuten, die dir nicht folgen, von ganz neuen Konten, von ungefragten privaten Erwähnungen und von Konten, die dein Server eingeschränkt hat. Erlaube jede Gruppe, oder halte sie zur Prüfung zurück. Neue Konten starten mit ruhigen Einstellungen."
+        },
+        {
+          "heading": "Melden und filtern",
+          "body": "Melde einen Beitrag an die Moderation deines Servers. Meldungen über Leute auf anderen Servern können weitergegeben werden, ohne zu verraten, wer du bist. Wortfilter blenden passende Beiträge aus oder klappen sie ein, und eine Einstellung blendet Beiträge aus, die als KI-generiert gekennzeichnet sind."
+        },
+        {
+          "heading": "Für Admins",
+          "body": "Die Moderation kann Meldungen prüfen, Konten einschränken oder sperren, Beiträge entfernen und Entscheidungen rückgängig machen. Jede Aktion wird mit dem Namen der moderierenden Person in einem Audit-Log festgehalten. Admins richten Prüflisten und Domain-Sperren ein und legen fest, wie lange Inhalte von anderen Servern aufbewahrt werden."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security",
+          "label": "Sicherheit und Datenschutz in der App (Englisch)"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Wer dich erreichen darf, und Anfragen (Englisch)"
+        }
+      ]
+    },
+    {
+      "slug": "notify",
+      "nav": "Benachrichtigen",
+      "index": "07",
+      "title": "Benachrichtigungen, die still bleiben, bis es zählt.",
+      "lede": "Eine Seite mit Filtern oben, einer Linie „Neu“ dort, wo du aufgehört hast, und fünf Fragen, die entscheiden, wer überhaupt deine Glocke läuten darf.",
+      "image": "/img/readme/notifications.jpg",
+      "alt": "Die Seite mit Benachrichtigungen, mit Filtern oben und einer Linie „Neu“, die markiert, wo du aufgehört hast",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 s",
+          "label": "auf dem Bildschirm, bevor eine Benachrichtigung als gelesen gilt"
+        },
+        {
+          "value": "5",
+          "label": "Fragen entscheiden, wer dich erreichen darf"
+        },
+        {
+          "value": "0",
+          "label": "beteiligte Drittanbieterdienste"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Eine Seite, kein Stapel",
+          "body": "Filter oben — Alle, Erwähnungen, Favoriten, Boosts, Folgen, Umfragen, Bearbeitungen — und eine Linie „Neu“ dort, wo du aufgehört hast. Likes für denselben Beitrag kommen als eine Karte mit gestapelten Gesichtern, statt zwölfmal derselbe Beitrag.",
+          "bullets": [
+            "Eine Benachrichtigung gilt erst nach zwei Sekunden auf dem Bildschirm als gelesen, damit das Abzeichen auf deinem Smartphone nicht für Dinge verschwindet, die du nie gesehen hast.",
+            "„Acht Leute haben deinen Beitrag favorisiert“ kommt als eine Zeile, nicht als acht.",
+            "Apps, die die gruppierten Benachrichtigungen von Mastodon verstehen, zeigen sie genauso an."
+          ]
+        },
+        {
+          "heading": "Wer dich erreichen darf",
+          "body": "Fünf Fragen zu der Person, die dir schreibt: Folgst du ihr, folgt sie dir, ist sie neu hier, ist das eine ungefragte private Erwähnung, und hat dein Server sie eingeschränkt? Beantworte jede unter Einstellungen → Benachrichtigungen mit „Erlauben“ oder „Zur Prüfung zurückhalten“, direkt neben Zusammenfassungen und Ruhezeiten.",
+          "bullets": [
+            "Wer zurückgehalten wird, kann dir trotzdem schreiben. Alles, was diese Person schickt, wartet gesammelt oben in den Aktivitäten, ohne Glocke, Push oder E-Mail.",
+            "Entscheide einmal. Nimmst du an, ist die Person erlaubt, bis du es dir anders überlegst. Verwirfst du, ist weg, was sie geschickt hat.",
+            "Neue Konten starten ruhig: Fremde, ganz neue Konten, ungefragte private Erwähnungen und eingeschränkte Konten werden zurückgehalten.",
+            "Apps, die die Benachrichtigungsrichtlinie von Mastodon verstehen, können sie auch nutzen, einschließlich der Option, Benachrichtigungen ganz zu verwerfen."
+          ]
+        },
+        {
+          "heading": "Auch die Glocke deines Workspace läutet",
+          "body": "Erwähnungen, Favoriten, Boosts, neue Follower, Folgeanfragen, Bearbeitungen an Beiträgen, die du geboostet hast, und Umfragen, an denen du teilgenommen hast, erreichen auch die Benachrichtigungen deines Workspace und seine E-Mail-Zusammenfassung. Jede davon öffnet Aloha Social, keinen fremden Server.",
+          "bullets": [
+            "Nimm eine Folgeanfrage direkt aus der Benachrichtigung an oder lehne sie ab.",
+            "Schalte ein Gespräch über das Menü eines beliebigen Beitrags stumm. Der Thread bleibt in deinen Timelines, benachrichtigt dich aber nicht mehr, bis du die Stummschaltung aufhebst."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Benachrichtigungsrichtlinie, Seite für Seite (Englisch)"
+        },
+        {
+          "href": "/docs/user#filtering-out-words",
+          "label": "Stummschalten und filtern (Englisch)"
+        }
+      ]
+    }
+  ],
+  "FEATURE_SLUGS": [
+    "write",
+    "read",
+    "converse",
+    "discover",
+    "profile",
+    "safety",
+    "notify"
+  ]
+}

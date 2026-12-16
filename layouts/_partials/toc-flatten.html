@@ -1,0 +1,7 @@
+{{- /* A heading tree (.Fragments.Headings) flattened to its ## and ### headings, in document order. */ -}}
+{{- $out := slice -}}
+{{- range . -}}
+  {{- if in (slice 2 3) .Level }}{{ $out = $out | append . }}{{ end -}}
+  {{- with .Headings }}{{ range partial "toc-flatten.html" . }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

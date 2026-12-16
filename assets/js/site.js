@@ -1,67 +1,94 @@
-/* Theme choice, mobile navigation and the scroll-reveal entrance.
-   Everything here is an enhancement: without JavaScript the page still works. */
-(function () {
-  var root = document.documentElement;
+// Header, theme switch, mobile menu and the Documentation dropdown — the
+// interactive parts of the site, in plain JavaScript.
 
-  /* ---------------------------------------------------------- theme */
-  function applyTheme(theme) {
-    root.dataset.theme = theme === "dark" ? "dark" : "light";
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", root.dataset.theme === "dark" ? "#0d2029" : "#fbf4ea");
-  }
+const header = () => {
+  const bar = document.querySelector("[data-header-bar]");
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-mobile-menu]");
+  if (!bar) return;
+  let scrolled = false;
+  let open = false;
+  const paint = () => {
+    const solid = scrolled || open;
+    bar.classList.toggle("border-line", solid);
+    bar.classList.toggle("bg-canvas/90", solid);
+    bar.classList.toggle("backdrop-blur-xl", solid);
+    bar.classList.toggle("border-transparent", !solid);
+    bar.classList.toggle("bg-canvas/85", !solid);
+    bar.classList.toggle("backdrop-blur-sm", !solid);
+    if (!menu || !toggle) return;
+    menu.classList.toggle("max-h-[36rem]", open);
+    menu.classList.toggle("opacity-100", open);
+    menu.classList.toggle("max-h-0", !open);
+    menu.classList.toggle("opacity-0", !open);
+    menu.setAttribute("aria-hidden", String(!open));
+    menu.inert = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    // The labels come from data-label-open/-close, in the page's language.
+    toggle.setAttribute(
+      "aria-label",
+      open ? toggle.dataset.labelClose || "Close menu" : toggle.dataset.labelOpen || "Open menu",
+    );
+    toggle.querySelector('[data-menu-icon="open"]').hidden = open;
+    toggle.querySelector('[data-menu-icon="close"]').hidden = !open;
+  };
+  const onScroll = () => {
+    const next = window.scrollY > 8;
+    if (next !== scrolled) {
+      scrolled = next;
+      paint();
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toggle?.addEventListener("click", () => {
+    open = !open;
+    paint();
+  });
+  menu?.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => {
+      open = false;
+      paint();
+    }),
+  );
+  paint();
+};
 
-  try {
-    var stored = localStorage.getItem("theme");
-    applyTheme(stored === "dark" || stored === "light"
-      ? stored
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-  } catch (error) {
-    applyTheme("light");
-  }
+const themeSwitch = () => {
+  document.querySelectorAll("[data-theme-switch]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* storage may be unavailable */
+      }
+    }),
+  );
+};
 
-  document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var next = root.dataset.theme === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem("theme", next); } catch (error) { /* storage may be unavailable */ }
+// The dropdown is a <details>: close it on a click elsewhere or on Escape.
+const navMenus = () => {
+  const menus = [...document.querySelectorAll("[data-nav-menu]")];
+  if (!menus.length) return;
+  document.addEventListener("click", (event) => {
+    menus.forEach((m) => {
+      if (m.open && !m.contains(event.target)) m.open = false;
     });
   });
-
-  /* ----------------------------------------------------------- menu */
-  var menuButton = document.querySelector("[data-menu-toggle]");
-  var menu = document.getElementById("mobile-navigation");
-  if (menuButton && menu) {
-    var setMenu = function (open) {
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      menu.dataset.open = open ? "true" : "false";
-      menu.hidden = !open;
-    };
-    setMenu(false);
-    menuButton.addEventListener("click", function () {
-      setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    menus.forEach((m) => {
+      if (m.open) {
+        m.open = false;
+        m.querySelector("summary")?.focus();
+      }
     });
-  }
+  });
+};
 
-  /* --------------------------------------------------------- reveal */
-  try {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    root.classList.add("has-io");
-    var start = function () {
-      var io = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          if (entries[i].isIntersecting) {
-            entries[i].target.classList.add("is-in");
-            io.unobserve(entries[i].target);
-          }
-        }
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
-      var elements = document.querySelectorAll("[data-reveal], [data-stagger]");
-      for (var j = 0; j < elements.length; j++) io.observe(elements[j]);
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-    else start();
-  } catch (error) {
-    root.classList.remove("has-io");
-  }
-})();
+header();
+themeSwitch();
+navMenus();

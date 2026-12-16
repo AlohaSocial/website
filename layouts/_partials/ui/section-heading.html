@@ -1,0 +1,9 @@
+{{- /* dict "eyebrow" "" "title" "(html)" "lede" "(html)" "align" "left|center" */ -}}
+{{- $center := eq .align "center" -}}
+<div class="max-w-2xl {{ if $center }}mx-auto text-center{{ end }}" data-reveal="">
+  <span class="eyebrow {{ if $center }}eyebrow-plain justify-center{{ end }}">{{ .eyebrow }}</span>
+  <h2 class="mt-4 text-[2.15rem] leading-[1.12] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">{{ .title | safeHTML }}</h2>
+  {{- with .lede }}
+  <p class="mt-5 text-[17px] leading-relaxed text-muted">{{ . | safeHTML }}</p>
+  {{- end }}
+</div>

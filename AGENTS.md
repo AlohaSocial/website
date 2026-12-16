@@ -1,81 +1,83 @@
 # Repository conventions
 
-Marketing and documentation site for **Aloha Social** (aloha.social). Fully
-static: **Hugo** renders `public/`, a Node pipeline turns the upstream docs into
-Hugo pages and Tailwind compiles one stylesheet. Source:
-https://github.com/AlohaSocial/website (branch `main`).
+Website for **Aloha Social** (aloha.social), built with Hugo and nothing else. `hugo` writes the site to `public/`. That includes `sitemap.xml` and `robots.txt`, each rendered from a template in `layouts/`. The project has no Node, npm or package files; do not add any.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `npm run docs` | Regenerates doc pages and `data/docs.json` from `content-src/` |
-| `npm run css` | Compiles `assets/css/input.css` → `assets/css/site.css` (Tailwind 4 CLI) |
-| `npm run dev` | `hugo server` on port 3000 (runs `docs` + `css` first) |
-| `npm run build` | Hugo build into `public/` (runs `docs` + `css` first) |
-| `npm run check` | Internal link/asset check over `public/` |
-| `npm test` | `npm run build && npm run check` |
+| `hugo server` | Dev server at http://localhost:1313 |
+| `hugo --gc --minify --panicOnWarning` | The full build, as CI runs it |
+| `tools/build-server.sh` | The build for aloha.social's Apache server: every page as `<name>/index.html` in `public/` |
 
-**Verification loop for every change:** edit → `npm run build` → `npm run check`
-→ commit → push. Do not push without a green build.
+**Verification loop for every change:**
+1. Edit.
+2. `hugo --gc --minify --panicOnWarning`.
+3. Look at the changed pages in light and dark mode, at desktop and phone width.
+4. Commit, then push.
+
+Do not push without a clean build.
+
+## Languages
+
+The site is in **English** (default, at the root: `/why`) and **German** (under `/de/`: `/de/why`). Both are set up in `[languages]` in `hugo.toml`, each with its own title, tagline, description and menus.
+
+- **Every new visible string needs both languages.** Template text goes into `i18n/en.yaml` and `i18n/de.yaml` and is rendered with `T "key"` (placeholders: `T "key" (dict "Count" 3)`). That includes `aria-label`, `alt`, `title` and JSON-LD text.
+- **German pages are twins by filename:** `content/why.md` and `content/why.de.md`, `content/features/_index.de.md`, `content/docs/_index.de.md`. Front-matter keys stay the same; only the values are translated. A page set with `url:` needs the prefix in German (`url: /de/features.html`).
+- **Data files:** `data/reasons_de.json` and `data/features_de.json` have the same structure as `reasons.json` and `features.json` (same ids, slugs and numbers). Templates read them with `partial "lang-data.html" "reasons"`, which takes `<name>_<lang>` when it exists and the English file otherwise. Keep both in step when a reason or feature changes.
+- **Links:** in templates, use `relLangURL "/why"` (gives `/why` or `/de/why`); in German content and data, write `/de/…`. The user and admin guides (`/docs/user`, `/docs/admin`) are English only, and every language links to them; German text marks such links "(Englisch)" or "(EN)".
+- **The feature pages** are built for both languages by `content/features/_content.gotmpl` (`.EnableAllLanguages`), from the data file of each language. The guides in `content/docs/_content.gotmpl` stay English only.
+- **Language switch:** a small pill next to the theme button (from `sm`) and a row at the end of the mobile menu. It goes to the same page in the other language (`.Translations`), or to the other language's home when there is none (`_partials/lang-target.html`). `head.html` adds `hreflang` links (with `x-default` for English), `baseof.html` sets `<html lang>`, and `/sitemap.xml` lists the pages of both languages.
+- **German style:** informal "du", short sentences, "Beiträge" for posts, Timeline, Feed and Shorts as they are, "dein Server" / "dein Workspace". Legal references in German notation (§ 18 Abs. 2 MStV, Art. 6 Abs. 1 lit. f DSGVO).
+- **Width:** German labels are longer. The German header uses "Doku" for Documentation so that it fits at 1280px; check new labels at 1280px and on a 320px phone.
 
 ## Content architecture
 
-- `content-src/pages/*.md` — hand-written site pages. Frontmatter: `path`,
-  `title`, `description`, optional `group`. The `path` becomes the route.
-- `content-src/upstream/*.md` — synced docs from `AlohaSocial/social`.
-  **Never hand-edit**; changes are overwritten on the next sync.
-- `scripts/build-docs.mjs` splits the upstream docs into one page per topic,
-  rewrites cross-document anchors and writes `content/docs/*.html` plus
-  `data/docs.json` (groups, categories, prev/next, table of contents). It also
-  writes the hand-written `content-src/pages` pages to `content/*.html`.
-- Generated files are listed in `data/generated-content.json`; the pipeline
-  deletes exactly what it wrote last time and nothing else.
-- `content/*.html` without a manifest entry are hand-authored Hugo pages that
-  pick a template through `layout:` (e.g. `install`, `clients`, `why`).
-- `data/features.json`, `data/reasons.json`, `data/servers.json`,
-  `data/site-pages.json` — the content the marketing pages and the search index
-  are built from. Edit the JSON, not a component.
-- `layouts/index.json` composes `/search-index.json` from those data files.
+- **Navigation** lives in `hugo.toml`, once per language (`[[languages.en.menus.main]]`, `[[languages.de.menus.main]]` …):
+  - `menus.main` is the header: Why Aloha Social?, Features, Well-being, Get started, Documentation (a dropdown with User guide and Admin guide), Contribute, About Us and Apps & downloads (the entry with `params.button`, shown as the button on the right).
+  - `menus.footer` is the footer: About Us, Contribute, What's new, Legal Notice (`/imprint`), Privacy Policy, GDPR, Cookie Policy.
+  - The desktop navigation starts at `xl` (1280px); below that the header shows the mobile menu. Eight items do not fit at `lg`.
+- **Markdown pages** (`about`, `imprint`, `privacy`, `gdpr`, `cookies`, `wellbeing`) are `content/<name>.md` with `layout: markdown-page`, `title` and `description`. The page header shows the title, so the body starts without a `# heading`. Quote front-matter values that contain `: `. `layouts/markdown-page.html` adds an "On this page" box from the `##`/`###` headings (only `##` on long pages).
+- **Designed pages** (home, why, features, get-started, clients, contribute) are `.md` files in `content/` with a `layout:`. Their markup is in `layouts/<layout>.html`; their copy and repeated items live in the front matter.
+  - `/features/<slug>` pages come from `data/features.json` through the content adapter `content/features/_content.gotmpl`.
+- **Documentation:** `/docs` (`content/docs/_index.md`, `layouts/docs-index.html`) links the two guides.
+  - `/docs/user` and `/docs/admin` are built by `content/docs/_content.gotmpl` from `source/upstream/User-Guide.md` and `source/upstream/Admin.md`, one page each.
+  - Those files are synced from `AlohaSocial/social`; **never hand-edit them**. To sync, copy the new files over the old ones.
+  - In those pages, `layouts/_markup/render-link.html` sends links to the other guide to its page here, and links to other upstream `.md` files and `../` paths to GitHub.
+- `sitemap.xml` and `robots.txt` are rendered from `layouts/`.
 
 ## Adding a page
 
-1. A prose page: `content-src/pages/<name>.md` with `path: /<name>`, then add
-   `content/<name>.html` carrying only frontmatter and `layout: <name>` when the
-   page needs a bespoke template (`layouts/<name>.html`).
-2. Link it in `layouts/partials/footer.html` and in
-   `content-src/pages/sitemap-page.md`.
-3. `npm run build` — Hugo's sitemap picks every page up; no route lists exist.
+1. Add `content/<name>.md` with `layout: markdown-page`, `title` and `description`, and its German twin `content/<name>.de.md`.
+2. To link it, add an entry to `menus.main` (header) or `menus.footer` (footer) of both languages in `hugo.toml`, with `url = "/<name>"` and `url = "/de/<name>"`.
+
+## Styling
+
+- `assets/css/main.css` is compiled Tailwind CSS 4 and is committed. Hugo serves it without Tailwind.
+- **Prefer the utility classes and components already in it.**
+  - Tokens: `canvas`, `surface`, `surface-2`, `ink`, `ink-strong`, `muted`, `line`, `coral`, `coral-soft`, `sea`, `sand`, `deepsea`.
+  - Components: `btn btn-primary/outline/quiet/sea`, `card`, `eyebrow`, `pill`, `segmented`, `md-prose`.
+- **A utility class not yet in `main.css` has no effect.** Either add its rule by hand to the `@layer utilities` block of `assets/css/main.css` (and any new component style to `tools/tailwind/input.css` as well), or regenerate `main.css` with the standalone Tailwind binary. That is a single executable, not Node: `brew install tailwindcss`, or download it from the Tailwind releases.
+  ```
+  hugo --quiet && tailwindcss -i tools/tailwind/input.css -o assets/css/main.css
+  ```
+  Then put back the comment header at the top of `main.css`.
+- **Playful components** (end of `assets/css/main.css` and `tools/tailwind/input.css`, "playful touches"): `flower flower-1/2/3` (floating brand flowers; `ui/page-header.html` adds them to every big header), `sticker` (tilted label; `page-header` takes `sticker` and `tint`, Markdown pages set them in front matter), `tint-card` + `blob` with `tint-coral/sea/sun`, `fun-figure`, `reason-num`, `flower-dot`, `hero-chip`, `wave-top` (wave above deep-sea bands and the footer), `logo-mark`. Keep them calm: soft tints, slow motion, all motion off under reduced motion. Inline `style` values with `clamp()` or `rgb()` are stripped by Go templates; use a class.
+- **Shared partials** in `layouts/_partials/ui/`: `container-open`, `page-header`, `section-heading`, `cta-band`, `checklist`, `screenshot`, `fact`. Helpers in `layouts/_partials/`: `lang-data` (data file per language), `lang-target` (language switch), `canonical` (canonical URL), `clean-url` (a link without `.html`).
+- **Hand-added CSS:** `lg:flex`, `lg:hidden`, `lg:ml-0`, `xl:flex`, `xl:hidden`, `xl:ml-0` and `max-h-[36rem]` in the utilities layer, and the `.nav-menu` dropdown next to `.card`. The dropdown is in `tools/tailwind/input.css` too, and so is the rule just before it that hyphenates German headings on phones (`:lang(de)`).
+- **Icons:** `partial "icon.html" (dict "name" "arrow-right" "class" "size-4")`. Add a Lucide icon by pasting its SVG children (from lucide.dev) into `data/icons.json` under its kebab-case name.
 
 ## House style
 
-- **Native apps (Android/Apple) are written in the present tense as available
-  and working** — this is an explicit editorial decision, do not "correct" it to
-  future tense based on upstream READMEs that say "not released".
-- Branding is **Aloha Social** / **your Aloha**; upstream docs still contain
-  "Nextcloud Social" wording — replace on the site, keep upstream files untouched.
-- No new dependencies unless unavoidable (search is hand-rolled on purpose).
-- External sources: raw READMEs from `AlohaSocial/{social,Android,Apple}` on GitHub.
-
-## Design system
-
-- Tailwind 4 tokens via `@theme inline` in `assets/css/input.css`: `canvas`,
-  `surface`, `surface-2`, `ink`, `ink-strong`, `muted`, `line`, `coral`,
-  `coral-soft`, `sea`, `sand`, `deepsea`.
-- Utility classes: `btn btn-primary/outline/quiet/sea`, `card`, `eyebrow`,
-  `pill`, `segmented`, `md-prose`.
-- Typography is self-hosted from `static/fonts`; never load a font from a
-  third-party origin.
-- Shared partials in `layouts/partials/`: `page-header.html`,
-  `screenshot.html`, `checklist.html`, `cta-band.html`, `related-pages.html`,
-  `icon.html`. Icons are inline SVG paths in `icon.html` — no icon dependency.
-- Interaction (`assets/js/site.js`, `assets/js/search.js`) is vanilla
-  JavaScript, progressive enhancement only.
+- **Native apps (Android/Apple) are written in the present tense, as available and working.** This is an explicit editorial decision.
+- **Branding:** the product is always **Aloha Social** (not "Aloha" on its own); the native apps are **Aloha for Android** and **Aloha for Apple platforms**. The workspace it runs in is "your server" or "your workspace" in the copy. Name **Nextcloud** only in requirements and install steps ("Nextcloud 34 to 36 with PHP 8.3 to 8.5"). The synced guides keep their own wording.
+- **Apps & downloads (`/clients`):** step 1 "get an account" (own Nextcloud server + the app from the Nextcloud App Store, or a server from the Aloha Directory), step 2 download tiles, step 3 the comparison table. Copy is in `content/clients(.de).md`. **Download links live only in `data/site.json` → `SITE.downloads`** (`apple`, `apple_mac`, `android_play`, `android_fdroid`, `desktop_windows`, `desktop_linux`); an empty link shows the store name as a dashed badge with "Coming soon", a filled one becomes a download button. Never invent a store URL.
+- **Exception: the Why and Well-being pages** carry Frank's own key points (2026-12-16) and keep their wording: they name **Nextcloud** where the point is about Nextcloud, and use **Aloha** as the short name. The Why content is in `data/reasons.json` (`STORY`, `BOILERPLATE` = "In short", `REASON_GROUPS`; `REASON_COUNT` is used for every "N reasons" text) and `data/reasons_de.json`; Well-being is `content/wellbeing(.de).md` (`layout: wellbeing`, points ordered by impact).
+- **Plain benefits on marketing pages.** Say what a feature does for people; leave protocol caveats and limits to the guides. No internal numbers (test counts, benchmark details) as selling points.
+- **Spelling:** British English (organisation, licence, behavioural), and **well-being** with a hyphen.
+- **The Apple app** runs on iPhone, iPad, Mac, Vision Pro, Apple Watch and Apple TV (Frank, 2026-12-16). The Android app has no Android TV version.
+- **No new dependencies.**
 
 ## Git
 
-- Plain imperative commit subjects, no conventional-commit prefix (e.g.
-  `Add a native command-palette search across the whole site`).
-- Commit and push to `main` after a green verification loop when a task is
-  finished; include regenerated `content/docs/` and `data/docs.json` in the
-  same commit.
+- Plain imperative commit subjects with no conventional-commit prefix, for example `Add a native command-palette search across the whole site`.

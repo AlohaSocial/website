@@ -1,0 +1,171 @@
+{{- define "main" }}
+{{- $site := hugo.Data.site.SITE -}}
+{{- $arrow := partial "icon.html" (dict "name" "arrow-right" "class" "size-4") -}}
+{{- $upright := partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") -}}
+{{- $ext := `target="_blank" rel="noopener noreferrer"` | safeHTMLAttr -}}
+
+{{- /* ---------------------------------------------------------- hero */}}
+<header class="contrib-hero border-b border-line">
+  <div class="bg-dots pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden="true"></div>
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="240" height="240" class="flower flower-1">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="96" height="96" class="flower flower-2">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3">
+
+  {{ partial "ui/container-open.html" (dict "class" "relative py-16 sm:py-24") }}
+    <div class="max-w-3xl">
+      <span class="eyebrow">{{ T "contrib_eyebrow" }}</span>
+      <h1 class="mt-5 text-[2.75rem] leading-[0.98] tracking-[-0.04em] text-ink-strong sm:text-[3.9rem] lg:text-[4.75rem]">{{ T "contrib_title" }}</h1>
+      <p class="mt-7 max-w-2xl text-[17.5px] leading-relaxed text-muted sm:text-[18.5px]">{{ T "contrib_lede" }}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="https://github.com/AlohaSocial/social/labels/good%20first%20issue" {{ $ext }} class="btn btn-primary">{{ T "contrib_first_issue" }}{{ $upright }}</a>
+        <a href="#first-pr" class="btn btn-outline">{{ T "contrib_first_pr" }}{{ $arrow }}</a>
+      </div>
+      <p class="mt-10"><span class="sticker">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ T "contrib_sticker" }}</span></p>
+    </div>
+  </div>
+</header>
+
+{{- /* ------------------------------------------------- ways to help */}}
+<section class="py-16 sm:py-20" aria-labelledby="ways-heading">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">{{ T "contrib_ways_eyebrow" }}</span>
+      <h2 id="ways-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "contrib_ways_title" }}</h2>
+      <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{{ T "contrib_ways_lede" }}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {{- range .Params.ways }}
+      <a href="{{ .href }}" {{ $ext }} class="tint-card group tint-{{ .tint }}">
+        <span class="blob">{{ partial "icon.html" (dict "name" .icon "class" "size-6" "stroke" 2) }}</span>
+        <h3 class="relative mt-5 text-[1.45rem] leading-tight text-ink-strong">{{ .title }}</h3>
+        <p class="relative mt-3 text-[15px] leading-relaxed text-muted">{{ .body }}</p>
+        <span class="relative mt-auto flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-coral">{{ .label }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4 transition-transform group-hover:translate-x-0.5") }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* ------------------------------------------- first pull request */}}
+<section id="first-pr" class="sand border-y border-line py-16 sm:py-24" aria-labelledby="pr-heading">
+  {{ partial "ui/container-open.html" (dict "class" "contrib-pr-grid grid gap-12 lg:gap-16 lg:items-center") }}
+    <div>
+      <div data-reveal="">
+        <span class="eyebrow">{{ T "contrib_first_pr" }}</span>
+        <h2 id="pr-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "contrib_steps_title" }}</h2>
+      </div>
+      <ol class="contrib-steps contrib-code mt-10" data-stagger>
+        {{- range $i, $s := .Params.steps }}
+        <li class="contrib-step">
+          <span class="contrib-step-num" aria-hidden="true">{{ add $i 1 }}</span>
+          <div class="pt-3">
+            <h3 class="text-[1.2rem] leading-snug text-ink-strong">{{ $s.title }}</h3>
+            <p class="mt-1.5 text-[15px] leading-relaxed text-muted">{{ $s.body | markdownify }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+
+    <div data-reveal="">
+      <div class="contrib-terminal" role="img" aria-label="{{ T "contrib_terminal_label" }}">
+        <div class="contrib-terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<pre aria-hidden="true"><span class="p">$ </span>git clone https://github.com/YOUR-NAME/social.git
+<span class="p">$ </span>cd social
+<span class="p">$ </span>git switch -c fix/my-first-change
+
+<span class="c">{{ T "contrib_terminal_change" }}</span>
+<span class="p">$ </span>composer run test:unit
+
+<span class="p">$ </span>git commit -s -m "fix(timeline): keep the marker in place"
+<span class="p">$ </span>git push origin fix/my-first-change
+<span class="c">{{ T "contrib_terminal_open" }}</span></pre>
+      </div>
+      <p class="mt-6 text-[14.5px] leading-relaxed text-muted">{{ T "contrib_guide_note" (dict "Link" (printf `<a href="https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" class="font-semibold text-coral hover:underline">%s</a>` (T "contrib_guide_link"))) | safeHTML }}</p>
+    </div>
+  </div>
+</section>
+
+{{- /* ---------------------------------------------------- repositories */}}
+<section class="py-16 sm:py-20" aria-labelledby="repos-heading">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">{{ T "contrib_repos_eyebrow" }}</span>
+      <h2 id="repos-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "contrib_repos_title" }}</h2>
+      <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{{ T "contrib_repos_lede" }}</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-3" data-stagger>
+      {{- range .Params.repos }}
+      <article class="contrib-repo">
+        <span class="font-mono text-[12px] tracking-wide text-coral">{{ .repo }}</span>
+        <h3 class="mt-3 text-[1.45rem] leading-tight text-ink-strong">{{ .name }}</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">{{ .body }}</p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {{- range .chips }}
+          <li class="contrib-chip">{{ . }}</li>
+          {{- end }}
+        </ul>
+        <p class="mt-5 rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 font-mono text-[12.5px] text-ink"><span class="text-coral">$ </span>{{ .check }}</p>
+        <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6">
+          <a href="{{ .guide }}" {{ $ext }} class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral hover:underline">{{ T "contrib_guide" }}{{ $upright }}</a>
+          <a href="https://github.com/{{ .repo }}" {{ $ext }} class="inline-flex items-center gap-1.5 text-[14px] font-medium text-muted hover:text-coral">{{ T "contrib_repository" }}{{ $upright }}</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* ----------------------------------------------------- house rules */}}
+<section class="border-t border-line py-16 sm:py-20" aria-labelledby="rules-heading">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-start") }}
+    <div data-reveal="">
+      <span class="eyebrow">{{ T "contrib_rules_eyebrow" }}</span>
+      <h2 id="rules-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "contrib_rules_title" }}</h2>
+      <p class="mt-4 max-w-xl text-[16.5px] leading-relaxed text-muted">{{ T "contrib_rules_lede" }}</p>
+    </div>
+
+    <ul class="contrib-code card divide-y divide-line p-2" data-stagger>
+      {{- range .Params.rules }}
+      <li class="flex items-start gap-4 px-5 py-5">
+        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-coral-soft text-coral">{{ partial "icon.html" (dict "name" "check" "class" "size-4" "stroke" 2.6) }}</span>
+        <span>
+          <span class="block text-[15.5px] font-semibold text-ink-strong">{{ .title }}</span>
+          <span class="mt-1 block text-[14.5px] leading-relaxed text-muted">{{ .body | markdownify }}</span>
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- /* --------------------------------------------- security and help */}}
+<section class="contrib-help">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-5 lg:grid-cols-2") }}
+    <div class="contrib-security p-7 sm:p-9" data-reveal="">
+      <img src="/brand/mark-mono-white.svg" alt="" aria-hidden="true" width="160" height="160" class="pointer-events-none absolute" style="width:9rem;right:-2rem;bottom:-2.5rem;opacity:.08">
+      <span class="grid size-11 place-items-center rounded-xl contrib-security-icon text-coral-on-dark">{{ partial "icon.html" (dict "name" "shield" "class" "size-5") }}</span>
+      <h2 class="mt-5 text-[1.6rem] leading-tight">{{ T "contrib_security_title" }}</h2>
+      <p class="mt-3 max-w-md text-[15px] leading-relaxed text-sand/80">{{ T "contrib_security_body" }}</p>
+      <a href="https://hackerone.com/nextcloud" {{ $ext }} class="btn btn-primary mt-6">{{ T "contrib_security_button" }}{{ $upright }}</a>
+    </div>
+    <div class="card p-7 sm:p-9" data-reveal="">
+      <span class="grid size-11 place-items-center rounded-xl bg-sea-soft text-sea">{{ partial "icon.html" (dict "name" "users" "class" "size-5") }}</span>
+      <h2 class="mt-5 text-[1.6rem] leading-tight text-ink-strong">{{ T "contrib_question_title" }}</h2>
+      <p class="mt-3 max-w-md text-[15px] leading-relaxed text-muted">{{ T "contrib_question_body" }}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="https://help.nextcloud.com/" {{ $ext }} class="btn btn-outline">{{ T "contrib_forum" }}{{ $upright }}</a>
+        <a href="https://github.com/AlohaSocial/social/issues" {{ $ext }} class="btn btn-quiet">{{ T "contrib_issues" }}{{ $upright }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "ui/cta-band.html" (dict
+  "title" (T "contrib_cta_title")
+  "body" (T "contrib_cta_body")
+  "primary" (dict "label" (T "contrib_cta_github") "href" $site.server "external" true)
+  "secondary" (dict "label" (T "contrib_first_issue") "href" "https://github.com/AlohaSocial/social/labels/good%20first%20issue" "external" true)) }}
+{{- end }}

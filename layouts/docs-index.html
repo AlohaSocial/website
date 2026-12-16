@@ -1,0 +1,21 @@
+{{- define "main" }}
+{{ partial "ui/page-header.html" (dict "eyebrow" "Aloha Social" "title" (.Title | htmlEscape) "lede" (.Description | htmlEscape) "sticker" (T "docs_sticker") "tint" "sea") }}
+
+{{- /* The guides are built in English only (content/docs/_content.gotmpl), so every
+       language links to the English pages; the card text comes from i18n. */ -}}
+<section class="py-10 sm:py-14">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-5 md:grid-cols-2") }}
+    {{- range slice (dict "key" "user" "path" "/docs/user" "icon" "book-open" "tint" "coral") (dict "key" "admin" "path" "/docs/admin" "icon" "server" "tint" "sea") }}
+    {{- $guide := . }}
+    {{- with hugo.Sites.Default.GetPage .path }}
+    <a href="{{ .RelPermalink | strings.TrimSuffix ".html" }}"{{ if ne site.Language.Lang .Language.Lang }} hreflang="{{ .Language.Lang }}"{{ end }} class="tint-card group p-6 sm:p-8 tint-{{ $guide.tint }}">
+      <span class="blob">{{ partial "icon.html" (dict "name" $guide.icon "class" "size-6") }}</span>
+      <h2 class="mt-5 text-[1.4rem] leading-tight text-ink-strong">{{ T (printf "docs_%s_title" $guide.key) }}</h2>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">{{ T (printf "docs_%s_description" $guide.key) }}</p>
+      <span class="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral">{{ T (printf "docs_%s_read" $guide.key) }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</span>
+    </a>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}

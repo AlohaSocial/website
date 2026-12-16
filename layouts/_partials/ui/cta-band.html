@@ -1,0 +1,19 @@
+{{- /* dict "title" "(html)" "body" "" "primary" (dict "label" "" "href" "" "external" false) "secondary" (dict …) */ -}}
+<section class="wave-top bg-deepsea">
+  {{ partial "ui/container-open.html" (dict "class" "py-16 sm:py-20") }}
+    <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-2xl text-sand">
+        <h2 class="text-[2.1rem] leading-[1.14] tracking-[-0.03em] sm:text-[2.5rem]">{{ .title | safeHTML }}</h2>
+        <p class="mt-4 text-[16.5px] leading-relaxed text-sand/75">{{ .body | safeHTML }}</p>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-3">
+        {{- with .primary }}
+        <a href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn btn-primary">{{ .label }}</a>
+        {{- end }}
+        {{- with .secondary }}
+        <a href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }} class="btn border border-sand/45 text-sand hover:border-sand hover:bg-white/10">{{ .label }}</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</section>

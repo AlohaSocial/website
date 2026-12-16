@@ -1,0 +1,235 @@
+{{- define "main" }}
+{{- $site := hugo.Data.site.SITE -}}
+{{- $r := partial "lang-data.html" "reasons" -}}
+{{- $count := dict "Count" $r.REASON_COUNT -}}
+{{- $arrow := partial "icon.html" (dict "name" "arrow-right" "class" "size-4") -}}
+{{- $jsonld := dict
+  "@context" "https://schema.org"
+  "@type" "SoftwareApplication"
+  "name" $site.name
+  "applicationCategory" "SocialNetworkingApplication"
+  "operatingSystem" "Nextcloud"
+  "description" site.Params.description
+  "url" (partial "canonical.html" .)
+  "license" "https://opensource.org/licenses/AGPL-3.0"
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+  "codeRepository" $site.server
+-}}
+<script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
+
+{{- /* ---------------------------------------------------------- hero */}}
+<section class="relative overflow-hidden">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="720" height="720" fetchpriority="high" class="hero-mark pointer-events-none absolute -top-28 -right-40 w-[26rem] opacity-[0.12] sm:-right-24 sm:w-[30rem] lg:-right-16 lg:w-[34rem]">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="96" height="96" class="flower flower-2" style="top:23rem;right:21rem">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3" style="top:30rem;right:8rem">
+
+  {{ partial "ui/container-open.html" (dict "class" "relative pt-14 pb-0 sm:pt-20") }}
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-muted uppercase">
+      <span class="text-coral">Aloha Social</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ T "home_open_source" }}</span>
+    </p>
+
+    <h1 class="mt-7 max-w-[17ch] text-[2.75rem] leading-[0.98] tracking-[-0.04em] text-ink-strong sm:text-[3.9rem] lg:text-[4.75rem]">{{ T "home_title" }}</h1>
+
+    <p class="mt-8 max-w-2xl text-[17.5px] leading-relaxed text-muted sm:text-[18.5px]">{{ T "home_lede" }}</p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="{{ relLangURL "/get-started" }}" class="btn btn-primary">{{ T "get_started" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/why" }}" class="btn btn-outline">{{ T "home_reasons_button" $count }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/features" }}" class="btn btn-quiet">{{ T "explore_features" }}</a>
+    </div>
+
+    <div class="relative mt-14">
+      {{ partial "ui/screenshot.html" (dict "src" "/img/readme/home.png" "alt" (T "home_screenshot_alt") "width" 1360 "height" 565 "priority" true) }}
+      <span class="hero-chip hero-chip-1 tint-sea" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "check-circle" "class" "size-4") }}</span>{{ T "home_chip_caught_up" }}</span>
+      <span class="hero-chip hero-chip-2 tint-sun" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "bell" "class" "size-4") }}</span>{{ T "home_chip_notifications" }}</span>
+      <span class="hero-chip hero-chip-3 tint-coral" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "shield-check" "class" "size-4") }}</span>{{ T "home_chip_location" }}</span>
+    </div>
+  </div>
+
+  <div class="h-16" aria-hidden="true"></div>
+</section>
+
+{{- /* ---------------------------------------- compatible services marquee */}}
+<section aria-label="{{ T "home_compat_label" }}" class="overflow-hidden border-y border-line bg-surface py-6">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="mb-4 flex items-center gap-4">
+      <span class="eyebrow shrink-0">{{ T "home_compat_eyebrow" }}</span>
+      <span class="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">{{ T "home_compat_note" }}</span>
+    </div>
+
+    <div class="relative" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content flex gap-8">
+          {{- range slice 1 2 }}
+          {{- range $.Params.compatibleServices }}
+          <div class="flex shrink-0 items-center gap-3 rounded-xl border border-line bg-surface/50 px-4 py-2.5 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md" title="{{ .name }} — {{ .description }}">
+            <span class="font-semibold whitespace-nowrap text-ink-strong">{{ .name }}</span>
+          </div>
+          {{- end }}
+          {{- end }}
+        </div>
+      </div>
+
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+{{- /* ------------------------------------------- what the app does */}}
+<section class="py-16 sm:py-20">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-3xl" data-reveal="">
+        <span class="eyebrow">{{ T "home_posts_eyebrow" }}</span>
+        <h2 class="mt-5 text-[2.1rem] leading-[1.08] tracking-[-0.025em] text-ink-strong sm:text-[2.9rem]">{{ T "home_posts_title" }}</h2>
+        <p class="mt-5 max-w-2xl text-[16.5px] leading-relaxed text-muted">{{ T "home_posts_lede" }}</p>
+      </div>
+      <a href="{{ relLangURL "/features" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_browse_features" }}{{ $arrow }}</a>
+    </div>
+
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6" data-reveal="" data-stagger>
+      {{- range (partial "lang-data.html" "features").FEATURES }}
+      <li class="min-w-0">
+        <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex h-full flex-col overflow-hidden rounded-2xl">
+          <span class="relative block aspect-[1.55] overflow-hidden bg-surface-2">
+            {{- $set := partial "img-set.html" (dict "src" .image "widths" (slice 480 800)) }}
+            <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]">
+            <span class="absolute left-4 top-4 rounded-full border border-line/80 bg-surface/95 px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-coral shadow-sm">{{ .index }}</span>
+          </span>
+          <span class="flex flex-1 items-start gap-4 p-5 sm:p-6">
+            <span class="min-w-0 flex-1">
+              <span class="block font-brand text-[1.45rem] leading-tight font-semibold tracking-[-0.025em] text-ink-strong transition-colors group-hover:text-coral">{{ .nav }}</span>
+              <span class="mt-2 block text-[14.5px] leading-relaxed text-muted">{{ .title }}</span>
+            </span>
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "mt-1 size-4 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-coral") }}
+          </span>
+        </a>
+      </li>
+      {{- end }}
+      <li class="min-w-0">
+        <a href="{{ relLangURL "/why" }}" class="tint-card group h-full tint-sun">
+          <span class="blob">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-6" "stroke" 2) }}</span>
+          <span class="mt-5 block font-brand text-[1.45rem] leading-tight font-semibold tracking-[-0.025em] text-ink-strong">{{ T "more_reasons_title" $count }}</span>
+          <span class="mt-2 block text-[14.5px] leading-relaxed text-muted">{{ T "home_more_reasons_body" }}</span>
+          <span class="mt-auto flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-coral">{{ T "read_all_reasons" $count }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{{- /* --------------------------------------------------- why aloha social */}}
+<section class="border-t border-line bg-surface py-20 sm:py-24" aria-labelledby="why-heading">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div data-reveal="">
+        <span class="eyebrow">{{ T "home_why_eyebrow" $count }}</span>
+        <h2 id="why-heading" class="mt-5 max-w-2xl text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "home_why_title" }}</h2>
+        <p class="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{{ T "home_why_lede" $count }}</p>
+      </div>
+      <a href="{{ relLangURL "/why" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "read_all_reasons" $count }}{{ $arrow }}</a>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {{- range $i, $h := .Params.highlights }}
+      <a href="{{ $h.href }}" class="tint-card group min-h-56 tint-{{ index (slice "coral" "sun" "sea" "coral") $i }}">
+        <span class="blob">{{ partial "icon.html" (dict "name" $h.icon "class" "size-6" "stroke" 2) }}</span>
+        <h3 class="mt-5 text-[1.25rem] leading-snug text-ink-strong">{{ $h.title }}</h3>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-muted">{{ $h.body }}</p>
+        <span class="mt-auto pt-4 text-[13.5px] font-semibold text-coral">{{ T "home_read_reason" }} <span aria-hidden="true">→</span></span>
+      </a>
+      {{- end }}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+      {{- range $r.REASON_GROUPS }}
+      <a href="{{ relLangURL "/why" }}#{{ .id }}" class="font-mono text-[12.5px] text-muted transition hover:text-coral"><span class="text-coral">{{ .index }}</span> {{ .title }}</a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* -------------------------------------------------------- figures */}}
+<section class="border-y border-line bg-surface py-14">
+  {{ partial "ui/container-open.html" dict }}
+    <dl class="grid gap-y-9 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {{- range $i, $f := $r.HEADLINE_FIGURES }}
+      <div class="fun-figure pr-6 tint-{{ index (slice "coral" "sea" "sun" "coral") $i }}">
+        <dt class="font-brand text-[2.7rem] leading-none font-semibold tracking-[-0.04em] text-ink-strong sm:text-[3.2rem]">{{ .value }}</dt>
+        <dd class="mt-3 max-w-[24ch] text-[14.5px] leading-snug text-muted">{{ .label }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    <p class="mt-8 font-mono text-[12px] tracking-[0.1em] text-muted uppercase">
+      <a href="{{ relLangURL "/why" }}#proof" class="transition hover:text-coral">{{ T "home_all_facts" }}</a>
+    </p>
+  </div>
+</section>
+
+{{- /* ------------------------------------------------------- who it's for */}}
+<section class="py-20 sm:py-24" aria-labelledby="pathways-heading">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">{{ T "home_next_eyebrow" }}</span>
+      <h2 id="pathways-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">{{ T "home_next_title" }}</h2>
+    </div>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {{- range $i, $p := .Params.pathways }}
+      <a href="{{ $p.href }}" class="tint-card group min-h-52 tint-{{ index (slice "sea" "coral" "sun" "sea") $i }}">
+        <span class="blob">{{ partial "icon.html" (dict "name" $p.icon "class" "size-6" "stroke" 2) }}</span>
+        <h3 class="mt-5 text-[1.3rem] leading-tight text-ink-strong">{{ $p.title }}</h3>
+        <p class="mt-3 text-[14.5px] leading-relaxed text-muted">{{ $p.body }}</p>
+        <span class="mt-auto flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-coral">{{ $p.label }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5 transition-transform group-hover:translate-x-0.5") }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* --------------------------------------------------- server model */}}
+<section class="border-t border-line bg-surface py-20 sm:py-24">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:items-start") }}
+    <div data-reveal="">
+      <span class="eyebrow">{{ T "home_how_eyebrow" }}</span>
+      <h2 class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "home_how_title" }}</h2>
+      <p class="mt-6 max-w-xl text-[16.5px] leading-relaxed text-muted">{{ T "home_how_body" }}</p>
+
+      <dl class="mt-8 border-t border-line">
+        {{- range .Params.inside }}
+        <div class="grid gap-1 border-b border-line py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-5">
+          <dt class="text-[14.5px] font-semibold text-ink-strong">{{ .term }}</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">{{ .note }}</dd>
+        </div>
+        {{- end }}
+      </dl>
+
+      <a href="/docs/admin" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_read_admin_guide" }}{{ $arrow }}</a>
+    </div>
+
+    {{ partial "ui/screenshot.html" (dict "src" "/img/readme/admin.png" "alt" (T "home_admin_alt") "width" 1360 "height" 900 "caption" (T "home_admin_caption")) }}
+  </div>
+</section>
+
+{{- /* ------------------------------------------------------------ cta */}}
+<section class="wave-top bg-deepsea">
+  {{ partial "ui/container-open.html" (dict "class" "flex flex-col items-start gap-8 py-16 lg:flex-row lg:items-center lg:justify-between sm:py-20") }}
+    <div class="max-w-2xl text-sand">
+      <span class="inline-flex items-center gap-2 rounded-full border border-sand/40 px-3 py-1 font-mono text-[11.5px] tracking-wide text-sand/80">{{ T "home_cta_pill" }}</span>
+      <h2 class="mt-5 text-[2.2rem] leading-[1.1] tracking-[-0.035em] sm:text-[2.7rem]">{{ T "home_cta_title" }}</h2>
+      <p class="mt-4 text-[16.5px] leading-relaxed text-sand/75">{{ T "home_cta_body" }}</p>
+    </div>
+    <div class="flex shrink-0 flex-col gap-3">
+      <a href="/docs/admin" class="btn btn-primary">{{ T "install_aloha" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="https://github.com/AlohaSocial/social/tree/main/docs" class="btn border border-sand/45 text-sand hover:border-sand hover:bg-white/10">{{ T "home_for_developers" }}{{ $arrow }}</a>
+    </div>
+  </div>
+
+  {{ partial "ui/container-open.html" dict }}
+    <p class="mt-10 overflow-x-auto border-t border-sand/20 pt-6 font-mono text-[13px] whitespace-nowrap text-sand/65"><span class="text-coral-on-dark">$ </span>occ app:install social</p>
+  </div>
+</section>
+{{- end }}

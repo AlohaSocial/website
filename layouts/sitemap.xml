@@ -1,0 +1,23 @@
+{{- /* URLs carry no .html: GitHub Pages serves /about from about.html.
+       The default language's sitemap (/sitemap.xml, the one robots.txt names) lists the
+       pages of every language; Hugo also writes /de/sitemap.xml with the German pages. */ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $sites := slice site -}}
+{{- if eq site.Language.Lang hugo.Sites.Default.Language.Lang }}{{ $sites = hugo.Sites }}{{ end -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range $sites }}
+{{- range .Pages }}
+  {{- if ne .Kind "404" }}
+  {{- $p := .RelPermalink | strings.TrimSuffix ".html" | strings.TrimSuffix "/index" -}}
+  {{- if eq $p "" }}{{ $p = "/" }}{{ end }}
+  <url>
+    <loc>{{ printf "https://aloha.social%s" $p }}</loc>
+    <lastmod>{{ $today }}</lastmod>
+    <changefreq>{{ cond .IsHome "weekly" "yearly" }}</changefreq>
+    <priority>{{ cond .IsHome 1 0.5 }}</priority>
+  </url>
+  {{- end }}
+{{- end }}
+{{- end }}
+</urlset>

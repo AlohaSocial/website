@@ -1,40 +1,254 @@
 baseURL = "https://aloha.social/"
-locale = "en"
+# English is the default language and lives at the root (/why); German lives
+# under /de/ (/de/why). See [languages] below.
 defaultContentLanguage = "en"
-title = "Aloha Social"
+defaultContentLanguageInSubdir = false
+# Without this, Hugo writes a broken /en/ redirect (index.htmlen/index.html)
+# because of uglyURLs.
+disableDefaultSiteRedirect = true
+disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term", "RSS"]
-ignoreFiles = ["^pages/", "^upstream/"]
-
-[markup]
-  [markup.goldmark.renderer]
-    unsafe = true
-
-[outputs]
-  home = ["html", "json"]
-
-[outputFormats.json]
-  mediaType = "application/json"
-  baseName = "search-index"
-  isPlainText = true
+# Pages are written as about.html, privacy.html…; tools/build-server.sh moves
+# them to about/index.html… for the web server, so /about works there.
+relativeURLs = false
+uglyURLs = true
 
 [params]
-  tagline = "The social network for your server."
-  description = "Aloha Social is an open-source social network you run on your own server. One ActivityPub account reaches the Fediverse; optional native AT Protocol hosting connects to Bluesky when configured. No advertising, and engagement counts are hidden by default."
-  github = "https://github.com/AlohaSocial"
-  server = "https://github.com/AlohaSocial/social"
-  logos = "https://github.com/AlohaSocial/Logos"
-  apple = "https://github.com/AlohaSocial/Apple"
-  android = "https://github.com/AlohaSocial/Android"
-  appStore = "https://apps.nextcloud.com/apps/social"
-  docsUser = "/docs/user/"
-  docsAdmin = "/docs/admin/"
-  docsApi = "/developers/docs/api/"
-  docsOcc = "/docs/occ/"
-  docsMastodon = "/docs/mastodon/"
-  docsAtproto = "/docs/atproto/"
-  docsMoving = "/docs/moving/"
-  docsArchitecture = "https://github.com/AlohaSocial/social/blob/master/docs/Architecture.md"
+  ogImage = "/brand/og-aloha-social.png"
 
-[security]
-  allowContent = ["^text/html$", "^text/markdown$", "^text/org$"]
+# Raw HTML in the pages passes through, quotes stay straight, and code blocks
+# are plain <pre><code class="language-…">.
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.extensions.typographer]
+  disable = true
+[markup.highlight]
+  codeFences = false
+
+[build]
+  # hugo_stats.json lists every class the templates use; tools/tailwind/input.css
+  # reads it when assets/css/main.css is regenerated.
+  [build.buildStats]
+    enable = true
+
+# The screenshots stay in static/img (served as they are) and are mounted into
+# assets/img as well, so templates can make smaller copies for phones.
+# Declaring mounts replaces Hugo's defaults, so they are listed too.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "static/img"
+    target = "assets/img"
+
+[outputs]
+  home = ["html", "sitemap"]
+
+# Languages. Each has its own title, tagline, description and menus: the
+# header (menus.main; Documentation opens a dropdown with its children, the
+# entry with params.button is the "Apps & downloads" button on the right) and
+# the footer (menus.footer). German pages are content/<name>.de.md, German UI
+# strings are in i18n/de.yaml, German data in data/<name>_de.json.
+[languages]
+  [languages.en]
+    label = "English"
+    weight = 1
+    locale = "en-US"
+    title = "Aloha Social"
+    [languages.en.params]
+      tagline = "The social network for your server."
+      description = "Aloha Social is a calm, open-source social network you run on your own server. One account reaches the whole Fediverse, Bluesky and Eurosky, there are no ads, and like and follower counts are hidden by default."
+
+    # The header navigation. Documentation opens a dropdown with its children;
+    # the entry with params.button is the "Apps & downloads" button on the right.
+    [[languages.en.menus.main]]
+      name = "Why Aloha Social?"
+      url = "/why"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Features"
+      url = "/features"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Well-being"
+      url = "/wellbeing"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Get started"
+      url = "/get-started"
+      weight = 40
+    [[languages.en.menus.main]]
+      identifier = "docs"
+      name = "Documentation"
+      url = "/docs"
+      weight = 50
+    [[languages.en.menus.main]]
+      parent = "docs"
+      name = "User guide"
+      url = "/docs/user"
+      weight = 10
+    [[languages.en.menus.main]]
+      parent = "docs"
+      name = "Admin guide"
+      url = "/docs/admin"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Contribute"
+      url = "/contribute"
+      weight = 54
+    [[languages.en.menus.main]]
+      name = "About Us"
+      url = "/about"
+      weight = 56
+    [[languages.en.menus.main]]
+      name = "Apps & downloads"
+      url = "/clients"
+      weight = 60
+      [languages.en.menus.main.params]
+        button = true
+
+    # The footer links.
+    [[languages.en.menus.footer]]
+      name = "About Us"
+      url = "/about"
+      weight = 10
+    [[languages.en.menus.footer]]
+      name = "Contribute"
+      url = "/contribute"
+      weight = 15
+    [[languages.en.menus.footer]]
+      name = "What's new"
+      url = "/whats-new"
+      weight = 17
+    [[languages.en.menus.footer]]
+      name = "Legal Notice"
+      url = "/imprint"
+      weight = 20
+    [[languages.en.menus.footer]]
+      name = "Privacy Policy"
+      url = "/privacy"
+      weight = 30
+    [[languages.en.menus.footer]]
+      name = "GDPR"
+      url = "/gdpr"
+      weight = 40
+    [[languages.en.menus.footer]]
+      name = "Cookie Policy"
+      url = "/cookies"
+      weight = 50
+
+  [languages.de]
+    label = "Deutsch"
+    weight = 2
+    locale = "de-DE"
+    title = "Aloha Social"
+    [languages.de.params]
+      tagline = "Das soziale Netzwerk für deinen Server."
+      description = "Aloha Social ist ein ruhiges soziales Netzwerk mit offenem Quellcode, das du auf deinem eigenen Server betreibst. Ein Konto erreicht das ganze Fediverse, Bluesky und Eurosky, es gibt keine Werbung, und die Zahlen von Likes und Followern sind standardmäßig verborgen."
+
+    [[languages.de.menus.main]]
+      name = "Warum Aloha Social?"
+      url = "/de/why"
+      weight = 10
+    [[languages.de.menus.main]]
+      name = "Funktionen"
+      url = "/de/features"
+      weight = 20
+    [[languages.de.menus.main]]
+      name = "Wohlbefinden"
+      url = "/de/wellbeing"
+      weight = 30
+    [[languages.de.menus.main]]
+      name = "Loslegen"
+      url = "/de/get-started"
+      weight = 40
+    [[languages.de.menus.main]]
+      identifier = "docs"
+      # Short label: the German header is only just wide enough at 1280px.
+      name = "Doku"
+      url = "/de/docs"
+      weight = 50
+    # The guides exist in English only.
+    [[languages.de.menus.main]]
+      parent = "docs"
+      name = "Benutzerhandbuch"
+      url = "/docs/user"
+      weight = 10
+    [[languages.de.menus.main]]
+      parent = "docs"
+      name = "Admin-Handbuch"
+      url = "/docs/admin"
+      weight = 20
+    [[languages.de.menus.main]]
+      name = "Mitmachen"
+      url = "/de/contribute"
+      weight = 54
+    [[languages.de.menus.main]]
+      name = "Über uns"
+      url = "/de/about"
+      weight = 56
+    [[languages.de.menus.main]]
+      name = "Apps & Downloads"
+      url = "/de/clients"
+      weight = 60
+      [languages.de.menus.main.params]
+        button = true
+
+    [[languages.de.menus.footer]]
+      name = "Über uns"
+      url = "/de/about"
+      weight = 10
+    [[languages.de.menus.footer]]
+      name = "Mitmachen"
+      url = "/de/contribute"
+      weight = 15
+    [[languages.de.menus.footer]]
+      name = "Neuigkeiten"
+      url = "/de/whats-new"
+      weight = 17
+    [[languages.de.menus.footer]]
+      name = "Impressum"
+      url = "/de/imprint"
+      weight = 20
+    [[languages.de.menus.footer]]
+      name = "Datenschutz"
+      url = "/de/privacy"
+      weight = 30
+    [[languages.de.menus.footer]]
+      name = "DSGVO"
+      url = "/de/gdpr"
+      weight = 40
+    [[languages.de.menus.footer]]
+      name = "Cookie-Richtlinie"
+      url = "/de/cookies"
+      weight = 50
+
+[sitemap]
+  changeFreq = ""
+  priority = -1
+
+# `hugo server` only. The server build serves /about from about/index.html; Hugo's dev
+# server doesn't, so every extensionless link would 404 locally. Rewrite
+# extensionless paths to their .html file (status 200 = serve, not redirect).
+# The German home (/de, /de/) is de/index.html; it must come first.
+[[server.redirects]]
+  fromRe = '^/de/?$'
+  to = '/de/index.html'
+  status = 200
+[[server.redirects]]
+  fromRe = '^/([^.]+?)/?$'
+  to = '/$1.html'
+  status = 200

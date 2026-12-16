@@ -1,0 +1,37 @@
+{{- /* The legal notice (Impressum) block, shared by the About page and the Legal Notice page.
+       Use it as {{% impressum %}} (Markdown output, so its headings appear in "On this page").
+       level: heading level of its sections (2 on the Legal Notice page, 3 under a heading on About).
+       The details live in data/legal.json; the wording in i18n/*.yaml (keys impressum_*). */ -}}
+{{- $l := hugo.Data.legal -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $h := strings.Repeat (int (.Get "level" | default 2)) "#" -}}
+{{- $country := index $l.country $lang | default $l.country.en -}}
+{{- $mail := printf "[%s](mailto:%s)" $l.email $l.email }}
+{{- $press := printf "[%s](mailto:%s)" $l.press $l.press }}
+{{ $h }} {{ T "impressum_provider" }}
+
+*{{ T "impressum_provider_note" }}*
+
+**{{ $l.name }}**\
+{{ $l.street }}\
+{{ $l.city }}\
+{{ $country }}
+
+{{ $h }} {{ T "impressum_contact" }}
+
+{{ T "impressum_email" }}: {{ $mail }}\
+{{ T "impressum_press" }}: {{ $press }}
+
+{{ $h }} {{ T "impressum_content" }}
+
+{{ T "impressum_content_text" }}
+
+**{{ $l.name }}**, {{ $l.street }}, {{ $l.city }}, {{ $country }}
+
+{{ $h }} {{ T "impressum_privacy" }}
+
+{{ T "impressum_privacy_text" (dict "Name" $l.name "Email" $mail "Privacy" (relLangURL "/privacy")) | safeHTML }}
+
+{{ $h }} {{ T "impressum_disputes" }}
+
+{{ T "impressum_disputes_text" }}

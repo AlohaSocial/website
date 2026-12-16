@@ -1,0 +1,72 @@
+{{- define "main" }}
+{{- $site := hugo.Data.site.SITE -}}
+{{- $features := (partial "lang-data.html" "features").FEATURES -}}
+{{- $count := dict "Count" (partial "lang-data.html" "reasons").REASON_COUNT -}}
+{{- $items := slice -}}
+{{- range $i, $f := $features }}
+  {{- $items = $items | append (dict
+    "@type" "ListItem"
+    "position" (add $i 1)
+    "item" (dict
+      "@type" "SoftwareApplication"
+      "name" $f.nav
+      "description" $f.title
+      "url" (absLangURL (printf "/features/%s" $f.slug))
+      "applicationCategory" "SocialNetworkingApplication"
+      "operatingSystem" "Web")) -}}
+{{- end }}
+{{- $jsonld := dict
+  "@context" "https://schema.org"
+  "@type" "ItemList"
+  "name" (T "features_jsonld_name")
+  "description" (T "features_jsonld_description")
+  "numberOfItems" (len $features)
+  "itemListElement" $items
+-}}
+<script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
+{{ partial "ui/page-header.html" (dict
+  "eyebrow" (T "features_eyebrow")
+  "title" (T "features_title")
+  "lede" (T "features_lede")
+  "sticker" (T "features_sticker")
+  "tint" "coral") }}
+
+<section class="py-14 sm:py-20">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="grid gap-6 lg:grid-cols-2" data-stagger>
+      {{- range $features }}
+      <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex flex-col overflow-hidden">
+        <div class="relative h-48 overflow-hidden border-b border-line bg-surface-2">
+          {{- $set := partial "img-set.html" (dict "src" .image "widths" (slice 480 800 1200)) }}
+          <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" loading="lazy" decoding="async" sizes="(max-width: 1024px) 100vw, 600px" class="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+          <span class="absolute top-4 left-4 rounded-full bg-canvas/90 px-2.5 py-1 font-mono text-[11px] tracking-widest text-coral backdrop-blur">{{ .index }}</span>
+        </div>
+
+        <div class="flex flex-1 flex-col p-7">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="text-[1.85rem] leading-none text-ink-strong">{{ .nav }}</h2>
+            {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-coral") }}
+          </div>
+          <p class="mt-4 text-[16px] leading-relaxed text-ink">{{ .title }}</p>
+          <p class="mt-3 line-clamp-3 text-[14.5px] leading-relaxed text-muted">{{ .lede }}</p>
+          <span class="mt-auto flex items-center gap-1.5 border-t border-line pt-5 font-mono text-[11.5px] tracking-wide text-muted transition group-hover:text-coral">{{ T "features_see_how" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5 transition-transform group-hover:translate-x-0.5") }}</span>
+        </div>
+      </a>
+      {{- end }}
+      <a href="{{ relLangURL "/why" }}" class="tint-card group tint-sun justify-center p-7">
+        <span class="blob">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-6" "stroke" 2) }}</span>
+        <h2 class="mt-5 text-[1.85rem] leading-tight text-ink-strong">{{ T "more_reasons_title" $count }}</h2>
+        <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ T "features_more_reasons_body" }}</p>
+        <span class="mt-6 flex items-center gap-1.5 text-[14px] font-semibold text-coral">{{ T "read_all_reasons" $count }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</span>
+      </a>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-line bg-surface p-7 sm:flex-row sm:items-center sm:justify-between" data-reveal="">
+      <p class="max-w-2xl text-[15.5px] leading-relaxed text-muted">{{ T "features_guides_note" }}</p>
+      <a href="/docs/user" class="inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "read_user_guide" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    </div>
+  </div>
+</section>
+
+{{ partial "ui/cta-band.html" .Params.cta }}
+{{- end }}

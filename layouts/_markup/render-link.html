@@ -1,0 +1,28 @@
+{{- $dest := .Destination -}}
+{{- $after := "" -}}
+{{- if eq (string .Text) $dest -}}
+  {{- /* A bare URL: trailing punctuation and an unbalanced ")" stay outside the link (GFM). */ -}}
+  {{- range seq 20 -}}
+    {{- $last := substr $dest -1 -}}
+    {{- if in (slice "?" "!" "." "," ":" "*" "_" "~" ";") $last -}}
+    {{- else if and (eq $last ")") (gt (len (findRE `\)` $dest)) (len (findRE `\(` $dest))) -}}
+    {{- else }}{{ break }}{{ end -}}
+    {{- $after = printf "%s%s" $last $after -}}
+    {{- $dest = substr $dest 0 (sub (len $dest) 1) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* In a guide from source/upstream/: links to the other guide go to its page here,
+       links to other upstream .md files and ../ paths go to the repository on GitHub. */ -}}
+{{- if .Page.Params.docsource -}}
+  {{- $guides := dict "User-Guide.md" "/docs/user" "Admin.md" "/docs/admin" -}}
+  {{- $repo := "https://github.com/AlohaSocial/social/blob/main/" -}}
+  {{- with findRESubmatch `^(?:\./)?([A-Za-z0-9_-]+\.md)(#.*)?$` $dest 1 -}}
+    {{- $m := index . 0 -}}
+    {{- $local := index $guides (index $m 1) -}}
+    {{- $dest = printf "%s%s" (cond (ne $local nil) $local (printf "%sdocs/%s" $repo (index $m 1))) (index $m 2) -}}
+  {{- else -}}
+    {{- if hasPrefix $dest "../" }}{{ $dest = printf "%s%s" $repo (strings.TrimPrefix "../" $dest) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ if $after }}{{ $dest }}{{ else }}{{ .Text }}{{ end }}</a>{{ $after }}
+{{- /**/ -}}

@@ -1,0 +1,13 @@
+{{- /* Where the language switch goes: the same page in the other language when it
+       has a translation, else the other language's home (always so on the 404 page).
+       The site has two languages. Returns dict "url" "lang" "label" "title" (the
+       link's title, in the target language). */ -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- $site := false -}}
+{{- range hugo.Sites }}{{ if and (not $site) (ne .Language.Lang $lang) }}{{ $site = . }}{{ end }}{{ end -}}
+{{- $url := partial "clean-url.html" $site.Home.RelPermalink -}}
+{{- $title := T "lang_switch_home" -}}
+{{- range .Translations }}{{ if and (eq .Language.Lang $site.Language.Lang) (ne .Kind "404") }}
+  {{- $url = partial "clean-url.html" .RelPermalink }}{{ $title = T "lang_switch_title" }}
+{{- end }}{{ end -}}
+{{- return dict "url" $url "lang" $site.Language.Lang "label" $site.Language.Label "title" $title -}}

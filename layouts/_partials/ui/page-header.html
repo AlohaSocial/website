@@ -1,0 +1,25 @@
+{{- /* dict "eyebrow" "" "title" "(html)" "lede" "(html)" "actions" "(html)" "compact" false "sticker" "" "tint" "coral|sea|sun" */ -}}
+{{- $compact := .compact | default false -}}
+<header class="relative overflow-hidden border-b border-line">
+  {{- if not $compact }}
+  <div class="bg-dots pointer-events-none absolute inset-x-0 top-0 h-56 opacity-70" aria-hidden="true"></div>
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="240" height="240" class="flower flower-1">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="96" height="96" class="flower flower-2">
+  <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3">
+  {{- end }}
+  {{ partial "ui/container-open.html" (dict "class" (printf "relative %s" (cond $compact "py-9 sm:py-11" "py-16 sm:py-20"))) }}
+    <div class="max-w-3xl">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h1 class="{{ cond $compact "mt-3 text-[1.9rem] leading-[1.15] tracking-[-0.025em] text-ink-strong sm:text-[2.4rem]" "mt-5 text-[2.5rem] leading-[1.06] tracking-[-0.03em] text-ink-strong sm:text-[3.4rem]" }}">{{ .title | safeHTML }}</h1>
+      {{- with .lede }}
+      <p class="{{ cond $compact "mt-3 max-w-2xl text-[15.5px] leading-relaxed text-muted" "mt-6 max-w-2xl text-[17px] leading-relaxed text-muted" }}">{{ . | safeHTML }}</p>
+      {{- end }}
+      {{- with .actions }}
+      <div class="flex flex-wrap gap-3 {{ cond $compact "mt-5" "mt-8" }}">{{ . | safeHTML }}</div>
+      {{- end }}
+      {{- with .sticker }}
+      <p class="mt-9"><span class="sticker tint-{{ $.tint | default "coral" }}">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ . }}</span></p>
+      {{- end }}
+    </div>
+  </div>
+</header>

@@ -1,0 +1,26 @@
+{{- /* The user and admin guides, one page each, from source/upstream/ (synced from
+       AlohaSocial/social — never hand-edit those files). The leading "# title" and the
+       sections listed in "skip" are dropped; the page header shows the title. */ -}}
+{{- $guides := slice
+  (dict "file" "User-Guide.md" "path" "user" "title" "User guide"
+        "description" "Everything a person with an account does in Aloha Social — posting, reading, following, filtering and looking after the account."
+        "skip" (slice "Contents" "What the web client does not do yet"))
+  (dict "file" "Admin.md" "path" "admin" "title" "Admin guide"
+        "description" "Running an Aloha Social server: the checks before you federate, moderation, external users, configuration and scale."
+        "skip" (slice "Contents")) -}}
+{{- range $guides -}}
+  {{- $md := os.ReadFile (printf "source/upstream/%s" .file) -}}
+  {{- $md = replaceRE `(?s)<!--.*?-->` "" $md -}}
+  {{- $md = replaceRE `^\s*# [^\n]*\n` "" $md -}}
+  {{- range .skip -}}
+    {{- $md = replaceRE (printf `(?ms)^## %s[ \t]*\n.*?(^## |\z)` .) "${1}" $md -}}
+  {{- end -}}
+  {{- $.AddPage (dict
+      "kind" "page"
+      "path" .path
+      "title" .title
+      "description" .description
+      "layout" "markdown-page"
+      "content" (dict "mediaType" "text/markdown" "value" $md)
+      "params" (dict "docsource" .file "eyebrow" "Documentation")) -}}
+{{- end -}}

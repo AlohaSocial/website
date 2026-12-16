@@ -1,0 +1,89 @@
+{{- $tagline := site.Params.tagline -}}
+{{- $siteTitle := printf "%s — %s" site.Title $tagline -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := cond (or .IsHome $is404) $siteTitle (printf "%s — %s" (.Params.metaTitle | default .Title) site.Title) -}}
+{{- $description := .Description | default site.Params.description -}}
+{{- if $is404 }}{{ $description = site.Params.description }}{{ end -}}
+{{- /* Canonical URLs carry no ".html", as on the Next.js site. */ -}}
+{{- $canonical := partial "canonical.html" . -}}
+{{- /* Content pages get their own Open Graph title and description; the home
+       and 404 pages use the site-wide block. */ -}}
+{{- $og := .Params.og -}}
+{{- if and (not $og) (eq .Layout "markdown-page") }}{{ $og = dict "title" .Title "description" .Description }}{{ end -}}
+{{- $keywords := .Params.keywords -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf4ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d2029" media="(prefers-color-scheme: dark)">
+{{- if $is404 }}
+<meta name="robots" content="noindex">
+{{- end }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="application-name" content="{{ site.Title }}">
+<meta name="keywords" content="{{ with $keywords }}{{ delimit . "," }}{{ else }}{{ T "meta_keywords" }}{{ end }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="{{ $canonical }}">
+{{- /* The same page in every language (English is x-default), when it has a translation. */}}
+{{- if and (not $is404) (gt (len .AllTranslations) 1) }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ partial "canonical.html" . }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ partial "canonical.html" . }}">
+{{- end }}{{ end }}
+{{- end }}
+{{- with $og }}
+{{- with .title }}
+<meta property="og:title" content="{{ . }}">
+{{- end }}
+{{- with .description }}
+<meta property="og:description" content="{{ . }}">
+{{- end }}
+{{- with .image }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- end }}
+{{- with .imageWidth }}
+<meta property="og:image:width" content="{{ . }}">
+{{- end }}
+{{- with .imageHeight }}
+<meta property="og:image:height" content="{{ . }}">
+{{- end }}
+{{- with .type }}
+<meta property="og:type" content="{{ . }}">
+{{- end }}
+{{- else }}
+<meta property="og:title" content="{{ $siteTitle }}">
+<meta property="og:description" content="{{ site.Params.description }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta property="og:image" content="{{ site.Params.ogImage | absURL }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ T "og_image_alt" }}">
+<meta property="og:type" content="website">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $siteTitle }}">
+<meta name="twitter:description" content="{{ site.Params.description }}">
+<meta name="twitter:image" content="{{ site.Params.ogImage | absURL }}">
+<link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="/brand/mark-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/brand/mark-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png" sizes="180x180">
+<link rel="manifest" href="/brand/manifest.json">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem("theme");d.dataset.theme=(s==="dark"||s==="light")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme="light";}
+try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;d.classList.add("has-io");
+var start=function(){try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){es[i].target.classList.add("is-in");io.unobserve(es[i].target);}}},{rootMargin:"0px 0px -6% 0px",threshold:0.05});var els=document.querySelectorAll("[data-reveal], [data-stagger]");for(var j=0;j<els.length;j++){io.observe(els[j]);}}catch(err){d.classList.remove("has-io");}};
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start);}else{start();}}catch(e){d.classList.remove("has-io");}})();</script>
+{{- with resources.Get "css/main.css" }}
+  {{- if hugo.IsProduction }}{{ $css := . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- else }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+{{- end }}

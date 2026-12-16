@@ -5,4 +5,5 @@ Disallow: /static/
 Disallow: /*.json$
 Disallow: /*?*
 
-Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: https://aloha.social/sitemap.xml
+Host: aloha.social

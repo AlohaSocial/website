@@ -1,0 +1,5 @@
+{{- /* A RelPermalink as the site links it: no ".html", and a home page as its folder.
+       "/why.html" → "/why", "/index.html" → "/", "/de/index.html" → "/de/". */ -}}
+{{- $u := strings.TrimSuffix ".html" . -}}
+{{- if strings.HasSuffix $u "/index" }}{{ $u = strings.TrimSuffix "index" $u }}{{ end -}}
+{{- return $u -}}

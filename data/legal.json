@@ -1,0 +1,8 @@
+{
+  "name": "Frank Karlitschek",
+  "street": "Bertolt-Brecht-Platz 2",
+  "city": "10117 Berlin",
+  "country": { "en": "Germany", "de": "Deutschland" },
+  "email": "contact@aloha.social",
+  "press": "press@aloha.social"
+}

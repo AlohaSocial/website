@@ -1,0 +1,15 @@
+{{- /* Smaller copies of a screenshot for srcset.
+       dict "src" "/img/readme/home.png" "widths" (slice 480 800 1200)
+       Returns dict "src" (largest copy) "srcset" ("" when the file is not under assets). */ -}}
+{{- $r := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- if not $r }}{{ return (dict "src" .src "srcset" "") }}{{ end -}}
+{{- $set := slice -}}
+{{- $src := .src -}}
+{{- range .widths | default (slice 480 800 1200) }}
+  {{- if le . $r.Width }}
+    {{- $img := $r.Resize (printf "%dx jpg q80" .) -}}
+    {{- $set = $set | append (printf "%s %dw" $img.RelPermalink .) -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- end }}
+{{- end -}}
+{{- return (dict "src" $src "srcset" (delimit $set ", ")) -}}

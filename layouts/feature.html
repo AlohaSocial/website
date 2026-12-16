@@ -1,0 +1,122 @@
+{{- define "main" }}
+{{- /* /features/<slug>: one entry of data/features.json, added by content/features/_content.gotmpl. */ -}}
+{{- $site := hugo.Data.site.SITE -}}
+{{- $features := (partial "lang-data.html" "features").FEATURES -}}
+{{- $slug := .Params.slug -}}
+{{- $index := -1 -}}
+{{- range $i, $f := $features }}{{ if eq $f.slug $slug }}{{ $index = $i }}{{ end }}{{ end -}}
+{{- if lt $index 0 }}{{ errorf "feature.html: unknown feature %q" $slug }}{{ end -}}
+{{- $feature := index $features $index -}}
+{{- /* getAdjacent in lib/features.ts */ -}}
+{{- $prev := cond (gt $index 0) (index $features (sub $index 1)) nil -}}
+{{- $next := cond (lt $index (sub (len $features) 1)) (index $features (add $index 1)) nil -}}
+{{- $arrowLeft := partial "icon.html" (dict "name" "arrow-left" "class" "size-5 shrink-0 text-muted transition group-hover:-translate-x-0.5 group-hover:text-coral") -}}
+
+{{ partial "ui/page-header.html" (dict
+  "eyebrow" (T "feature_eyebrow" (dict "Index" $feature.index "Total" (len $features)))
+  "title" ($feature.title | htmlEscape)
+  "lede" ($feature.lede | htmlEscape)) }}
+
+<section class="border-b border-line py-12 sm:py-16">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem]">
+      <article class="min-w-0">
+        {{ partial "ui/screenshot.html" (dict "src" $feature.image "alt" $feature.alt "width" $feature.width "height" $feature.height "priority" true) }}
+
+        {{- with $feature.facts }}
+        <dl class="mt-8 grid grid-cols-1 gap-6 border-y border-line py-7 sm:grid-cols-3">
+          {{- range . }}
+          {{ partial "ui/fact.html" (dict "value" .value "label" .label) }}
+          {{- end }}
+        </dl>
+        {{- end }}
+
+        <div class="mt-10 space-y-10">
+          {{- range $i, $section := $feature.sections }}
+          <section id="s-{{ $i }}">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-[12px] tracking-widest text-coral">{{ printf "%02d" (add $i 1) }}</span>
+              <h2 class="text-[1.6rem] leading-tight text-ink-strong sm:text-[1.85rem]">{{ $section.heading }}</h2>
+            </div>
+            <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{{ $section.body }}</p>
+            {{- with $section.bullets }}
+            {{ partial "ui/checklist.html" (dict "items" (apply . "htmlEscape" ".") "class" "mt-6") }}
+            {{- end }}
+          </section>
+          {{- end }}
+        </div>
+      </article>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-28">
+          <span class="eyebrow">{{ T "on_this_page" }}</span>
+          <ol class="mt-4 space-y-2.5 border-l border-line pl-4">
+            {{- range $i, $section := $feature.sections }}
+            <li><a href="#s-{{ $i }}" class="text-[14px] leading-snug text-muted transition hover:text-coral">{{ $section.heading }}</a></li>
+            {{- end }}
+          </ol>
+
+          {{- with $feature.docs }}
+          <div class="mt-8 border-t border-line pt-5">
+            <span class="eyebrow">{{ T "read_more" }}</span>
+            <ul class="mt-4 space-y-2.5">
+              {{- range . }}
+              <li><a href="{{ .href }}" class="group inline-flex items-start gap-1.5 text-[14px] leading-snug text-muted transition hover:text-coral">{{ .label }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "mt-0.5 size-3.5 shrink-0 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5") }}</a></li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+
+          <div class="mt-8 border-t border-line pt-5">
+            <span class="eyebrow">{{ T "all_features" }}</span>
+            <ol class="mt-4 space-y-2">
+              {{- range $i, $item := $features }}
+              <li><a href="{{ relLangURL (printf "/features/%s" $item.slug) }}" class="flex items-baseline gap-2 text-[14px] transition hover:text-coral {{ if eq $i $index }}font-semibold text-coral{{ else }}text-muted{{ end }}"><span class="font-mono text-[11px]">{{ $item.index }}</span>{{ $item.nav }}</a></li>
+              {{- end }}
+            </ol>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{{- /* -------------------------------------------------------- prev / next */}}
+<section class="py-12 sm:py-16">
+  {{ partial "ui/container-open.html" dict }}
+    <nav class="grid gap-4 sm:grid-cols-2">
+      {{- with $prev }}
+      <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="card card-hover group flex items-center gap-4 p-6">
+        {{ $arrowLeft }}
+        <span>
+          <span class="block font-mono text-[11.5px] tracking-widest text-coral">{{ .index }}</span>
+          <span class="mt-1 block text-[1.3rem] leading-tight text-ink-strong">{{ .nav }}</span>
+        </span>
+      </a>
+      {{- else }}
+      <a href="{{ relLangURL "/features" }}" class="card card-hover group flex items-center gap-4 p-6">
+        {{ $arrowLeft }}
+        <span class="text-[1.15rem] text-ink-strong">{{ T "all_features" }}</span>
+      </a>
+      {{- end }}
+
+      {{- with $next }}
+      <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
+        <span>
+          <span class="block font-mono text-[11.5px] tracking-widest text-coral">{{ .index }}</span>
+          <span class="mt-1 block text-[1.3rem] leading-tight text-ink-strong">{{ .nav }}</span>
+        </span>
+        {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-coral") }}
+      </a>
+      {{- else }}
+      <a href="{{ $site.docs.user }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
+        <span class="text-[1.15rem] text-ink-strong">{{ T "read_user_guide" }}</span>
+        {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-5 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral") }}
+      </a>
+      {{- end }}
+    </nav>
+  </div>
+</section>
+
+{{ partial "ui/cta-band.html" .Params.cta }}
+{{- end }}

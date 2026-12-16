@@ -1,19 +1,76 @@
 {
-  "pitch": "Aloha Social is an open-source social network built around digital well-being. It brings text, photos, video and Shorts together in a carefully designed app, connects to the open social web, and keeps federation complexity out of the way.",
-  "boilerplate": {
-    "intro": "Aloha Social is a fully open-source social network you run on your own server.",
+  "BOILERPLATE": {
+    "intro": "Aloha Social is a fully open-source social network.",
     "bullets": [
-      "Every user gets a Fediverse identity that can reach Mastodon, Pixelfed, PeerTube, GoToSocial and Akkoma. Optional native AT Protocol hosting connects a server to Bluesky when its administrator enables and configures it.",
+      "Every user gets one account that reaches the open social web: Mastodon, Pixelfed, PeerTube, GoToSocial and Akkoma today, and Bluesky and Eurosky as well.",
       "It brings posts, photos, Shorts and video channels together in one carefully designed app, on infrastructure the organisation controls.",
-      "Native apps are available for Android and Apple platforms, alongside the web app.",
-      "The software includes no advertising or third-party tracking code, and engagement counts are hidden by default.",
-      "The personalised For You feed explains recommendations and gives readers controls over feedback and consented learning.",
-      "Posts stay on servers the organisation runs, next to its files, calendar and chat.",
-      "Aloha is fully open source and designed with care."
+      "There are Aloha mobile and desktop apps for all major platforms.",
+      "There is no advertising, no tracking and no profiling of any kind.",
+      "An optional personalised feed shows its priorities openly. You can change them at any time or switch the feed off completely.",
+      "Aloha is fully open source and designed with care. Everything is federated, with no central instance.",
+      "Aloha Social can be switched on for any Nextcloud server in a few clicks. It can work together with the rest of Nextcloud and its collaboration features, or completely on its own with every other Nextcloud feature turned off.",
+      "Powerful tools help you move to Aloha from other platforms, and move on to other servers or platforms."
     ]
   },
-  "count": 30,
-  "groups": [
+  "HEADLINE_FIGURES": [
+    {
+      "value": "0",
+      "label": "ads or paid placements"
+    },
+    {
+      "value": "881",
+      "label": "animated emoji, served from your own server"
+    },
+    {
+      "value": "2 GB",
+      "label": "maximum video size per post"
+    },
+    {
+      "value": "3",
+      "label": "ways in: web, Android and Apple, with one account"
+    }
+  ],
+  "PITCH": "Aloha is the open social network that brings people together across platforms, without giving up control, privacy or fun.",
+  "PROOF_POINTS": [
+    {
+      "fact": "Works with",
+      "value": "Mastodon, Pixelfed, PeerTube, GoToSocial, Akkoma and other ActivityPub servers; Bluesky and Eurosky when the administrator sets it up"
+    },
+    {
+      "fact": "Apps",
+      "value": "Web app in every modern browser; native apps for Android and Apple platforms"
+    },
+    {
+      "fact": "Built-in animated emoji (no Giphy or Tenor)",
+      "value": "881, Google Noto, CC BY 4.0"
+    },
+    {
+      "fact": "Maximum video size",
+      "value": "2 GB"
+    },
+    {
+      "fact": "Licences",
+      "value": "Server app: AGPL-3.0-or-later; Android and Apple apps: MIT"
+    },
+    {
+      "fact": "Requirements",
+      "value": "Nextcloud 34 to 36, PHP 8.3 to 8.5"
+    },
+    {
+      "fact": "Source code",
+      "value": "github.com/AlohaSocial/social"
+    }
+  ],
+  "REASON_COUNT": 36,
+  "STORY": {
+    "intro": "Social media should be about people, not platforms. It should help us stay connected with friends, discover new interests, share moments and be part of communities — without making us feel overwhelmed, manipulated or constantly competing for attention. Yet today’s social networks are increasingly shaped by advertising, tracking and algorithms designed to maximise engagement rather than improve our experience. Aloha offers a different way forward: an open, independent social network built around people, freedom and fun. Bring your conversations, photos, videos and communities together in one place, connect with people across the open social web, and enjoy a more positive social experience. No advertising. No tracking. No manipulative algorithms. Just social media as it should be.",
+    "why_title": "Why?",
+    "why": [
+      "The world is in desperate need of a new and better social network. The dominant networks are in the hands of a few very rich corporations with an interest in manipulating the behaviour and opinions of their users. The current alternatives, Mastodon and Bluesky, do a lot of things right, but have not yet reached the mainstream. We believe there is room for a new network that is built on the existing federated protocols and is compatible with the Mastodon, Bluesky and Eurosky networks.",
+      "Aloha Social is a new and better social network. It focuses on the digital well-being of its users, with the goal of amplifying good and fun content and feelings instead of the negative emotions other networks feed on. It is very easy to use and made for everyone, not only for tech enthusiasts — the user interfaces of networks like Mastodon are not friendly enough. It supports every modern way of social networking, from text-based microblogging to photo sharing, videos and short videos. It is fully federated and decentralised, without adding complexity for its users. It doesn’t start from scratch: it is part of the Fediverse and speaks ActivityPub and the AT Protocol, so it is fully compatible with Mastodon, Bluesky, Eurosky, Pixelfed, PeerTube and others. It is fully open source and shows no advertising."
+    ]
+  },
+  "REASON_GROUPS": [
     {
       "id": "big-picture",
       "index": "01",
@@ -22,61 +79,72 @@
       "reasons": [
         {
           "number": 1,
-          "title": "Your server becomes a social network.",
+          "title": "Your Nextcloud becomes a social network server.",
           "bullets": [
-            "It runs next to your files, calendar and chat — not as another service to run.",
+            "Aloha is a Nextcloud app, not another service to run.",
             "Every user gets a social identity, @you@your.cloud, with no new account and no new password.",
-            "It uses the login people already have, including SSO and two-factor authentication."
+            "It uses the login people already have, including single sign-on and two-factor authentication."
           ]
         },
         {
           "number": 2,
-          "title": "One account, the whole open social web.",
+          "title": "Every format: all kinds of social content.",
           "bullets": [
-            "Aloha Social speaks ActivityPub and exchanges supported content with Mastodon, Pixelfed, PeerTube, GoToSocial, Akkoma and other compatible servers.",
-            "People on those servers can discover and follow Aloha accounts; the exact actions available depend on both servers and the content type."
+            "Microblogging with short text posts",
+            "Photos",
+            "Videos",
+            "Short videos"
           ]
         },
         {
           "number": 3,
-          "title": "Optional native Bluesky and AT Protocol hosting.",
+          "title": "One account, the whole open social web.",
           "bullets": [
-            "When an administrator enables and configures it, local accounts can have a native AT Protocol identity and repository alongside their ActivityPub identity.",
-            "Supported public posts can be written to both protocols as separate operations, with distinct identity, records, delivery and indexing.",
-            "Supported Bluesky clients can sign in through the configured PDS; remote profiles, feeds and interactions use supported local and proxied services.",
-            "Account moves are available for supported AT Protocol flows, but are protocol-specific operations rather than automatic conversion of every Fediverse account.",
-            "PLC, relay, AppView and Chat services remain external dependencies; a successful local write does not prove public indexing."
+            "Aloha talks to Mastodon, Bluesky, Eurosky, Pixelfed, PeerTube, GoToSocial and Akkoma.",
+            "People there can follow, reply to, quote and boost Aloha users, and Aloha users can do the same in return."
           ]
         },
         {
           "number": 4,
-          "title": "Native apps for Android and Apple platforms.",
+          "title": "Full Bluesky and Eurosky compatibility.",
           "bullets": [
-            "Aloha for Android runs on phones, tablets and foldables.",
-            "The Apple app supports iPhone, iPad, Mac, Vision Pro, Watch and Apple TV, with platform-specific capabilities.",
-            "The web app works in modern mobile and desktop browsers and ships with the server app."
+            "Every Aloha account will also be an account on Bluesky and Eurosky, hosted on its own server, with a handle like you.your.cloud. There is no extra sign-up and no app password.",
+            "People on Bluesky and Eurosky will be able to find, follow, like, reply to and quote Aloha users, and Aloha users will follow their accounts in the same timeline.",
+            "The Bluesky and Eurosky apps themselves will be able to log in to Aloha.",
+            "Existing Bluesky and Eurosky users will be able to move their account to Aloha and keep their followers.",
+            "Aloha will be one of the few platforms connected natively to both the Fediverse and the AT Protocol network of Bluesky and Eurosky, without a bridge."
           ]
         },
         {
           "number": 5,
+          "title": "New Aloha apps for every platform.",
+          "bullets": [
+            "New native apps for mobile and desktop: iPhone, iPad, Android, Windows, macOS and Linux, plus smartwatches and Apple TV.",
+            "Newcomers will be able to create an account right in the app."
+          ]
+        },
+        {
+          "number": 6,
           "title": "Fully open source.",
           "bullets": [
-            "The Aloha Social server app is free software under AGPL-3.0-or-later; the native Android and Apple clients use MIT licences.",
+            "All of Aloha is free software — the server under the AGPL, the apps under the MIT and GPL licences — developed in the open at github.com/AlohaSocial. Contributions are very welcome.",
             "Anyone can run it, inspect it, adapt it and contribute to it.",
             "There is no closed core, no proprietary cloud service and no vendor lock-in."
           ]
         },
         {
-          "number": 6,
+          "number": 7,
           "title": "User experience and design come first.",
           "bullets": [
-            "Optional sound and haptic feedback.",
-            "A friendly, minimalistic design that feels good to use.",
-            "Complexity around federation is hidden as well as possible.",
+            "A nice, friendly and minimal design.",
+            "The complexity of federation is hidden as much as possible.",
             "A fun and friendly experience, unlike other social networks.",
-            "A real phone layout, and a dark mode that is the same design — not an afterthought.",
-            "The app asks for alt text before posting an undescribed picture, and shows an ALT badge on every described picture.",
-            "Full keyboard navigation, and respect for the system’s reduced-motion setting."
+            "A real phone layout, and a dark mode that is the same design, not an afterthought.",
+            "The app asks for alt text before you post an undescribed picture.",
+            "An ALT badge on every described picture.",
+            "AI content is clearly marked.",
+            "Full keyboard navigation.",
+            "Respect for the system’s reduced-motion setting."
           ]
         }
       ]
@@ -88,12 +156,12 @@
       "blurb": "Text, photos, Shorts and video channels, in one account and one profile.",
       "reasons": [
         {
-          "number": 7,
+          "number": 8,
           "title": "Text, photos, Shorts and video channels in one place.",
-          "body": "What usually takes Mastodon, Instagram, TikTok and YouTube together — with one account and one profile."
+          "body": "What usually takes Mastodon, Instagram, TikTok and YouTube together, with one account and one profile."
         },
         {
-          "number": 8,
+          "number": 9,
           "title": "Shorts, with a studio in the browser.",
           "bullets": [
             "A full-screen vertical video feed.",
@@ -101,7 +169,7 @@
           ]
         },
         {
-          "number": 9,
+          "number": 10,
           "title": "24-hour Shorts that travel.",
           "bullets": [
             "Shorts can disappear after a day, are seen only by followers and show who has seen them.",
@@ -109,16 +177,16 @@
           ]
         },
         {
-          "number": 10,
+          "number": 11,
           "title": "Video channels that work with PeerTube in both directions.",
           "bullets": [
             "Videos posted on Aloha are published as real PeerTube channel videos.",
-            "PeerTube videos play inline with chapters and “continue watching”.",
+            "PeerTube videos play in Aloha with chapters and “continue watching”.",
             "Every channel has an RSS feed for podcast apps."
           ]
         },
         {
-          "number": 11,
+          "number": 12,
           "title": "Made for photographers.",
           "bullets": [
             "Albums (collections) and photo grids.",
@@ -129,7 +197,7 @@
           ]
         },
         {
-          "number": 12,
+          "number": 13,
           "title": "One composer for everything.",
           "bullets": [
             "Polls, content warnings, scheduled posts and the post’s language.",
@@ -139,6 +207,14 @@
             "Videos of up to 2 GB.",
             "iPhone HEIC photos and .mov videos are converted automatically."
           ]
+        },
+        {
+          "number": 14,
+          "title": "Full compatibility.",
+          "bullets": [
+            "The Aloha mobile and desktop apps also talk to other AT Protocol and ActivityPub servers.",
+            "Existing AT Protocol and ActivityPub mobile and desktop apps can connect to an Aloha Social server."
+          ]
         }
       ]
     },
@@ -146,35 +222,61 @@
       "id": "calm-social-media",
       "index": "03",
       "title": "Calm, healthy social media",
-      "blurb": "Less pressure, less noise, fewer bells — and a feed that explains itself.",
+      "blurb": "We make sure Aloha is a nice and friendly place that boosts positive feelings instead of hate.",
       "reasons": [
         {
-          "number": 13,
-          "title": "No scoreboard.",
-          "body": "Like, boost and follower counts are hidden by default: less pressure and less comparison."
-        },
-        {
-          "number": 14,
-          "title": "Calm notifications.",
-          "bullets": [
-            "On new accounts by default: strangers, brand-new accounts and unsolicited private messages wait quietly in a review queue and never ring the bell.",
-            "Digests and quiet hours collect notifications and deliver them at the times each person chooses."
-          ]
-        },
-        {
           "number": 15,
-          "title": "A “For you” feed that explains itself.",
+          "title": "Moderation that works.",
           "bullets": [
-            "It combines eligible local and remote candidates, followed accounts, content signals, freshness and feedback; consented behavioral learning is a separate control.",
-            "Recommendations explain why they appear, and post menus offer reversible feedback such as seeing less of a similar post.",
-            "Readers can manage learning consent, pause or reset learned data, and export supported recommendation data.",
-            "Recommendation data is account-scoped and is not federated; availability depends on administrator settings and server synchronization."
+            "A well-working moderation process: all content can be reported, and a distributed team of moderators takes care of it.",
+            "Accounts can be silenced or permanently suspended.",
+            "Pictures with a known checksum can be blocked automatically.",
+            "Every server has its own rules, which its users accept."
           ]
         },
         {
           "number": 16,
-          "title": "Your choice on AI content.",
-          "body": "One switch hides every post that says it was made with AI."
+          "title": "You choose who can reach you.",
+          "bullets": [
+            "An allow list and a block list of the servers yours federates with, set by the administrator or by each person.",
+            "A complete block list of servers, kept by the administrator, or taken over from mastodon.social or The Bad Space.",
+            "Accounts can be private by default, so new followers need your approval.",
+            "Block all content that contains certain words.",
+            "Mute conversations, and filter out notifications you don’t want or that are most likely not relevant."
+          ]
+        },
+        {
+          "number": 17,
+          "title": "No surprises in your timeline.",
+          "bullets": [
+            "Sensitive media is marked and only shown after you confirm.",
+            "AI-generated content is clearly marked."
+          ]
+        },
+        {
+          "number": 18,
+          "title": "Less pressure, no doomscrolling.",
+          "bullets": [
+            "Like, dislike, follower and boost counts are hidden by default.",
+            "A marker shows where your unread posts end, so you know when you are done.",
+            "Notifications can arrive as a digest instead of one by one, so they don’t interrupt your offline life."
+          ]
+        },
+        {
+          "number": 19,
+          "title": "A feed with no secrets.",
+          "bullets": [
+            "The optional personalised feed shows its priorities openly.",
+            "You can change or reset them at any time, or switch the feed off."
+          ]
+        },
+        {
+          "number": 20,
+          "title": "Your data is never locked in.",
+          "bullets": [
+            "You can always move from one server to another.",
+            "An account can be deleted completely, with no data left behind."
+          ]
         }
       ]
     },
@@ -182,10 +284,10 @@
       "id": "privacy-by-default",
       "index": "04",
       "title": "Privacy by default",
-      "blurb": "No advertising code, privacy-minded defaults, and your data on servers you choose.",
+      "blurb": "No advertising, no trackers, and your data on servers you choose.",
       "reasons": [
         {
-          "number": 17,
+          "number": 21,
           "title": "Photos lose their hidden data.",
           "bullets": [
             "The location and camera data (Exif and GPS) a phone attaches are removed before a photo is stored or sent.",
@@ -193,16 +295,16 @@
           ]
         },
         {
-          "number": 18,
+          "number": 22,
           "title": "No third parties.",
           "bullets": [
             "No map service: places on posts are named by people, not looked up by a geolocation service.",
             "No GIF service: the 881 built-in animated emoji are served from your own server.",
-            "The app includes no advertising or third-party analytics code; configured integrations and federation still communicate with their remote services."
+            "No trackers and no advertising."
           ]
         },
         {
-          "number": 19,
+          "number": 23,
           "title": "Your data, on your servers.",
           "bullets": [
             "Posts, statistics and interests stay on infrastructure the organisation controls.",
@@ -212,23 +314,49 @@
       ]
     },
     {
-      "id": "moving",
+      "id": "hosting",
       "index": "05",
+      "title": "Hosting",
+      "blurb": "Run your own server, or find a friendly one.",
+      "reasons": [
+        {
+          "number": 24,
+          "title": "Self-hosting is easy.",
+          "bullets": [
+            "Everyone can host a server for themselves, their friends, family or organisation.",
+            "If you already run a Nextcloud server, you can enable the Aloha app with one click.",
+            "No Nextcloud yet? There are several easy ways to set one up with Docker or a virtual machine, and many service providers offer hosted Nextcloud."
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Getting an account on a hosted server.",
+          "bullets": [
+            "Get an account from friends or family you know, or pick one of the servers offered in the mobile and desktop apps that host accounts for free.",
+            "Aloha servers can offer a number of free accounts to the community and announce them at aloha.social.",
+            "A curated list of these servers is provided to the Aloha apps, so people can easily find a server and create a free account."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moving",
+      "index": "06",
       "title": "Moving in, and moving on",
       "blurb": "Bring your history with you — and leave whenever you want.",
       "reasons": [
         {
-          "number": 20,
+          "number": 26,
           "title": "Bring your history with you.",
           "bullets": [
-            "Aloha can import supported posts and media from account archives and supported ActivityPub sources; the migration guide lists each source and its limits.",
+            "Aloha imports past posts, with their pictures, from Mastodon, GoToSocial, Pixelfed and Instagram’s own data export.",
             "Imported posts don’t flood followers’ timelines.",
             "Follows can be imported from Mastodon, Pixelfed, GoToSocial and Akkoma.",
             "PeerTube channels can be imported too."
           ]
         },
         {
-          "number": 21,
+          "number": 27,
           "title": "Free to leave.",
           "bullets": [
             "A full export with every picture and video, in Mastodon’s archive layout.",
@@ -239,25 +367,25 @@
     },
     {
       "id": "nextcloud",
-      "index": "06",
-      "title": "Built into your workspace",
-      "blurb": "Files, chat, calendar, search and notifications — already there.",
+      "index": "07",
+      "title": "Optionally built into Nextcloud",
+      "blurb": "Files, chat, search and notifications, when you want them.",
       "reasons": [
         {
-          "number": 22,
-          "title": "Share straight from Files.",
+          "number": 28,
+          "title": "Share straight from Nextcloud Files.",
           "bullets": [
             "Pick photos or videos in Files and post them, with no second upload.",
             "Replies to a photo appear in the file’s comments."
           ]
         },
         {
-          "number": 23,
+          "number": 29,
           "title": "Part of the whole workspace.",
           "bullets": [
             "Links to posts unfurl in Talk, Text and Deck.",
-            "Posts appear in Aloha’s unified search.",
-            "Notifications use the in-app bell and its mail digest.",
+            "Posts appear in Nextcloud’s unified search.",
+            "Notifications use the Nextcloud bell and its mail digest.",
             "Translations use the organisation’s own translation provider."
           ]
         }
@@ -265,43 +393,42 @@
     },
     {
       "id": "organisations",
-      "index": "07",
+      "index": "08",
       "title": "Made for organisations",
       "blurb": "Team accounts, outside sign-ups, serious moderation and room to grow.",
       "reasons": [
         {
-          "number": 24,
+          "number": 30,
           "title": "Team accounts and group lists.",
           "bullets": [
-            "An Aloha group can post as one account, and who wrote each post stays internal.",
+            "A Nextcloud group can post as one account, and who wrote each post stays internal.",
             "Groups automatically become lists to read."
           ]
         },
         {
-          "number": 25,
+          "number": 31,
           "title": "Social-only accounts for outsiders.",
           "bullets": [
-            "The public, members or customers can sign up for the social app alone.",
+            "The public, members or customers can sign up for Aloha alone.",
             "They get no access to files, chat or anything else.",
-            "Signup can be open, need approval, or work by invitation."
+            "Sign-up can be open, need approval, or work by invitation."
           ]
         },
         {
-          "number": 26,
+          "number": 32,
           "title": "Serious moderation.",
           "bullets": [
-            "Silence, suspend and take down posts, all recorded in Aloha’s audit log.",
+            "Silence, suspend and take down posts, all recorded in Nextcloud’s audit log.",
             "A review queue for spam and for an account’s first post.",
             "Domain blocks that also clean up what a blocked server already sent.",
             "A dashboard of how well delivery to other servers is working."
           ]
         },
         {
-          "number": 27,
+          "number": 33,
           "title": "Built to scale.",
           "bullets": [
-            "Nightly benchmarks measure common timeline and search queries on synthetic 100,000-post datasets across MySQL and PostgreSQL.",
-            "The published measurements report test conditions and limits; they are not a promise of production latency.",
+            "On a test server with 400,000 posts, the home timeline loads in 50 ms.",
             "Several delivery workers can run in parallel.",
             "A video quota can be set per account."
           ]
@@ -310,23 +437,23 @@
     },
     {
       "id": "audience",
-      "index": "08",
+      "index": "09",
       "title": "Finding people and growing an audience",
       "blurb": "Discovery from day one, private statistics for creators.",
       "reasons": [
         {
-          "number": 28,
+          "number": 34,
           "title": "Find people from day one.",
           "bullets": [
-            "Search across several fediverse directories at once.",
-            "Colleagues are suggested from the workspace you share.",
-            "Starter packs follow a whole group in one click.",
+            "Search across several Fediverse directories at once. Aloha Social servers can register as search providers at aloha.social, and a curated list of search providers is available to every Aloha server.",
+            "Colleagues are suggested from the server you share.",
+            "Starter packs follow a whole group in one click. They come from Bluesky and Mastodon servers, and a curated list is available to Aloha servers to offer to their users.",
             "Trending hashtags, plus what other servers are talking about.",
             "Relays fill a new server’s timeline."
           ]
         },
         {
-          "number": 29,
+          "number": 35,
           "title": "Private statistics for creators.",
           "bullets": [
             "Reach and engagement for the last 30 days compared with the 30 before.",
@@ -337,75 +464,14 @@
           ]
         },
         {
-          "number": 30,
+          "number": 36,
           "title": "Works with the apps people already use.",
           "bullets": [
-            "Mastodon and Pixelfed clients can use the supported Mastodon-compatible API paths; this is broad compatibility, not complete API parity.",
-            "When native AT Protocol hosting is enabled, supported Bluesky clients can use its PDS and configured services.",
-            "Root API and OAuth rewrites, server configuration and remote service availability affect what works in practice."
+            "Mastodon and Pixelfed mobile apps can connect today, and Bluesky and Eurosky apps will too.",
+            "It follows the latest standards of the network: Mastodon 4.3 notification policies and Mastodon 4.5 quote controls."
           ]
         }
       ]
-    }
-  ],
-  "figures": [
-    {
-      "value": "100k",
-      "label": "posts in the published synthetic performance benchmark"
-    },
-    {
-      "value": "881",
-      "label": "animated emoji built in — no Giphy, no Tenor"
-    },
-    {
-      "value": "2 GB",
-      "label": "maximum video size per post"
-    },
-    {
-      "value": "0",
-      "label": "ads or paid placements"
-    }
-  ],
-  "proofPoints": [
-    {
-      "fact": "Compatible networks today",
-      "value": "ActivityPub integrations plus optional native AT Protocol hosting"
-    },
-    {
-      "fact": "Native apps",
-      "value": "Android and Apple platforms; web app for modern browsers"
-    },
-    {
-      "fact": "Live interoperability",
-      "value": "Verify with the specific remote service; CI tests are not proof of public availability or indexing"
-    },
-    {
-      "fact": "Built-in animated emoji (no Giphy or Tenor)",
-      "value": "881, Google Noto, CC BY 4.0"
-    },
-    {
-      "fact": "Maximum video size",
-      "value": "2 GB"
-    },
-    {
-      "fact": "Performance evidence",
-      "value": "Nightly synthetic query benchmarks; see conditions and limits"
-    },
-    {
-      "fact": "Validation",
-      "value": "Unit, integration, browser and protocol interoperability suites"
-    },
-    {
-      "fact": "Licenses",
-      "value": "Server app: AGPL-3.0-or-later; native clients: MIT"
-    },
-    {
-      "fact": "Requirements",
-      "value": "Aloha 34 to 36, PHP 8.3 to 8.5"
-    },
-    {
-      "fact": "Source code",
-      "value": "github.com/alohasocial/social"
     }
   ]
 }
