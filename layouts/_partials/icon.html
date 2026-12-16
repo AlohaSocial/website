@@ -1,5 +1,5 @@
 {{- /* Lucide icon as inline SVG. Usage: partial "icon.html" (dict "name" "arrow-right" "class" "size-4" "stroke" 2 "label" "") */ -}}
-{{- $paths := index hugo.Data.icons .name -}}
+{{- $paths := index (partial "data.html" .).icons .name -}}
 {{- if not $paths }}{{ errorf "icon.html: unknown icon %q" .name }}{{ end -}}
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ .stroke | default 2 }}" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-{{ .name }} {{ .class }}"{{ with .label }} role="img" aria-label="{{ . }}"{{ else }} aria-hidden="true"{{ end }}>{{ $paths | safeHTML }}</svg>
 {{- /**/ -}}

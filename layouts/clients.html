@@ -2,7 +2,7 @@
 {{- /* Apps & downloads: 1. get an account (own server, or join one), 2. download the apps,
        3. details. Copy lives in the page's front matter; download links live in
        data/site.json → SITE.downloads (an empty link shows "coming soon"). */ -}}
-{{- $site := hugo.Data.site.SITE -}}
+{{- $site := (partial "data.html" .).site.SITE -}}
 {{- $p := .Params -}}
 {{ partial "ui/page-header.html" (dict
   "eyebrow" (T "clients_eyebrow")

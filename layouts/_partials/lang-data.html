@@ -1,5 +1,6 @@
-{{- /* A data file in the page's language: hugo.Data.<name>_<lang> (data/reasons_de.json)
-       when it exists, else hugo.Data.<name> (the English file).
+{{- /* A data file in the page's language: <data>.<name>_<lang> (data/reasons_de.json)
+       when it exists, else <data>.<name> (the English file).
        partial "lang-data.html" "reasons" */ -}}
-{{- $d := index hugo.Data (printf "%s_%s" . site.Language.Lang) | default (index hugo.Data .) -}}
+{{- $all := partial "data.html" . -}}
+{{- $d := index $all (printf "%s_%s" . site.Language.Lang) | default (index $all .) -}}
 {{- return $d -}}

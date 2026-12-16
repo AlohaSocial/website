@@ -29,7 +29,8 @@
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ partial "canonical.html" . }}">
 {{- end }}
-{{- range .AllTranslations }}{{ if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+{{- $defaultLang := (index (partial "sites.html" .) 0).Language.Lang }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang $defaultLang }}
 <link rel="alternate" hreflang="x-default" href="{{ partial "canonical.html" . }}">
 {{- end }}{{ end }}
 {{- end }}
@@ -57,7 +58,7 @@
 <meta property="og:description" content="{{ site.Params.description }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta property="og:locale" content="{{ site.Language.Params.ogLocale }}">
 <meta property="og:image" content="{{ site.Params.ogImage | absURL }}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">

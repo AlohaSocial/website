@@ -7,7 +7,7 @@
   {{ partial "ui/container-open.html" (dict "class" "grid gap-5 md:grid-cols-2") }}
     {{- range slice (dict "key" "user" "path" "/docs/user" "icon" "book-open" "tint" "coral") (dict "key" "admin" "path" "/docs/admin" "icon" "server" "tint" "sea") }}
     {{- $guide := . }}
-    {{- with hugo.Sites.Default.GetPage .path }}
+    {{- with (index (partial "sites.html" $) 0).GetPage .path }}
     <a href="{{ .RelPermalink | strings.TrimSuffix ".html" }}"{{ if ne site.Language.Lang .Language.Lang }} hreflang="{{ .Language.Lang }}"{{ end }} class="tint-card group p-6 sm:p-8 tint-{{ $guide.tint }}">
       <span class="blob">{{ partial "icon.html" (dict "name" $guide.icon "class" "size-6") }}</span>
       <h2 class="mt-5 text-[1.4rem] leading-tight text-ink-strong">{{ T (printf "docs_%s_title" $guide.key) }}</h2>

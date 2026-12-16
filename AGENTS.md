@@ -31,6 +31,15 @@ The site is in **English** (default, at the root: `/why`) and **German** (under 
 - **German style:** informal "du", short sentences, "Beiträge" for posts, Timeline, Feed and Shorts as they are, "dein Server" / "dein Workspace". Legal references in German notation (§ 18 Abs. 2 MStV, Art. 6 Abs. 1 lit. f DSGVO).
 - **Width:** German labels are longer. The German header uses "Doku" for Documentation so that it fits at 1280px; check new labels at 1280px and on a 320px phone.
 
+## Hugo versions
+
+The site builds with Hugo 0.154 (Ubuntu's package on devel) up to the current release (CI: 0.170.1 with `--panicOnWarning`). Keep it that way:
+
+- Read data files only through `(partial "data.html" .)`, and the language sites only through `(partial "sites.html" .)`; never `hugo.Data`, `site.Data`, `hugo.Sites` or `site.Sites` directly (the old ones are deprecated, the new ones missing before 0.156). Not `partialCached` for these: Hugo 0.154 deadlocks. Content adapters inline the same `ge hugo.Version "0.156.0"` check.
+- One `return` per partial (Hugo before 0.155 allows no more).
+- No `Language.Label` or `Language.Locale` (0.158+): use `.Language.Params.label` and `.Language.Params.ogLocale` from `hugo.toml`.
+- Test a change with both: `hugo` on devel (0.154) and `hugo --gc --minify --panicOnWarning` with a current Hugo.
+
 ## Content architecture
 
 - **Navigation** lives in `hugo.toml`, once per language (`[[languages.en.menus.main]]`, `[[languages.de.menus.main]]` …):

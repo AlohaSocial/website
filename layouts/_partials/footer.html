@@ -15,7 +15,7 @@
         <p class="text-[13.5px] text-sand/75">{{ T "footer_tagline" }}</p>
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center text-[13px] text-sand/60">
-        <a href="{{ hugo.Data.site.SITE.server }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+        <a href="{{ (partial "data.html" .).site.SITE.server }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
           {{ T "footer_source" }}
           {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-3") }}
         </a>

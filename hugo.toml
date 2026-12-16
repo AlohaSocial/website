@@ -8,6 +8,8 @@ defaultContentLanguageInSubdir = false
 disableDefaultSiteRedirect = true
 disableKinds = ["taxonomy", "term", "rss"]
 enableRobotsTXT = true
+# Hugo before 0.156 adds a generator tag to the home page; newer versions do not.
+disableHugoGeneratorInject = true
 # Pages are written as about.html, privacy.html…; tools/build-server.sh moves
 # them to about/index.html… for the web server, so /about works there.
 relativeURLs = false
@@ -69,6 +71,10 @@ uglyURLs = true
     locale = "en-US"
     title = "Aloha Social"
     [languages.en.params]
+      # label and ogLocale here, not only above: Hugo before 0.158 has no
+      # Language.Label or Language.Locale.
+      label = "English"
+      ogLocale = "en_US"
       tagline = "The social network for your server."
       description = "Aloha Social is a calm, open-source social network you run on your own server. One account reaches the whole Fediverse, Bluesky and Eurosky, there are no ads, and like and follower counts are hidden by default."
 
@@ -156,6 +162,8 @@ uglyURLs = true
     locale = "de-DE"
     title = "Aloha Social"
     [languages.de.params]
+      label = "Deutsch"
+      ogLocale = "de_DE"
       tagline = "Das soziale Netzwerk für deinen Server."
       description = "Aloha Social ist ein ruhiges soziales Netzwerk mit offenem Quellcode, das du auf deinem eigenen Server betreibst. Ein Konto erreicht das ganze Fediverse, Bluesky und Eurosky, es gibt keine Werbung, und die Zahlen von Likes und Followern sind standardmäßig verborgen."
 

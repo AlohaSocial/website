@@ -1,5 +1,5 @@
 {{- define "main" }}
-{{- $site := hugo.Data.site.SITE -}}
+{{- $site := (partial "data.html" .).site.SITE -}}
 {{- $features := (partial "lang-data.html" "features").FEATURES -}}
 {{- $count := dict "Count" (partial "lang-data.html" "reasons").REASON_COUNT -}}
 {{- $items := slice -}}

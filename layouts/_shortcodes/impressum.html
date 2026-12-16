@@ -2,7 +2,7 @@
        Use it as {{% impressum %}} (Markdown output, so its headings appear in "On this page").
        level: heading level of its sections (2 on the Legal Notice page, 3 under a heading on About).
        The details live in data/legal.json; the wording in i18n/*.yaml (keys impressum_*). */ -}}
-{{- $l := hugo.Data.legal -}}
+{{- $l := (partial "data.html" .Page).legal -}}
 {{- $lang := .Page.Language.Lang -}}
 {{- $h := strings.Repeat (int (.Get "level" | default 2)) "#" -}}
 {{- $country := index $l.country $lang | default $l.country.en -}}

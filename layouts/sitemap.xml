@@ -3,7 +3,8 @@
        pages of every language; Hugo also writes /de/sitemap.xml with the German pages. */ -}}
 {{- $today := now.Format "2006-01-02" -}}
 {{- $sites := slice site -}}
-{{- if eq site.Language.Lang hugo.Sites.Default.Language.Lang }}{{ $sites = hugo.Sites }}{{ end -}}
+{{- $all := partial "sites.html" . -}}
+{{- if eq site.Language.Lang (index $all 0).Language.Lang }}{{ $sites = $all }}{{ end -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {{- range $sites }}

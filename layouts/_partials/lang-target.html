@@ -4,10 +4,10 @@
        link's title, in the target language). */ -}}
 {{- $lang := .Site.Language.Lang -}}
 {{- $site := false -}}
-{{- range hugo.Sites }}{{ if and (not $site) (ne .Language.Lang $lang) }}{{ $site = . }}{{ end }}{{ end -}}
+{{- range partial "sites.html" . }}{{ if and (not $site) (ne .Language.Lang $lang) }}{{ $site = . }}{{ end }}{{ end -}}
 {{- $url := partial "clean-url.html" $site.Home.RelPermalink -}}
 {{- $title := T "lang_switch_home" -}}
 {{- range .Translations }}{{ if and (eq .Language.Lang $site.Language.Lang) (ne .Kind "404") }}
   {{- $url = partial "clean-url.html" .RelPermalink }}{{ $title = T "lang_switch_title" }}
 {{- end }}{{ end -}}
-{{- return dict "url" $url "lang" $site.Language.Lang "label" $site.Language.Label "title" $title -}}
+{{- return dict "url" $url "lang" $site.Language.Lang "label" $site.Language.Params.label "title" $title -}}

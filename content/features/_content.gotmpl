@@ -3,7 +3,10 @@
        for the others. The page text around the data comes from i18n/<lang>.yaml. */ -}}
 {{- .EnableAllLanguages -}}
 {{- $lang := .Site.Language.Lang -}}
-{{- $data := index hugo.Data (printf "features_%s" $lang) | default hugo.Data.features -}}
+{{- /* hugo.Data from Hugo 0.156; older versions (devel's 0.154) only have .Site.Data. */ -}}
+{{- $all := dict -}}
+{{- if ge hugo.Version "0.156.0" }}{{ $all = hugo.Data }}{{ else }}{{ $all = .Site.Data }}{{ end -}}
+{{- $data := index $all (printf "features_%s" $lang) | default $all.features -}}
 {{- range $data.FEATURES }}
   {{- $.AddPage (dict
     "path" .slug

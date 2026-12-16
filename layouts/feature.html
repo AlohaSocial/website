@@ -1,6 +1,6 @@
 {{- define "main" }}
 {{- /* /features/<slug>: one entry of data/features.json, added by content/features/_content.gotmpl. */ -}}
-{{- $site := hugo.Data.site.SITE -}}
+{{- $site := (partial "data.html" .).site.SITE -}}
 {{- $features := (partial "lang-data.html" "features").FEATURES -}}
 {{- $slug := .Params.slug -}}
 {{- $index := -1 -}}
