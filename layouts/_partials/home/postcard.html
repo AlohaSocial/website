@@ -1,0 +1,55 @@
+{{- /* The "Federates with" postcard: your server as an island in the middle, the other
+       networks as islands around it, little boats carrying posts along the routes.
+       dict "center" "(label)" "label" "(accessible description)" "names" (slice of strings)
+       postcard.js pauses the boats under reduced motion. Below 640 px the CSS shows the
+       plain list instead (.postcard-list). */ -}}
+{{- $isles := slice
+  (dict "name" "Mastodon" "x" 190 "y" 92 "d" "M466 180 Q369 125 258 120" "dur" "11s")
+  (dict "name" "Akkoma" "x" 600 "y" 52 "d" "M600 162 Q609 126 600 90" "dur" "8s")
+  (dict "name" "Bluesky" "x" 1010 "y" 92 "d" "M734 180 Q845 175 942 120" "dur" "10s")
+  (dict "name" "Eurosky" "x" 1075 "y" 255 "d" "M797 242 Q886 267 976 249" "dur" "9s")
+  (dict "name" "PeerTube" "x" 905 "y" 395 "d" "M698 289 Q768 344 855 362" "dur" "12s")
+  (dict "name" "Pixelfed" "x" 295 "y" 395 "d" "M502 289 Q415 307 345 362" "dur" "10.5s")
+  (dict "name" "GoToSocial" "x" 125 "y" 255 "d" "M403 242 Q312 224 224 249" "dur" "9.5s") -}}
+<div class="postcard">
+  <svg class="postcard-svg" viewBox="0 0 1200 450" role="img" aria-label="{{ .label }}" data-postcard>
+    <rect class="pc-sea" x="0" y="0" width="1200" height="450" rx="28"/>
+    <g class="pc-waves" aria-hidden="true">
+      <path d="M60 180c30-12 60-12 90 0s60 12 90 0"/>
+      <path d="M940 175c30-12 60-12 90 0s60 12 90 0"/>
+      <path d="M470 400c30-12 60-12 90 0s60 12 90 0"/>
+      <path d="M690 330c25-10 50-10 75 0s50 10 75 0"/>
+      <path d="M380 245c25-10 50-10 75 0s50 10 75 0"/>
+    </g>
+    {{- range $i, $s := $isles }}
+    <path id="pc-route-{{ $i }}" class="pc-route" d="{{ $s.d }}"/>
+    {{- end }}
+    {{- range $s := $isles }}
+    <g class="pc-isle">
+      <ellipse cx="{{ $s.x }}" cy="{{ add $s.y 6 }}" rx="100" ry="32" class="pc-isle-shore"/>
+      <ellipse cx="{{ $s.x }}" cy="{{ $s.y }}" rx="90" ry="28" class="pc-isle-sand"/>
+      <text x="{{ $s.x }}" y="{{ add $s.y 7 }}" class="pc-label">{{ $s.name }}</text>
+    </g>
+    {{- end }}
+    <g class="pc-home">
+      <ellipse cx="600" cy="240" rx="202" ry="66" class="pc-isle-shore"/>
+      <ellipse cx="600" cy="230" rx="190" ry="58" class="pc-isle-sand pc-home-sand"/>
+      <image href="/brand/mark.svg" x="440" y="201" width="58" height="58"/>
+      <text x="512" y="239" class="pc-label pc-home-label">{{ .center }}</text>
+    </g>
+    {{- range $i, $s := $isles }}
+    <g class="pc-boat">
+      <path d="M-14 0h28l-6 7h-16z" class="pc-hull"/>
+      <path d="M0 -2v-18l11 15z" class="pc-sail"/>
+      <path d="M0 -2v-12l-8 10z" class="pc-sail pc-sail-2"/>
+      <animateMotion dur="{{ $s.dur }}" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" begin="-{{ mul $i 2 }}s">
+        <mpath href="#pc-route-{{ $i }}"/>
+      </animateMotion>
+    </g>
+    {{- end }}
+  </svg>
+  <ul class="postcard-list">
+    <li class="postcard-list-home">{{ .center }}</li>
+    {{- range .names }}<li>{{ . }}</li>{{ end }}
+  </ul>
+</div>

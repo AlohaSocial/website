@@ -10,10 +10,13 @@
   {{ partial "ui/container-open.html" dict }}
     <div class="max-w-3xl">
     <ol class="news-list" data-stagger>
-      {{- range .Params.releases }}
+      {{- range $i, $_ := .Params.releases }}
       <li class="news-item">
         <span class="news-dot tint-{{ .tint | default "coral" }}" aria-hidden="true">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-5" "stroke" 2) }}</span>
         <article class="tint-card tint-{{ .tint | default "coral" }} p-6 sm:p-8">
+          {{- if eq $i 0 }}
+          <span class="mascot-news">{{ partial "mascot.html" (dict "mood" "party" "size" "100%") }}</span>
+          {{- end }}
           <div class="flex flex-wrap items-center gap-3">
             <span class="sticker sticker-right tint-{{ .tint | default "coral" }}" style="font-size:.85rem;padding:.25rem .8rem">{{ T "news_version" (dict "Version" .version) }}</span>
             {{- if .date }}

@@ -20,7 +20,10 @@
         <a href="https://github.com/AlohaSocial/social/labels/good%20first%20issue" {{ $ext }} class="btn btn-primary">{{ T "contrib_first_issue" }}{{ $upright }}</a>
         <a href="#first-pr" class="btn btn-outline">{{ T "contrib_first_pr" }}{{ $arrow }}</a>
       </div>
-      <p class="mt-10"><span class="sticker">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ T "contrib_sticker" }}</span></p>
+      <div class="mascot-sticker-row mt-8">
+        {{ partial "mascot.html" (dict "mood" "wave" "size" "5.5rem") }}
+        <p><span class="sticker">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ T "contrib_sticker" }}</span></p>
+      </div>
     </div>
   </div>
 </header>

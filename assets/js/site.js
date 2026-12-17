@@ -92,3 +92,11 @@ const navMenus = () => {
 header();
 themeSwitch();
 navMenus();
+
+// One module per playful feature (assets/js/features/). Each runs on load and does
+// nothing on pages without its markup; all of them respect reduced motion.
+import "./features/hello.js";
+import "./features/petals.js";
+import "./features/counts.js";
+import "./features/postcard.js";
+import "./features/quiz.js";

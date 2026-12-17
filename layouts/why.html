@@ -30,7 +30,10 @@
     <div class="min-w-0" data-reveal="">
       <span class="eyebrow">{{ T "why_story_eyebrow" }}</span>
       <p class="mt-6 text-[17.5px] leading-relaxed text-ink sm:text-[18.5px]">{{ $r.STORY.intro }}</p>
-      <h2 id="story-why" class="mt-12 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.5rem]">{{ $r.STORY.why_title }}</h2>
+      <div class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <h2 id="story-why" class="text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.5rem]">{{ $r.STORY.why_title }}</h2>
+        {{- with .Params.story_note }}{{ partial "ui/note.html" (dict "text" . "arrow" "left") }}{{ end }}
+      </div>
       {{- range $r.STORY.why }}
       <p class="mt-5 text-[16px] leading-relaxed text-muted">{{ . }}</p>
       {{- end }}

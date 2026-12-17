@@ -18,13 +18,15 @@
 <script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
 
 {{- /* ---------------------------------------------------------- hero */}}
-<section class="relative overflow-hidden">
+<section class="hero-fun relative overflow-hidden">
+  <div class="hero-sky" aria-hidden="true"><span class="hero-moon"></span></div>
   <img src="/brand/mark.svg" alt="" aria-hidden="true" width="720" height="720" fetchpriority="high" class="hero-mark pointer-events-none absolute -top-28 -right-40 w-[26rem] opacity-[0.12] sm:-right-24 sm:w-[30rem] lg:-right-16 lg:w-[34rem]">
   <img src="/brand/mark.svg" alt="" aria-hidden="true" width="96" height="96" class="flower flower-2" style="top:23rem;right:21rem">
   <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3" style="top:30rem;right:8rem">
 
   {{ partial "ui/container-open.html" (dict "class" "relative pt-14 pb-0 sm:pt-20") }}
-    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-muted uppercase">
+    <p class="hello-bubble" data-hello lang="{{ site.Language.Lang }}">{{ .Params.hello }}</p>
+    <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] tracking-[0.14em] text-muted uppercase">
       <span class="text-coral">Aloha Social</span>
       <span aria-hidden="true">·</span>
       <span>{{ T "home_open_source" }}</span>
@@ -51,32 +53,58 @@
   <div class="h-16" aria-hidden="true"></div>
 </section>
 
-{{- /* ---------------------------------------- compatible services marquee */}}
-<section aria-label="{{ T "home_compat_label" }}" class="overflow-hidden border-y border-line bg-surface py-6">
+{{- /* ------------------------------------------- federation postcard */}}
+<section aria-labelledby="postcard-heading" class="border-y border-line bg-surface py-12 sm:py-16">
   {{ partial "ui/container-open.html" dict }}
-    <div class="mb-4 flex items-center gap-4">
-      <span class="eyebrow shrink-0">{{ T "home_compat_eyebrow" }}</span>
-      <span class="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">{{ T "home_compat_note" }}</span>
-    </div>
-
-    <div class="relative" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-content flex gap-8">
-          {{- range slice 1 2 }}
-          {{- range $.Params.compatibleServices }}
-          <div class="flex shrink-0 items-center gap-3 rounded-xl border border-line bg-surface/50 px-4 py-2.5 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md" title="{{ .name }} — {{ .description }}">
-            <span class="font-semibold whitespace-nowrap text-ink-strong">{{ .name }}</span>
-          </div>
-          {{- end }}
-          {{- end }}
-        </div>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <span class="eyebrow">{{ T "home_compat_eyebrow" }}</span>
+        <h2 id="postcard-heading" class="mt-4 text-[1.9rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.4rem]">{{ .Params.postcard.title }}</h2>
+        <p class="mt-3 text-[16px] leading-relaxed text-muted">{{ .Params.postcard.lede }}</p>
       </div>
-
-      <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface to-transparent"></div>
-      <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface to-transparent"></div>
+      {{ partial "ui/note.html" (dict "text" .Params.postcard.note "arrow" "down" "class" "postcard-note") }}
+    </div>
+    <div class="mt-8" data-reveal="">
+      {{ partial "home/postcard.html" (dict "center" .Params.postcard.center "label" .Params.postcard.label "names" (slice "Mastodon" "Akkoma" "Bluesky" "Eurosky" "PeerTube" "Pixelfed" "GoToSocial")) }}
     </div>
   </div>
 </section>
+
+{{- /* ------------------------------------------------ counts demo */}}
+{{- with .Params.counts_demo }}
+<section class="py-16 sm:py-20" aria-labelledby="counts-heading">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-center") }}
+    <div data-reveal="">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 id="counts-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ .title }}</h2>
+      <p class="mt-4 max-w-xl text-[16.5px] leading-relaxed text-muted">{{ .lede }}</p>
+      <div class="mt-6">{{ partial "ui/note.html" (dict "text" .note "arrow" "right") }}</div>
+    </div>
+    <div class="counts-demo" data-counts>
+      <label class="counts-switch">
+        <input type="checkbox" data-counts-toggle>
+        <span class="counts-switch-track" aria-hidden="true"><span class="counts-switch-thumb"></span></span>
+        <span>{{ .switch }}</span>
+      </label>
+      <article class="counts-post" aria-label="{{ .post_label }}">
+        <header class="counts-post-head">
+          <span class="blob blob-sm tint-sea counts-avatar" aria-hidden="true">{{ .initials }}</span>
+          <span><span class="counts-name">{{ .name }}</span><span class="counts-handle">{{ .handle }}</span></span>
+        </header>
+        <p class="counts-text">{{ .text }}</p>
+        <div class="counts-photo" aria-hidden="true"><span class="counts-sun"></span><span class="counts-sea"></span></div>
+        <footer class="counts-actions">
+          <span class="counts-action">{{ partial "icon.html" (dict "name" "heart" "class" "size-5") }}<span class="counts-num" data-to="1284">1,284</span></span>
+          <span class="counts-action">{{ partial "icon.html" (dict "name" "refresh-cw" "class" "size-5") }}<span class="counts-num" data-to="312">312</span></span>
+          <span class="counts-action">{{ partial "icon.html" (dict "name" "send" "class" "size-5") }}<span class="counts-num" data-to="89">89</span></span>
+        </footer>
+        <p class="counts-thought counts-thought-on" aria-live="polite">{{ .thought_on }}</p>
+        <p class="counts-thought counts-thought-off">{{ .thought_off }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+{{- end }}
 
 {{- /* ------------------------------------------- what the app does */}}
 <section class="py-16 sm:py-20">
@@ -135,7 +163,10 @@
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
       {{- range $i, $h := .Params.highlights }}
-      <a href="{{ $h.href }}" class="tint-card group min-h-56 tint-{{ index (slice "coral" "sun" "sea" "coral") $i }}">
+      <a href="{{ $h.href }}" class="tint-card group min-h-56 peel-card tint-{{ index (slice "coral" "sun" "sea" "coral") $i }}">
+        {{- with $h.preview }}{{ $img := partial "img-set.html" (dict "src" . "widths" (slice 480)) }}
+        <span class="peel" aria-hidden="true"><img src="{{ $img.src }}" alt="" loading="lazy" decoding="async"></span>
+        {{- end }}
         <span class="blob">{{ partial "icon.html" (dict "name" $h.icon "class" "size-6" "stroke" 2) }}</span>
         <h3 class="mt-5 text-[1.25rem] leading-snug text-ink-strong">{{ $h.title }}</h3>
         <p class="mt-3 text-[14.5px] leading-relaxed text-muted">{{ $h.body }}</p>

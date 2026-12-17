@@ -6,6 +6,8 @@ title: "Well-being in Aloha Social"
 description: "Why Aloha Social is a better social network: everything we do to amplify fun instead of conflict and hate, most impactful first."
 lede: "Why is Aloha a better social network than others? Here is everything we do to amplify fun instead of conflict and hate."
 order_note: Most impactful first
+garden_note: Bigger flowers make the bigger difference
+garden_hint: Open a flower to read what it does for you.
 # Ordered by impact on how people feel: the first point changes the most.
 points:
   - title: No scoreboard

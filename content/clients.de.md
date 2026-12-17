@@ -1,6 +1,6 @@
 ---
 title: Apps und Downloads
-description: "So bekommst du Aloha Social: Betreib deinen eigenen Server mit Nextcloud oder tritt einem Server bei, der kostenlose Konten anbietet. Dann lade die Apps für iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows und Linux."
+description: "So bekommst du Aloha Social: Betreib deinen eigenen Server mit Nextcloud oder tritt einem Server bei, der kostenlose Konten anbietet. Dann lade die Apps für iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows und Linux oder für das Terminal."
 layout: clients
 hero:
   title: Aloha Social in zwei Schritten.
@@ -32,6 +32,49 @@ account:
       links:
         - { label: Server finden, href: "https://directory.aloha.social/" }
         - { label: Benutzerhandbuch lesen (EN), href: /docs/user }
+# Quiz „Finde deinen Weg" über den beiden Wegen. Reihenfolge der Fragen und Antworten
+# und die Entscheidungsregeln stehen in layouts/clients.html; hier steht nur der Text.
+quiz:
+  title: Finde deinen Weg
+  intro: Nicht sicher, welcher Weg deiner ist? Drei kurze Fragen.
+  questions:
+    who:
+      text: Für wen ist es?
+      answers: { me: Nur für mich, people: Für Familie und Freunde, org: Für meine Organisation oder Community }
+    nextcloud:
+      text: Betreibst du schon Nextcloud?
+      answers: { have: "Ja", none: "Nein", unsure: "Weiß nicht, was das ist" }
+    self:
+      text: Möchtest du selbst einen Server betreiben?
+      answers: { diy: "Ja, das macht mir Spaß", simple: "Nein, lieber einfach" }
+  result_eyebrow: Dein Weg
+  restart: Noch mal von vorn
+  results:
+    switch:
+      title: Schalte Aloha Social ein
+      text: Du bist fast da. Hol dir Aloha Social aus dem App Store in deine Nextcloud, und in ein paar Minuten steht dein eigenes soziales Netzwerk.
+      links:
+        - { label: Zum Nextcloud App Store, href: "https://apps.nextcloud.com/apps/social" }
+        - { label: Admin-Handbuch lesen (EN), href: /docs/admin }
+    install:
+      title: Installier Nextcloud selbst
+      text: Du bastelst gern? Schön. Installier Nextcloud auf deinem eigenen Computer oder Server und hol dir dann Aloha Social aus dem App Store.
+      links:
+        - { label: Nextcloud holen, href: "https://nextcloud.com/install/" }
+        - { label: Dann Aloha Social dazu, href: "https://apps.nextcloud.com/apps/social" }
+    provider:
+      title: Lass es einen Anbieter betreiben
+      text: Ein Nextcloud-Anbieter kümmert sich um den Server, und deine Zeit gehört deinen Leuten statt den Updates. Dann holst du dir Aloha Social aus dem App Store.
+      links:
+        - { label: Anbieter finden, href: "https://nextcloud.com/providers/" }
+        - { label: Dann Aloha Social dazu, href: "https://apps.nextcloud.com/apps/social" }
+    join:
+      title: Tritt einem freundlichen Server bei
+      text: Nichts zu betreiben, nichts zu installieren. Such dir im Aloha Directory einen freundlichen Server aus, leg dein Konto an und lade unten die Apps.
+      links:
+        - { label: Server finden, href: "https://directory.aloha.social/" }
+        - { label: Zu den Apps, href: "#downloads" }
+apps_note: Noch keine App? Dein Browser geht auch ♡
 apps:
   eyebrow: Schritt 2
   title: Lade die Apps.
@@ -89,7 +132,13 @@ apps:
       icon: glasses
       note: Deine Timeline und deine Medien, in deinem Raum.
       stores: [{ label: App Store, key: apple }]
-compare_columns: [Web-App, Android, Apple, Desktop]
+    - name: Terminal
+      system: macOS, Linux und Windows
+      icon: terminal
+      note: "aloha liest, postet und moderiert auf der Kommandozeile oder im Vollbild in deinem Terminal. Auch über SSH."
+      stores: [{ label: Homebrew, key: cli_homebrew }]
+      more: { label: aloha kennenlernen, href: /de/cli }
+compare_columns: [Web-App, Android, Apple, Desktop, Terminal]
 compare:
   - row: Läuft auf
     values:
@@ -97,12 +146,14 @@ compare:
       - Android-Smartphones, -Tablets und Foldables
       - iPhone, iPad, Mac, Vision Pro, Apple Watch und Apple TV
       - Mac, Windows und Linux
+      - Jedem Terminal auf Mac, Windows und Linux, auch über SSH
   - row: Verbindet sich mit
     values:
       - Deinem eigenen Server
       - Zuerst Aloha Social; auch Mastodon-kompatiblen Servern
       - Zuerst Aloha Social; auch Mastodon-kompatiblen Servern
       - Zuerst Aloha Social; auch Mastodon-kompatiblen Servern
+      - Zuerst Aloha Social; auch Mastodon-kompatiblen Servern
   - row: Lizenz
-    values: ["AGPL-3.0-or-later, mit dem Server", MIT, MIT, GPL-3.0-or-later]
+    values: ["AGPL-3.0-or-later, mit dem Server", MIT, MIT, GPL-3.0-or-later, MIT]
 ---

@@ -1,0 +1,10 @@
+{{- /* A hand-written note in the margin: tilted, in the brand font, with a drawn arrow.
+       dict "text" "(plain text)" "arrow" "left|right|down|none" (default left) "class" ""
+       The text is part of the page (not hidden from screen readers). */ -}}
+{{- $arrow := .arrow | default "left" -}}
+<p class="hand-note hand-note-{{ $arrow }}{{ with .class }} {{ . }}{{ end }}">
+  {{- if eq $arrow "left" }}<svg class="hand-note-arrow" viewBox="0 0 48 32" aria-hidden="true"><path d="M44 6C30 4 16 10 8 24m0 0 1-9m-1 9 8-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ end -}}
+  {{- if eq $arrow "down" }}<svg class="hand-note-arrow" viewBox="0 0 32 48" aria-hidden="true"><path d="M8 4c14 6 18 20 12 38m0 0-6-7m6 7 5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ end -}}
+  <span>{{ .text }}</span>
+  {{- if eq $arrow "right" }}<svg class="hand-note-arrow" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 6c14-2 28 4 36 18m0 0-1-9m1 9-8-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ end -}}
+</p>

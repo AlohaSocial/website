@@ -32,18 +32,22 @@ compatibleServices:
 # Why-Aloha-Social highlights, linked to their reasons on /why.
 highlights:
   - href: /why#big-picture
+    preview: /img/readme/profile.jpg
     icon: key-round
     title: One login, nothing new to learn
     body: Everyone on your server gets a social address like @you@your.cloud and signs in with the login they already have, including single sign-on and two-factor.
   - href: /why#calm-social-media
+    preview: /img/readme/notifications.jpg
     icon: bell
     title: Calm by design
     body: No like or follower counts, no buzzing from strangers, and a “For you” feed that tells you why each post is there.
   - href: /why#privacy-by-default
+    preview: /img/readme/composer.jpg
     icon: lock
     title: Private by default
     body: No ads, no tracking code, no map or GIF services. Photos lose their location data before anyone else sees them.
   - href: /why#organisations
+    preview: /img/readme/admin.png
     icon: users
     title: Made for organisations
     body: Team accounts, social-only sign-ups for outsiders, and moderation with a full audit log.
@@ -69,4 +73,24 @@ pathways:
     body: How a post travels, what the server signs, and what it keeps.
     href: https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md
     label: How it works
+hello: Aloha!
+postcard:
+  title: One account, many islands.
+  lede: Your server is home. Posts sail out to friends on other networks, and their replies sail back.
+  note: every boat carries a post ♡
+  center: Your Aloha server
+  label: "A postcard: your Aloha Social server in the middle, connected to Mastodon, Akkoma, Bluesky, Eurosky, PeerTube, Pixelfed and GoToSocial, with boats carrying posts between them."
+counts_demo:
+  eyebrow: Try it
+  title: Flip the switch.
+  lede: On most networks, every post comes with a scoreboard. Here is how the same post feels with one, and without.
+  note: go on, flip it!
+  switch: Show like counts
+  post_label: An example post
+  initials: LK
+  name: Leilani
+  handle: "@leilani@your.cloud"
+  text: Sunset swim with the kids today. The water was perfect.
+  thought_on: "Hmm. Is that enough likes? Should I post again?"
+  thought_off: "Phew. Just a sunset, and the people who enjoyed it."
 ---

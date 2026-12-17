@@ -1,0 +1,110 @@
+{{- define "main" }}
+{{- /* Aloha Social for the terminal (the `aloha` command-line client).
+       Copy and screenshots are in the front matter of content/cli(.de).md;
+       the pictures live in static/img/cli/. Styles: assets/css/features/cli.css. */ -}}
+{{- $p := .Params -}}
+{{- $site := (partial "data.html" .).site.SITE -}}
+{{- $ext := `target="_blank" rel="noopener noreferrer"` | safeHTMLAttr -}}
+{{- $upright := partial "icon.html" (dict "name" "arrow-up-right" "class" "size-4") -}}
+{{- $down := partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") -}}
+
+{{- $actions := printf `<a href="#install" class="btn btn-primary">%s%s</a><a href="%s" %s class="btn btn-outline">%s%s</a>` $p.install_label $down $site.cli $ext $p.source_label $upright -}}
+{{ partial "ui/page-header.html" (dict
+  "eyebrow" $p.eyebrow
+  "title" $p.hero_title
+  "lede" $p.lede
+  "sticker" $p.sticker
+  "tint" "sea"
+  "actions" $actions) }}
+
+{{- /* ------------------------------------------------ the full-screen client */}}
+<section class="cli-hero-wrap">
+  {{ partial "ui/container-open.html" dict }}
+    <figure class="cli-hero" data-reveal="">
+      <img src="/img/cli/tui.gif" alt="{{ $p.hero_alt }}" width="1640" height="900" fetchpriority="high" class="cli-shot">
+      <figcaption class="mt-3 text-[13px] text-muted">{{ $p.hero_caption }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+{{- /* ------------------------------------------------ why you'll like it */}}
+<section class="py-16 sm:py-20" aria-labelledby="cli-why">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="max-w-2xl" data-reveal="">
+      <span class="eyebrow">{{ $p.benefits_eyebrow }}</span>
+      <h2 id="cli-why" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ $p.benefits_title }}</h2>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+      {{- range $p.benefits }}
+      <article class="tint-card p-6 tint-{{ .tint }}">
+        <span class="blob">{{ partial "icon.html" (dict "name" .icon "class" "size-6") }}</span>
+        <h3 class="mt-5 text-[1.3rem] leading-tight text-ink-strong">{{ .title }}</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">{{ .body | markdownify }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* ------------------------------------------------ a quick tour */}}
+<section class="sand border-y border-line py-16 sm:py-20" aria-labelledby="cli-tour">
+  {{ partial "ui/container-open.html" dict }}
+    {{ partial "ui/section-heading.html" (dict "eyebrow" $p.tour_eyebrow "title" $p.tour_title "lede" ($p.tour_lede | markdownify)) }}
+    <div class="mt-12 space-y-16 sm:space-y-20">
+      {{- range $i, $s := $p.tour }}
+      <div class="cli-tour{{ if modBool $i 2 }}{{ else }} cli-tour-flip{{ end }}" data-reveal="">
+        <div class="cli-tour-text">
+          <h3 class="text-[1.6rem] leading-tight text-ink-strong">{{ $s.title }}</h3>
+          <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ $s.body | markdownify }}</p>
+          {{- with $s.commands }}
+          <pre class="cli-code" aria-label="{{ T "cli_commands_label" }}"><code>{{ range $k, $c := . }}{{ if $k }}
+{{ end }}<span class="cli-prompt" aria-hidden="true">$ </span>{{ $c }}{{ end }}</code></pre>
+          {{- end }}
+        </div>
+        <figure class="cli-tour-shot">
+          {{- if hasSuffix $s.src ".gif" }}
+          <img src="{{ $s.src }}" alt="{{ $s.alt }}" width="{{ $s.width }}" height="{{ $s.height }}" loading="lazy" decoding="async" class="cli-shot">
+          {{- else }}
+          {{ partial "ui/screenshot.html" (dict "src" $s.src "alt" $s.alt "width" $s.width "height" $s.height "chromeless" true "class" "cli-shot") }}
+          {{- end }}
+        </figure>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{- /* ------------------------------------------------ install */}}
+<section class="py-16 sm:py-20" id="install" aria-labelledby="cli-install">
+  {{ partial "ui/container-open.html" dict }}
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div class="cli-install-text" data-reveal="">
+        <span class="eyebrow">{{ $p.install.eyebrow }}</span>
+        <h2 id="cli-install" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ $p.install.title }}</h2>
+        <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{{ $p.install.lede | markdownify }}</p>
+        <pre class="cli-code mt-6" aria-label="{{ T "cli_commands_label" }}"><code>{{ range $k, $c := $p.install.now }}{{ if $k }}
+{{ end }}<span class="cli-prompt" aria-hidden="true">$ </span>{{ $c }}{{ end }}</code></pre>
+        <p class="mt-4 text-[14.5px] leading-relaxed text-muted">{{ $p.install.requirements | markdownify }}</p>
+      </div>
+      <div class="card p-6 sm:p-8" data-reveal="">
+        <h3 class="text-[1.3rem] leading-tight text-ink-strong">{{ $p.install.soon_title }}</h3>
+        <ul class="mt-5 space-y-3">
+          {{- range $p.install.soon }}
+          <li class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3 text-[15px]">
+            <span class="text-ink">{{ .label }}</span>
+            <code class="cli-inline">{{ .command }}</code>
+          </li>
+          {{- end }}
+        </ul>
+        <p class="download-soon-note mt-5">{{ partial "mascot.html" (dict "mood" "nap" "size" "1.9rem" "class" "download-soon-nap") }}<span>{{ $p.install.soon_note }}</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ partial "ui/cta-band.html" (dict
+  "title" $p.cta.title
+  "body" $p.cta.body
+  "primary" (dict "label" $p.cta.primary "href" (relLangURL "/clients"))
+  "secondary" (dict "label" $p.source_label "href" $site.cli "external" true)) }}
+{{- end }}

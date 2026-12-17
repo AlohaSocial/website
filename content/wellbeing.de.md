@@ -6,6 +6,8 @@ title: "Wohlbefinden in Aloha Social"
 description: "Warum Aloha Social ein besseres soziales Netzwerk ist: alles, was wir tun, um Spaß statt Streit und Hass zu verstärken, das Wirksamste zuerst."
 lede: "Warum ist Aloha ein besseres soziales Netzwerk als andere? Hier ist alles, was wir tun, um Spaß statt Streit und Hass zu verstärken."
 order_note: Das Wirksamste zuerst
+garden_note: Größere Blumen, größere Wirkung
+garden_hint: Öffne eine Blume, um zu lesen, was sie für dich tut.
 points:
   - title: Keine Punktetafel
     body: Die Zahl der Likes, Dislikes, Follower und Boosts ist standardmäßig ausgeblendet. Weniger Druck, weniger Vergleich, keine Show für Fremde.

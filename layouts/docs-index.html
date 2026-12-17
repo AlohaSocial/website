@@ -4,7 +4,8 @@
 {{- /* The guides are built in English only (content/docs/_content.gotmpl), so every
        language links to the English pages; the card text comes from i18n. */ -}}
 <section class="py-10 sm:py-14">
-  {{ partial "ui/container-open.html" (dict "class" "grid gap-5 md:grid-cols-2") }}
+  {{ partial "ui/container-open.html" (dict "class" "mascot-docs-grid grid gap-5 md:grid-cols-2") }}
+    <span class="mascot-docs">{{ partial "mascot.html" (dict "mood" "search" "size" "100%") }}</span>
     {{- range slice (dict "key" "user" "path" "/docs/user" "icon" "book-open" "tint" "coral") (dict "key" "admin" "path" "/docs/admin" "icon" "server" "tint" "sea") }}
     {{- $guide := . }}
     {{- with (index (partial "sites.html" $) 0).GetPage .path }}

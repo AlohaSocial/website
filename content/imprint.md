@@ -30,7 +30,7 @@ This website links to external websites whose content we have no influence on, s
 
 ## Copyright
 
-The texts, graphics and design of this website are protected by copyright. The Aloha Social software is free software under the GNU Affero General Public License, version 3 or later; the Android and Apple apps are published under the MIT licence, and the desktop app under the GNU General Public License, version 3 or later. Logos and brand assets are in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos). Where content on this site was not created by us, the rights of third parties are respected and marked as such.
+The texts, graphics and design of this website are protected by copyright. The Aloha Social software is free software under the GNU Affero General Public License, version 3 or later; the Android and Apple apps and the command-line client are published under the MIT licence, and the desktop app under the GNU General Public License, version 3 or later. Logos and brand assets are in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos). Where content on this site was not created by us, the rights of third parties are respected and marked as such.
 
 ---
 

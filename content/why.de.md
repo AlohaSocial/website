@@ -31,4 +31,5 @@ cta:
   body: Aloha Social ist eine App, die du auf deinem eigenen Server installierst. Richte sie ein, lade deine Leute ein, und jedes Konto darauf erreicht das offene soziale Netz.
   primary: { label: Aloha Social installieren, href: /docs/admin }
   secondary: { label: Zur Dokumentation, href: /de/docs }
+story_note: "der Grund, warum wir angefangen haben ♡"
 ---

@@ -6,8 +6,8 @@
   <img src="/brand/mark.svg" alt="" aria-hidden="true" width="56" height="56" class="flower flower-3">
   <div style="min-height:70vh" class="relative flex items-center">
   {{ partial "ui/container-open.html" (dict "class" "relative flex flex-col items-center justify-center py-20 text-center") }}
-    <span class="blob tint-sea">{{ partial "icon.html" (dict "name" "search" "class" "size-6") }}</span>
-    <p class="mt-8 font-brand leading-none font-semibold tracking-[-0.04em] text-coral" style="font-size:5rem">404</p>
+    {{ partial "mascot.html" (dict "mood" "surf" "size" "8rem" "class" "mascot-404") }}
+    <p class="mt-4 font-brand leading-none font-semibold tracking-[-0.04em] text-coral" style="font-size:5rem">404</p>
     <h1 class="mt-4 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "notfound_title" }}</h1>
     <p class="mt-4 max-w-md text-[16.5px] leading-relaxed text-muted">{{ T "notfound_body" }}</p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">

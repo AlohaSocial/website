@@ -1,0 +1,17 @@
+/* Hand-written notes (layouts/_partials/ui/note.html) */
+.hand-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-width: 17rem;
+  rotate: -3deg;
+  font-family: var(--font-brand);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--coral);
+}
+.hand-note-right { rotate: 2.5deg; }
+.hand-note-down { flex-direction: column; align-items: center; text-align: center; }
+.hand-note-down .hand-note-arrow { order: 2; width: 1.6rem; height: 2.4rem; }
+.hand-note-arrow { flex-shrink: 0; width: 2.6rem; height: 1.8rem; margin-top: 0.1rem; opacity: 0.8; }

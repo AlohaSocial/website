@@ -33,7 +33,7 @@ Es gibt keinen geschlossenen Kern und keinen proprietären Cloud-Dienst. Alles, 
 
 ## Was es kostet
 
-Die Server-App ist freie Software unter AGPL-3.0-or-later; die Apps für Android und Apple stehen unter MIT-Lizenz, die Desktop-App unter GPL-3.0-or-later. Alle dürfen die Software unter den Bedingungen ihrer Lizenz betreiben, untersuchen, anpassen und daran mitwirken. Ein Hosting-Anbieter kann für den Betrieb Geld verlangen.
+Die Server-App ist freie Software unter AGPL-3.0-or-later; die Apps für Android und Apple und der Kommandozeilen-Client stehen unter MIT-Lizenz, die Desktop-App unter GPL-3.0-or-later. Alle dürfen die Software unter den Bedingungen ihrer Lizenz betreiben, untersuchen, anpassen und daran mitwirken. Ein Hosting-Anbieter kann für den Betrieb Geld verlangen.
 
 ## Mach mit
 

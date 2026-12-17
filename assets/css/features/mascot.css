@@ -1,0 +1,121 @@
+/* The flower character (layouts/_partials/mascot.html): colours, idle motion, placements */
+.mascot {
+  --mascot-petal: var(--coral-brand);
+  --mascot-face: #fff8ee;
+  --mascot-ink: #0f4c5c;
+  --mascot-leaf: #5f9f80;
+  --mascot-stem: #5f9f80;
+  --mascot-sea: #2b7489;
+  --mascot-shadow: rgb(15 76 92 / 0.1);
+  --mascot-lens: rgb(255 255 255 / 0.55);
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+  aspect-ratio: 124 / 150;
+  overflow: visible;
+  pointer-events: none;
+}
+[data-theme="dark"] .mascot {
+  --mascot-face: #fdf3e4;
+  --mascot-leaf: #79bf9c;
+  --mascot-stem: #79bf9c;
+  --mascot-sea: #9ed4e6;
+  --mascot-shadow: rgb(0 0 0 / 0.3);
+  --mascot-lens: rgb(158 212 230 / 0.22);
+}
+
+.mascot-petals { fill: var(--mascot-petal); }
+.mascot-face { fill: var(--mascot-face); }
+.mascot-eye { fill: var(--mascot-ink); }
+.mascot-line { fill: none; stroke: var(--mascot-ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.mascot-blush { fill: var(--mascot-petal); opacity: 0.3; }
+.mascot-leaf { fill: var(--mascot-leaf); }
+.mascot-stem { fill: none; stroke: var(--mascot-stem); stroke-width: 3.6; stroke-linecap: round; }
+.mascot-shadow { fill: var(--mascot-shadow); }
+
+/* surf */
+.mascot-board { fill: #f5c46b; }
+.mascot-board-stripe { fill: none; stroke: var(--mascot-petal); stroke-width: 1.3; opacity: 0.7; stroke-linecap: round; }
+.mascot-swell { fill: none; stroke: var(--mascot-sea); stroke-width: 2.6; stroke-linecap: round; opacity: 0.75; }
+.mascot-swell-2 { stroke-width: 2; opacity: 0.35; }
+
+/* search */
+.mascot-handle { fill: none; stroke: var(--mascot-sea); stroke-width: 3.6; stroke-linecap: round; }
+.mascot-lens { fill: var(--mascot-lens); stroke: var(--mascot-sea); stroke-width: 2.8; }
+.mascot-glint { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; opacity: 0.9; }
+
+/* nap */
+.mascot-z { fill: none; stroke: var(--mascot-sea); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+
+/* party: lei blossoms and confetti */
+.mascot-lei { stroke: var(--mascot-face); stroke-width: 2; }
+.mascot-confetti { stroke: none; }
+.mascot-lei-0 { fill: #f5c46b; }
+.mascot-lei-1 { fill: #fff; }
+.mascot-lei-2 { fill: #f4a3b4; }
+.mascot-lei-3 { fill: #8fcde0; }
+
+/* gentle idle motion */
+.mascot-bob { animation: mascot-bob 4.5s ease-in-out infinite; }
+.mascot-is-nap .mascot-bob { animation-duration: 6.5s; }
+.mascot-is-surf .mascot-bob { animation-name: mascot-ride; transform-box: fill-box; transform-origin: 50% 100%; }
+.mascot-arm { transform-box: fill-box; transform-origin: 0% 95%; animation: mascot-wave 2.8s ease-in-out infinite; }
+.mascot-glass { transform-box: fill-box; transform-origin: 0% 85%; animation: mascot-peer 5s ease-in-out infinite; }
+.mascot-z { animation: mascot-z 4s ease-out infinite; }
+.mascot-z-2 { animation-delay: 2s; }
+.mascot-confetti { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-confetti 3.6s ease-in-out infinite; }
+.mascot-confetti-2 { animation-delay: -1.2s; }
+.mascot-confetti-3 { animation-delay: -2.4s; }
+
+@keyframes mascot-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2.5px; }
+}
+@keyframes mascot-ride {
+  0%, 100% { translate: 0 0; rotate: -1.5deg; }
+  50% { translate: 0 -3px; rotate: 1.5deg; }
+}
+@keyframes mascot-wave {
+  0%, 60%, 100% { rotate: 0deg; }
+  15%, 45% { rotate: -9deg; }
+  30% { rotate: 7deg; }
+}
+@keyframes mascot-peer {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: -6deg; }
+}
+@keyframes mascot-z {
+  0% { translate: 0 4px; opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { translate: 5px -9px; opacity: 0; }
+}
+@keyframes mascot-confetti {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 3px; rotate: 25deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot, .mascot * { animation: none !important; }
+}
+
+/* ---------- placements ---------- */
+
+/* 404: the surfer above the big number */
+.mascot-404 { margin-inline: auto; }
+
+/* contribute hero: the waving flower beside the sticker */
+.mascot-sticker-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.25rem 0.75rem; }
+.mascot-sticker-row .sticker { margin-bottom: 1.1rem; }
+
+/* what's new: the party flower stands on the newest release card */
+.mascot-news { position: absolute; z-index: 1; top: -3.45rem; right: 1rem; width: 3.75rem; }
+@media (min-width: 640px) {
+  .mascot-news { top: -5.05rem; right: 2rem; width: 4.75rem; }
+}
+
+/* docs: the searching flower peeks out from behind the guide cards */
+.mascot-docs-grid { position: relative; }
+.mascot-docs { position: absolute; top: -2.95rem; right: 2.25rem; width: 3.6rem; }
+@media (min-width: 640px) {
+  .mascot-docs { top: -3.9rem; right: 4.5rem; width: 4.8rem; }
+}

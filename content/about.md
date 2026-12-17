@@ -33,7 +33,7 @@ There is no closed core and no proprietary cloud service. Everything the app doe
 
 ## What it costs
 
-The server app is free software under AGPL-3.0-or-later; the Android and Apple clients are MIT-licensed, and the desktop client is under GPL-3.0-or-later. Anyone may run, inspect, adapt and contribute to the software under the terms of its licence. A hosting provider may charge for running it.
+The server app is free software under AGPL-3.0-or-later; the Android and Apple clients and the command-line client are MIT-licensed, and the desktop client is under GPL-3.0-or-later. Anyone may run, inspect, adapt and contribute to the software under the terms of its licence. A hosting provider may charge for running it.
 
 ## Take part
 

@@ -15,6 +15,7 @@
     "apple": "https://github.com/AlohaSocial/Apple",
     "android": "https://github.com/AlohaSocial/Android",
     "qt": "https://github.com/AlohaSocial/Qt",
+    "cli": "https://github.com/AlohaSocial/cli",
     "appStore": "https://apps.nextcloud.com/apps/social",
     "nextcloud": "https://nextcloud.com",
     "docs": {
@@ -44,7 +45,8 @@
       "android_play": "",
       "android_fdroid": "",
       "desktop_windows": "",
-      "desktop_linux": ""
+      "desktop_linux": "",
+      "cli_homebrew": ""
     }
   }
 }

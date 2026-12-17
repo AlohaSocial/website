@@ -1,0 +1,54 @@
+/* Aloha Social for the terminal (layouts/cli.html) */
+.cli-shot,
+.cli-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.cli-shot {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 50px -22px rgb(15 23 42 / 0.45);
+}
+.cli-hero { margin: 0; }
+
+.cli-tour {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+.cli-tour-shot, .cli-tour-text, .cli-install-text { margin: 0; min-width: 0; }
+@media (min-width: 1024px) {
+  .cli-tour { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
+  .cli-tour-flip .cli-tour-text { order: 2; }
+  .cli-tour-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* A small terminal: always dark, like the screenshots */
+.cli-code {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre;
+}
+.cli-code code { font: inherit; color: inherit; background: none; padding: 0; }
+.cli-prompt { color: #fab387; user-select: none; }
+
+.cli-inline {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: var(--surface-2, rgb(0 0 0 / 0.05));
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cli-hero-wrap { padding-top: 3rem; }
+@media (min-width: 640px) { .cli-hero-wrap { padding-top: 4rem; } }
+.cli-install-text p a { color: var(--coral); text-decoration: underline; text-underline-offset: 2px; }

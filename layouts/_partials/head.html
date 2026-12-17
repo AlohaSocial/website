@@ -81,7 +81,11 @@
 try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;d.classList.add("has-io");
 var start=function(){try{var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){es[i].target.classList.add("is-in");io.unobserve(es[i].target);}}},{rootMargin:"0px 0px -6% 0px",threshold:0.05});var els=document.querySelectorAll("[data-reveal], [data-stagger]");for(var j=0;j<els.length;j++){io.observe(els[j]);}}catch(err){d.classList.remove("has-io");}};
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start);}else{start();}}catch(e){d.classList.remove("has-io");}})();</script>
-{{- with resources.Get "css/main.css" }}
+{{- /* main.css (compiled Tailwind) plus every file in assets/css/features/: small,
+       hand-written styles of one feature each, so features don't edit the same file. */ -}}
+{{- $cssParts := slice (resources.Get "css/main.css") -}}
+{{- range resources.Match "css/features/*.css" }}{{ $cssParts = $cssParts | append . }}{{ end -}}
+{{- with $cssParts | resources.Concat "css/site.css" }}
   {{- if hugo.IsProduction }}{{ $css := . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{- else }}

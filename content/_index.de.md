@@ -32,18 +32,22 @@ compatibleServices:
 # Die Highlights von "Warum Aloha Social", verlinkt mit ihren Gründen auf /de/why.
 highlights:
   - href: /de/why#big-picture
+    preview: /img/readme/profile.jpg
     icon: key-round
     title: Eine Anmeldung, nichts Neues zu lernen
     body: Alle auf deinem Server bekommen eine soziale Adresse wie @du@deine.cloud und melden sich mit dem Login an, den sie schon haben, einschließlich Single Sign-on und Zwei-Faktor.
   - href: /de/why#calm-social-media
+    preview: /img/readme/notifications.jpg
     icon: bell
     title: Ruhig von Grund auf
     body: Keine Like- oder Follower-Zahlen, kein Gebimmel von Fremden und ein Feed „Für dich“, der dir sagt, warum jeder Beitrag da ist.
   - href: /de/why#privacy-by-default
+    preview: /img/readme/composer.jpg
     icon: lock
     title: Privat von Anfang an
     body: Keine Werbung, kein Tracking-Code, keine Karten- oder GIF-Dienste. Fotos verlieren ihre Standortdaten, bevor jemand anderes sie sieht.
   - href: /de/why#organisations
+    preview: /img/readme/admin.png
     icon: users
     title: Gemacht für Organisationen
     body: Teamkonten, reine Social-Registrierungen für Externe und Moderation mit vollständigem Audit-Log.
@@ -69,4 +73,24 @@ pathways:
     body: Wie ein Beitrag reist, was der Server signiert und was er speichert.
     href: https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md
     label: So funktioniert’s
+hello: Hallo!
+postcard:
+  title: Ein Konto, viele Inseln.
+  lede: Dein Server ist dein Zuhause. Beiträge segeln zu Freunden in anderen Netzwerken, und ihre Antworten segeln zurück.
+  note: jedes Boot bringt einen Beitrag ♡
+  center: Dein Aloha-Server
+  label: "Eine Postkarte: dein Aloha-Social-Server in der Mitte, verbunden mit Mastodon, Akkoma, Bluesky, Eurosky, PeerTube, Pixelfed und GoToSocial, mit Booten, die Beiträge hin und her bringen."
+counts_demo:
+  eyebrow: Probier es aus
+  title: Leg den Schalter um.
+  lede: In den meisten Netzwerken kommt jeder Beitrag mit einer Punktetafel. So fühlt sich derselbe Beitrag mit und ohne an.
+  note: na los, probier's!
+  switch: Like-Zahlen zeigen
+  post_label: Ein Beispielbeitrag
+  initials: LK
+  name: Leilani
+  handle: "@leilani@deine.cloud"
+  text: Heute Abend mit den Kindern im Meer bei Sonnenuntergang. Das Wasser war perfekt.
+  thought_on: "Hm. Sind das genug Likes? Soll ich nochmal posten?"
+  thought_off: "Puh. Einfach ein Sonnenuntergang, und die Leute, die sich mitgefreut haben."
 ---

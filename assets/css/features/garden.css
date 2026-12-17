@@ -1,0 +1,306 @@
+/* Well-being garden (layouts/wellbeing.html): the points as flowers, bigger blooms for
+   the bigger difference. Each flower is a <details>; its explanation is a floating card,
+   so opening one never moves the rest of the garden. On devices that can hover, pointing
+   at a flower (or reaching it with the keyboard) shows the card as a preview; a click or
+   tap keeps it open. Only one flower is open at a time (details name="garden"). */
+
+.garden-section {
+  --garden-leaf: #5f8f6b;
+  --garden-ground: rgb(95 143 107 / 0.14);
+  padding-block: 3rem 0;
+}
+
+[data-theme="dark"] .garden-section {
+  --garden-leaf: #86b893;
+  --garden-ground: rgb(134 184 147 / 0.1);
+}
+
+/* the heading row: "Most impactful first", the hint and the hand-written note */
+.garden-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.garden-hint {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.garden-note { margin-inline: auto 1rem; }
+
+/* the beds: a flowing, centred flex layout; the ground is a soft wave below */
+.garden {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.garden::after {
+  content: "";
+  position: absolute;
+  inset: auto -1.25rem 0;
+  height: 4rem;
+  background: var(--garden-ground);
+  -webkit-mask: var(--wave-mask) no-repeat bottom / 100% 100%;
+  mask: var(--wave-mask) no-repeat bottom / 100% 100%;
+  pointer-events: none;
+}
+
+.garden-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.garden-beds {
+  --gap: 3%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* sizes: phones first; rows break freely */
+.garden-plot {
+  --bloom: 3.6rem;
+  --stem: 1.6rem;
+  --num: 0.95rem;
+  --name: 0.875rem;
+  --tilt: 0deg;
+  --lift: 0rem;
+  --petal: #f3a798;
+  display: flex;
+  justify-content: center;
+  width: 30%;
+  margin-top: var(--lift);
+  padding-block: 0.75rem;
+  text-align: center;
+}
+
+.garden-lg { --bloom: 6.4rem; --stem: 2.4rem; --num: 1.4rem; --name: 1.05rem; width: 47%; }
+.garden-md { --bloom: 4.6rem; --stem: 2rem; --num: 1.1rem; --name: 0.9375rem; }
+
+/* soft petals per tint; the number sits on a light heart */
+.garden-plot.tint-sun { --petal: #f6cb78; }
+.garden-plot.tint-sea { --petal: #9dcbd6; }
+[data-theme="dark"] .garden-plot.tint-coral { --petal: rgb(239 122 102 / 0.62); }
+[data-theme="dark"] .garden-plot.tint-sun { --petal: rgb(245 196 107 / 0.58); }
+[data-theme="dark"] .garden-plot.tint-sea { --petal: rgb(158 212 230 / 0.5); }
+
+/* an organic rhythm: small offsets and tilts that repeat irregularly */
+.garden-plot:nth-child(3n + 2) { --lift: 1.1rem; --tilt: 1.5deg; }
+.garden-plot:nth-child(4n + 1) { --tilt: -2deg; }
+.garden-plot:nth-child(5n + 3) { --lift: 0.5rem; --tilt: -1deg; }
+.garden-plot:nth-child(7n + 4) { --lift: 1.6rem; --tilt: 2deg; }
+
+.garden-bloom { max-width: 100%; }
+
+.garden-bloom > summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 1.25rem;
+  padding: 0.25rem 0.35rem 0.4rem;
+  cursor: pointer;
+  list-style: none;
+  rotate: var(--tilt);
+}
+
+.garden-bloom > summary::-webkit-details-marker { display: none; }
+
+.garden-bloom > summary:focus-visible {
+  outline: 2px solid var(--tint-fg);
+  outline-offset: 3px;
+}
+
+.garden-flower {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 100%;
+}
+
+.garden-head {
+  display: block;
+  width: var(--bloom);
+  height: var(--bloom);
+  fill: var(--petal);
+  transition: rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.4s ease;
+}
+
+.garden-head use { stroke: transparent; stroke-width: 5; transition: stroke 0.25s ease; }
+.garden-head circle { fill: var(--surface); }
+
+.garden-num {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--bloom);
+  height: var(--bloom);
+  translate: -50% 0;
+  font-family: var(--font-brand);
+  font-size: var(--num);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tint-fg);
+}
+
+.garden-stem {
+  display: block;
+  width: 1.6rem;
+  height: var(--stem);
+  margin-top: -0.35rem;
+  overflow: visible;
+}
+
+.garden-stalk { fill: none; stroke: var(--garden-leaf); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.garden-leaf { fill: var(--garden-leaf); opacity: 0.55; }
+.garden-plot:nth-child(even) .garden-stem { scale: -1 1; }
+
+.garden-name {
+  display: block;
+  max-width: 100%;
+  margin-top: 0.4rem;
+  font-family: var(--font-brand);
+  font-size: var(--name);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-strong);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+  hyphenate-limit-chars: 12 5 5;
+}
+
+/* pointing at a flower turns it a little; an open one gets an outline */
+.garden-bloom > summary:hover .garden-head,
+.garden-bloom[open] .garden-head { rotate: 24deg; scale: 1.05; }
+.garden-bloom[open] .garden-head use { stroke: var(--tint-fg); }
+.garden-bloom[open] .garden-name { color: var(--tint-fg); }
+
+/* the explanation: a card floating below the flower. On phones it spans the garden
+   (the plot is not positioned, so the beds are its containing block); from 640px it
+   is centred on its flower. The transparent top padding bridges the gap for the pointer. */
+.garden-card {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  padding-top: 0.35rem;
+  text-align: left;
+}
+
+.garden-card-inner {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--tint-fg) 35%, var(--line));
+  border-radius: 1.1rem;
+  background: var(--surface);
+  padding: 0.85rem 1rem 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+
+.garden-card-inner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.3rem;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: var(--petal);
+}
+
+.garden-card-inner a {
+  color: var(--coral);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* hover and keyboard previews raise their card above an open one */
+@media (hover: hover) {
+  .garden-bloom:hover::details-content,
+  .garden-bloom:has(> summary:focus-visible)::details-content { content-visibility: visible; }
+  .garden-bloom:hover .garden-card,
+  .garden-bloom:has(> summary:focus-visible) .garden-card { z-index: 5; }
+  .garden-bloom:has(> summary:focus-visible) .garden-head { rotate: 24deg; scale: 1.05; }
+}
+
+@media (min-width: 640px) {
+  .garden-section { padding-top: 4rem; }
+  .garden { margin-top: 1rem; }
+
+  /* fixed rows: the three large flowers, then the five medium ones, then the small ones */
+  .garden-beds { --gap: 2%; }
+  .garden-beds::before,
+  .garden-beds::after { content: ""; flex-basis: 100%; height: 0; }
+  .garden-beds::before { order: 2; }
+  .garden-beds::after { order: 4; }
+  .garden-lg { order: 1; }
+  .garden-md { order: 3; }
+  .garden-sm { order: 5; }
+
+  .garden-plot { --bloom: 4rem; --stem: 1.8rem; --num: 1rem; --name: 0.875rem; position: relative; width: 14.8%; padding-block: 0.9rem; }
+  .garden-lg { --bloom: 7.5rem; --stem: 2.8rem; --num: 1.55rem; --name: 1.1rem; width: 30%; }
+  .garden-md { --bloom: 5.25rem; --stem: 2.2rem; --num: 1.2rem; --name: 0.95rem; width: 18%; }
+
+  /* centred on its flower: at least the plot wide, at most 2rem past each side */
+  .garden-card {
+    left: 50%;
+    right: auto;
+    width: max(calc(100% + 1.5rem), min(16rem, calc(100% + 4rem)));
+    translate: -50% 0;
+  }
+
+  .garden-card-inner::after {
+    content: "";
+    position: absolute;
+    top: -0.4rem;
+    left: calc(50% - 0.4rem);
+    width: 0.8rem;
+    height: 0.8rem;
+    rotate: 45deg;
+    border-top: 1px solid color-mix(in oklab, var(--tint-fg) 35%, var(--line));
+    border-left: 1px solid color-mix(in oklab, var(--tint-fg) 35%, var(--line));
+    border-radius: 0.2rem 0 0 0;
+    background: var(--petal);
+  }
+}
+
+@media (min-width: 1024px) {
+  .garden-plot { --bloom: 4.75rem; --stem: 2rem; --num: 1.05rem; --name: 0.95rem; width: 13.6%; }
+  .garden-lg { --bloom: 9.5rem; --stem: 3.2rem; --num: 1.9rem; --name: 1.3rem; width: 26%; }
+  .garden-md { --bloom: 6.5rem; --stem: 2.6rem; --num: 1.35rem; --name: 1.05rem; width: 17%; }
+  .garden-card-inner { font-size: 0.9375rem; }
+}
+
+/* a very slight sway, each flower on its own beat */
+@media (prefers-reduced-motion: no-preference) {
+  .garden-flower { animation: garden-sway 7s ease-in-out infinite alternate; }
+  .garden-plot:nth-child(2n) .garden-flower { animation-duration: 8.5s; animation-delay: -3s; }
+  .garden-plot:nth-child(3n) .garden-flower { animation-duration: 9.5s; animation-delay: -5s; }
+  .garden-plot:nth-child(5n) .garden-flower { animation-delay: -1.5s; }
+}
+
+@keyframes garden-sway {
+  from { rotate: -1.5deg; }
+  to { rotate: 1.5deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden-head { transition: none; }
+  .garden-bloom > summary:hover .garden-head,
+  .garden-bloom[open] .garden-head,
+  .garden-bloom:has(> summary:focus-visible) .garden-head { rotate: none; scale: none; }
+}

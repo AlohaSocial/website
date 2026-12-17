@@ -1,0 +1,250 @@
+/* Home page and site-wide fun: greeting, logo bloom, night sky, petals on the theme
+   switch, the federation postcard, the counts demo and the peel-up stickers.
+   Every animation stops under prefers-reduced-motion (end of file). */
+
+/* --- 1. hello --------------------------------------------------------------- */
+.hello-bubble {
+  position: relative;
+  display: inline-block;
+  rotate: -4deg;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: var(--coral);
+  padding: 0.35rem 0.95rem 0.45rem;
+  font-family: var(--font-brand);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow: var(--shadow-lift);
+  transform-origin: bottom left;
+  animation: hello-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.15s;
+}
+[data-theme="dark"] .hello-bubble { color: #0d2029; }
+
+@keyframes hello-pop {
+  from { opacity: 0; transform: scale(0.6) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the logo flower opens once, on a first visit (hello.js adds .logo-bloom) */
+.logo-bloom { animation: logo-bloom 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes logo-bloom {
+  0% { transform: scale(0.35) rotate(-110deg); opacity: 0.4; }
+  60% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+  100% { transform: none; }
+}
+
+/* --- 2. night sky in dark mode, glow and petals on the switch ---------------- */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1px 1px at 22% 8%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 37% 26%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1px 1px at 52% 12%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 61% 34%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1px 1px at 72% 9%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1.5px 1.5px at 83% 22%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1px 1px at 93% 40%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1px 1px at 14% 44%, #fdf8ef 60%, transparent 61%),
+    radial-gradient(1.2px 1.2px at 46% 48%, #fdf8ef 60%, transparent 61%);
+}
+[data-theme="dark"] .hero-sky { opacity: 0.55; animation: sky-twinkle 6s ease-in-out infinite; }
+@keyframes sky-twinkle { 50% { opacity: 0.35; } }
+
+.hero-moon {
+  position: absolute;
+  top: 3.5rem;
+  left: 46%;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #fff7e6, #f5dfb5 70%);
+  box-shadow: 0 0 60px 18px rgb(245 223 181 / 0.18);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+[data-theme="dark"] .hero-moon { opacity: 0.9; }
+.hero-fun > :not(.hero-sky) { position: relative; }
+.hero-fun > img.hero-mark, .hero-fun > img.flower { position: absolute; }
+
+/* the short glow when the theme changes (petals.js adds the class to <html>) */
+html.theme-sunrise::after,
+html.theme-night::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  animation: theme-glow 1.6s ease-out both;
+}
+html.theme-sunrise::after { background: radial-gradient(120% 80% at 50% 110%, rgb(255 190 120 / 0.45), transparent 60%); }
+html.theme-night::after { background: radial-gradient(120% 80% at 50% -10%, rgb(110 140 210 / 0.35), transparent 60%); }
+@keyframes theme-glow { from { opacity: 1; } to { opacity: 0; } }
+
+.petal {
+  position: fixed;
+  top: -2rem;
+  z-index: 61;
+  width: 0.9rem;
+  height: 0.9rem;
+  pointer-events: none;
+  background: var(--coral);
+  opacity: 0.85;
+  -webkit-mask: var(--flower-mask) no-repeat center / contain;
+  mask: var(--flower-mask) no-repeat center / contain;
+  animation: petal-fall var(--fall, 3s) ease-in var(--delay, 0s) forwards;
+}
+@keyframes petal-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translate(var(--drift, 40px), 105vh) rotate(var(--spin, 300deg)); opacity: 0; }
+}
+
+/* --- 6. the federation postcard --------------------------------------------- */
+.postcard-svg { display: none; width: 100%; height: auto; border-radius: 1.75rem; box-shadow: var(--shadow-lift); }
+.pc-sea { fill: var(--sea-soft); }
+.pc-waves path { fill: none; stroke: color-mix(in oklab, var(--sea) 30%, transparent); stroke-width: 2.5; stroke-linecap: round; }
+.pc-route { fill: none; stroke: color-mix(in oklab, var(--coral) 45%, transparent); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+.pc-isle-shore { fill: color-mix(in oklab, var(--sea) 18%, transparent); }
+.pc-isle-sand { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+.pc-home-sand { fill: var(--sun-soft); stroke: color-mix(in oklab, var(--sun) 40%, transparent); }
+.pc-label { font-family: var(--font-brand); font-size: 22px; font-weight: 600; fill: var(--ink-strong); text-anchor: middle; }
+.pc-home-label { font-size: 24px; text-anchor: start; }
+.pc-hull { fill: var(--coral); }
+.pc-sail { fill: #fff; stroke: color-mix(in oklab, var(--coral) 60%, transparent); stroke-width: 1; }
+.pc-sail-2 { fill: var(--coral-soft); }
+[data-theme="dark"] .pc-sail { fill: #fdf8ef; }
+.postcard-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.postcard-list li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.35rem 0.85rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-strong);
+}
+.postcard-list .postcard-list-home { background: var(--sun-soft); border-color: color-mix(in oklab, var(--sun) 40%, var(--line)); }
+@media (min-width: 640px) {
+  .postcard-svg { display: block; }
+  .postcard-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* --- 5. the counts demo ------------------------------------------------------ */
+.counts-demo { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.counts-switch { display: inline-flex; align-items: center; gap: 0.75rem; cursor: pointer; font-weight: 600; color: var(--ink-strong); }
+.counts-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.counts-switch-track {
+  position: relative;
+  width: 3.1rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.25s ease;
+}
+.counts-switch-thumb {
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.counts-switch input:checked + .counts-switch-track { background: var(--coral); }
+.counts-switch input:checked + .counts-switch-track .counts-switch-thumb { transform: translateX(1.35rem); }
+.counts-switch input:focus-visible + .counts-switch-track { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+.counts-post {
+  width: 100%;
+  max-width: 30rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-lift);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.counts-post-head { display: flex; align-items: center; gap: 0.75rem; }
+.counts-avatar { font-family: var(--font-brand); font-weight: 600; font-size: 0.95rem; }
+.counts-name { display: block; font-weight: 700; color: var(--ink-strong); }
+.counts-handle { display: block; font-size: 0.85rem; color: var(--muted); }
+.counts-text { margin-top: 0.9rem; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.counts-photo {
+  position: relative;
+  height: 9rem;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #ffcf9e 0%, #f59a7a 45%, #f5b9a6 60%, #7fb7c9 60%, #4e8fa6 100%);
+}
+.counts-sun { position: absolute; left: 50%; top: 48%; width: 4rem; height: 4rem; margin-left: -2rem; border-radius: 999px; background: #ffe6b8; opacity: 0.9; }
+.counts-sea { position: absolute; inset: 60% 0 0 0; background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 40%); }
+.counts-actions { display: flex; gap: 1.6rem; margin-top: 0.9rem; color: var(--muted); }
+.counts-action { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.counts-num { display: inline-block; max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.4s ease, opacity 0.3s ease; }
+.counts-thought { margin-top: 0.9rem; font-family: var(--font-brand); font-size: 1rem; }
+.counts-thought-on { display: none; color: var(--coral); }
+.counts-thought-off { color: var(--sea); }
+.counts-demo:has(input:checked) .counts-num { max-width: 4.5rem; opacity: 1; color: var(--ink-strong); }
+.counts-demo:has(input:checked) .counts-thought-on { display: block; }
+.counts-demo:has(input:checked) .counts-thought-off { display: none; }
+.counts-demo:has(input:checked) .counts-post { border-color: color-mix(in oklab, var(--coral) 45%, var(--line)); animation: counts-stress 0.5s ease 2; }
+@keyframes counts-stress {
+  25% { transform: translateX(-3px) rotate(-0.4deg); }
+  75% { transform: translateX(3px) rotate(0.4deg); }
+}
+
+/* --- 4. peel-up sticker previews on the highlight cards ---------------------- */
+.peel { display: none; }
+@media (hover: hover) and (min-width: 1024px) {
+  .peel-card { overflow: visible; }
+  .peel {
+    position: absolute;
+    right: -1.6rem;
+    bottom: -2.6rem;
+    z-index: 3;
+    display: block;
+    width: 9.5rem;
+    padding: 0.35rem;
+    border-radius: 0.8rem;
+    background: var(--surface);
+    box-shadow: 0 14px 30px -12px rgb(15 76 92 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transform: rotate(12deg) scale(0.55) translate(1.5rem, 1.5rem);
+    transform-origin: bottom right;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+  }
+  .peel img { display: block; width: 100%; border-radius: 0.55rem; }
+  .peel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.8rem 0 0.6rem 0;
+    background: linear-gradient(135deg, var(--canvas) 50%, var(--line-strong) 51%);
+  }
+  .peel-card:hover .peel,
+  .peel-card:focus-visible .peel { opacity: 1; transform: rotate(-4deg) scale(1) translate(0, 0); }
+}
+
+/* --- napping flowers on the "Coming soon" download tiles (Apps page) --- */
+.download-soon-note { display: flex; align-items: center; gap: 0.35rem; }
+.download-soon-nap { flex-shrink: 0; margin-bottom: -0.2rem; }
+
+/* --- reduced motion ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hello-bubble, .logo-bloom, [data-theme="dark"] .hero-sky { animation: none; }
+  .petal, html.theme-sunrise::after, html.theme-night::after { display: none; }
+  .counts-demo:has(input:checked) .counts-post { animation: none; }
+  .peel { transition: opacity 0.2s ease; }
+}

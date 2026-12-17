@@ -1,6 +1,6 @@
 ---
 title: Apps and downloads
-description: "How to get Aloha Social: run your own server with Nextcloud, or join a server that offers free accounts. Then download the apps for iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows and Linux."
+description: "How to get Aloha Social: run your own server with Nextcloud, or join a server that offers free accounts. Then download the apps for iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows and Linux, or for the terminal."
 layout: clients
 hero:
   title: Get Aloha Social in two steps.
@@ -32,6 +32,49 @@ account:
       links:
         - { label: Find a server, href: "https://directory.aloha.social/" }
         - { label: Read the user guide, href: /docs/user }
+# "Find your way" quiz above the two paths. The order of the questions and answers
+# and the decision rules live in layouts/clients.html; this block is only the copy.
+quiz:
+  title: Find your way
+  intro: Not sure which way is yours? Three quick questions.
+  questions:
+    who:
+      text: Who is it for?
+      answers: { me: Just me, people: My family and friends, org: My organisation or community }
+    nextcloud:
+      text: Do you already run Nextcloud?
+      answers: { have: "Yes", none: "No", unsure: Not sure what that is }
+    self:
+      text: Would you like to run a server yourself?
+      answers: { diy: "Yes, I enjoy that", simple: "No, keep it simple" }
+  result_eyebrow: Your way
+  restart: Start again
+  results:
+    switch:
+      title: Switch on Aloha Social
+      text: You are nearly there. Add Aloha Social to your Nextcloud from the App Store, and your own social network is ready in a few minutes.
+      links:
+        - { label: Nextcloud App Store, href: "https://apps.nextcloud.com/apps/social" }
+        - { label: Read the administrator guide, href: /docs/admin }
+    install:
+      title: Install Nextcloud yourself
+      text: You like to tinker — lovely. Install Nextcloud on your own computer or server, then add Aloha Social from the App Store.
+      links:
+        - { label: Get Nextcloud, href: "https://nextcloud.com/install/" }
+        - { label: Then add Aloha Social, href: "https://apps.nextcloud.com/apps/social" }
+    provider:
+      title: Let a provider run it
+      text: A Nextcloud provider looks after the server, so your time goes to your people, not to updates. Then add Aloha Social from the App Store.
+      links:
+        - { label: Find a provider, href: "https://nextcloud.com/providers/" }
+        - { label: Then add Aloha Social, href: "https://apps.nextcloud.com/apps/social" }
+    join:
+      title: Join a friendly server
+      text: Nothing to run, nothing to install. Pick a friendly server from the Aloha Directory, create your account, and download the apps below.
+      links:
+        - { label: Find a server, href: "https://directory.aloha.social/" }
+        - { label: See the apps, href: "#downloads" }
+apps_note: No app yet? Your browser works too ♡
 apps:
   eyebrow: Step 2
   title: Download the apps.
@@ -89,7 +132,13 @@ apps:
       icon: glasses
       note: Your timeline and media, in your space.
       stores: [{ label: App Store, key: apple }]
-compare_columns: [Web app, Android, Apple, Desktop]
+    - name: Terminal
+      system: macOS, Linux and Windows
+      icon: terminal
+      note: "aloha reads, posts and moderates from the command line, or full-screen in your terminal. Works over SSH, too."
+      stores: [{ label: Homebrew, key: cli_homebrew }]
+      more: { label: Meet aloha, href: /cli }
+compare_columns: [Web app, Android, Apple, Desktop, Terminal]
 compare:
   - row: Runs on
     values:
@@ -97,12 +146,14 @@ compare:
       - Android phones, tablets and foldables
       - iPhone, iPad, Mac, Vision Pro, Apple Watch and Apple TV
       - Mac, Windows and Linux
+      - Any terminal on Mac, Windows and Linux, also over SSH
   - row: Connects to
     values:
       - Your own server
       - Aloha Social first; Mastodon-compatible servers too
       - Aloha Social first; Mastodon-compatible servers too
       - Aloha Social first; Mastodon-compatible servers too
+      - Aloha Social first; Mastodon-compatible servers too
   - row: Licence
-    values: ["AGPL-3.0-or-later, with the server", MIT, MIT, GPL-3.0-or-later]
+    values: ["AGPL-3.0-or-later, with the server", MIT, MIT, GPL-3.0-or-later, MIT]
 ---
