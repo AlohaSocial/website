@@ -6,11 +6,11 @@ paths:
   - number: "01"
     icon: book-open
     title: I want to use Aloha Social
-    summary: You need an account on a server that runs Aloha Social. Ask your organisation or community whether they have one — and if not, send them this page.
+    summary: You need an account on a server that runs Aloha Social. Ask your organisation or community if they have one. If they don't, send them this page.
     steps:
       - Ask your organisation or community whether it operates an Aloha Social server and accepts accounts.
       - Before signing up, check the server’s registration rules and community policies.
-      - Open the web app in any browser, or install the native app for Android or an Apple device — it is the same account and the same timeline.
+      - Open the web app in any browser, or install the app for Android or your Apple device. It's the same account and the same timeline everywhere.
     links:
       - { label: Read the user guide, href: /docs/user, primary: true }
       - { label: See apps and downloads, href: /clients, primary: false }

@@ -39,18 +39,18 @@ highlights:
   - href: /why#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
-    title: Calm by design
-    body: No like or follower counts, no buzzing from strangers, and a “For you” feed that tells you why each post is there.
+    title: Nothing begging for attention
+    body: Like and follower counts are hidden, strangers can't make your phone buzz, and the “For you” feed tells you why each post is in it.
   - href: /why#privacy-by-default
     preview: /img/readme/composer.jpg
     icon: lock
     title: Private by default
-    body: No ads, no tracking code, no map or GIF services. Photos lose their location data before anyone else sees them.
+    body: There are no ads and no tracking code, and no map or GIF service gets to watch what you do. Your photos' location data is removed before anyone else sees them.
   - href: /why#organisations
-    preview: /img/readme/admin.png
+    preview: /img/readme/admin.jpg
     icon: users
-    title: Made for organisations
-    body: Team accounts, social-only sign-ups for outsiders, and moderation with a full audit log.
+    title: Works for organisations
+    body: Several people can post from one team account, outsiders can get a social-only account, and every moderation step goes into an audit log.
 # Where each kind of visitor should go.
 pathways:
   - icon: users
@@ -65,7 +65,7 @@ pathways:
     label: For administrators
   - icon: code2
     title: I build on it
-    body: The client API, federation protocol, operations and architecture, all in the open.
+    body: The client API, the federation protocol, operations and architecture are all documented on GitHub.
     href: https://github.com/AlohaSocial/social/tree/main/docs
     label: For developers
   - icon: shield-check
@@ -83,7 +83,7 @@ postcard:
 counts_demo:
   eyebrow: Try it
   title: Flip the switch.
-  lede: On most networks, every post comes with a scoreboard. Here is how the same post feels with one, and without.
+  lede: On most networks every post comes with a scoreboard. Try the same post with one and without.
   note: go on, flip it!
   switch: Show like counts
   post_label: An example post

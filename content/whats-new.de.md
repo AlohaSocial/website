@@ -18,17 +18,17 @@ releases:
           - Bluesky-Apps können sich an deinem Server anmelden, mit klaren, fein abgestuften Berechtigungen.
           - Zieh ein Bluesky-Konto hierher oder wieder weg und behalte deine Follower. Deine eigene Domain kann dein Handle sein.
           - Eigene Feeds, Listen, Starter-Pakete, Lesezeichen, Stummschaltungen und angeheftete Beiträge sind in Aloha Social und in Bluesky-Apps dieselben.
-      - title: Ruhig von Grund auf
+      - title: Eine ruhigere App
         highlights:
           - Die Zahlen von Likes, Boosts und Followern sind ausgeblendet, außer du willst sie sehen.
           - Du bestimmst, wer dich erreichen darf. Benachrichtigungen von Fremden warten still, und die Glocke kann auf eine Zusammenfassung oder deine Ruhezeiten warten.
-          - Eine sanfte Erinnerung an eine Pause nach 30 Minuten Scrollen, einmal eingestellt für alle deine Apps.
+          - Nach 30 Minuten Scrollen schlägt die App eine Pause vor. Du stellst es einmal ein, und es gilt in all deinen Apps.
           - Blende Beiträge aus, die mit KI gemacht sind, und kennzeichne deine eigenen.
           - Ein ruhigerer Feed, mit Zeilen statt Karten und den Bedienelementen aus dem Weg.
           - Der Feed „Für dich“ ordnet Beiträge für dich, sagt, warum sie da sind, und lernt nur dann aus dem, was du tust, wenn du zustimmst.
       - title: Fotos, Shorts und Video
         highlights:
-          - Ein Editor, gemacht für Shorts, und 24-Stunden-Shorts oben im Shorts-Feed.
+          - Ein eigener Editor für Shorts, und 24-Stunden-Shorts oben im Shorts-Feed.
           - Schau Videos eines nach dem anderen. Videos werden automatisch umgewandelt, bevor der Beitrag rausgeht.
           - 881 animierte Emoji, die dein eigener Server bereithält statt eines GIF-Dienstes.
           - Folge Blogs und Kanälen und lies, was sie veröffentlichen.
@@ -40,7 +40,7 @@ releases:
       - title: Menschen finden
         highlights:
           - Entdecken fragt andere Server und Verzeichnisse, wer dort ist und worüber gesprochen wird.
-          - Vorschläge aus den Leuten, denen du folgst, und die Trends von Bluesky direkt in Entdecken.
+          - Vorschläge über die Leute, denen du folgst, und die Trends von Bluesky direkt in Entdecken.
           - Abonniere geteilte Listen, die alle darauf stummschalten oder blockieren, und importiere Sperrlisten.
           - Dein Server kann seine Suche über das Aloha Directory anderen Aloha-Servern anbieten.
       - title: Für alle, die einen Server betreiben
@@ -63,7 +63,7 @@ releases:
       - Upgrades laufen in kleinen Schritten, damit sie auch auf den kleinsten Servern funktionieren.
   - version: "0.23.0"
     date: 2026-09-16
-    title: Ein großer Schritt nach vorn
+    title: Bearbeiten, Umfragen und echte Threads
     tint: sea
     url: https://github.com/AlohaSocial/social/releases/tag/v0.23.0
     highlights:

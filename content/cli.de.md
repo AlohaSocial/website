@@ -9,15 +9,15 @@ sticker: Läuft auch über SSH
 install_label: aloha holen
 source_label: Quellcode auf GitHub
 hero_alt: "Der Vollbild-Client von aloha: eine Seitenleiste mit My Feed, For you, Local, Global, Photos, Videos, Activities und Direct messages (die Oberfläche ist hier auf Englisch), daneben Beiträge mit ihren Bildbeschreibungen"
-hero_caption: "aloha tui — der Vollbild-Client, ganz mit der Tastatur."
+hero_caption: "aloha tui, der Vollbild-Client. Die Maus brauchst du nie."
 
 benefits_eyebrow: Warum du es mögen wirst
-benefits_title: Klein, schnell und für die Tastatur gemacht.
+benefits_title: Für alle, die im Terminal zu Hause sind.
 benefits:
   - icon: terminal
     tint: coral
     title: Schnell
-    body: Ein Befehl zeigt deinen Feed, ein zweiter beantwortet einen Beitrag. Keine Tabs, keine Ladezeiten, nichts, was du schon gesehen hast.
+    body: Ein Befehl zeigt deinen Feed, ein zweiter beantwortet einen Beitrag. Es gibt keine Tabs und keine Seiten, auf die du warten musst.
   - icon: braces
     tint: sea
     title: Für Skripte gemacht
@@ -86,7 +86,7 @@ tour:
     height: 900
     alt: "Der Vollbild-Client mit Seitenleiste, My Feed in der Mitte und einem offenen Thread rechts"
   - title: Anmelden von überall
-    body: aloha zeigt einen kurzen Code und einen QR-Code. Bestätige ihn auf einem Gerät, auf dem du angemeldet bist – fertig. Das klappt sogar auf einem Server, mit dem du per SSH verbunden bist.
+    body: aloha zeigt einen kurzen Code und einen QR-Code. Bestätige ihn auf einem Gerät, auf dem du angemeldet bist, und das war's. Das klappt sogar auf einem Server, mit dem du per SSH verbunden bist.
     commands: ["aloha login dein.server"]
     src: /img/cli/login.png
     width: 1200

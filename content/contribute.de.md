@@ -12,19 +12,19 @@ ways:
   - icon: lightbulb
     tint: sun
     title: Eine Idee vorschlagen
-    body: Dir fehlt etwas? Beschreib, was du dir wünschst und warum. Bei einer größeren Änderung lässt ein Issue vorab uns gemeinsam darüber nachdenken.
+    body: Dir fehlt etwas? Sag uns, was du dir wünschst und warum. Bei einer größeren Änderung eröffne erst ein Issue, damit wir darüber reden können, bevor jemand Code schreibt.
     href: https://github.com/AlohaSocial/social/issues/new/choose
     label: Idee teilen
   - icon: languages
     tint: sea
     title: Übersetzen
-    body: Hilf Aloha Social, deine Sprache zu sprechen. Übersetzt wird auf Transifex, gemeinsam mit einer großen, freundlichen Übersetzungs-Community.
+    body: Übersetzt wird auf Transifex, wo schon viele Freiwillige mitmachen. Such dir deine Sprache aus und fang mit ein paar Texten an.
     href: https://app.transifex.com/nextcloud/
     label: Auf Transifex mitmachen
   - icon: code2
     tint: coral
     title: Code schreiben
-    body: Server und Web-App, die Android-App und die Apple-App nehmen alle Pull Requests an. Issues mit dem Label „good first issue“ sind ein sanfter Einstieg.
+    body: Server und Web-App, die Android-App und die Apple-App nehmen alle Pull Requests an. Issues mit dem Label „good first issue“ sind ein guter Einstieg.
     href: https://github.com/AlohaSocial/social/labels/good%20first%20issue
     label: Erstes Issue finden
   - icon: palette
@@ -42,7 +42,7 @@ ways:
 steps:
   - title: Such dir etwas aus
     body: Nimm ein Issue mit dem Label „good first issue“ oder „help wanted“, oder eröffne eins für deine eigene Idee. Sag im Issue Hallo, damit niemand dieselbe Arbeit doppelt macht.
-  - title: Forken und verzweigen
+  - title: Forken und Branch anlegen
     body: Forke das Repository auf GitHub, klone deinen Fork und lege einen Branch für deine Änderung an.
   - title: Bau es, mit einem Test
     body: Ein Fix kommt mit einem Test, der ohne ihn fehlschlägt. Wenn du einen Befehl, eine Einstellung oder eine Route hinzufügst, aktualisiere die Dokumentation im selben Pull Request.
@@ -59,7 +59,7 @@ repos:
     guide: https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md
   - name: Aloha für Android
     repo: AlohaSocial/Android
-    body: Eine native App, die offline zuerst denkt, für Smartphones, Tablets und Foldables, gebaut mit Material Design.
+    body: Eine native App für Smartphones, Tablets und Foldables, die auch ohne Verbindung funktioniert. Sie nutzt Material Design.
     chips: [Kotlin, Jetpack Compose, MIT]
     check: ./gradlew alohaUnitTests
     guide: https://github.com/AlohaSocial/Android/blob/main/CONTRIBUTING.md
@@ -79,5 +79,5 @@ rules:
   - title: KI-Werkzeug genutzt? Sag es.
     body: "Füge einen `Assisted-by:`-Trailer hinzu und erwähne es im Pull Request. Für jede Zeile bleibt ein Mensch verantwortlich."
   - title: Sei freundlich und geduldig
-    body: Alle hier bauen gemeinsam an etwas. Die App-Repositorys haben einen Verhaltenskodex, der überall gilt.
+    body: Hinter jedem Review sitzt ein Mensch. Die App-Repositorys haben einen Verhaltenskodex, und der gilt überall im Projekt.
 ---

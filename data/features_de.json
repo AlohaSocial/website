@@ -7,7 +7,7 @@
       "title": "Schreib einen Beitrag und wähle, wer ihn sieht.",
       "lede": "Wähle für jeden Beitrag öffentlich, nicht gelistet, nur Follower oder direkt. Eine Antwort übernimmt das Publikum des Beitrags, auf den sie antwortet, und ein kurzer Blick auf das Publikum zeigt dir, wer sie lesen wird.",
       "image": "/img/readme/composer.jpg",
-      "alt": "Der Editor von Aloha Social, mit Publikumsauswahl, Schaltflächen für Anhänge und Planung",
+      "alt": "Der Editor von Aloha Social mit einem angehängten Kanu-Foto, Fotofiltern und einer Beschreibung für Menschen, die es nicht sehen können",
       "width": 1360,
       "height": 900,
       "facts": [
@@ -43,7 +43,7 @@
           "heading": "Privatsphäre und Alternativtext",
           "body": "Versteckte Daten in deinen Fotos, einschließlich des GPS-Standorts, werden entfernt, bevor sie gespeichert oder verschickt werden. Du kannst ein Bild zuschneiden und seine Farben anpassen, bevor du postest.",
           "bullets": [
-            "Wenn ein Bild keine Beschreibung hat, erinnert dich die App freundlich an einen Alternativtext. Das ist ein Anstoß, nie eine Ablehnung.",
+            "Wenn ein Bild keine Beschreibung hat, erinnert dich die App an einen Alternativtext. Posten kannst du trotzdem.",
             "Klick oder zieh ein Fadenkreuz dorthin, wo das Motiv ist, damit ein quadratischer Zuschnitt niemandem den Kopf abschneidet. Andere Server bekommen diese Angabe auch und schneiden das Bild richtig zu.",
             "Sanfte Platzhalter halten jedem Bild den Platz frei, während es lädt, damit deine Timeline nicht springt."
           ]
@@ -84,7 +84,7 @@
       "title": "Folge deinen Leuten, deinem Server oder dem ganzen Netz.",
       "lede": "Wechsle zwischen Beiträgen von Konten, denen du folgst, Beiträgen von Leuten auf deinem Server und Beiträgen von anderen Servern. Fotos und Videos haben eigene Ansichten.",
       "image": "/img/readme/dark.jpg",
-      "alt": "Die Timeline von Aloha Social im dunklen Modus",
+      "alt": "Die Timeline von Aloha Social im dunklen Modus, oben ein Fotobeitrag aus dem Yosemite",
       "width": 1360,
       "height": 900,
       "facts": [
@@ -164,8 +164,8 @@
       "index": "03",
       "title": "Folge einem Gespräch und antworte an der richtigen Stelle.",
       "lede": "Öffne einen Beitrag, um seine Antworten der Reihe nach zu lesen, und antworte genau auf die Nachricht, die du meinst. Benachrichtigungen und Moderationswerkzeuge sind da, wenn du sie brauchst.",
-      "image": "/img/readme/thread.png",
-      "alt": "Ein Beitrag auf seiner eigenen Seite, darunter ein Gespräch als Thread",
+      "image": "/img/readme/thread.jpg",
+      "alt": "Ein Fotobeitrag auf seiner eigenen Seite, darunter, wem er gefällt, und die Antworten",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -189,7 +189,7 @@
         },
         {
           "heading": "Benachrichtigungen, die sich benehmen",
-          "body": "Eine Seite, keine endlose Liste: Filter oben, eine Linie „Neu“ dort, wo du aufgehört hast, und mehrere Likes für denselben Beitrag als eine Karte mit gestapelten Gesichtern.",
+          "body": "Alles steht auf einer Seite, mit Filtern oben, einer Linie „Neu“ dort, wo du aufgehört hast, und mehrere Likes für denselben Beitrag als eine Karte mit gestapelten Gesichtern.",
           "bullets": [
             "Eine Benachrichtigung gilt erst als gelesen, wenn sie zwei Sekunden auf dem Bildschirm war, nicht schon beim Laden.",
             "Fünf Fragen entscheiden, wer dich erreichen darf. Beantworte jede mit „Erlauben“ oder „Zur Prüfung zurückhalten“, und stell Zusammenfassungen und Ruhezeiten direkt daneben ein.",
@@ -214,8 +214,8 @@
       "index": "04",
       "title": "Finde Leute und Themen im ganzen Netz.",
       "lede": "Suche nach Leuten und Hashtags auf deinem Server und in den öffentlichen Verzeichnissen, die deine Admins eingeschaltet haben. Die Ergebnisse zeigen, welche Verzeichnisse geantwortet haben.",
-      "image": "/img/readme/discover.png",
-      "alt": "Die Seite „Entdecken“ mit angesagten Hashtags, Starterpaketen und einer Suche über Server hinweg",
+      "image": "/img/readme/discover.jpg",
+      "alt": "Die Seite „Entdecken“ mit einem Raster aus Fotos von Menschen auf dem Server",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -231,7 +231,7 @@
           "heading": "Starterpakete und Trends",
           "bullets": [
             "Starterpakete: eine benannte Gruppe von Konten, denen du mit einem Knopfdruck folgst. Deine Admins stellen eigene zusammen.",
-            "Angesagte Hashtags über einen Zeitraum, den du wählst, von einer Stunde bis zu zehn Tagen. Die geschäftigste Stunde und die geschäftigsten zehn Tage sind wirklich unterschiedliche Listen.",
+            "Angesagte Hashtags über einen Zeitraum, den du wählst, von einer Stunde bis zu zehn Tagen. Die Hashtags der letzten Stunde sind ganz andere als die der letzten zehn Tage.",
             "Sieh, worüber andere Server reden, und finde einen Hashtag über alle hinweg. Tags werden danach sortiert, wie viele Server sie erwähnen, damit ein riesiger Server nicht alle anderen übertönt.",
             "Angesagte Bilder und Videos."
           ],
@@ -264,7 +264,7 @@
       "title": "Ein Profil in deinen eigenen Worten, und Werkzeuge für dein Konto.",
       "lede": "Füge ein Banner, eine Bio und Profilangaben hinzu. Ein Link bekommt einen Verifiziert-Haken, wenn die genannte Seite zurückverlinkt. Deine Beiträge und Kontowerkzeuge sind direkt auf deinem Profil.",
       "image": "/img/readme/profile.jpg",
-      "alt": "Ein Profil in Aloha Social mit Banner, Bio, verifizierten Links und einem Raster aus Beiträgen",
+      "alt": "Ein Profil mit einem Fjord als Banner, einem Porträt, einer kurzen Bio und einem Raster aus Fotos",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -320,7 +320,7 @@
       "index": "06",
       "title": "Schütze deine Aufmerksamkeit und dein Konto.",
       "lede": "Blockiere Konten oder schalte sie stumm, filtere Wörter, entscheide, wer dich erreichen kann, und melde Beiträge an deine Moderation.",
-      "image": "/img/readme/settings.png",
+      "image": "/img/readme/settings.jpg",
       "alt": "Kontoeinstellungen von Aloha Social für Standard-Sichtbarkeit, Auffindbarkeit, Filter und Kontoumzug",
       "width": 1360,
       "height": 900,
@@ -376,7 +376,7 @@
       "title": "Benachrichtigungen, die still bleiben, bis es zählt.",
       "lede": "Eine Seite mit Filtern oben, einer Linie „Neu“ dort, wo du aufgehört hast, und fünf Fragen, die entscheiden, wer überhaupt deine Glocke läuten darf.",
       "image": "/img/readme/notifications.jpg",
-      "alt": "Die Seite mit Benachrichtigungen, mit Filtern oben und einer Linie „Neu“, die markiert, wo du aufgehört hast",
+      "alt": "Die Seite „Aktivitäten“ mit Filtern oben und neuen Boosts deiner Fotos",
       "width": 1360,
       "height": 900,
       "facts": [

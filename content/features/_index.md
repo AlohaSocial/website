@@ -12,7 +12,7 @@ layout: features
 url: /features.html
 cta:
   title: Install Aloha Social for your community.
-  body: Posts, photos, Shorts and video channels in one app on your server — with no advertising code and engagement counts hidden by default.
+  body: Posts, photos, Shorts and video channels in one app on your server. There's no advertising code, and like counts stay hidden unless you want them.
   primary: { label: Install Aloha Social, href: /docs/admin }
-  secondary: { label: 30 reasons it is special, href: /why }
+  secondary: { label: 32 reasons to try it, href: /why }
 ---

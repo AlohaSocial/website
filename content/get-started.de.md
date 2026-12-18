@@ -6,11 +6,11 @@ paths:
   - number: "01"
     icon: book-open
     title: Ich will Aloha Social nutzen
-    summary: Du brauchst ein Konto auf einem Server, auf dem Aloha Social läuft. Frag deine Organisation oder Community, ob sie einen hat — und wenn nicht, schick ihnen diese Seite.
+    summary: Du brauchst ein Konto auf einem Server, auf dem Aloha Social läuft. Frag deine Organisation oder Community, ob sie einen hat. Wenn nicht, schick ihnen diese Seite.
     steps:
       - Frag deine Organisation oder Community, ob sie einen Server mit Aloha Social betreibt und Konten vergibt.
       - Lies vor der Registrierung die Regeln für die Anmeldung und die Community-Richtlinien des Servers.
-      - Öffne die Web-App in einem beliebigen Browser, oder installiere die native App für Android oder ein Apple-Gerät — es ist dasselbe Konto und dieselbe Timeline.
+      - Öffne die Web-App in einem beliebigen Browser, oder installier die App für Android oder dein Apple-Gerät. Konto und Timeline sind überall dieselben.
     links:
       - { label: Benutzerhandbuch (EN), href: /docs/user, primary: true }
       - { label: Apps und Downloads ansehen, href: /de/clients, primary: false }
