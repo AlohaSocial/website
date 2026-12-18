@@ -4,7 +4,7 @@ description: "So bekommst du Aloha Social: Betreib deinen eigenen Server mit Nex
 layout: clients
 hero:
   title: Aloha Social in zwei Schritten.
-  lede: Zuerst brauchst du ein Konto auf einem Server — auf deinem eigenen oder auf einem, den jemand anderes betreibt. Dann wählst du die Apps für alle deine Geräte.
+  lede: Zuerst brauchst du ein Konto auf einem Server, entweder auf deinem eigenen oder auf einem, den jemand anderes betreibt. Dann suchst du dir die Apps für deine Geräte aus.
 account:
   eyebrow: Schritt 1
   title: Hol dir dein Konto.
@@ -64,13 +64,13 @@ quiz:
         - { label: Dann Aloha Social dazu, href: "https://apps.nextcloud.com/apps/social" }
     provider:
       title: Lass es einen Anbieter betreiben
-      text: Ein Nextcloud-Anbieter kümmert sich um den Server, und deine Zeit gehört deinen Leuten statt den Updates. Dann holst du dir Aloha Social aus dem App Store.
+      text: Ein Nextcloud-Anbieter kümmert sich um den Server und die Updates, damit du es nicht musst. Dann holst du dir Aloha Social aus dem App Store.
       links:
         - { label: Anbieter finden, href: "https://nextcloud.com/providers/" }
         - { label: Dann Aloha Social dazu, href: "https://apps.nextcloud.com/apps/social" }
     join:
       title: Tritt einem freundlichen Server bei
-      text: Nichts zu betreiben, nichts zu installieren. Such dir im Aloha Directory einen freundlichen Server aus, leg dein Konto an und lade unten die Apps.
+      text: Du musst nichts betreiben und nichts installieren. Such dir im Aloha Directory einen freundlichen Server aus, leg dein Konto an und lade unten die Apps.
       links:
         - { label: Server finden, href: "https://directory.aloha.social/" }
         - { label: Zu den Apps, href: "#downloads" }
@@ -78,9 +78,9 @@ apps_note: Noch keine App? Dein Browser geht auch ♡
 apps:
   eyebrow: Schritt 2
   title: Lade die Apps.
-  lede: Ein Konto auf jedem Gerät. Wähl die Apps, die du brauchst; alle zeigen dieselbe Timeline.
+  lede: Nimm die, die du brauchst. Du meldest dich überall mit demselben Konto an.
   soon: Bald verfügbar
-  footnote: "Für den Anfang brauchst du keine App: Die Web-App gehört zu jedem Server und läuft in jedem modernen Browser, auch auf dem Smartphone. Auch Apps für Mastodon und Pixelfed können sich anmelden."
+  footnote: "Für den Anfang brauchst du keine App. Die Web-App gehört zu jedem Server und läuft in jedem modernen Browser, auch auf dem Handy. Apps für Mastodon und Pixelfed können sich ebenfalls anmelden."
   platforms:
     - name: Web
       system: Jeder moderne Browser
@@ -125,12 +125,12 @@ apps:
     - name: Windows
       system: Windows 11
       icon: monitor
-      note: Die Desktop-App, die im Infobereich wohnt.
+      note: Die Desktop-App, mit einem Symbol im Infobereich.
       stores: [{ label: Herunterladen, key: desktop_windows }]
     - name: Apple Vision Pro
       system: visionOS
       icon: glasses
-      note: Deine Timeline und deine Medien, in deinem Raum.
+      note: Deine Timeline, Fotos und Videos, frei schwebend in deinem Zimmer.
       stores: [{ label: App Store, key: apple }]
     - name: Terminal
       system: macOS, Linux und Windows
@@ -142,7 +142,7 @@ compare_columns: [Web-App, Android, Apple, Desktop, Terminal]
 compare:
   - row: Läuft auf
     values:
-      - Jedem modernen Browser — Smartphone, Desktop, Tablet
+      - Jedem modernen Browser auf Handy, Tablet oder Computer
       - Android-Smartphones, -Tablets und Foldables
       - iPhone, iPad, Mac, Vision Pro, Apple Watch und Apple TV
       - Mac, Windows und Linux

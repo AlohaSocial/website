@@ -1,6 +1,6 @@
 ---
 layout: markdown-page
-sticker: Offen gebaut, mit Sorgfalt
+sticker: Hallo, das sind wir
 tint: sea
 title: "Über uns"
 description: "Wer Aloha Social baut, wie das Projekt arbeitet, wie du mitmachst, und das Impressum."
@@ -22,14 +22,14 @@ Aloha Social wird von einem kleinen Kernteam gebaut, zusammen mit Mitwirkenden a
 
 Alle, die etwas beigetragen haben, stehen auf [GitHub](https://github.com/AlohaSocial/social/graphs/contributors).
 
-Es gibt keinen geschlossenen Kern und keinen proprietären Cloud-Dienst. Alles, was die App tut, steht im Repository: Server-Code, Web-Client, Übersetzungen, Tests und Dokumentation.
+Dahinter steckt kein geschlossener Kern und kein proprietärer Cloud-Dienst. Server-Code, Web-Client, Übersetzungen, Tests und Doku liegen alle im Repository.
 
 ## Wie das Projekt arbeitet
 
 - **Offen entwickelt.** Issues, Pull Requests und Designentscheidungen werden auf GitHub besprochen. Große Änderungen werden im Verzeichnis `docs/` des Repositorys beschrieben, bevor sie gebaut werden.
-- **In Schichten getestet.** Die CI führt Unit-Test-Suites und Build-Prüfungen aus; Integrations- und Interoperabilitätsjobs für die Protokolle decken eingerichtete Wege über Nextcloud und externe Dienste ab.
-- **Aus dem Code dokumentiert.** Die Referenzdokumentation ist als Markdown im [Verzeichnis docs/](https://github.com/AlohaSocial/social/tree/main/docs) des Repositorys geschrieben, direkt neben dem Code, den sie beschreibt.
-- **Föderiert, mit klaren Grenzen zwischen den Protokollen.** ActivityPub verbindet mit dem Fediverse. Optionales natives Hosting über das AT Protocol kann mit Bluesky und Eurosky verbinden, wenn die Admins es aktivieren und einrichten; die beiden Protokolle haben getrennte Identitäten und Datenflüsse.
+- **Getestet.** Die CI führt die Unit-Tests und Build-Prüfungen aus. Eigene Jobs prüfen, ob die App mit Nextcloud zusammenspielt und sich mit anderen Diensten richtig versteht.
+- **Doku direkt beim Code.** Die Referenzdoku liegt als Markdown im [Verzeichnis docs/](https://github.com/AlohaSocial/social/tree/main/docs) des Repositorys und ändert sich zusammen mit dem Code.
+- **Zwei Protokolle, sauber getrennt.** ActivityPub verbindet mit dem Fediverse. Wenn die Admins es einschalten, kann der Server auch Konten im AT Protocol bereitstellen, die Bluesky und Eurosky erreichen. Identitäten und Daten der beiden Protokolle bleiben getrennt.
 
 ## Was es kostet
 
@@ -39,10 +39,10 @@ Die Server-App ist freie Software unter AGPL-3.0-or-later; die Apps für Android
 
 Die [Seite „Mitmachen“](/de/contribute) erklärt Schritt für Schritt, wie du helfen kannst.
 
-- **Einen Fehler melden oder eine Funktion wünschen** — [eröffne ein Issue](https://github.com/AlohaSocial/social/issues).
-- **Code oder Übersetzungen beitragen** — siehe den [Leitfaden für Mitwirkende](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
-- **Es für deine Organisation betreiben** — das [Admin-Handbuch](/docs/admin) (auf Englisch) beschreibt die Installation auf Nextcloud 34 bis 36 mit PHP 8.3 bis 8.5.
-- **Die Marke nutzen** — Logos und Farben findest du in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
+- Fehler gefunden oder fehlt dir eine Funktion? [Eröffne ein Issue](https://github.com/AlohaSocial/social/issues).
+- Du willst Code oder Übersetzungen beitragen? Fang mit dem [Leitfaden für Mitwirkende](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md) an.
+- Du willst es für deine Organisation betreiben? Das [Admin-Handbuch](/docs/admin) (auf Englisch) beschreibt die Installation auf Nextcloud 34 bis 36 mit PHP 8.3 bis 8.5.
+- Du brauchst das Logo? Logos und Farben findest du in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Impressum
 

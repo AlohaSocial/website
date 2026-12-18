@@ -7,7 +7,7 @@
       "title": "Write a post and choose who sees it.",
       "lede": "For each post, choose public, unlisted, followers-only or direct. A reply keeps the audience of the post it answers, so a quick look at the audience tells you who will read it.",
       "image": "/img/readme/composer.jpg",
-      "alt": "The Aloha Social composer, with the audience picker, attachment buttons and scheduling",
+      "alt": "The Aloha Social composer with a canoe photo attached, photo filters and a description for people who cannot see it",
       "width": 1360,
       "height": 900,
       "facts": [
@@ -43,7 +43,7 @@
           "heading": "Privacy and alt text",
           "body": "Hidden data in your photos, including GPS location, is removed before they are stored or sent. You can crop a picture and adjust its colour before you post.",
           "bullets": [
-            "If a picture has no description, you get a gentle reminder to add alt text. It is a nudge, never a refusal.",
+            "If a picture has no description, you get a reminder to add alt text. You can still post without one.",
             "Click or drag a crosshair to mark where the subject is, so a square crop never cuts off someone’s head. Other servers receive it too, so they crop it correctly.",
             "Soft placeholders hold each picture’s place while it loads, so your timeline doesn’t jump."
           ]
@@ -84,7 +84,7 @@
       "title": "Follow your people, your server or the wider network.",
       "lede": "Switch between posts from the accounts you follow, posts from people on your server and posts from across other servers. Photos and videos have views of their own.",
       "image": "/img/readme/dark.jpg",
-      "alt": "The Aloha Social timeline in dark mode",
+      "alt": "The Aloha Social timeline in dark mode, with a photo post from Yosemite at the top",
       "width": 1360,
       "height": 900,
       "facts": [
@@ -164,8 +164,8 @@
       "index": "03",
       "title": "Follow a conversation and reply in the right place.",
       "lede": "Open a post to read its replies in order and answer exactly the message you mean. Notifications and moderation tools are there when you need them.",
-      "image": "/img/readme/thread.png",
-      "alt": "A post opened on its own page, with a threaded conversation beneath it",
+      "image": "/img/readme/thread.jpg",
+      "alt": "A photo post opened on its own page, with who liked it and the replies beneath",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -189,7 +189,7 @@
         },
         {
           "heading": "Notifications that behave",
-          "body": "One page, not an endless list: filters across the top, a New line where you left off, and a run of likes on the same post shown as one card with the faces stacked.",
+          "body": "Everything is on one page, with filters across the top, a New line where you left off, and a run of likes on the same post shown as one card with the faces stacked.",
           "bullets": [
             "A notification counts as read only after it has been on screen for two seconds, not the moment it loads.",
             "Five questions decide who may reach you. Answer each with Allow or Hold for review, and set digests and quiet hours right beside them.",
@@ -214,8 +214,8 @@
       "index": "04",
       "title": "Find people and topics across the network.",
       "lede": "Search for people and hashtags on your server and in the public directories your administrator has turned on. The results show which directories answered.",
-      "image": "/img/readme/discover.png",
-      "alt": "The Discover page with trending hashtags, starter packs and a search across servers",
+      "image": "/img/readme/discover.jpg",
+      "alt": "The Discover page showing a grid of photos from people on the server",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -231,7 +231,7 @@
           "heading": "Starter packs and trends",
           "bullets": [
             "Starter packs: a named group of accounts you can follow with one button. Your administrators put together their own.",
-            "Trending hashtags over a time span you choose, from one hour to ten days. The busiest hour and the busiest ten days are genuinely different lists.",
+            "Trending hashtags over a time span you choose, from one hour to ten days. The busiest hour and the busiest ten days really are different lists.",
             "See what other servers are talking about, and find a hashtag across all of them. Tags are ranked by how many servers mention them, so one huge server doesn’t drown out the rest.",
             "Trending pictures and videos."
           ],
@@ -264,7 +264,7 @@
       "title": "A profile in your own words, and tools for your account.",
       "lede": "Add a banner, a bio and profile details. A link gets a verified tick when the page you name links back. Your posts and account tools are right there on your profile.",
       "image": "/img/readme/profile.jpg",
-      "alt": "An Aloha Social profile with banner, bio, verified links and a grid of posts",
+      "alt": "A profile with a fjord banner, a portrait, a short bio and a grid of photos",
       "width": 1360,
       "height": 900,
       "sections": [
@@ -320,7 +320,7 @@
       "index": "06",
       "title": "Protect your attention and your account.",
       "lede": "Block or mute accounts, filter words, decide who can reach you and report posts to your moderators.",
-      "image": "/img/readme/settings.png",
+      "image": "/img/readme/settings.jpg",
       "alt": "Aloha Social account settings for default visibility, discoverability, filters and moving your account",
       "width": 1360,
       "height": 900,
@@ -376,7 +376,7 @@
       "title": "Notifications that stay quiet until they matter.",
       "lede": "One page with filters across the top, a New line where you left off, and five questions that decide who gets to ring your bell at all.",
       "image": "/img/readme/notifications.jpg",
-      "alt": "The notifications page with filters across the top and a New line marking where you left off",
+      "alt": "The Activities page with filters across the top and new boosts of your photos",
       "width": 1360,
       "height": 900,
       "facts": [

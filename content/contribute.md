@@ -12,19 +12,19 @@ ways:
   - icon: lightbulb
     tint: sun
     title: Suggest an idea
-    body: Missing something? Describe what you would like and why. For a bigger change, an issue first lets us think it through together.
+    body: Missing something? Tell us what you'd like and why. If it's a bigger change, open an issue first so we can talk it through before anyone writes code.
     href: https://github.com/AlohaSocial/social/issues/new/choose
     label: Share an idea
   - icon: languages
     tint: sea
     title: Translate
-    body: Help Aloha Social speak your language. Translations happen on Transifex, together with a large, friendly translation community.
+    body: Translations are done on Transifex, where lots of volunteers already work. Pick your language and start with a few strings.
     href: https://app.transifex.com/nextcloud/
     label: Join on Transifex
   - icon: code2
     tint: coral
     title: Write code
-    body: The server and web app, the Android app and the Apple app all take pull requests. Issues labelled “good first issue” are a gentle start.
+    body: The server and web app, the Android app and the Apple app all take pull requests. Issues labelled “good first issue” are a good place to start.
     href: https://github.com/AlohaSocial/social/labels/good%20first%20issue
     label: Find a first issue
   - icon: palette
@@ -59,7 +59,7 @@ repos:
     guide: https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md
   - name: Aloha for Android
     repo: AlohaSocial/Android
-    body: A native, offline-first app for phones, tablets and foldables, built with Material Design.
+    body: A native app for phones, tablets and foldables that keeps working offline. It uses Material Design.
     chips: [Kotlin, Jetpack Compose, MIT]
     check: ./gradlew alohaUnitTests
     guide: https://github.com/AlohaSocial/Android/blob/main/CONTRIBUTING.md
@@ -79,5 +79,5 @@ rules:
   - title: Used an AI tool? Say so.
     body: "Add an `Assisted-by:` trailer and mention it in the pull request. A person stays responsible for every line."
   - title: Be kind and patient
-    body: Everyone here is building something together. The app repositories carry a code of conduct that applies everywhere.
+    body: There's a person on the other side of every review. The app repositories have a code of conduct, and it applies everywhere in the project.
 ---

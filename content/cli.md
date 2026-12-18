@@ -9,15 +9,15 @@ sticker: Works over SSH
 install_label: Get aloha
 source_label: Source on GitHub
 hero_alt: "The aloha full-screen client: a sidebar with My Feed, For you, Local, Global, Photos, Videos, Activities and Direct messages, and a feed of posts with their photo descriptions"
-hero_caption: "aloha tui — the full-screen client, driven by the keyboard."
+hero_caption: "aloha tui, the full-screen client. You never need the mouse."
 
 benefits_eyebrow: Why you'll like it
-benefits_title: Small, quick and made for the keyboard.
+benefits_title: For people who live in a terminal.
 benefits:
   - icon: terminal
     tint: coral
     title: Quick
-    body: One command shows your feed, one more answers a post. No tabs, no pages to load, and nothing you have already seen.
+    body: One command shows your feed, one more answers a post. There are no tabs and no pages to wait for.
   - icon: braces
     tint: sea
     title: Made for scripts
@@ -86,7 +86,7 @@ tour:
     height: 900
     alt: "The full-screen client with the sidebar, My Feed in the middle and an open thread on the right"
   - title: Sign in from anywhere
-    body: aloha shows a short code and a QR code. Approve it on any device where you are signed in, and you are done — even on a server you reached over SSH.
+    body: aloha shows a short code and a QR code. Approve it on any device where you're signed in and that's all. It even works on a server you reached over SSH.
     commands: ["aloha login your.server"]
     src: /img/cli/login.png
     width: 1200

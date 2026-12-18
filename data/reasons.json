@@ -61,7 +61,7 @@
       "value": "github.com/AlohaSocial/social"
     }
   ],
-  "REASON_COUNT": 36,
+  "REASON_COUNT": 32,
   "STORY": {
     "intro": "Social media should be about people, not platforms. It should help us stay connected with friends, discover new interests, share moments and be part of communities — without making us feel overwhelmed, manipulated or constantly competing for attention. Yet today’s social networks are increasingly shaped by advertising, tracking and algorithms designed to maximise engagement rather than improve our experience. Aloha offers a different way forward: an open, independent social network built around people, freedom and fun. Bring your conversations, photos, videos and communities together in one place, connect with people across the open social web, and enjoy a more positive social experience. No advertising. No tracking. No manipulative algorithms. Just social media as it should be.",
     "why_title": "Why?",
@@ -88,13 +88,14 @@
         },
         {
           "number": 2,
-          "title": "Every format: all kinds of social content.",
+          "title": "Every format in one app.",
           "bullets": [
             "Microblogging with short text posts",
             "Photos",
             "Videos",
             "Short videos"
-          ]
+          ],
+          "body": "What usually takes Mastodon, Instagram, TikTok and YouTube together, with one account and one profile."
         },
         {
           "number": 3,
@@ -106,13 +107,15 @@
         },
         {
           "number": 4,
-          "title": "Full Bluesky and Eurosky compatibility.",
+          "title": "Full compatibility with Bluesky, Eurosky and the Fediverse.",
           "bullets": [
             "Every Aloha account will also be an account on Bluesky and Eurosky, hosted on its own server, with a handle like you.your.cloud. There is no extra sign-up and no app password.",
             "People on Bluesky and Eurosky will be able to find, follow, like, reply to and quote Aloha users, and Aloha users will follow their accounts in the same timeline.",
             "The Bluesky and Eurosky apps themselves will be able to log in to Aloha.",
             "Existing Bluesky and Eurosky users will be able to move their account to Aloha and keep their followers.",
-            "Aloha will be one of the few platforms connected natively to both the Fediverse and the AT Protocol network of Bluesky and Eurosky, without a bridge."
+            "Aloha will be one of the few platforms connected natively to both the Fediverse and the AT Protocol network of Bluesky and Eurosky, without a bridge.",
+            "The Aloha mobile and desktop apps also talk to other AT Protocol and ActivityPub servers.",
+            "Existing AT Protocol and ActivityPub mobile and desktop apps can connect to an Aloha Social server."
           ]
         },
         {
@@ -157,11 +160,6 @@
       "reasons": [
         {
           "number": 8,
-          "title": "Text, photos, Shorts and video channels in one place.",
-          "body": "What usually takes Mastodon, Instagram, TikTok and YouTube together, with one account and one profile."
-        },
-        {
-          "number": 9,
           "title": "Shorts, with a studio in the browser.",
           "bullets": [
             "A full-screen vertical video feed.",
@@ -169,7 +167,7 @@
           ]
         },
         {
-          "number": 10,
+          "number": 9,
           "title": "24-hour Shorts that travel.",
           "bullets": [
             "Shorts can disappear after a day, are seen only by followers and show who has seen them.",
@@ -177,7 +175,7 @@
           ]
         },
         {
-          "number": 11,
+          "number": 10,
           "title": "Video channels that work with PeerTube in both directions.",
           "bullets": [
             "Videos posted on Aloha are published as real PeerTube channel videos.",
@@ -186,7 +184,7 @@
           ]
         },
         {
-          "number": 12,
+          "number": 11,
           "title": "Made for photographers.",
           "bullets": [
             "Albums (collections) and photo grids.",
@@ -197,7 +195,7 @@
           ]
         },
         {
-          "number": 13,
+          "number": 12,
           "title": "One composer for everything.",
           "bullets": [
             "Polls, content warnings, scheduled posts and the post’s language.",
@@ -206,14 +204,6 @@
             "Files of any common kind ride along: PDF, office documents, EPUB and ZIP.",
             "Videos of up to 2 GB.",
             "iPhone HEIC photos and .mov videos are converted automatically."
-          ]
-        },
-        {
-          "number": 14,
-          "title": "Full compatibility.",
-          "bullets": [
-            "The Aloha mobile and desktop apps also talk to other AT Protocol and ActivityPub servers.",
-            "Existing AT Protocol and ActivityPub mobile and desktop apps can connect to an Aloha Social server."
           ]
         }
       ]
@@ -225,7 +215,7 @@
       "blurb": "We make sure Aloha is a nice and friendly place that boosts positive feelings instead of hate.",
       "reasons": [
         {
-          "number": 15,
+          "number": 13,
           "title": "Moderation that works.",
           "bullets": [
             "A well-working moderation process: all content can be reported, and a distributed team of moderators takes care of it.",
@@ -235,7 +225,7 @@
           ]
         },
         {
-          "number": 16,
+          "number": 14,
           "title": "You choose who can reach you.",
           "bullets": [
             "An allow list and a block list of the servers yours federates with, set by the administrator or by each person.",
@@ -246,7 +236,7 @@
           ]
         },
         {
-          "number": 17,
+          "number": 15,
           "title": "No surprises in your timeline.",
           "bullets": [
             "Sensitive media is marked and only shown after you confirm.",
@@ -254,7 +244,7 @@
           ]
         },
         {
-          "number": 18,
+          "number": 16,
           "title": "Less pressure, no doomscrolling.",
           "bullets": [
             "Like, dislike, follower and boost counts are hidden by default.",
@@ -263,7 +253,7 @@
           ]
         },
         {
-          "number": 19,
+          "number": 17,
           "title": "A feed with no secrets.",
           "bullets": [
             "The optional personalised feed shows its priorities openly.",
@@ -271,7 +261,7 @@
           ]
         },
         {
-          "number": 20,
+          "number": 18,
           "title": "Your data is never locked in.",
           "bullets": [
             "You can always move from one server to another.",
@@ -287,7 +277,7 @@
       "blurb": "No advertising, no trackers, and your data on servers you choose.",
       "reasons": [
         {
-          "number": 21,
+          "number": 19,
           "title": "Photos lose their hidden data.",
           "bullets": [
             "The location and camera data (Exif and GPS) a phone attaches are removed before a photo is stored or sent.",
@@ -295,7 +285,7 @@
           ]
         },
         {
-          "number": 22,
+          "number": 20,
           "title": "No third parties.",
           "bullets": [
             "No map service: places on posts are named by people, not looked up by a geolocation service.",
@@ -304,11 +294,13 @@
           ]
         },
         {
-          "number": 23,
-          "title": "Your data, on your servers.",
+          "number": 21,
+          "title": "Your data stays on your servers, next to your files.",
           "bullets": [
             "Posts, statistics and interests stay on infrastructure the organisation controls.",
-            "Reports about users on other servers are forwarded anonymously."
+            "Reports about users on other servers are forwarded anonymously.",
+            "Pick photos or videos in Files and post them, with no second upload.",
+            "Replies to a photo appear in the file’s comments."
           ]
         }
       ]
@@ -320,7 +312,7 @@
       "blurb": "Run your own server, or find a friendly one.",
       "reasons": [
         {
-          "number": 24,
+          "number": 22,
           "title": "Self-hosting is easy.",
           "bullets": [
             "Everyone can host a server for themselves, their friends, family or organisation.",
@@ -329,7 +321,7 @@
           ]
         },
         {
-          "number": 25,
+          "number": 23,
           "title": "Getting an account on a hosted server.",
           "bullets": [
             "Get an account from friends or family you know, or pick one of the servers offered in the mobile and desktop apps that host accounts for free.",
@@ -346,19 +338,13 @@
       "blurb": "Bring your history with you — and leave whenever you want.",
       "reasons": [
         {
-          "number": 26,
-          "title": "Bring your history with you.",
+          "number": 24,
+          "title": "Move in with your history, leave whenever you want.",
           "bullets": [
             "Aloha imports past posts, with their pictures, from Mastodon, GoToSocial, Pixelfed and Instagram’s own data export.",
             "Imported posts don’t flood followers’ timelines.",
             "Follows can be imported from Mastodon, Pixelfed, GoToSocial and Akkoma.",
-            "PeerTube channels can be imported too."
-          ]
-        },
-        {
-          "number": 27,
-          "title": "Free to leave.",
-          "bullets": [
+            "PeerTube channels can be imported too.",
             "A full export with every picture and video, in Mastodon’s archive layout.",
             "Account moves are supported in both directions."
           ]
@@ -372,15 +358,7 @@
       "blurb": "Files, chat, search and notifications, when you want them.",
       "reasons": [
         {
-          "number": 28,
-          "title": "Share straight from Nextcloud Files.",
-          "bullets": [
-            "Pick photos or videos in Files and post them, with no second upload.",
-            "Replies to a photo appear in the file’s comments."
-          ]
-        },
-        {
-          "number": 29,
+          "number": 25,
           "title": "Part of the whole workspace.",
           "bullets": [
             "Links to posts unfurl in Talk, Text and Deck.",
@@ -398,7 +376,7 @@
       "blurb": "Team accounts, outside sign-ups, serious moderation and room to grow.",
       "reasons": [
         {
-          "number": 30,
+          "number": 26,
           "title": "Team accounts and group lists.",
           "bullets": [
             "A Nextcloud group can post as one account, and who wrote each post stays internal.",
@@ -406,7 +384,7 @@
           ]
         },
         {
-          "number": 31,
+          "number": 27,
           "title": "Social-only accounts for outsiders.",
           "bullets": [
             "The public, members or customers can sign up for Aloha alone.",
@@ -415,7 +393,7 @@
           ]
         },
         {
-          "number": 32,
+          "number": 28,
           "title": "Serious moderation.",
           "bullets": [
             "Silence, suspend and take down posts, all recorded in Nextcloud’s audit log.",
@@ -425,7 +403,7 @@
           ]
         },
         {
-          "number": 33,
+          "number": 29,
           "title": "Built to scale.",
           "bullets": [
             "On a test server with 400,000 posts, the home timeline loads in 50 ms.",
@@ -442,7 +420,7 @@
       "blurb": "Discovery from day one, private statistics for creators.",
       "reasons": [
         {
-          "number": 34,
+          "number": 30,
           "title": "Find people from day one.",
           "bullets": [
             "Search across several Fediverse directories at once. Aloha Social servers can register as search providers at aloha.social, and a curated list of search providers is available to every Aloha server.",
@@ -453,7 +431,7 @@
           ]
         },
         {
-          "number": 35,
+          "number": 31,
           "title": "Private statistics for creators.",
           "bullets": [
             "Reach and engagement for the last 30 days compared with the 30 before.",
@@ -464,7 +442,7 @@
           ]
         },
         {
-          "number": 36,
+          "number": 32,
           "title": "Works with the apps people already use.",
           "bullets": [
             "Mastodon and Pixelfed mobile apps can connect today, and Bluesky and Eurosky apps will too.",

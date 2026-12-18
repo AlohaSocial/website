@@ -12,7 +12,7 @@ layout: features
 url: /de/features.html
 cta:
   title: Installiere Aloha Social für deine Community.
-  body: Beiträge, Fotos, Shorts und Videokanäle in einer App auf deinem Server — ohne Werbe-Code und mit standardmäßig verborgenen Interaktionszahlen.
+  body: Beiträge, Fotos, Shorts und Videokanäle in einer App auf deinem Server. Es gibt keinen Werbe-Code, und Like-Zahlen bleiben ausgeblendet, solange du sie nicht sehen willst.
   primary: { label: Aloha Social installieren, href: /docs/admin }
-  secondary: { label: "30 Gründe, warum es besonders ist", href: /de/why }
+  secondary: { label: "32 Gründe, es auszuprobieren", href: /de/why }
 ---

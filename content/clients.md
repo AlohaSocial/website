@@ -4,7 +4,7 @@ description: "How to get Aloha Social: run your own server with Nextcloud, or jo
 layout: clients
 hero:
   title: Get Aloha Social in two steps.
-  lede: First you need an account on a server — your own, or one that someone else runs. Then you pick the apps for all your devices.
+  lede: First you need an account on a server, either your own or one that someone else runs. Then you pick the apps for your devices.
 account:
   eyebrow: Step 1
   title: Get your account.
@@ -58,19 +58,19 @@ quiz:
         - { label: Read the administrator guide, href: /docs/admin }
     install:
       title: Install Nextcloud yourself
-      text: You like to tinker — lovely. Install Nextcloud on your own computer or server, then add Aloha Social from the App Store.
+      text: You like to tinker? Great. Install Nextcloud on your own computer or server, then add Aloha Social from the App Store.
       links:
         - { label: Get Nextcloud, href: "https://nextcloud.com/install/" }
         - { label: Then add Aloha Social, href: "https://apps.nextcloud.com/apps/social" }
     provider:
       title: Let a provider run it
-      text: A Nextcloud provider looks after the server, so your time goes to your people, not to updates. Then add Aloha Social from the App Store.
+      text: A Nextcloud provider looks after the server and the updates, so you don't have to. Then add Aloha Social from the App Store.
       links:
         - { label: Find a provider, href: "https://nextcloud.com/providers/" }
         - { label: Then add Aloha Social, href: "https://apps.nextcloud.com/apps/social" }
     join:
       title: Join a friendly server
-      text: Nothing to run, nothing to install. Pick a friendly server from the Aloha Directory, create your account, and download the apps below.
+      text: You don't have to run or install anything. Pick a friendly server from the Aloha Directory, create your account, and download the apps below.
       links:
         - { label: Find a server, href: "https://directory.aloha.social/" }
         - { label: See the apps, href: "#downloads" }
@@ -78,9 +78,9 @@ apps_note: No app yet? Your browser works too ♡
 apps:
   eyebrow: Step 2
   title: Download the apps.
-  lede: One account, on every device. Pick the apps you need; they all show the same timeline.
+  lede: Pick the ones you need. You sign in to all of them with the same account.
   soon: Coming soon
-  footnote: "No app needed to get started: the web app comes with every server and works in any modern browser, on phones too. Mastodon and Pixelfed apps can sign in as well."
+  footnote: "You don't need an app to get started. The web app comes with every server and works in any modern browser, phones included. Mastodon and Pixelfed apps can sign in too."
   platforms:
     - name: Web
       system: Any modern browser
@@ -125,12 +125,12 @@ apps:
     - name: Windows
       system: Windows 11
       icon: monitor
-      note: The desktop app, living in the system tray.
+      note: The desktop app, with an icon in the system tray.
       stores: [{ label: Download, key: desktop_windows }]
     - name: Apple Vision Pro
       system: visionOS
       icon: glasses
-      note: Your timeline and media, in your space.
+      note: Your timeline, photos and videos, floating in your room.
       stores: [{ label: App Store, key: apple }]
     - name: Terminal
       system: macOS, Linux and Windows
@@ -142,7 +142,7 @@ compare_columns: [Web app, Android, Apple, Desktop, Terminal]
 compare:
   - row: Runs on
     values:
-      - Every modern browser — phone, desktop, tablet
+      - Any modern browser on a phone, tablet or computer
       - Android phones, tablets and foldables
       - iPhone, iPad, Mac, Vision Pro, Apple Watch and Apple TV
       - Mac, Windows and Linux

@@ -10,7 +10,7 @@ releases:
     tint: sun
     changelog: true
     url: https://github.com/AlohaSocial/social/blob/main/CHANGELOG.md
-    intro: Everything since version 0.24.1, and it is a lot. Here are the changes you will notice most.
+    intro: Everything since version 0.24.1, and there's a lot of it. These are the changes you'll notice most.
     sections:
       - title: Bluesky and Eurosky, built in
         highlights:
@@ -18,11 +18,11 @@ releases:
           - Bluesky apps can sign in to your server, with clear, fine-grained permissions.
           - Move a Bluesky account here, or away again, and keep your followers. Your own domain can be your handle.
           - Custom feeds, lists, starter packs, bookmarks, mutes and pinned posts stay the same in Aloha Social and in Bluesky apps.
-      - title: Calmer by design
+      - title: A calmer app
         highlights:
           - Like, boost and follower numbers are hidden, unless you choose to see them.
           - You decide who may reach you. Notifications from strangers wait quietly, and the bell can wait for a digest or for your quiet hours.
-          - A gentle break reminder after 30 minutes of scrolling, set once for all your apps.
+          - After 30 minutes of scrolling, the app suggests a break. You set it once and it works in all your apps.
           - Hide posts made with AI, and mark your own.
           - A calmer feed, with rows instead of cards and the controls out of the way.
           - The For You feed ranks posts for you, says why they are there, and only learns from what you do if you say yes.
@@ -63,7 +63,7 @@ releases:
       - Upgrades run in small batches, so they also work on the smallest servers.
   - version: "0.23.0"
     date: 2026-09-16
-    title: A big step forward
+    title: Edits, polls and real threads
     tint: sea
     url: https://github.com/AlohaSocial/social/releases/tag/v0.23.0
     highlights:

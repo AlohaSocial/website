@@ -39,18 +39,18 @@ highlights:
   - href: /de/why#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
-    title: Ruhig von Grund auf
-    body: Keine Like- oder Follower-Zahlen, kein Gebimmel von Fremden und ein Feed „Für dich“, der dir sagt, warum jeder Beitrag da ist.
+    title: Nichts, das um Aufmerksamkeit bettelt
+    body: Like- und Follower-Zahlen sind ausgeblendet, Fremde lassen dein Handy nicht klingeln, und der Feed „Für dich“ sagt dir, warum ein Beitrag drin ist.
   - href: /de/why#privacy-by-default
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privat von Anfang an
-    body: Keine Werbung, kein Tracking-Code, keine Karten- oder GIF-Dienste. Fotos verlieren ihre Standortdaten, bevor jemand anderes sie sieht.
+    body: Es gibt keine Werbung und keinen Tracking-Code, und kein Karten- oder GIF-Dienst schaut dir über die Schulter. Die Standortdaten deiner Fotos werden entfernt, bevor jemand anderes sie sieht.
   - href: /de/why#organisations
-    preview: /img/readme/admin.png
+    preview: /img/readme/admin.jpg
     icon: users
-    title: Gemacht für Organisationen
-    body: Teamkonten, reine Social-Registrierungen für Externe und Moderation mit vollständigem Audit-Log.
+    title: Passt auch für Organisationen
+    body: Mehrere Leute können über ein Teamkonto posten, Externe bekommen ein reines Social-Konto, und jeder Moderationsschritt landet im Audit-Log.
 # Wohin welche Besucher gehen sollten.
 pathways:
   - icon: users
@@ -65,7 +65,7 @@ pathways:
     label: Für Admins (Englisch)
   - icon: code2
     title: Ich baue darauf auf
-    body: Die Client-API, das Föderationsprotokoll, Betrieb und Architektur, alles offen.
+    body: Client-API, Föderationsprotokoll, Betrieb und Architektur sind alle auf GitHub dokumentiert.
     href: https://github.com/AlohaSocial/social/tree/main/docs
     label: Für Entwickler
   - icon: shield-check
@@ -83,7 +83,7 @@ postcard:
 counts_demo:
   eyebrow: Probier es aus
   title: Leg den Schalter um.
-  lede: In den meisten Netzwerken kommt jeder Beitrag mit einer Punktetafel. So fühlt sich derselbe Beitrag mit und ohne an.
+  lede: In den meisten Netzwerken hängt an jedem Beitrag eine Punktetafel. Probier denselben Beitrag mit und ohne.
   note: na los, probier's!
   switch: Like-Zahlen zeigen
   post_label: Ein Beispielbeitrag

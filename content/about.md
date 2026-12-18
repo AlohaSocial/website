@@ -1,6 +1,6 @@
 ---
 layout: markdown-page
-sticker: Made in the open, with care
+sticker: Hi, that's us
 tint: sea
 title: "About Us"
 description: "Who builds Aloha Social, how the project works, how to take part, and the legal notice."
@@ -22,14 +22,14 @@ Aloha Social is built by a small core team together with contributors from acros
 
 Everyone who has contributed is listed on [GitHub](https://github.com/AlohaSocial/social/graphs/contributors).
 
-There is no closed core and no proprietary cloud service. Everything the app does is in the repository: server code, web client, translations, tests and documentation.
+There's no closed core and no proprietary cloud service behind it. The server code, web client, translations, tests and docs are all in the repository.
 
 ## How the project works
 
 - **Developed in the open.** Issues, pull requests and design decisions are discussed on GitHub. Large changes are specified in the repository's `docs/` directory before they are built.
-- **Tested in layers.** CI runs unit suites and build checks; integration and protocol interoperability jobs cover configured Nextcloud and remote-service paths.
-- **Documented from the code.** The reference documentation is written as Markdown in the repository's [docs/ directory](https://github.com/AlohaSocial/social/tree/main/docs), next to the code it describes.
-- **Federated, with clear protocol boundaries.** ActivityPub connects to the Fediverse. Optional native AT Protocol hosting can connect to Bluesky and Eurosky when the administrator enables and configures it; the two protocols keep separate identities and data flows.
+- **Tested.** CI runs the unit tests and build checks. Separate jobs check that the app works with Nextcloud and talks properly to other services.
+- **Documented next to the code.** The reference docs are Markdown files in the repository's [docs/ directory](https://github.com/AlohaSocial/social/tree/main/docs), so they change together with the code.
+- **Two protocols, kept apart.** ActivityPub connects to the Fediverse. If the administrator turns it on, the server can also host AT Protocol accounts that reach Bluesky and Eurosky. The two protocols keep their identities and data separate.
 
 ## What it costs
 
@@ -39,10 +39,10 @@ The server app is free software under AGPL-3.0-or-later; the Android and Apple c
 
 The [contribute page](/contribute) explains every way to help, step by step.
 
-- **Report a bug or ask for a feature** — [open an issue](https://github.com/AlohaSocial/social/issues).
-- **Contribute code or translations** — see the [contributor guide](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
-- **Run it for your organisation** — the [administrator guide](/docs/admin) covers installation on Nextcloud 34 to 36 with PHP 8.3 to 8.5.
-- **Use the brand** — logos and colours are in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
+- Found a bug or missing a feature? [Open an issue](https://github.com/AlohaSocial/social/issues).
+- Want to send code or translations? Start with the [contributor guide](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
+- Want to run it for your organisation? The [administrator guide](/docs/admin) covers installation on Nextcloud 34 to 36 with PHP 8.3 to 8.5.
+- Need the logo? Logos and colours are in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Legal notice (Impressum)
 
