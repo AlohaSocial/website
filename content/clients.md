@@ -1,7 +1,9 @@
 ---
 title: Apps and downloads
-description: "How to get Aloha Social: run your own server with Nextcloud, or join a server that offers free accounts. Then download the apps for iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows and Linux, or for the terminal."
+description: "Get Aloha Social: run your own server or join one with free accounts, then download the apps for Apple devices, Android, Windows, Linux and the terminal."
 layout: clients
+# The old Get started page now leads here.
+aliases: [get-started]
 hero:
   title: Get Aloha Social in two steps.
   lede: First you need an account on a server, either your own or one that someone else runs. Then you pick the apps for your devices.
@@ -13,11 +15,11 @@ account:
     - label: Your own server
       icon: server
       title: Run your own Aloha Social server
-      summary: Aloha Social is an app for Nextcloud. If you have a Nextcloud server, you are two clicks away from your own social network.
+      summary: Aloha Social is an app for Nextcloud. If you have a Nextcloud server, you are two clicks away from your own social network. It needs Nextcloud 34 to 36 with PHP 8.3 to 8.5.
       steps:
         - "Get Nextcloud: [install it yourself](https://nextcloud.com/install/) on your own computer or server, or let a [Nextcloud provider](https://nextcloud.com/providers/) run it for you."
         - "Open **Apps** in Nextcloud, search for **Aloha Social**, and click **Download and enable**. It also lives in the [Nextcloud App Store](https://apps.nextcloud.com/apps/social)."
-        - Invite your people. Everyone signs in with the account they already have and gets an address like @you@your.cloud.
+        - Run the checks from the administrator guide, then invite your people. Everyone signs in with the account they already have and gets an address like @you@your.cloud.
       links:
         - { label: Read the administrator guide, href: /docs/admin }
         - { label: Get Nextcloud, href: "https://nextcloud.com/install/" }

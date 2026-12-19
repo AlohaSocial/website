@@ -4,12 +4,12 @@ The website for [Aloha Social](https://github.com/AlohaSocial), a fully open-sou
 
 The site is in English (at the root) and German (under `/de/`).
 
-The header links to Why Aloha Social?, Features, Well-being, Get started, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads. The footer links to About Us, Contribute, What's new, Legal Notice, Privacy Policy, GDPR and Cookie Policy.
+The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, What's new, Legal Notice, Privacy Policy, GDPR and Cookie Policy.
 
 ## Stack
 
 - **Generator:** Hugo 0.170 or newer. The standard edition is enough; you don't need extended.
-- **Pages:** `content/`. Markdown pages use `layouts/markdown-page.html`; designed pages (home, why, features, get-started, clients) have their own layouts.
+- **Pages:** `content/`. Markdown pages use `layouts/markdown-page.html`; designed pages (home, why, features, clients, contribute, cli) have their own layouts.
 - **Documentation:** the user and admin guides are built from `source/upstream/*.md` (synced from AlohaSocial/social) by `content/docs/_content.gotmpl`.
 - **Languages:** English and German, set up in `[languages]` in `hugo.toml`. German pages are `content/<name>.de.md`, German interface strings `i18n/de.yaml` (English: `i18n/en.yaml`), German data `data/reasons_de.json` and `data/features_de.json`. The user and admin guides are English only.
 - **Navigation:** `menus.main` (header) and `menus.footer` (footer) of each language in `hugo.toml`.
@@ -28,7 +28,7 @@ hugo --gc --minify   # the site in public/
 ## Project structure
 
 ```
-content/         # home, why, features, wellbeing, get-started, clients, docs/, about + legal pages; German twins as *.de.md
+content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, about + legal pages; German twins as *.de.md
 i18n/            # en.yaml, de.yaml — interface strings for the templates
 source/upstream/ # User-Guide.md, Admin.md — synced from AlohaSocial/social, never hand-edit
 data/            # site constants, icons, features, reasons (+ *_de.json in German)

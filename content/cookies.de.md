@@ -2,6 +2,8 @@
 layout: markdown-page
 title: "Cookie-Richtlinie"
 description: "Was aloha.social genau in deinem Browser speichert (kleiner Spoiler: eine Einstellung für das Farbschema), welche Kategorien komplett abgeschaltet sind und wie du jederzeit widerrufen kannst."
+# Shorter text for search results; the description above is the page's lede.
+metaDescription: "Was aloha.social in deinem Browser speichert (nur eine Einstellung für das Farbschema), was abgeschaltet ist und wie du jederzeit widerrufen kannst."
 ---
 
 **Diese Website setzt keine Cookies.** Auf aloha.social gibt es kein Einwilligungsbanner, weil es nichts gibt, in das du einwilligen müsstest. Diese Seite ist die vollständige Aufstellung dessen, was auf deinem Gerät gespeichert wird — und was nicht — und wie du es entfernst.

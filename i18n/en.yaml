@@ -37,6 +37,9 @@ read_all_reasons: "Read all {{ .Count }} reasons"
 
 # ------------------------------------------------------------------ 404
 notfound_title: "This page went surfing."
+notfound_meta_title: "Page not found"
+video_pause: "Pause the animation"
+video_play: "Play the animation"
 notfound_body: "It doesn't exist, or it has moved. Let's get you back to dry land."
 notfound_home: "Go home"
 notfound_sticker: "Aloha anyway!"
@@ -112,19 +115,12 @@ features_more_reasons_body: "The thinking behind the features: why counts are hi
 features_guides_note: "Setup steps and the finer details are in the user guide, the administrator guide and the compatibility notes."
 feature_eyebrow: "Feature {{ .Index }} / 0{{ .Total }}"
 feature_og_title: "{{ .Name }} · Aloha Social"
+feature_meta_title: "{{ .Name }} · Features"
 feature_cta_title: "Want this for your community?"
 feature_cta_body: "Install the app on your server and invite your people. From day one they can follow and talk to people all over the Fediverse."
 feature_cta_all: "See all features"
 
 # ---------------------------------------------------------- get started
-start_title: "Get started with Aloha Social."
-start_lede: "Join a server that already runs it, or install the app on your own server."
-start_sticker: "Two ways in"
-start_resources: "{{ .Title }} resources"
-start_deciding: "Not sure yet? Read the {{ .Count }} reasons, look through the features or go straight to the docs."
-start_30_reasons: "{{ .Count }} reasons"
-start_browse_features: "Browse features"
-start_docs: "Documentation"
 
 # -------------------------------------------------------------- clients
 clients_eyebrow: "Apps and downloads"

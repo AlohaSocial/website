@@ -26,8 +26,8 @@
       "label": "maximum video size per post"
     },
     {
-      "value": "3",
-      "label": "ways in: web, Android and Apple, with one account"
+      "value": "5",
+      "label": "ways in: web, Android, Apple, desktop and terminal, with one account"
     }
   ],
   "PITCH": "Aloha is the open social network that brings people together across platforms, without giving up control, privacy or fun.",
@@ -38,7 +38,7 @@
     },
     {
       "fact": "Apps",
-      "value": "Web app in every modern browser; native apps for Android and Apple platforms"
+      "value": "Web app in every modern browser; native apps for Android and Apple platforms; a desktop app for Windows and Linux; aloha for the terminal"
     },
     {
       "fact": "Built-in animated emoji (no Giphy or Tenor)",
@@ -61,9 +61,9 @@
       "value": "github.com/AlohaSocial/social"
     }
   ],
-  "REASON_COUNT": 32,
+  "REASON_COUNT": 25,
   "STORY": {
-    "intro": "Social media should be about people, not platforms. It should help us stay connected with friends, discover new interests, share moments and be part of communities — without making us feel overwhelmed, manipulated or constantly competing for attention. Yet today’s social networks are increasingly shaped by advertising, tracking and algorithms designed to maximise engagement rather than improve our experience. Aloha offers a different way forward: an open, independent social network built around people, freedom and fun. Bring your conversations, photos, videos and communities together in one place, connect with people across the open social web, and enjoy a more positive social experience. No advertising. No tracking. No manipulative algorithms. Just social media as it should be.",
+    "intro": "Social media should be about people, not platforms: staying close to friends, discovering new things and sharing moments, without feeling overwhelmed, manipulated or in a constant race for attention. Today’s networks are shaped by advertising, tracking and algorithms built for engagement. Aloha offers a different way: an open, independent social network built around people, freedom and fun. No advertising. No tracking. No manipulative algorithms. Just social media as it should be.",
     "why_title": "Why?",
     "why": [
       "The world is in desperate need of a new and better social network. The dominant networks are in the hands of a few very rich corporations with an interest in manipulating the behaviour and opinions of their users. The current alternatives, Mastodon and Bluesky, do a lot of things right, but have not yet reached the mainstream. We believe there is room for a new network that is built on the existing federated protocols and is compatible with the Mastodon, Bluesky and Eurosky networks.",
@@ -90,10 +90,16 @@
           "number": 2,
           "title": "Every format in one app.",
           "bullets": [
-            "Microblogging with short text posts",
-            "Photos",
-            "Videos",
-            "Short videos"
+            "Short text posts, with polls, content warnings, scheduled posts, the post’s language, custom emoji and colour cards.",
+            "Quotes, with the original author’s permission.",
+            "Files of any common kind ride along: PDF, office documents, EPUB and ZIP.",
+            "Photos for photographers: albums (collections), photo grids, tagging people, focal points that crop correctly on other servers, and seven adjustments before posting.",
+            "A public portfolio page to put on a CV.",
+            "iPhone HEIC photos and .mov videos are converted automatically.",
+            "Shorts in a full-screen vertical feed, with a studio in the browser: record with a countdown or upload a video, then trim it, pick the cover frame, add stickers and post with one-tap trending hashtags.",
+            "24-hour Shorts can disappear after a day, are seen only by followers, show who has seen them and appear in Pixelfed’s stories bar, too.",
+            "Video channels that work with PeerTube in both directions: videos posted on Aloha are published as real PeerTube channel videos, and PeerTube videos play in Aloha with chapters and “continue watching”.",
+            "Videos of up to 2 GB, and an RSS feed for every channel, for podcast apps."
           ],
           "body": "What usually takes Mastodon, Instagram, TikTok and YouTube together, with one account and one profile."
         },
@@ -120,10 +126,12 @@
         },
         {
           "number": 5,
-          "title": "New Aloha apps for every platform.",
+          "title": "New Aloha apps for every platform, and the apps people already use.",
           "bullets": [
             "New native apps for mobile and desktop: iPhone, iPad, Android, Windows, macOS and Linux, plus smartwatches and Apple TV.",
-            "Newcomers will be able to create an account right in the app."
+            "Newcomers will be able to create an account right in the app.",
+            "Mastodon and Pixelfed mobile apps can connect today, and Bluesky and Eurosky apps will too.",
+            "It follows the latest standards of the network: Mastodon 4.3 notification policies and Mastodon 4.5 quote controls."
           ]
         },
         {
@@ -153,79 +161,26 @@
       ]
     },
     {
-      "id": "every-kind-of-post",
-      "index": "02",
-      "title": "One app for every kind of post",
-      "blurb": "Text, photos, Shorts and video channels, in one account and one profile.",
-      "reasons": [
-        {
-          "number": 8,
-          "title": "Shorts, with a studio in the browser.",
-          "bullets": [
-            "A full-screen vertical video feed.",
-            "Record with a countdown or upload a video, then trim it, pick the cover frame, add stickers and post with one-tap trending hashtags."
-          ]
-        },
-        {
-          "number": 9,
-          "title": "24-hour Shorts that travel.",
-          "bullets": [
-            "Shorts can disappear after a day, are seen only by followers and show who has seen them.",
-            "They appear in Pixelfed’s stories bar, too."
-          ]
-        },
-        {
-          "number": 10,
-          "title": "Video channels that work with PeerTube in both directions.",
-          "bullets": [
-            "Videos posted on Aloha are published as real PeerTube channel videos.",
-            "PeerTube videos play in Aloha with chapters and “continue watching”.",
-            "Every channel has an RSS feed for podcast apps."
-          ]
-        },
-        {
-          "number": 11,
-          "title": "Made for photographers.",
-          "bullets": [
-            "Albums (collections) and photo grids.",
-            "Tagging people in photos.",
-            "Focal points that crop correctly on other servers.",
-            "A public portfolio page to put on a CV.",
-            "Seven photo adjustments before posting."
-          ]
-        },
-        {
-          "number": 12,
-          "title": "One composer for everything.",
-          "bullets": [
-            "Polls, content warnings, scheduled posts and the post’s language.",
-            "Quotes, with the original author’s permission.",
-            "Custom emoji, and short text posts drawn as colour cards.",
-            "Files of any common kind ride along: PDF, office documents, EPUB and ZIP.",
-            "Videos of up to 2 GB.",
-            "iPhone HEIC photos and .mov videos are converted automatically."
-          ]
-        }
-      ]
-    },
-    {
       "id": "calm-social-media",
-      "index": "03",
+      "index": "02",
       "title": "Calm, healthy social media",
       "blurb": "We make sure Aloha is a nice and friendly place that boosts positive feelings instead of hate.",
       "reasons": [
         {
-          "number": 13,
+          "number": 8,
           "title": "Moderation that works.",
           "bullets": [
             "A well-working moderation process: all content can be reported, and a distributed team of moderators takes care of it.",
-            "Accounts can be silenced or permanently suspended.",
+            "Accounts can be silenced or permanently suspended and posts taken down, all recorded in Nextcloud’s audit log.",
+            "A review queue for spam and for an account’s first post.",
             "Pictures with a known checksum can be blocked automatically.",
-            "Every server has its own rules, which its users accept."
+            "Domain blocks that also clean up what a blocked server already sent.",
+            "Every server has its own rules, which its users accept.",
+            "A dashboard of how well delivery to other servers is working."
           ]
         },
         {
-          "number": 14,
+          "number": 9,
           "title": "You choose who can reach you.",
           "bullets": [
             "An allow list and a block list of the servers yours federates with, set by the administrator or by each person.",
@@ -236,7 +191,7 @@
           ]
         },
         {
-          "number": 15,
+          "number": 10,
           "title": "No surprises in your timeline.",
           "bullets": [
             "Sensitive media is marked and only shown after you confirm.",
@@ -244,7 +199,7 @@
           ]
         },
         {
-          "number": 16,
+          "number": 11,
           "title": "Less pressure, no doomscrolling.",
           "bullets": [
             "Like, dislike, follower and boost counts are hidden by default.",
@@ -253,7 +208,7 @@
           ]
         },
         {
-          "number": 17,
+          "number": 12,
           "title": "A feed with no secrets.",
           "bullets": [
             "The optional personalised feed shows its priorities openly.",
@@ -261,7 +216,7 @@
           ]
         },
         {
-          "number": 18,
+          "number": 13,
           "title": "Your data is never locked in.",
           "bullets": [
             "You can always move from one server to another.",
@@ -272,12 +227,12 @@
     },
     {
       "id": "privacy-by-default",
-      "index": "04",
+      "index": "03",
       "title": "Privacy by default",
       "blurb": "No advertising, no trackers, and your data on servers you choose.",
       "reasons": [
         {
-          "number": 19,
+          "number": 14,
           "title": "Photos lose their hidden data.",
           "bullets": [
             "The location and camera data (Exif and GPS) a phone attaches are removed before a photo is stored or sent.",
@@ -285,7 +240,7 @@
           ]
         },
         {
-          "number": 20,
+          "number": 15,
           "title": "No third parties.",
           "bullets": [
             "No map service: places on posts are named by people, not looked up by a geolocation service.",
@@ -294,7 +249,7 @@
           ]
         },
         {
-          "number": 21,
+          "number": 16,
           "title": "Your data stays on your servers, next to your files.",
           "bullets": [
             "Posts, statistics and interests stay on infrastructure the organisation controls.",
@@ -307,12 +262,12 @@
     },
     {
       "id": "hosting",
-      "index": "05",
+      "index": "04",
       "title": "Hosting",
       "blurb": "Run your own server, or find a friendly one.",
       "reasons": [
         {
-          "number": 22,
+          "number": 17,
           "title": "Self-hosting is easy.",
           "bullets": [
             "Everyone can host a server for themselves, their friends, family or organisation.",
@@ -321,7 +276,7 @@
           ]
         },
         {
-          "number": 23,
+          "number": 18,
           "title": "Getting an account on a hosted server.",
           "bullets": [
             "Get an account from friends or family you know, or pick one of the servers offered in the mobile and desktop apps that host accounts for free.",
@@ -333,12 +288,12 @@
     },
     {
       "id": "moving",
-      "index": "06",
+      "index": "05",
       "title": "Moving in, and moving on",
       "blurb": "Bring your history with you — and leave whenever you want.",
       "reasons": [
         {
-          "number": 24,
+          "number": 19,
           "title": "Move in with your history, leave whenever you want.",
           "bullets": [
             "Aloha imports past posts, with their pictures, from Mastodon, GoToSocial, Pixelfed and Instagram’s own data export.",
@@ -353,12 +308,12 @@
     },
     {
       "id": "nextcloud",
-      "index": "07",
+      "index": "06",
       "title": "Optionally built into Nextcloud",
       "blurb": "Files, chat, search and notifications, when you want them.",
       "reasons": [
         {
-          "number": 25,
+          "number": 20,
           "title": "Part of the whole workspace.",
           "bullets": [
             "Links to posts unfurl in Talk, Text and Deck.",
@@ -371,12 +326,12 @@
     },
     {
       "id": "organisations",
-      "index": "08",
+      "index": "07",
       "title": "Made for organisations",
-      "blurb": "Team accounts, outside sign-ups, serious moderation and room to grow.",
+      "blurb": "Team accounts, outside sign-ups and room to grow.",
       "reasons": [
         {
-          "number": 26,
+          "number": 21,
           "title": "Team accounts and group lists.",
           "bullets": [
             "A Nextcloud group can post as one account, and who wrote each post stays internal.",
@@ -384,7 +339,7 @@
           ]
         },
         {
-          "number": 27,
+          "number": 22,
           "title": "Social-only accounts for outsiders.",
           "bullets": [
             "The public, members or customers can sign up for Aloha alone.",
@@ -393,17 +348,7 @@
           ]
         },
         {
-          "number": 28,
-          "title": "Serious moderation.",
-          "bullets": [
-            "Silence, suspend and take down posts, all recorded in Nextcloud’s audit log.",
-            "A review queue for spam and for an account’s first post.",
-            "Domain blocks that also clean up what a blocked server already sent.",
-            "A dashboard of how well delivery to other servers is working."
-          ]
-        },
-        {
-          "number": 29,
+          "number": 23,
           "title": "Built to scale.",
           "bullets": [
             "On a test server with 400,000 posts, the home timeline loads in 50 ms.",
@@ -415,12 +360,12 @@
     },
     {
       "id": "audience",
-      "index": "09",
+      "index": "08",
       "title": "Finding people and growing an audience",
       "blurb": "Discovery from day one, private statistics for creators.",
       "reasons": [
         {
-          "number": 30,
+          "number": 24,
           "title": "Find people from day one.",
           "bullets": [
             "Search across several Fediverse directories at once. Aloha Social servers can register as search providers at aloha.social, and a curated list of search providers is available to every Aloha server.",
@@ -431,7 +376,7 @@
           ]
         },
         {
-          "number": 31,
+          "number": 25,
           "title": "Private statistics for creators.",
           "bullets": [
             "Reach and engagement for the last 30 days compared with the 30 before.",
@@ -439,14 +384,6 @@
             "The best hours to post and the hashtags worth using.",
             "Export to CSV or JSON.",
             "Nobody else sees these numbers."
-          ]
-        },
-        {
-          "number": 32,
-          "title": "Works with the apps people already use.",
-          "bullets": [
-            "Mastodon and Pixelfed mobile apps can connect today, and Bluesky and Eurosky apps will too.",
-            "It follows the latest standards of the network: Mastodon 4.3 notification policies and Mastodon 4.5 quote controls."
           ]
         }
       ]

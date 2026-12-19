@@ -37,13 +37,13 @@
     <p class="mt-8 max-w-2xl text-[17.5px] leading-relaxed text-muted sm:text-[18.5px]">{{ T "home_lede" }}</p>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="{{ relLangURL "/get-started" }}" class="btn btn-primary">{{ T "get_started" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/clients" }}" class="btn btn-primary">{{ T "get_started" }}{{ $arrow }}</a>
       <a href="{{ relLangURL "/why" }}" class="btn btn-outline">{{ T "home_reasons_button" $count }}{{ $arrow }}</a>
       <a href="{{ relLangURL "/features" }}" class="btn btn-quiet">{{ T "explore_features" }}</a>
     </div>
 
     <div class="relative mt-14">
-      {{ partial "ui/screenshot.html" (dict "src" "/img/readme/home.jpg" "alt" (T "home_screenshot_alt") "width" 1360 "height" 565 "priority" true) }}
+      {{ partial "ui/screenshot.html" (dict "src" "/img/readme/home.jpg" "alt" (T "home_screenshot_alt") "width" 1360 "height" 565 "priority" true "phone" (dict "src" "/img/readme/phone.jpg" "width" 780 "height" 1688)) }}
       <span class="hero-chip hero-chip-1 tint-sea" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "check-circle" "class" "size-4") }}</span>{{ T "home_chip_caught_up" }}</span>
       <span class="hero-chip hero-chip-2 tint-sun" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "bell" "class" "size-4") }}</span>{{ T "home_chip_notifications" }}</span>
       <span class="hero-chip hero-chip-3 tint-coral" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "shield-check" "class" "size-4") }}</span>{{ T "home_chip_location" }}</span>
@@ -88,7 +88,11 @@
       </label>
       <article class="counts-post" aria-label="{{ .post_label }}">
         <header class="counts-post-head">
-          <span class="blob blob-sm tint-sea counts-avatar" aria-hidden="true">{{ .initials }}</span>
+          {{- with .avatar }}
+          <img src="{{ . }}" alt="" width="56" height="56" loading="lazy" decoding="async" class="blob blob-sm counts-avatar-img">
+          {{- else }}
+          <span class="blob blob-sm tint-sea counts-avatar" aria-hidden="true">{{ $.Params.counts_demo.initials }}</span>
+          {{- end }}
           <span><span class="counts-name">{{ .name }}</span><span class="counts-handle">{{ .handle }}</span></span>
         </header>
         <p class="counts-text">{{ .text }}</p>
@@ -123,8 +127,12 @@
       <li class="min-w-0">
         <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex h-full flex-col overflow-hidden rounded-2xl">
           <span class="relative block aspect-[1.55] overflow-hidden bg-surface-2">
-            {{- $set := partial "img-set.html" (dict "src" .image "widths" (slice 480 800)) }}
-            <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]">
+            {{- $set := partial "img-set.html" (dict "src" .card "widths" (slice 480 800)) }}
+            {{- $sizes := "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" }}
+            <picture class="contents">
+              {{- with $set.webp }}<source type="image/webp" srcset="{{ . }}" sizes="{{ $sizes }}">{{ end }}
+              <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" width="{{ .cardWidth }}" height="{{ .cardHeight }}" loading="lazy" decoding="async" sizes="{{ $sizes }}" class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]">
+            </picture>
             <span class="absolute left-4 top-4 rounded-full border border-line/80 bg-surface/95 px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-coral shadow-sm">{{ .index }}</span>
           </span>
           <span class="flex flex-1 items-start gap-4 p-5 sm:p-6">
@@ -165,7 +173,7 @@
       {{- range $i, $h := .Params.highlights }}
       <a href="{{ $h.href }}" class="tint-card group min-h-56 peel-card tint-{{ index (slice "coral" "sun" "sea" "coral") $i }}">
         {{- with $h.preview }}{{ $img := partial "img-set.html" (dict "src" . "widths" (slice 480)) }}
-        <span class="peel" aria-hidden="true"><img src="{{ $img.src }}" alt="" loading="lazy" decoding="async"></span>
+        <span class="peel" aria-hidden="true"><picture class="contents">{{ with $img.webp }}<source type="image/webp" srcset="{{ . }}" sizes="152px">{{ end }}<img src="{{ $img.src }}" alt="" width="480" height="318" loading="lazy" decoding="async"></picture></span>
         {{- end }}
         <span class="blob">{{ partial "icon.html" (dict "name" $h.icon "class" "size-6" "stroke" 2) }}</span>
         <h3 class="mt-5 text-[1.25rem] leading-snug text-ink-strong">{{ $h.title }}</h3>
@@ -259,8 +267,9 @@
     </div>
   </div>
 
-  {{ partial "ui/container-open.html" dict }}
-    <p class="mt-10 overflow-x-auto border-t border-sand/20 pt-6 font-mono text-[13px] whitespace-nowrap text-sand/65"><span class="text-coral-on-dark">$ </span>occ app:install social</p>
+  {{- /* Padding, not margin, keeps the line clear of the footer's wave (it would collapse out of the section). */}}
+  {{ partial "ui/container-open.html" (dict "class" "pb-5") }}
+    <p class="mt-10 mb-4 overflow-x-auto border-t border-sand/20 pt-6 font-mono text-[13px] whitespace-nowrap text-sand/65"><span class="text-coral-on-dark">$ </span>occ app:install social</p>
   </div>
 </section>
 {{- end }}

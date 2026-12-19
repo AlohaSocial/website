@@ -1,7 +1,9 @@
 ---
 title: Apps und Downloads
-description: "So bekommst du Aloha Social: Betreib deinen eigenen Server mit Nextcloud oder tritt einem Server bei, der kostenlose Konten anbietet. Dann lade die Apps für iPhone, iPad, Mac, Apple Watch, Apple TV, Vision Pro, Android, Windows und Linux oder für das Terminal."
+description: "So bekommst du Aloha Social: Betreib deinen eigenen Server oder tritt einem mit kostenlosen Konten bei. Dann lade die Apps für deine Geräte."
 layout: clients
+# Die alte Seite „Loslegen“ führt jetzt hierher.
+aliases: [get-started]
 hero:
   title: Aloha Social in zwei Schritten.
   lede: Zuerst brauchst du ein Konto auf einem Server, entweder auf deinem eigenen oder auf einem, den jemand anderes betreibt. Dann suchst du dir die Apps für deine Geräte aus.
@@ -13,11 +15,11 @@ account:
     - label: Dein eigener Server
       icon: server
       title: Betreib deinen eigenen Aloha-Social-Server
-      summary: Aloha Social ist eine App für Nextcloud. Wenn du einen Nextcloud-Server hast, bist du zwei Klicks von deinem eigenen sozialen Netzwerk entfernt.
+      summary: Aloha Social ist eine App für Nextcloud. Wenn du einen Nextcloud-Server hast, bist du zwei Klicks von deinem eigenen sozialen Netzwerk entfernt. Du brauchst Nextcloud 34 bis 36 mit PHP 8.3 bis 8.5.
       steps:
         - "Hol dir Nextcloud: [installiere es selbst](https://nextcloud.com/install/) auf deinem eigenen Computer oder Server, oder lass es von einem [Nextcloud-Anbieter](https://nextcloud.com/providers/) betreiben."
         - "Öffne in Nextcloud die **Apps**, such nach **Aloha Social** und klick auf **Herunterladen und aktivieren**. Du findest es auch im [Nextcloud App Store](https://apps.nextcloud.com/apps/social)."
-        - Lade deine Leute ein. Alle melden sich mit dem Konto an, das sie schon haben, und bekommen eine Adresse wie @du@deine.cloud.
+        - Mach die Prüfungen aus dem Admin-Handbuch, dann lade deine Leute ein. Alle melden sich mit dem Konto an, das sie schon haben, und bekommen eine Adresse wie @du@deine.cloud.
       links:
         - { label: Admin-Handbuch lesen (EN), href: /docs/admin }
         - { label: Nextcloud holen, href: "https://nextcloud.com/install/" }

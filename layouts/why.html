@@ -15,7 +15,7 @@
 -}}
 <script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
 
-{{- $actions := printf `<a href="%s" class="btn btn-primary">%s%s</a><a href="%s" class="btn btn-outline">%s%s</a>` (relLangURL "/get-started") (T "get_started") $arrow (relLangURL "/features") (T "explore_features") $arrow }}
+{{- $actions := printf `<a href="%s" class="btn btn-primary">%s%s</a><a href="%s" class="btn btn-outline">%s%s</a>` (relLangURL "/clients") (T "get_started") $arrow (relLangURL "/features") (T "explore_features") $arrow }}
 {{ partial "ui/page-header.html" (dict
   "eyebrow" (T "why_eyebrow" (dict "Count" $r.REASON_COUNT))
   "title" (T "why_title")

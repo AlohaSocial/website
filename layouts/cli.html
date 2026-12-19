@@ -21,7 +21,7 @@
 <section class="cli-hero-wrap">
   {{ partial "ui/container-open.html" dict }}
     <figure class="cli-hero" data-reveal="">
-      <img src="/img/cli/tui.gif" alt="{{ $p.hero_alt }}" width="1640" height="900" fetchpriority="high" class="cli-shot">
+      {{ partial "ui/loop-video.html" (dict "src" "/img/cli/tui.mp4" "poster" "/img/cli/tui-poster.jpg" "alt" $p.hero_alt "width" 1640 "height" 900 "priority" true) }}
       <figcaption class="mt-3 text-[13px] text-muted">{{ $p.hero_caption }}</figcaption>
     </figure>
   </div>
@@ -62,8 +62,8 @@
           {{- end }}
         </div>
         <figure class="cli-tour-shot">
-          {{- if hasSuffix $s.src ".gif" }}
-          <img src="{{ $s.src }}" alt="{{ $s.alt }}" width="{{ $s.width }}" height="{{ $s.height }}" loading="lazy" decoding="async" class="cli-shot">
+          {{- if hasSuffix $s.src ".mp4" }}
+          {{ partial "ui/loop-video.html" (dict "src" $s.src "poster" $s.poster "alt" $s.alt "width" $s.width "height" $s.height) }}
           {{- else }}
           {{ partial "ui/screenshot.html" (dict "src" $s.src "alt" $s.alt "width" $s.width "height" $s.height "chromeless" true "class" "cli-shot") }}
           {{- end }}

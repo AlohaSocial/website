@@ -52,3 +52,26 @@
 .cli-hero-wrap { padding-top: 3rem; }
 @media (min-width: 640px) { .cli-hero-wrap { padding-top: 4rem; } }
 .cli-install-text p a { color: var(--coral); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Looping screen recordings (_partials/ui/loop-video.html): one quiet button */
+.loop-video { position: relative; }
+.loop-video video { background: #1e1e2e; }
+.loop-video-toggle {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(30 30 46 / 0.7);
+  color: #cdd6f4;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.loop-video-toggle:hover, .loop-video-toggle:focus-visible { opacity: 1; }
+.loop-video-toggle[hidden] { display: none; }
+.loop-video .loop-video-pause, .loop-video.is-playing .loop-video-play { display: none; }
+.loop-video.is-playing .loop-video-pause { display: block; }

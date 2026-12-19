@@ -1,8 +1,9 @@
 {{- $tagline := site.Params.tagline -}}
 {{- $siteTitle := printf "%s — %s" site.Title $tagline -}}
 {{- $is404 := eq .Kind "404" -}}
-{{- $title := cond (or .IsHome $is404) $siteTitle (printf "%s — %s" (.Params.metaTitle | default .Title) site.Title) -}}
-{{- $description := .Description | default site.Params.description -}}
+{{- $title := cond .IsHome $siteTitle (printf "%s — %s" (.Params.metaTitle | default .Title) site.Title) -}}
+{{- if $is404 }}{{ $title = printf "%s — %s" (T "notfound_meta_title") site.Title }}{{ end -}}
+{{- $description := .Params.metaDescription | default .Description | default site.Params.description -}}
 {{- if $is404 }}{{ $description = site.Params.description }}{{ end -}}
 {{- /* Canonical URLs carry no ".html", as on the Next.js site. */ -}}
 {{- $canonical := partial "canonical.html" . -}}
@@ -17,12 +18,13 @@
 <meta name="theme-color" content="#0d2029" media="(prefers-color-scheme: dark)">
 {{- if $is404 }}
 <meta name="robots" content="noindex">
+{{- else }}
+<meta name="robots" content="index, follow">
 {{- end }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="application-name" content="{{ site.Title }}">
 <meta name="keywords" content="{{ with $keywords }}{{ delimit . "," }}{{ else }}{{ T "meta_keywords" }}{{ end }}">
-<meta name="robots" content="index, follow">
 <link rel="canonical" href="{{ $canonical }}">
 {{- /* The same page in every language (English is x-default), when it has a translation. */}}
 {{- if and (not $is404) (gt (len .AllTranslations) 1) }}
@@ -66,10 +68,8 @@
 <meta property="og:image:alt" content="{{ T "og_image_alt" }}">
 <meta property="og:type" content="website">
 {{- end }}
+{{- /* X reads the og: tags above for title, description and picture. */}}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ $siteTitle }}">
-<meta name="twitter:description" content="{{ site.Params.description }}">
-<meta name="twitter:image" content="{{ site.Params.ogImage | absURL }}">
 <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/brand/favicon.ico" sizes="32x32">

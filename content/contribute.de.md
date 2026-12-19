@@ -1,6 +1,6 @@
 ---
 title: Mitmachen
-description: "Hilf mit bei Aloha Social: Fehler melden, Ideen vorschlagen, übersetzen, gestalten, Code schreiben oder die Dokumentation verbessern. Alles passiert offen auf GitHub."
+description: "Hilf mit bei Aloha Social: Fehler melden, Ideen vorschlagen, übersetzen, gestalten, Code schreiben oder die Doku verbessern. Alles passiert offen auf GitHub."
 layout: contribute
 ways:
   - icon: bug

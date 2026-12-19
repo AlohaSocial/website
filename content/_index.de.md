@@ -55,8 +55,8 @@ highlights:
 pathways:
   - icon: users
     title: Ich will es nutzen
-    body: Tritt über deine Organisation oder Community bei, oder bitte sie, es einzurichten.
-    href: /de/get-started
+    body: Finde einen freundlichen Server im Aloha Directory, oder tritt über deine Organisation oder Community bei.
+    href: /de/clients
     label: Loslegen
   - icon: server
     title: Ich betreibe einen Server
@@ -87,9 +87,10 @@ counts_demo:
   note: na los, probier's!
   switch: Like-Zahlen zeigen
   post_label: Ein Beispielbeitrag
-  initials: LK
-  name: Leilani
-  handle: "@leilani@deine.cloud"
+  # Jonas Weber aus der Demo-Besetzung (freies Unsplash-Foto von Danielle MacInnes).
+  avatar: /img/demo/jonas.jpg
+  name: Jonas Weber
+  handle: "@jonas@deine.cloud"
   text: Heute Abend mit den Kindern im Meer bei Sonnenuntergang. Das Wasser war perfekt.
   thought_on: "Hm. Sind das genug Likes? Soll ich nochmal posten?"
   thought_off: "Puh. Einfach ein Sonnenuntergang, und die Leute, die sich mitgefreut haben."

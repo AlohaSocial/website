@@ -37,8 +37,11 @@
       {{- range $features }}
       <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex flex-col overflow-hidden">
         <div class="relative h-48 overflow-hidden border-b border-line bg-surface-2">
-          {{- $set := partial "img-set.html" (dict "src" .image "widths" (slice 480 800 1200)) }}
-          <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" loading="lazy" decoding="async" sizes="(max-width: 1024px) 100vw, 600px" class="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+          {{- $set := partial "img-set.html" (dict "src" .card "widths" (slice 480 800)) }}
+          <picture class="contents">
+            {{- with $set.webp }}<source type="image/webp" srcset="{{ . }}" sizes="(max-width: 1024px) 100vw, 600px">{{ end }}
+            <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" width="{{ .cardWidth }}" height="{{ .cardHeight }}" loading="lazy" decoding="async" sizes="(max-width: 1024px) 100vw, 600px" class="object-cover transition-transform duration-500 group-hover:scale-[1.02]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">
+          </picture>
           <span class="absolute top-4 left-4 rounded-full bg-canvas/90 px-2.5 py-1 font-mono text-[11px] tracking-widest text-coral backdrop-blur">{{ .index }}</span>
         </div>
 
@@ -48,7 +51,7 @@
             {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-coral") }}
           </div>
           <p class="mt-4 text-[16px] leading-relaxed text-ink">{{ .title }}</p>
-          <p class="mt-3 line-clamp-3 text-[14.5px] leading-relaxed text-muted">{{ .lede }}</p>
+          <p class="mt-3 mb-4 line-clamp-3 text-[14.5px] leading-relaxed text-muted">{{ .lede }}</p>
           <span class="mt-auto flex items-center gap-1.5 border-t border-line pt-5 font-mono text-[11.5px] tracking-wide text-muted transition group-hover:text-coral">{{ T "features_see_how" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-3.5 transition-transform group-hover:translate-x-0.5") }}</span>
         </div>
       </a>

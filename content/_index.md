@@ -55,8 +55,8 @@ highlights:
 pathways:
   - icon: users
     title: I want to use it
-    body: Join through your organisation or community, or ask them to set it up.
-    href: /get-started
+    body: Find a friendly server in the Aloha Directory, or join through your organisation or community.
+    href: /clients
     label: Get started
   - icon: server
     title: I run a server
@@ -87,9 +87,10 @@ counts_demo:
   note: go on, flip it!
   switch: Show like counts
   post_label: An example post
-  initials: LK
-  name: Leilani
-  handle: "@leilani@your.cloud"
+  # Jonas Weber from the demo cast (free Unsplash photo by Danielle MacInnes).
+  avatar: /img/demo/jonas.jpg
+  name: Jonas Weber
+  handle: "@jonas@your.cloud"
   text: Sunset swim with the kids today. The water was perfect.
   thought_on: "Hmm. Is that enough likes? Should I post again?"
   thought_off: "Phew. Just a sunset, and the people who enjoyed it."

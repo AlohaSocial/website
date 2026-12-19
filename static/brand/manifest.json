@@ -1,7 +1,7 @@
 {
   "name": "Aloha Social",
   "short_name": "Aloha Social",
-  "description": "Social media for community-run servers. Publish posts and media, follow compatible ActivityPub accounts, and manage your community on a server you control.",
+  "description": "A calm, open-source social network you run on your own server. One account reaches the Fediverse, Bluesky and Eurosky, with no ads and hidden like counts.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fbf4ea",
@@ -24,11 +24,18 @@
   "categories": ["social", "communication", "utilities"],
   "screenshots": [
     {
-      "src": "/brand/screenshot.png",
-      "sizes": "1360x900",
-      "type": "image/png",
+      "src": "/img/readme/home.jpg",
+      "sizes": "1360x565",
+      "type": "image/jpeg",
       "form_factor": "wide",
-      "label": "Aloha Social web interface showing the home timeline"
+      "label": "The photo grid in Aloha Social"
+    },
+    {
+      "src": "/img/readme/phone.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The photo grid in Aloha Social on a phone"
     }
   ],
   "shortcuts": [
@@ -43,7 +50,7 @@
       "name": "Get Started",
       "short_name": "Get Started",
       "description": "Get started with Aloha Social",
-      "url": "/get-started",
+      "url": "/clients",
       "icons": [{ "src": "/brand/mark-192.png", "sizes": "192x192" }]
     }
   ]

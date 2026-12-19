@@ -14,5 +14,5 @@ cta:
   title: Install Aloha Social for your community.
   body: Posts, photos, Shorts and video channels in one app on your server. There's no advertising code, and like counts stay hidden unless you want them.
   primary: { label: Install Aloha Social, href: /docs/admin }
-  secondary: { label: 32 reasons to try it, href: /why }
+  secondary: { label: 25 reasons to try it, href: /why }
 ---

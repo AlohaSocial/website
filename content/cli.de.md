@@ -1,6 +1,6 @@
 ---
 title: Aloha Social für das Terminal
-description: "aloha ist der Kommandozeilen-Client von Aloha Social: Lesen, posten, antworten und moderieren im Terminal, als Skript mit JSON oder im Vollbild-Client. Für macOS, Linux und Windows, auch über SSH."
+description: "aloha ist der Kommandozeilen-Client von Aloha Social: lesen, posten, antworten und moderieren im Terminal, als Skript mit JSON oder im Vollbild-Client."
 layout: cli
 eyebrow: Kommandozeile
 hero_title: Aloha Social in deinem Terminal.
@@ -60,7 +60,8 @@ tour:
   - title: Posten, liken, speichern
     body: Schreib deinen Beitrag direkt in die Zeile, leite ihn per Pipe weiter oder schreib ihn in deinem Editor. Fotos bekommen ihre Beschreibung, Entwürfe und geplante Beiträge funktionieren wie in den Apps.
     commands: ["aloha post --media sea.jpg --alt \"Ein ruhiges violettes Meer\" \"Letztes Licht 🌅\"", "aloha like @1 && aloha save @1"]
-    src: /img/cli/post.gif
+    src: /img/cli/post.mp4
+    poster: /img/cli/post-poster.jpg
     width: 1200
     height: 640
     alt: "Ein Foto mit Beschreibung posten, es oben im Feed sehen, dann liken und speichern"

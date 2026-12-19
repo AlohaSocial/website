@@ -100,3 +100,4 @@ import "./features/petals.js";
 import "./features/counts.js";
 import "./features/postcard.js";
 import "./features/quiz.js";
+import "./features/loop-video.js";

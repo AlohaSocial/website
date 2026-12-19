@@ -36,6 +36,9 @@ read_all_reasons: "Alle {{ .Count }} Gründe lesen"
 
 # ------------------------------------------------------------------ 404
 notfound_title: "Diese Seite ist surfen gegangen."
+notfound_meta_title: "Seite nicht gefunden"
+video_pause: "Animation anhalten"
+video_play: "Animation abspielen"
 notfound_body: "Es gibt sie nicht, oder sie ist umgezogen. Wir bringen dich zurück an Land."
 notfound_home: "Zur Startseite"
 notfound_sticker: "Trotzdem Aloha!"
@@ -111,19 +114,12 @@ features_more_reasons_body: "Die Gedanken hinter den Funktionen: warum Zahlen au
 features_guides_note: "Die Einrichtung und alle Einzelheiten stehen im Benutzerhandbuch, im Admin-Handbuch und in den Kompatibilitätshinweisen (alle auf Englisch)."
 feature_eyebrow: "Funktion {{ .Index }} / 0{{ .Total }}"
 feature_og_title: "{{ .Name }} · Aloha Social"
+feature_meta_title: "{{ .Name }} · Funktionen"
 feature_cta_title: "Das willst du für deine Community?"
 feature_cta_body: "Installier die App auf deinem Server und lade deine Leute ein. Vom ersten Tag an können sie Leuten im ganzen Fediverse folgen und mit ihnen reden."
 feature_cta_all: "Alle Funktionen ansehen"
 
 # ---------------------------------------------------------- get started
-start_title: "Leg los mit Aloha Social."
-start_lede: "Tritt einem Server bei, auf dem es schon läuft, oder installiere die App auf deinem eigenen Server."
-start_sticker: "Zwei Wege hinein"
-start_resources: "Links: {{ .Title }}"
-start_deciding: "Noch nicht sicher? Lies die {{ .Count }} Gründe, schau dir die Funktionen an oder geh direkt in die Doku."
-start_30_reasons: "{{ .Count }} Gründe"
-start_browse_features: "Funktionen ansehen"
-start_docs: "Dokumentation"
 
 # -------------------------------------------------------------- clients
 clients_eyebrow: "Apps und Downloads"

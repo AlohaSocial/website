@@ -2,6 +2,8 @@
 layout: markdown-page
 title: "Datenschutzerklärung"
 description: "Was diese Website protokolliert, was sie nie erhebt, wie lange etwas gespeichert wird und welche Rechte du nach der DSGVO hast — und was sich ändert, wenn du die Software selbst betreibst."
+# Shorter text for search results; the description above is the page's lede.
+metaDescription: "Was diese Website protokolliert, was sie nie erhebt, wie lange etwas gespeichert wird und welche Rechte du nach der DSGVO hast."
 ---
 
 **Keine Werbung. Keine Analyse. Kein Profiling.** Diese Seite ist die vollständige Datenschutzerklärung für aloha.social: was verarbeitet wird, auf welcher Rechtsgrundlage, wie lange und wie du uns erreichst. Wie die App mit Daten umgeht, beschreibt der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch).

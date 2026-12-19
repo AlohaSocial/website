@@ -1,9 +1,11 @@
-{{- /* Smaller copies of a screenshot for srcset.
+{{- /* Smaller copies of a screenshot for srcset, as JPEG and as WebP.
        dict "src" "/img/readme/home.jpg" "widths" (slice 480 800 1200)
-       Returns dict "src" (largest copy) "srcset" ("" when the file is not under assets).
+       Returns dict "src" (largest JPEG copy), "srcset" (JPEG) and "webp" (WebP srcset);
+       both sets are "" when the file is not under assets.
        One return only: Hugo before 0.155 allows no more. */ -}}
 {{- $src := .src -}}
 {{- $set := slice -}}
+{{- $webp := slice -}}
 {{- with resources.Get (strings.TrimPrefix "/" .src) }}
   {{- $r := . }}
   {{- range $.widths | default (slice 480 800 1200) }}
@@ -11,7 +13,9 @@
       {{- $img := $r.Resize (printf "%dx jpg q80" .) -}}
       {{- $set = $set | append (printf "%s %dw" $img.RelPermalink .) -}}
       {{- $src = $img.RelPermalink -}}
+      {{- $w := $r.Resize (printf "%dx webp q80" .) -}}
+      {{- $webp = $webp | append (printf "%s %dw" $w.RelPermalink .) -}}
     {{- end }}
   {{- end }}
 {{- end -}}
-{{- return (dict "src" $src "srcset" (delimit $set ", ")) -}}
+{{- return (dict "src" $src "srcset" (delimit $set ", ") "webp" (delimit $webp ", ")) -}}

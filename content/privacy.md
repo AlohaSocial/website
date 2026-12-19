@@ -2,6 +2,8 @@
 layout: markdown-page
 title: "Privacy Policy"
 description: "What this website logs, what it never collects, how long anything is kept, and the rights you have under the GDPR — plus what changes when you run the software yourself."
+# Shorter text for search results; the description above is the page's lede.
+metaDescription: "What this website logs, what it never collects, how long anything is kept, and the rights you have under the GDPR."
 ---
 
 **No ads. No analytics. No profiling.** This page is the full policy for aloha.social: what is processed, on what legal basis, for how long, and how to reach us. The app's data handling is described in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security).

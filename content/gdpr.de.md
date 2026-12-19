@@ -2,6 +2,8 @@
 layout: markdown-page
 title: "DSGVO / GDPR: Datenschutz-Konformität"
 description: "Die Rechte, Rechtsgrundlagen und Pflichten des Verantwortlichen nach der DSGVO an einer Stelle — wie die Website und die Software dieses Projekts personenbezogene Daten nach der Verordnung (EU) 2016/679 behandeln."
+# Shorter text for search results; the description above is the page's lede.
+metaDescription: "Rechte, Rechtsgrundlagen und Pflichten nach der DSGVO an einer Stelle: wie diese Website und die Software dieses Projekts personenbezogene Daten behandeln."
 ---
 
 Die Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, auf Deutsch „DSGVO“, auf Englisch „GDPR“) regelt, wie personenbezogene Daten in der EU verarbeitet werden dürfen. Diese Seite zeigt, wo die Pflichten liegen: was **diese Website** tut, was **die Software** tut und was **du** tun musst, wenn du einen Server betreibst.

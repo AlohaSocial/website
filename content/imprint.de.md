@@ -2,6 +2,8 @@
 layout: markdown-page
 title: "Impressum"
 description: "Rechtliche Angaben (Impressum) für aloha.social: wer für diese Website verantwortlich ist, wie du ihn erreichst, und Hinweise zu Haftung, Urheberrecht und Marken."
+# Shorter text for search results; the description above is the page's lede.
+metaDescription: "Rechtliche Angaben für aloha.social: wer für die Website verantwortlich ist, wie du ihn erreichst, und Hinweise zu Haftung, Urheberrecht und Marken."
 ---
 
 {{% impressum level=2 %}}

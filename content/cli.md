@@ -1,6 +1,6 @@
 ---
 title: Aloha Social for the terminal
-description: "aloha is the command-line client of Aloha Social: read, post, reply and moderate from your terminal, script it with JSON, or use the full-screen client. For macOS, Linux and Windows, and over SSH."
+description: "aloha is the command-line client of Aloha Social: read, post, reply and moderate from your terminal, script it with JSON, or use the full-screen client."
 layout: cli
 eyebrow: Command line
 hero_title: Aloha Social in your terminal.
@@ -60,7 +60,8 @@ tour:
   - title: Post, like and save
     body: Type your post on the line, pipe it in, or write it in your editor. Photos get their descriptions, and drafts and scheduled posts work as in the apps.
     commands: ["aloha post --media sea.jpg --alt \"A calm violet sea\" \"Last light 🌅\"", "aloha like @1 && aloha save @1"]
-    src: /img/cli/post.gif
+    src: /img/cli/post.mp4
+    poster: /img/cli/post-poster.jpg
     width: 1200
     height: 640
     alt: "Posting a photo with its description, seeing it at the top of the feed, then liking and saving it"

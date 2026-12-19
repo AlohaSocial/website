@@ -16,11 +16,13 @@
     "layout" "feature"
     "params" (dict
       "slug" .slug
+      "metaTitle" (T "feature_meta_title" (dict "Name" .nav))
+      "metaDescription" (.metaDescription | default .lede)
       "og" (dict "title" (T "feature_og_title" (dict "Name" .nav)) "description" .lede "image" "/brand/og-aloha-social.png")
       "cta" (dict
         "title" (T "feature_cta_title")
         "body" (T "feature_cta_body")
-        "primary" (dict "label" (T "get_started") "href" (relLangURL "/get-started"))
+        "primary" (dict "label" (T "get_started") "href" (relLangURL "/clients"))
         "secondary" (dict "label" (T "feature_cta_all") "href" (relLangURL "/features"))))
   ) }}
 {{- end }}

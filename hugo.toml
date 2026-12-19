@@ -76,7 +76,7 @@ uglyURLs = true
       label = "English"
       ogLocale = "en_US"
       tagline = "The social network for your server."
-      description = "Aloha Social is a calm, open-source social network you run on your own server. One account reaches the whole Fediverse, Bluesky and Eurosky, there are no ads, and like and follower counts are hidden by default."
+      description = "A calm, open-source social network you run on your own server. One account reaches the Fediverse, Bluesky and Eurosky, with no ads and hidden like counts."
 
     # The header navigation. Documentation opens a dropdown with its children;
     # the entry with params.button is the "Apps & downloads" button on the right.
@@ -92,10 +92,6 @@ uglyURLs = true
       name = "Well-being"
       url = "/wellbeing"
       weight = 30
-    [[languages.en.menus.main]]
-      name = "Get started"
-      url = "/get-started"
-      weight = 40
     [[languages.en.menus.main]]
       identifier = "docs"
       name = "Documentation"
@@ -165,7 +161,7 @@ uglyURLs = true
       label = "Deutsch"
       ogLocale = "de_DE"
       tagline = "Das soziale Netzwerk für deinen Server."
-      description = "Aloha Social ist ein ruhiges soziales Netzwerk mit offenem Quellcode, das du auf deinem eigenen Server betreibst. Ein Konto erreicht das ganze Fediverse, Bluesky und Eurosky, es gibt keine Werbung, und die Zahlen von Likes und Followern sind standardmäßig verborgen."
+      description = "Ein ruhiges soziales Netzwerk mit offenem Quellcode auf deinem eigenen Server. Ein Konto erreicht Fediverse, Bluesky und Eurosky, ohne Werbung und Like-Zahlen."
 
     [[languages.de.menus.main]]
       name = "Warum Aloha Social?"
@@ -179,10 +175,6 @@ uglyURLs = true
       name = "Wohlbefinden"
       url = "/de/wellbeing"
       weight = 30
-    [[languages.de.menus.main]]
-      name = "Loslegen"
-      url = "/de/get-started"
-      weight = 40
     [[languages.de.menus.main]]
       identifier = "docs"
       # Short label: the German header is only just wide enough at 1280px.
