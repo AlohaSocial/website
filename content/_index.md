@@ -46,7 +46,7 @@ highlights:
     icon: lock
     title: Private by default
     body: There are no ads and no tracking code, and no map or GIF service gets to watch what you do. Your photos' location data is removed before anyone else sees them.
-  - href: /why#organisations
+  - href: /why#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Works for organisations
@@ -78,7 +78,7 @@ postcard:
   title: One account, many islands.
   lede: Your server is home. Posts sail out to friends on other networks, and their replies sail back.
   note: every boat carries a post ♡
-  center: Your Aloha server
+  center: Your Aloha Social server
   label: "A postcard: your Aloha Social server in the middle, connected to Mastodon, Akkoma, Bluesky, Eurosky, PeerTube, Pixelfed and GoToSocial, with boats carrying posts between them."
 counts_demo:
   eyebrow: Try it

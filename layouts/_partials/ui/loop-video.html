@@ -1,10 +1,11 @@
 {{- /* A short, silent screen recording that loops (the CLI demos).
-       dict "src" "/img/cli/tui.mp4" "poster" "/img/cli/tui-poster.jpg" "alt" "" "width" 0 "height" 0 "priority" false
+       dict "src" "/img/cli/tui.mp4" "poster" "/img/cli/tui-poster.jpg" "alt" "" "width" 0 "height" 0
        Without JavaScript it shows the poster and the browser's own controls.
-       assets/js/features/loop-video.js swaps those for a small pause button, plays
-       it while it is on screen, and leaves it still under reduced motion. */ -}}
+       assets/js/features/loop-video.js swaps those for a small pause button and
+       plays it while it is on screen. Nothing is downloaded before that; on phones,
+       with data saver on or under reduced motion it waits for the play button. */ -}}
 <div class="loop-video" data-loop-video>
-  <video class="cli-shot" width="{{ .width }}" height="{{ .height }}" poster="{{ .poster }}" muted loop playsinline controls preload="{{ if .priority }}auto{{ else }}none{{ end }}" aria-label="{{ .alt }}">
+  <video class="cli-shot" width="{{ .width }}" height="{{ .height }}" poster="{{ .poster }}" muted loop playsinline controls preload="none" aria-label="{{ .alt }}">
     <source src="{{ .src }}" type="video/mp4">
   </video>
   <button type="button" class="loop-video-toggle" hidden data-label-pause="{{ T "video_pause" }}" data-label-play="{{ T "video_play" }}" aria-label="{{ T "video_play" }}">

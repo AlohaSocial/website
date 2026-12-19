@@ -1,8 +1,11 @@
 // The looping screen recordings on /cli (_partials/ui/loop-video.html).
 // With JavaScript they lose the browser controls and get one small pause button.
-// They play only while on screen, and stay still under reduced motion until
-// someone presses play.
-const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// They play only while on screen. Under reduced motion, on phones and with data
+// saver on they stay still (only the poster loads) until someone presses play.
+const still =
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+  window.matchMedia("(max-width: 639px)").matches ||
+  navigator.connection?.saveData === true;
 
 document.querySelectorAll("[data-loop-video]").forEach((box) => {
   const video = box.querySelector("video");

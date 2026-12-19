@@ -38,7 +38,7 @@
     },
     {
       "fact": "Apps",
-      "value": "Web-App in jedem modernen Browser; native Apps für Android und Apple-Plattformen; eine Desktop-App für Windows und Linux; aloha für das Terminal"
+      "value": "Web-App in jedem modernen Browser; native Apps für Android und Apple-Plattformen; eine Desktop-App für Windows, macOS und Linux; aloha für das Terminal"
     },
     {
       "fact": "Eingebaute animierte Emoji (ohne Giphy oder Tenor)",
@@ -50,7 +50,7 @@
     },
     {
       "fact": "Lizenzen",
-      "value": "Server-App: AGPL-3.0-or-later; Apps für Android und Apple: MIT"
+      "value": "Server-App: AGPL-3.0-or-later; Apps für Android und Apple und aloha für das Terminal: MIT; Desktop-App: GPL-3.0-or-later"
     },
     {
       "fact": "Voraussetzungen",
@@ -61,7 +61,7 @@
       "value": "github.com/AlohaSocial/social"
     }
   ],
-  "REASON_COUNT": 25,
+  "REASON_COUNT": 16,
   "STORY": {
     "intro": "In sozialen Medien sollte es um Menschen gehen, nicht um Plattformen: mit Freundinnen und Freunden in Kontakt bleiben, Neues entdecken und Momente teilen, ohne sich überfordert, manipuliert oder im ständigen Wettbewerb um Aufmerksamkeit zu fühlen. Heutige Netzwerke werden von Werbung, Tracking und Algorithmen geprägt, die auf möglichst viel Interaktion zielen. Aloha geht einen anderen Weg: ein offenes, unabhängiges soziales Netzwerk rund um Menschen, Freiheit und Spaß. Keine Werbung. Kein Tracking. Keine manipulativen Algorithmen. Einfach soziale Medien, wie sie sein sollten.",
     "why_title": "Warum?",
@@ -79,11 +79,15 @@
       "reasons": [
         {
           "number": 1,
-          "title": "Deine Nextcloud wird zum Server für ein soziales Netzwerk.",
+          "title": "Deine Nextcloud wird zum Server für ein soziales Netzwerk, als Teil des ganzen Workspace.",
           "bullets": [
             "Aloha ist eine Nextcloud-App, kein weiterer Dienst, den du betreiben musst.",
             "Alle bekommen eine soziale Identität, @du@deine.cloud, ohne neues Konto und ohne neues Passwort.",
-            "Es nutzt die Anmeldung, die alle schon haben, einschließlich Single Sign-on und Zwei-Faktor-Authentifizierung."
+            "Es nutzt die Anmeldung, die alle schon haben, einschließlich Single Sign-on und Zwei-Faktor-Authentifizierung.",
+            "Links zu Beiträgen entfalten sich in Talk, Text und Deck.",
+            "Beiträge erscheinen in der Suche von Nextcloud.",
+            "Benachrichtigungen nutzen die Glocke von Nextcloud und ihre Zusammenfassung per Mail.",
+            "Übersetzungen nutzen den eigenen Übersetzungsdienst der Organisation."
           ]
         },
         {
@@ -105,21 +109,23 @@
         },
         {
           "number": 3,
-          "title": "Ein Konto für das ganze offene soziale Netz.",
+          "title": "Ein Konto für alle, im ganzen offenen sozialen Netz.",
           "bullets": [
             "Aloha spricht mit Mastodon, Bluesky, Eurosky, Pixelfed, PeerTube, GoToSocial und Akkoma.",
-            "Menschen dort können Aloha-Konten folgen, ihnen antworten, sie zitieren und teilen, und umgekehrt genauso."
+            "Menschen dort können Aloha-Konten folgen, ihnen antworten, sie zitieren und teilen, und umgekehrt genauso.",
+            "Öffentlichkeit, Mitglieder oder Kundschaft bekommen ein reines Social-Konto, ohne Zugriff auf Dateien, Chat oder anderes.",
+            "Die Anmeldung kann offen sein, eine Freigabe brauchen oder per Einladung funktionieren."
           ]
         },
         {
           "number": 4,
           "title": "Volle Kompatibilität mit Bluesky, Eurosky und dem Fediverse.",
           "bullets": [
-            "Jedes Aloha-Konto wird zugleich ein Konto bei Bluesky und Eurosky sein, auf dem eigenen Server, mit einem Handle wie du.deine.cloud. Keine zusätzliche Registrierung, kein App-Passwort.",
-            "Menschen auf Bluesky und Eurosky werden Aloha-Konten finden, ihnen folgen, sie liken, ihnen antworten und sie zitieren können, und auf Aloha folgst du ihren Konten in derselben Timeline.",
-            "Die Apps von Bluesky und Eurosky selbst werden sich bei Aloha anmelden können.",
-            "Wer schon bei Bluesky oder Eurosky ist, wird sein Konto zu Aloha umziehen und seine Follower behalten können.",
-            "Aloha wird eine der wenigen Plattformen sein, die nativ mit dem Fediverse und mit dem AT-Protocol-Netz von Bluesky und Eurosky verbunden sind, ohne Brücke.",
+            "Wenn die Admins es einschalten, ist jedes Aloha-Konto zugleich ein Konto bei Bluesky und Eurosky, auf dem eigenen Server, mit einem Handle wie du.deine.cloud. Keine zusätzliche Registrierung, kein App-Passwort.",
+            "Menschen auf Bluesky und Eurosky können Aloha-Konten finden, ihnen folgen, sie liken, ihnen antworten und sie zitieren, und auf Aloha folgst du ihren Konten in derselben Timeline.",
+            "Die Apps von Bluesky und Eurosky selbst können sich bei Aloha anmelden.",
+            "Wer schon bei Bluesky oder Eurosky ist, kann sein Konto zu Aloha umziehen und seine Follower behalten.",
+            "Aloha ist eine der wenigen Plattformen, die nativ mit dem Fediverse und mit dem AT-Protocol-Netz von Bluesky und Eurosky verbunden sind, ohne Brücke.",
             "Die Aloha-Apps für Smartphone und Desktop sprechen auch mit anderen Servern für das AT Protocol und ActivityPub.",
             "Bestehende Apps für AT Protocol und ActivityPub auf Smartphone und Desktop können sich mit einem Aloha-Social-Server verbinden."
           ]
@@ -128,19 +134,22 @@
           "number": 5,
           "title": "Neue Aloha-Apps für jede Plattform, und die Apps, die Menschen schon nutzen.",
           "bullets": [
-            "Neue native Apps für Smartphone und Desktop: iPhone, iPad, Android, Windows, macOS und Linux, dazu Smartwatches und Apple TV.",
-            "Neue Leute werden direkt in der App ein Konto anlegen können.",
-            "Mobile Apps für Mastodon und Pixelfed können sich schon heute verbinden, und die Apps von Bluesky und Eurosky werden es auch können.",
+            "Neue native Apps für Smartphone und Desktop: iPhone, iPad, Android, Windows, macOS und Linux, dazu Apple Watch, Apple TV und Vision Pro.",
+            "Neue Leute können direkt in der App ein Konto anlegen.",
+            "Apps für Mastodon, Pixelfed, Bluesky und Eurosky können sich ebenfalls verbinden.",
             "Es folgt den neuesten Standards des Netzwerks: den Benachrichtigungsregeln von Mastodon 4.3 und den Zitat-Einstellungen von Mastodon 4.5."
           ]
         },
         {
           "number": 6,
-          "title": "Komplett Open Source.",
+          "title": "Komplett Open Source, und gebaut zum Wachsen.",
           "bullets": [
             "Ganz Aloha ist freie Software — der Server unter der AGPL, die Apps unter der MIT- und der GPL-Lizenz — und wird offen auf github.com/AlohaSocial entwickelt. Beiträge sind sehr willkommen.",
             "Alle können es betreiben, prüfen, anpassen und mitentwickeln.",
-            "Es gibt keinen geschlossenen Kern, keinen proprietären Cloud-Dienst und keine Abhängigkeit von einem Anbieter."
+            "Es gibt keinen geschlossenen Kern, keinen proprietären Cloud-Dienst und keine Abhängigkeit von einem Anbieter.",
+            "Auf einem Testserver mit 400.000 Beiträgen lädt die Home-Timeline in 50 ms.",
+            "Mehrere Zustell-Worker können parallel laufen.",
+            "Für jedes Konto lässt sich ein Video-Kontingent festlegen."
           ]
         },
         {
@@ -192,31 +201,19 @@
         },
         {
           "number": 10,
-          "title": "Keine Überraschungen in deiner Timeline.",
+          "title": "Keine Überraschungen, kein Druck, keine Geheimnisse.",
           "bullets": [
             "Heikle Medien sind gekennzeichnet und werden erst gezeigt, wenn du zustimmst.",
-            "KI-erzeugte Inhalte sind klar gekennzeichnet."
-          ]
-        },
-        {
-          "number": 11,
-          "title": "Weniger Druck, kein Doomscrolling.",
-          "bullets": [
+            "KI-erzeugte Inhalte sind klar gekennzeichnet.",
             "Zahlen zu Likes, Dislikes, Followern und Boosts sind standardmäßig ausgeblendet.",
             "Eine Markierung zeigt, wo deine ungelesenen Beiträge enden, damit du weißt, wann du fertig bist.",
-            "Benachrichtigungen können gesammelt als Zusammenfassung kommen statt einzeln, damit sie dein Leben offline nicht stören."
-          ]
-        },
-        {
-          "number": 12,
-          "title": "Ein Feed ohne Geheimnisse.",
-          "bullets": [
+            "Benachrichtigungen können gesammelt als Zusammenfassung kommen statt einzeln, damit sie dein Leben offline nicht stören.",
             "Der optionale persönliche Feed legt seine Prioritäten offen.",
             "Du kannst sie jederzeit ändern oder zurücksetzen oder den Feed ausschalten."
           ]
         },
         {
-          "number": 13,
+          "number": 11,
           "title": "Deine Daten sind nie eingesperrt.",
           "bullets": [
             "Du kannst jederzeit von einem Server zu einem anderen umziehen.",
@@ -232,30 +229,12 @@
       "blurb": "Keine Werbung, keine Tracker und deine Daten auf Servern, die du wählst.",
       "reasons": [
         {
-          "number": 14,
-          "title": "Fotos verlieren ihre versteckten Daten.",
-          "bullets": [
-            "Standort- und Kameradaten (Exif und GPS), die ein Smartphone anhängt, werden entfernt, bevor ein Foto gespeichert oder verschickt wird.",
-            "Das Bild selbst wird nicht neu kodiert und behält seine Qualität."
-          ]
-        },
-        {
-          "number": 15,
+          "number": 12,
           "title": "Keine Dritten.",
           "bullets": [
             "Kein Kartendienst: Orte in Beiträgen benennen Menschen, kein Ortungsdienst schlägt sie nach.",
             "Kein GIF-Dienst: Die 881 eingebauten animierten Emoji kommen von deinem eigenen Server.",
             "Keine Tracker und keine Werbung."
-          ]
-        },
-        {
-          "number": 16,
-          "title": "Deine Daten bleiben auf deinen Servern, neben deinen Dateien.",
-          "bullets": [
-            "Beiträge, Statistiken und Interessen bleiben auf Infrastruktur, die die Organisation kontrolliert.",
-            "Meldungen über Konten auf anderen Servern werden anonym weitergeleitet.",
-            "Wähl Fotos oder Videos in Files aus und poste sie, ohne sie noch einmal hochzuladen.",
-            "Antworten auf ein Foto erscheinen in den Kommentaren der Datei."
           ]
         }
       ]
@@ -264,10 +243,10 @@
       "id": "hosting",
       "index": "04",
       "title": "Hosting",
-      "blurb": "Betreib deinen eigenen Server oder finde einen freundlichen.",
+      "blurb": "Betreib deinen eigenen Server oder finde einen freundlichen, und nimm deine Geschichte mit.",
       "reasons": [
         {
-          "number": 17,
+          "number": 13,
           "title": "Selbst hosten ist einfach.",
           "bullets": [
             "Alle können einen Server für sich selbst, für Freunde, Familie oder die eigene Organisation betreiben.",
@@ -276,26 +255,12 @@
           ]
         },
         {
-          "number": 18,
-          "title": "Ein Konto auf einem gehosteten Server bekommen.",
+          "number": 14,
+          "title": "Hol dir ein Konto auf einem gehosteten Server, und nimm deine Geschichte mit.",
           "bullets": [
-            "Hol dir ein Konto bei Freunden oder Familie, die du kennst, oder wähl einen der Server, die die Apps für Smartphone und Desktop anbieten und die Konten kostenlos hosten.",
+            "Hol dir ein Konto bei Freunden oder Familie, die du kennst, oder wähl in den Apps für Smartphone und Desktop einen der Server, die Konten kostenlos hosten.",
             "Aloha-Server können der Gemeinschaft eine Anzahl kostenloser Konten anbieten und sie auf aloha.social bekannt machen.",
-            "Eine kuratierte Liste dieser Server geht an die Aloha-Apps, damit Menschen leicht einen Server finden und ein kostenloses Konto anlegen können."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "moving",
-      "index": "05",
-      "title": "Einziehen und weiterziehen",
-      "blurb": "Bring deine Geschichte mit — und geh, wann immer du willst.",
-      "reasons": [
-        {
-          "number": 19,
-          "title": "Zieh mit deiner Geschichte ein, geh, wann du willst.",
-          "bullets": [
+            "Eine kuratierte Liste dieser Server geht an die Aloha-Apps, damit Menschen leicht einen Server finden und ein kostenloses Konto anlegen können.",
             "Aloha importiert frühere Beiträge mit ihren Bildern von Mastodon, GoToSocial, Pixelfed und aus dem Datenexport von Instagram.",
             "Importierte Beiträge überfluten nicht die Timelines deiner Follower.",
             "Gefolgte Konten lassen sich von Mastodon, Pixelfed, GoToSocial und Akkoma importieren.",
@@ -307,76 +272,24 @@
       ]
     },
     {
-      "id": "nextcloud",
-      "index": "06",
-      "title": "Auf Wunsch in Nextcloud eingebaut",
-      "blurb": "Dateien, Chat, Suche und Benachrichtigungen, wenn du sie willst.",
-      "reasons": [
-        {
-          "number": 20,
-          "title": "Teil des ganzen Workspace.",
-          "bullets": [
-            "Links zu Beiträgen entfalten sich in Talk, Text und Deck.",
-            "Beiträge erscheinen in der Suche von Nextcloud.",
-            "Benachrichtigungen nutzen die Glocke von Nextcloud und ihre Zusammenfassung per Mail.",
-            "Übersetzungen nutzen den eigenen Übersetzungsdienst der Organisation."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "organisations",
-      "index": "07",
-      "title": "Gemacht für Organisationen",
-      "blurb": "Team-Konten, Anmeldungen von außen und Platz zum Wachsen.",
-      "reasons": [
-        {
-          "number": 21,
-          "title": "Team-Konten und Gruppenlisten.",
-          "bullets": [
-            "Eine Nextcloud-Gruppe kann als ein Konto posten, und wer welchen Beitrag geschrieben hat, bleibt intern.",
-            "Gruppen werden automatisch zu Listen zum Lesen."
-          ]
-        },
-        {
-          "number": 22,
-          "title": "Konten nur für Social, für Menschen von außen.",
-          "bullets": [
-            "Öffentlichkeit, Mitglieder oder Kundschaft können sich nur für Aloha anmelden.",
-            "Sie bekommen keinen Zugriff auf Dateien, Chat oder anderes.",
-            "Die Anmeldung kann offen sein, eine Freigabe brauchen oder per Einladung funktionieren."
-          ]
-        },
-        {
-          "number": 23,
-          "title": "Gebaut zum Wachsen.",
-          "bullets": [
-            "Auf einem Testserver mit 400.000 Beiträgen lädt die Home-Timeline in 50 ms.",
-            "Mehrere Zustell-Worker können parallel laufen.",
-            "Für jedes Konto lässt sich ein Video-Kontingent festlegen."
-          ]
-        }
-      ]
-    },
-    {
       "id": "audience",
-      "index": "08",
+      "index": "05",
       "title": "Menschen finden und ein Publikum aufbauen",
       "blurb": "Entdecken vom ersten Tag an, private Statistiken für alle, die Inhalte machen.",
       "reasons": [
         {
-          "number": 24,
+          "number": 15,
           "title": "Menschen finden, vom ersten Tag an.",
           "bullets": [
             "Such in mehreren Verzeichnissen des Fediverse gleichzeitig. Aloha-Social-Server können sich auf aloha.social als Suchanbieter eintragen, und eine kuratierte Liste von Suchanbietern steht jedem Aloha-Server zur Verfügung.",
             "Kolleginnen und Kollegen werden aus deinem gemeinsamen Server vorgeschlagen.",
-            "Starter-Pakete folgen einer ganzen Gruppe mit einem Klick. Sie kommen von Bluesky- und Mastodon-Servern, und eine kuratierte Liste steht Aloha-Servern zur Verfügung, um sie ihren Leuten anzubieten.",
+            "Starterpakete folgen einer ganzen Gruppe mit einem Klick. Sie kommen von Bluesky- und Mastodon-Servern, und eine kuratierte Liste steht Aloha-Servern zur Verfügung, um sie ihren Leuten anzubieten.",
             "Trend-Hashtags und worüber andere Server gerade sprechen.",
             "Relays füllen die Timeline eines neuen Servers."
           ]
         },
         {
-          "number": 25,
+          "number": 16,
           "title": "Private Statistiken für alle, die Inhalte machen.",
           "bullets": [
             "Reichweite und Interaktion der letzten 30 Tage im Vergleich zu den 30 davor.",

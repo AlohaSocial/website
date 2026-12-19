@@ -82,8 +82,9 @@ it answers with is checked, and the request — and each redirect it follows —
 is sent to exactly those addresses.
 
 **Coming from Nextcloud Social before 0.6** is not supported. Those releases
-kept their data in `social_3_*` tables that nothing since reads; the upgrade
-drops them, and what was in them is not carried over.
+kept their data in `social_a2_*` (0.2) and `social_3_*` (0.3 to 0.5) tables
+that nothing since reads; the upgrade drops them, and what was in them is not
+carried over.
 
 ---
 
@@ -498,9 +499,11 @@ cached media goes with them, and the orphaned-media sweep takes what is left.
 
 ### The media cache fills the disk
 
-Every picture and video in a post from another server, and every remote
-account's avatar and header, is copied into appdata
-(`appdata_<instanceid>/social/<2-hex>/…`) so it loads quickly. Retention and the
+Every picture and video in a post from another server, every remote
+account's avatar and header, and every custom emoji of another server, is
+copied into appdata (`appdata_<instanceid>/social/<2-hex>/…`) so it loads
+quickly, and so that readers' browsers and apps only ever fetch pictures from
+this server. Retention and the
 orphaned-media sweep only reach the copies whose post or account goes; the
 copies on posts that are kept — everything by an account somebody here follows
 — are bounded by the two media cache limits alone. `Cron\MediaSweep` applies
@@ -514,6 +517,14 @@ takes both, and both come back when the avatar is next looked at.
 A deleted copy is fetched again from its origin the next time somebody looks at
 it, under the same name, so links already handed out keep working; one whose
 origin has since deleted it stays missing. Uploads from here are never touched.
+
+Another server's custom emoji is fetched in the background, at most 256 KiB
+and only as a PNG, GIF, WebP or JPEG, and shown as text until it is there. Its
+row in `social_emoji_remote` (one per server and shortcode, a few hundred bytes)
+is kept, as Mastodon keeps them; only its picture is subject to the limits above.
+`occ social:domain:purge` removes an instance's emoji with the rest of what it
+sent, and `occ social:emoji disable blobcat@spam.example` stops one being shown
+here without blocking anything.
 
 ```bash
 occ social:media:usage                        # what is on disk, uploads and cache apart
@@ -544,8 +555,9 @@ app, some of what is lost is protection:
   keeps a client's retried post from being published twice, and the
   statistics page's fifteen-minute copy. All of it works; each costs a few
   queries.
-- **Always in the database**, memcache or not: the per-server delivery
-  breaker (`social_host_breaker`), which every process and the cron share.
+- **Always in the database**, memcache or not: the per-server delivery and
+  fetch breakers (`social_host_breaker`), which every process and the cron
+  share.
 - **Worked out again on every request**: the network figures, peer trends
   and follow suggestions.
 
@@ -667,7 +679,9 @@ checks, and the card refuses to switch Bluesky on while one fails:
   within 10 seconds is closed, every subscriber is pinged every 30 seconds and
   closed after two minutes without an answer, a replay from a cursor is sent as
   fast as the relay reads it without holding up anybody else, and one address may
-  start 6 replays a minute. Under systemd:
+  start 6 replays a minute. A pass that fails, the database gone for a moment, is
+  logged and tried again a second later; the process and its connections stay up.
+  Under systemd:
 
   ```
   [Unit]
@@ -808,6 +822,15 @@ post follows once the service has made it, usually within a few minutes.
 A video Bluesky does not take — over 100 MB or three minutes, or past the
 account's daily limit — goes out as a link to the post here. Set
 `atproto_video_service` to an empty value to publish every video as a link.
+
+**Blobs.** The pictures and videos of an account's Bluesky records are its
+blobs, counted in the Bluesky figures' blob bytes. A blob a Bluesky app uploads is
+temporary until a record names it; one no record names within a day is
+removed by the Bluesky maintenance job, and a blob goes with the last record
+that names it. Nothing is removed while the account is moving, nor a video
+the video service stored for a post not yet written. The file of a removed
+blob goes at once when nothing else on the instance uses it, otherwise it
+stays with what uses it. Details: [ATProto compatibility](Atproto-Compatibility.md#blob-lifecycle-boundary).
 
 **Keys and backups.** Each account's signing key and the instance's rotation and
 service keys are stored sealed with the instance secret, like actor keys. They
@@ -1212,7 +1235,10 @@ Directory*:
 2. Fill in the profile: the operator, where the server is, the moderation
    commitments and the storage per account. Empty fields use what the server
    already says about itself; the rules come from *About this server*.
-3. Press *Ask to be listed*. The server creates a key used only for the
+3. Set the contact address under *About this server*. The directory sends the
+   curators' decisions there, and the warning when the server's directory key
+   is replaced; a server without one cannot ask to be listed.
+4. Press *Ask to be listed*. The server creates a key used only for the
    directory and serves a challenge at `/.well-known/aloha-directory`, which the
    directory fetches over HTTPS together with NodeInfo. The page shows the
    outcome within a minute.
@@ -1228,7 +1254,9 @@ long the approval queue is and whether deliveries are moving, and the number
 of accounts unless the counts are hidden (`hide_instance_counts`). The
 directory publishes only rough figures ("plenty of places"). Questions from the curators
 and complaints they share appear in the section, where you can answer them.
-*Leave the directory* withdraws the server.
+*Leave the directory* withdraws the server. When the directory refuses (for
+example because the server's clock is more than five minutes off), the section
+shows why and the server stays listed until it can withdraw.
 
 **Search.** When people look for somebody to follow, the server asks up to four
 search providers the curators accepted, from the signed `search.json`, instead
@@ -1236,12 +1264,22 @@ of a fixed list of large servers. Providers sharing the server's language come
 first. Turn this off in the same section, or name your own sources in the
 `directories` app value.
 
+**Being a search provider.** Under *Search for other servers* in the profile,
+*Answer account searches from other Aloha servers* offers this server as one of
+those providers. Other Aloha servers then ask it for accounts
+(`/api/v1/accounts/lookup` and `/api/v1/directory`) without signing in, at most
+30 times a minute each. It needs the address of a policy saying what can be
+found and what is logged, and how many days searches stay in the logs, at most
+7. The curators decide whether the server becomes a provider.
+
 **Lists are only used when they verify.** Every list is signed. The server
 checks the signature against the directory's root key and refuses an older list
-than the one it has. It reads nothing while no root key is configured. This
-version of the app pins none yet, because the directory does not publish a
-signed key set yet; the section says so under the search switch.
-`directory_root_keys` sets one for a staging directory.
+than the one it has. A list counts only while a key that signed it is still
+trusted: when the directory revokes a list key, the server drops what only that
+key signed and accepts the next signed list. It reads nothing while no root key
+is configured. This version of the app pins none yet, because the directory
+does not publish a signed key set yet; the section says so under the search
+switch. `directory_root_keys` sets one for a staging directory.
 
 ## Moderating
 
@@ -1454,6 +1492,7 @@ the moderation routes accept.
 | `installed_version` | | Written by the upgrade machinery. |
 | `media_cache_purged` | *(written by the purge)* | What the last purge of the media cache removed, as JSON with the moment it ran: files and bytes, per kind, and the rows whose files were already gone. Written by `Cron\MediaSweep` and by `occ social:media:purge` (not by a dry run); the Storage card shows it. Bookkeeping, not a setting; stored lazily, so Nextcloud loads it only when it is read. |
 | `media_usage` | *(written by the job)* | The last measurement of what is on disk, as JSON with the moment it was taken. Bookkeeping, not a setting: the walk is a `stat` per stored file and belongs in the cron, so the administration page reads this rather than counting on page load. Stored lazily, so Nextcloud loads it only when it is read; a value an earlier version stored the other way is moved over the first time it is read or written. |
+| `mastodon_stream_heartbeat` | *(written by the daemon)* | When `occ social:mastodon:stream` last said it was serving, as a Unix timestamp, renewed every 30 seconds and set to `0` when it stops. Bookkeeping, not a setting: the instance entity advertises a streaming address (`urls.streaming_api`, `configuration.urls.streaming`) only while this is less than 90 seconds old, so apps on a server without the daemon poll. Stored lazily. |
 | `directory_known` | *(written by the job)* | What `Cron\Cache` last found out about the servers the Discover page may ask: the `fediverse.info` server list and each federated peer's NodeInfo software, as JSON with when each was read. Bookkeeping, not a setting: the page reads this rather than asking those servers while somebody waits. |
 | `polls_swept` | `0` | How far the closed-poll sweep has got, as a timestamp. |
 | `stream_author_hosts_filled` | `0` | Set to `1` by `Cron\StreamAuthorHosts` once every post carries the host of its author in `social_stream.author_host`. Until then the domain-block and silenced-instance filters also match a post by its actor id, which is slower. Bookkeeping, not a setting. |
@@ -1463,6 +1502,8 @@ the moderation routes accept.
 | `avatar_thumb_cursor` | `0` | The nid of the last cached remote avatar `Cron\Cache` gave the small thumbnail the web app draws, or `done` once it has been through them all. Written by the job, 100 avatars a pass; avatars cached since are stored with their thumbnail. Bookkeeping, not a setting: delete it to have the job look at every cached avatar again. |
 | `orphaned_accounts_cursor` | *(empty)* | The `id_prim` of the last account `Cron\OrphanedAccounts` looked at for a deleted Nextcloud user; empty to start from the first. Bookkeeping. |
 | `orphaned_accounts_seen` | *(empty)* | The accounts of deleted Nextcloud users `Cron\OrphanedAccounts` found, as JSON from user id to when it first saw each; it deletes them a day later. Bookkeeping. |
+| `notification_digests_cursor` | *(empty)* | The user id `Cron\NotificationDigests` visited last. A run visits at most 1000 users with digests or quiet hours, in user id order, and the next one goes on from the user after this one, wrapping round to the first, so every such user gets a turn however many there are. Bookkeeping, not a setting. |
+| `backups_cursor` | *(empty)* | The user id `Cron\Backups` visited last. A run queues at most 200 backups, in user id order, and the next one goes on from the user after this one, wrapping round to the first. Bookkeeping, not a setting. |
 | `client_api_root` | *(unset)* | Whether the client API answered at the domain root the last time the *Mastodon apps cannot connect* setup check probed it: `1`, `0`, or unset where nothing has asked yet. Written down rather than only cached because the OAuth discovery document is built from it, and that is a route any client may call. |
 | `client_api_scheme` | *(unset)* | Whether that probe's answer carried addresses in the scheme it was asked over: `0` once a proxy that drops the scheme has been seen (every absolute URL says `http` on an `https` site), which the same setup check reports. |
 | `dest_nid_filled` | `0` | Set to `1` by `Version1000Date20260917000001` once every recipient row carries the post's numeric id, which is what lets the home timeline use its fast page query; a flag, because asking the table for a row with a zero nid is a full scan of the largest table the app has. Bookkeeping, not a setting. |
@@ -1494,7 +1535,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `extended_description` | *(empty)* | What this instance is, written under About this server: the About page shows it, Mastodon apps get it as the instance `description` (its first paragraph as `short_description` and in `/api/v2/instance`, Theming's slogan when it is empty), and `/api/v1/instance/extended_description` serves it. Up to 10000 characters. |
 | `max_size` | `10` | The largest picture or file an upload may be, in MB. 1–10240. |
 | `max_video_size` | `2048` | The largest video, in MB. 1–102400. A peer will refuse a great deal less than the ceiling. |
-| `image_max_edge` | `0` | The longest edge a **stored** picture may have, in pixels. `0` stores every upload exactly as it arrived — the default, and the only setting that loses nothing: this app strips metadata losslessly and re-encodes only a picture it has to rotate. Set it (480–16384) on an instance where storage costs money or whose people post from a 48-megapixel phone. A picture already inside the ceiling is not re-encoded, because shrinking nothing and losing a generation anyway is the worst of both. |
+| `image_max_edge` | `0` | The longest edge a **stored** picture may have, in pixels. `0` stores every upload exactly as it arrived — the default, and the only setting that loses nothing: this app strips metadata losslessly and re-encodes only a picture it has to rotate. Set it (480–16384) on an instance where storage costs money or whose people post from a 48-megapixel phone. A picture already inside the ceiling is not re-encoded, because shrinking nothing and losing a generation anyway is the worst of both. A picture over 5000 pixels on an edge is sent to other servers without its size, since Pixelfed drops a post that states more. |
 | `image_quality` | `85` | What a re-encoded picture is stored at, 40–100. Only consulted when `image_max_edge` is set. |
 | `video_transcode` | `1` | Whether videos uploaded here are re-encoded to H.264 in an MP4 by a background job; a video cached from another server is never touched. **On by default, and it does nothing where ffmpeg is not installed** — the *Aloha Social: video conversion* setup check says which it is. What it converts: `.mov`, WebM, Matroska and the other formats in `VideoTranscodeService::CONVERTIBLE`, and an MP4 whose video ffprobe does not report as H.264 (HEVC, which phones write and only Safari plays). An H.264 MP4 is never re-encoded; without ffprobe an MP4 is left as it is. Why: **Pixelfed's default `media_types` accepts `video/mp4` and nothing else**, so every `video/quicktime` posted from here, which is every video straight off an iPhone, is dropped by its inbox without a word to anybody, and Safari will not play WebM. **The converted file replaces the original, which is deleted** — re-encoding is lossy, so switch it off where the uploaded files must be kept exactly as they are. Never runs during an upload: converting a video is minutes rather than the seconds a poster frame takes, so the upload finishes as it always did. A **new post** carrying such a video is queued but **held back** while the video it carries is converted by a job of its own at the next cron run, and goes out naming the MP4 — for at most ten minutes (`VideoDeliveryHold::HOLD_SECONDS`), after which it is delivered as it is. Posts without such a video, and every post on a server without ffmpeg or with this off, are not held at all. Older videos are converted by a sweep, one every quarter of an hour, or `occ social:media:transcode` to work through a backlog now. An instance that never saved this key has it on after upgrading. |
 | `video_max_height` | `1080` | The tallest a converted video is written, 240–2160. Only smaller, never larger: a 480p video is left at 480p. Only consulted when `video_transcode` is on. |
@@ -1518,6 +1559,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `follow_limit` | `100` | How many follows **one account** may send in an hour. A compromised account, or one running a script, can fan out follows to thousands of servers from this instance's address in a few minutes — every one a signed request this instance is answerable for. An hour rather than a day because what this catches is a burst, and high enough that importing a follow list from another server still goes through. Counted from the rows, so it holds on an instance with no memcache. `0` is no limit. |
 | `atproto_opaque_records` | `10000` | How many records **one account** may keep in its Bluesky repository in collections Aloha Social has no role for — anything other than posts, likes, reposts, follows, blocks, the profile, the chat setting, lists, list items, starter packs, feed generators, gates and profile links. Apps can write such records and this server stores and publishes them as written, so without a cap one app could fill the repository and every relay copying it. A write past the cap is refused with an `InvalidRequest` error naming the limits; deleting such records stays possible. Records brought by a move are counted but never refused. `0` is no limit. |
 | `atproto_opaque_mb` | `50` | The same cap in megabytes: the total size of those records, as stored. `0` is no limit. |
+| `atproto_move_repo_mb` | `256` | The largest repository, in megabytes, a Bluesky account moving here may bring, whether this server downloads it (*Bring your Bluesky account here*) or a tool sends it (`com.atproto.repo.importRepo`). The repository is read into memory whole and takes about three times its size while it is checked and written, so the limit that applies is also never more than a quarter of PHP's `memory_limit` in the process doing it: the background job for a move started here, the web server for a tool's import. With Nextcloud's recommended 512 MB that is 128 MB; raise `memory_limit` (for `php-cli` and the web server) together with this to take larger accounts. A repository over the limit stops the move with `repo-too-large` (a tool gets **413**). An account of 100,000 posts and likes is roughly 30 to 50 MB. `0` is no limit but memory's. |
 | `domain_media_quota` | `0` | How many megabytes of media **one other server** may keep here. Every picture on a post somebody here follows is fetched and cached, and nothing bounded that by where it came from: one server posting large images at a high rate fills the disk of every instance that follows anybody on it. The server is the host of the file's own address (its `url`), which for a Mastodon instance is often a separate media host. Counted from the figure the daily storage walk takes, plus successfully cached bytes from that host since — rejected or unreadable downloads do not spend quota. The figure is up to a day coarse and errs towards refusing early. Off by default, because an instance that has been federating for a year and acquires a quota on upgrade would start refusing the pictures of the servers it talks to most. Who is holding what is under **Administration → Aloha Social → Storage**. |
 | `secure_mode` | `0` | Refuse ActivityPub fetches that are not signed. Mastodon's secure mode. Turning it on makes this instance invisible to every peer that does not sign what it asks for, and to every anonymous reader; it is a decision about who to federate with, not a hardening step to apply by default. |
 | `publish_blocks` | `0` | Publish the blocked and silenced instances, with their public reasons, on `/api/v1/instance/domain_blocks`, the way Mastodon does, so somebody choosing a server can see who it will not talk to. Whether *this* server wants that read by anybody is a disclosure decision. |
@@ -1535,7 +1577,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `interests_cap` | `30` | The most hashtag interests one reader has (5–100). `occ` only. |
 | `interests_window` | `7` | How many days back the hashtag ranking that feeds For you looks for posts (1–30). `occ` only. |
 | `cache_actor_days` | `180` | Days to keep a cached remote account nobody here refers to any more — not followed, not following, no post stored, no relation pending — before `Cron\Cache` evicts it with its avatar. `0` disables the sweep. |
-| `media_cache_days` | `30` | Days to keep a cached copy of another server's media — an attachment, or a remote account's avatar or header — before `Cron\MediaSweep` deletes it; it is fetched again when somebody next looks at it. `0` disables the age limit. Set from the Storage card. See [The media cache fills the disk](#the-media-cache-fills-the-disk). |
+| `media_cache_days` | `30` | Days to keep a cached copy of another server's media — an attachment, a remote account's avatar or header, or a custom emoji — before `Cron\MediaSweep` deletes it; it is fetched again when somebody next looks at it. `0` disables the age limit. Set from the Storage card. See [The media cache fills the disk](#the-media-cache-fills-the-disk). |
 | `media_cache_mb` | `5120` | Megabytes the cached copies of other servers' media may take up in all; `Cron\MediaSweep` deletes the oldest until they fit. `0` disables the size limit. Set from the Storage card. |
 | `atproto_oauth_trusted` | `[]` | The Bluesky apps an administrator vouches for, by OAuth client id, as a JSON array: the Bluesky sign-in consent page shows those apps' own name and logo, which it never takes from an app on its own word. Set from the Bluesky card. |
 
@@ -1550,7 +1592,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `notification_retention_days` | `90` | In-app notification rows older than this are deleted by the same prune, whether or not `retention_days` is set. `0` keeps them for good. |
 | `notification_policy_defaults` | *(calm)* | What the notification policy of a **new** local account starts as, as JSON with the five keys of Mastodon's policy, each `accept` or `filter`. Unset, it is the calm policy: people the account does not follow, accounts younger than 30 days, private mentions it did not ask for and accounts this server limited are **held for review** (no bell, push or mail; they wait in the account's requests), everyone else gets through. Read once, when the account is created — the first-run screen, `occ social:account:create`, an external user's sign-up and every other path go through the same `AccountService::createActor()` — so changing it **never touches an existing account**; accounts from before this setting existed keep receiving everything until their owner chooses. Written through `GET`/`POST /apps/social/admin/notification-policy` (administrators only, not delegates; any value but `accept` or `filter` is refused with a 422, because an administrator decides what waits for review, never what is thrown away), whose current value the settings page receives as `notificationPolicyDefaults`. |
 | `federate_blocks` | `1` | Whether a user's own blocks are federated to the blocked account's instance. `0` keeps them local. |
-| `publish_video_objects` | `0` | Default wire shape for a post that is one video: ActivityPub `Video` (PeerTube's shape) when enabled, otherwise `Note` with an attachment. For peers whose software is known from the fresh NodeInfo cache, delivery is adapted per inbox: PeerTube receives `Video`, Pixelfed receives `Note`. Unknown or stale peers use this setting. Mastodon accepts either shape. |
+| `publish_video_objects` | `auto` | The wire shape of a post that is one video, per receiving server: ActivityPub `Video` (PeerTube's shape, which PeerTube requires; a `Note` it drops) or `Note` with the video attached (which Pixelfed requires; Mastodon reads either). **`auto`**: `Video` to servers running PeerTube, `Note` to everybody else. A server's software is read from its NodeInfo: from the directory's cache when it is there, and otherwise asked by the delivery job just before the post is sent (at most 8 servers per worker run, two requests each, through the same outbound guard and access list as every delivery; an answer is kept a week, no answer a day). The inline delivery inside the posting request never asks; such a row is left to the queue worker. The post's own address answers PeerTube's fetch with the `Video` too, decided by the host that signed the fetch. **`on`** (or `1`): `Video` to every server not known to be Pixelfed, with no lookups. **`off`** (or `0`): `Note` to every server, PeerTube included, and no channel is made for an account's videos — PeerTube then never shows them. Accounts get their video channel (the `Group` PeerTube files a `Video` under) the first time they post a video, unless this is `off`. |
 | `starter_pack_sources` | unset | Where starter packs are read in from, as a JSON array: a handle (`"user@host"`) reads every public collection of that account, an `https://` address reads that one collection, and `"bluesky:suggested"` reads Bluesky's suggested starter packs while Bluesky is on. Unset reads the collections @Gargron curates on mastodon.social (`Gargron@mastodon.social`) and Bluesky's suggestions; `[]` reads none and removes what was read. Read once a day, or now with `occ social:starter-packs:refresh`. Only collections marked discoverable and not sensitive are offered, and only the members whose own server authorized their inclusion (FEP-7aa9), at most 50 a pack. An account you silenced or suspended, one on a server you block or silence, and a Bluesky account you block is left out of every pack, and a pack by such a curator is not offered. A server that does not answer on the day keeps what was read from it last time. The `starter_packs` value set to `[]` hides these packs too. |
 | `network_stats` | `1` | Whether the statistics page may ask [FediDB](https://fedidb.com) how big the fediverse is — servers, accounts, accounts that posted in the last month — to show beside the number of servers this one federates with. One request every six hours for the whole instance, carrying no account, no query and nothing about this instance; a survey that does not answer is left alone for half an hour. Set it to `0` and the section is absent rather than zeroed: an instance that makes no outbound request to draw a page is a legitimate thing to want. The same value governs the **growth** section below it, which asks [Fediverse Observer](https://fediverse.observer) for the last two years month by month — FediDB publishes a snapshot and no history, so the shape over time comes from a second survey, once a day. The two do not agree about the totals, because they crawl different servers and count dormant accounts differently, so the page keeps them apart and names each: a page that averaged them would produce a number neither survey would stand behind. |
 | `rules` | *(empty)* | The instance rules shown by `/api/v1/instance/rules`, one per line. |
@@ -1833,13 +1875,14 @@ covers fewer, 30 to 90 a pass. Past those sizes the cycle stretches and the
 stalest still go first; a key that rotated in between is fetched again the
 first time a signature fails to verify.
 
-**Remote media** is fetched in the background. A post stored with attachments
-the inbox could not finish (it has ten seconds), or brought in by a remote
-timeline sync, which does not download them at all, is queued and its files
-fetched by the queue drain — `Cron\Queue` or `occ social:worker` — eight at a
+**Remote media** is fetched in the background where it cannot be fetched at
+once. A post that arrives in the inbox has its attachments downloaded before
+it is stored, all of them within ten seconds. Its files not here by then, and
+those of a post fetched from its server or brought in by a remote timeline
+sync, are queued and fetched by the queue drain — `Cron\Queue` or `occ social:worker` — eight at a
 time, at most four from one server, with up to 120 seconds per wave.
 `Cron\Cache` sweeps whatever still waits, newest first, for up to 90 seconds a
-pass. A server behind the delivery circuit breaker is not asked, and one whose
+pass. A server behind the fetch circuit breaker is not asked, and one whose
 downloads failed is not asked again in the same run. Run `social:worker` if
 pictures from busy accounts appear late: without it the queue is drained every
 twelve minutes.

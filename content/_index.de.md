@@ -46,7 +46,7 @@ highlights:
     icon: lock
     title: Privat von Anfang an
     body: Es gibt keine Werbung und keinen Tracking-Code, und kein Karten- oder GIF-Dienst schaut dir über die Schulter. Die Standortdaten deiner Fotos werden entfernt, bevor jemand anderes sie sieht.
-  - href: /de/why#organisations
+  - href: /de/why#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Passt auch für Organisationen
@@ -78,7 +78,7 @@ postcard:
   title: Ein Konto, viele Inseln.
   lede: Dein Server ist dein Zuhause. Beiträge segeln zu Freunden in anderen Netzwerken, und ihre Antworten segeln zurück.
   note: jedes Boot bringt einen Beitrag ♡
-  center: Dein Aloha-Server
+  center: Dein Aloha-Social-Server
   label: "Eine Postkarte: dein Aloha-Social-Server in der Mitte, verbunden mit Mastodon, Akkoma, Bluesky, Eurosky, PeerTube, Pixelfed und GoToSocial, mit Booten, die Beiträge hin und her bringen."
 counts_demo:
   eyebrow: Probier es aus

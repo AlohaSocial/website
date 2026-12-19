@@ -10,7 +10,7 @@ Aloha Social is an open-source social network you run on your own server. The se
 
 ## The team
 
-Aloha Social is built by a small core team together with contributors from across the fediverse community.
+Aloha Social is built by a small core team together with contributors from across the Fediverse community.
 
 ### Core team
 

@@ -17,7 +17,7 @@ releases:
           - Jedes Konto ist zugleich ein Konto im AT-Protocol-Netz von Bluesky und Eurosky, auf deinem eigenen Server. Folgen, antworten, zitieren und Direktnachrichten schicken, über beide Welten hinweg.
           - Bluesky-Apps können sich an deinem Server anmelden, mit klaren, fein abgestuften Berechtigungen.
           - Zieh ein Bluesky-Konto hierher oder wieder weg und behalte deine Follower. Deine eigene Domain kann dein Handle sein.
-          - Eigene Feeds, Listen, Starter-Pakete, Lesezeichen, Stummschaltungen und angeheftete Beiträge sind in Aloha Social und in Bluesky-Apps dieselben.
+          - Eigene Feeds, Listen, Starterpakete, Lesezeichen, Stummschaltungen und angeheftete Beiträge sind in Aloha Social und in Bluesky-Apps dieselben.
       - title: Eine ruhigere App
         highlights:
           - Die Zahlen von Likes, Boosts und Followern sind ausgeblendet, außer du willst sie sehen.
@@ -40,15 +40,15 @@ releases:
       - title: Menschen finden
         highlights:
           - Entdecken fragt andere Server und Verzeichnisse, wer dort ist und worüber gesprochen wird.
-          - Vorschläge über die Leute, denen du folgst, und die Trends von Bluesky direkt in Entdecken.
+          - Vorschläge aus dem Kreis der Leute, denen du folgst, und die Trends von Bluesky direkt in Entdecken.
           - Abonniere geteilte Listen, die alle darauf stummschalten oder blockieren, und importiere Sperrlisten.
-          - Dein Server kann seine Suche über das Aloha Directory anderen Aloha-Servern anbieten.
+          - Dein Server kann seine Suche über das Aloha Directory anderen Aloha-Social-Servern anbieten.
       - title: Für alle, die einen Server betreiben
         highlights:
           - Eine aufgeräumte Verwaltungsseite in sechs Gruppen, mit Suche, und wann jeder Hintergrund-Job zuletzt lief.
           - Läuft mit Nextcloud 36.
           - Sicherere Föderation. Grenzen pro Server und pro Konto, strengere Prüfung von Signaturen, und langsame Server halten nichts mehr auf.
-          - Menschen ohne Konto können sich nur für Social anmelden.
+          - Menschen ohne Konto bekommen ein reines Social-Konto.
   - version: "0.24.1"
     date: 2026-09-17
     title: Flüssigere Timelines und ein ruhigerer Editor

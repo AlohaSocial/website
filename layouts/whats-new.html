@@ -8,10 +8,10 @@
 
 <section class="py-14 sm:py-20">
   {{ partial "ui/container-open.html" dict }}
-    <div class="max-w-3xl">
+    <div class="news-layout">
     <ol class="news-list" data-stagger>
       {{- range $i, $_ := .Params.releases }}
-      <li class="news-item">
+      <li class="news-item" id="v{{ replace .version "." "-" }}">
         <span class="news-dot tint-{{ .tint | default "coral" }}" aria-hidden="true">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-5" "stroke" 2) }}</span>
         <article class="tint-card tint-{{ .tint | default "coral" }} p-6 sm:p-8">
           {{- if eq $i 0 }}
@@ -50,10 +50,21 @@
       {{- end }}
     </ol>
 
-    <div class="mt-12 card p-6 sm:p-8" data-reveal="">
-      <h2 class="text-[1.4rem] leading-tight text-ink-strong">{{ T "news_next_title" }}</h2>
-      <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ T "news_next_body" (dict "Contribute" (relLangURL "/contribute")) | safeHTML }}</p>
-    </div>
+    {{- /* Side column: jump to a release, and what comes next. */}}
+    <aside class="news-side">
+      <nav class="card p-6" aria-labelledby="news-index">
+        <h2 id="news-index" class="eyebrow">{{ T "news_index_title" }}</h2>
+        <ul class="mt-4 space-y-2.5">
+          {{- range .Params.releases }}
+          <li><a href="#v{{ replace .version "." "-" }}" class="flex items-baseline justify-between gap-3 text-[14.5px] text-ink hover:text-coral"><span class="font-semibold">{{ T "news_version" (dict "Version" .version) }}</span><span class="font-mono text-[12px] text-muted">{{ with .date }}{{ time.Format (T "news_date_format") . }}{{ else }}{{ T "news_coming_soon" }}{{ end }}</span></a></li>
+          {{- end }}
+        </ul>
+      </nav>
+      <div class="card p-6" data-reveal="">
+        <h2 class="text-[1.3rem] leading-tight text-ink-strong">{{ T "news_next_title" }}</h2>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">{{ T "news_next_body" (dict "Contribute" (relLangURL "/contribute")) | safeHTML }}</p>
+      </div>
+    </aside>
     </div>
   </div>
 </section>

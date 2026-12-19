@@ -24,7 +24,7 @@
         {{ partial "ui/screenshot.html" (dict "src" $feature.image "alt" $feature.alt "width" $feature.width "height" $feature.height "priority" true) }}
 
         {{- with $feature.facts }}
-        <dl class="mt-8 grid grid-cols-1 gap-6 border-y border-line py-7 sm:grid-cols-3">
+        <dl class="mt-8 grid grid-cols-1 gap-6 border-y border-line py-7 {{ if eq (len .) 2 }}sm:grid-cols-2{{ else }}sm:grid-cols-3{{ end }}">
           {{- range . }}
           {{ partial "ui/fact.html" (dict "value" .value "label" .label) }}
           {{- end }}

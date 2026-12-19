@@ -1,13 +1,13 @@
 ---
 og:
-  title: "Why Aloha Social: 25 reasons to try it"
+  title: "Why Aloha Social: 16 reasons to try it"
   description: "Aloha Social is an open-source social network that cares how you feel after using it. Text, photos, video and Shorts live in one app, it connects to the open social web, and you never have to think about how federation works."
   image: /brand/og-aloha-social.png
   imageWidth: 1200
   imageHeight: 630
   type: article
 title: Why Aloha Social
-description: "Twenty-five reasons to try Aloha Social, an open, federated social network that's calm and private from the start and has room for every kind of post."
+description: "Sixteen reasons to try Aloha Social, an open, federated social network that's calm and private from the start and has room for every kind of post."
 layout: why
 safety:
   - icon: shield

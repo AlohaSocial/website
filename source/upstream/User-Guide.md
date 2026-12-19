@@ -1,6 +1,6 @@
 # User guide
 
-**Reviewed against:** Aloha Social **0.26.302** on **2026-10-27**.
+**Reviewed against:** Aloha Social **1.0.0** on **2026-10-27**.
 
 How to use Aloha Social as a person with an account on this Nextcloud:
 getting onto the fediverse, following people, writing and reading posts, and
@@ -1199,7 +1199,8 @@ hand, it is picked up as one.
   notes about accounts, followed and featured hashtags, emoji reactions, albums and For You
   preferences — your private key is deliberately not in it. **Import an archive** reads such
   an archive (or a Nextcloud account export) back in without deleting anything; posts in it
-  are listed, not published again. Filters, notes about accounts and hashtags come back;
+  are listed, not published again. It runs in the background like the other imports, and
+  **Your imports** shows how far it got and, once done, what it restored. Filters, notes about accounts and hashtags come back;
   the messages you received, scheduled posts, reactions, albums and For You feedback stay in
   the archive as your copy, since they were other people's posts or name posts on the old
   server.

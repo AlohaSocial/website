@@ -25,7 +25,7 @@ releases:
           - After 30 minutes of scrolling, the app suggests a break. You set it once and it works in all your apps.
           - Hide posts made with AI, and mark your own.
           - A calmer feed, with rows instead of cards and the controls out of the way.
-          - The For You feed ranks posts for you, says why they are there, and only learns from what you do if you say yes.
+          - The For you feed ranks posts for you, says why they are there, and only learns from what you do if you say yes.
       - title: Photos, Shorts and video
         highlights:
           - A composer made for Shorts, and 24-hour Shorts at the top of the Shorts feed.
@@ -42,13 +42,13 @@ releases:
           - Discover asks other servers and directories who is there and what they are talking about.
           - Suggestions from the people you follow, and Bluesky’s trends right on Discover.
           - Subscribe to shared lists that mute or block everyone on them, and import block lists.
-          - Your server can offer its search to other Aloha servers through the Aloha Directory.
+          - Your server can offer its search to other Aloha Social servers through the Aloha Directory.
       - title: For the people who run a server
         highlights:
           - A tidy administration page in six groups, with a search, and the time each background job last ran.
           - Works with Nextcloud 36.
           - Safer federation. Limits per server and per account, stricter signature checks, and slow servers can no longer hold things up.
-          - People without an account can sign up for Social alone.
+          - People without an account can get a social-only account.
   - version: "0.24.1"
     date: 2026-09-17
     title: Smoother timelines and a calmer composer

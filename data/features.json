@@ -69,10 +69,6 @@
       "docs": [
         {
           "href": "/docs/user#writing-a-post",
-          "label": "Everything you can add to a post"
-        },
-        {
-          "href": "/docs/user#writing-a-post",
           "label": "Writing a post, step by step"
         },
         {
@@ -111,10 +107,10 @@
       ],
       "sections": [
         {
-          "heading": "For You, and why each post is there",
+          "heading": "For you, and why each post is there",
           "body": "An optional feed that mixes in posts you might like. It looks at the accounts you follow, what posts are about, how fresh they are and the feedback you give. When your server is quiet, it can bring in posts from other servers too.",
           "bullets": [
-            "Each For You post tells you why it is there. Your other timelines stay plain.",
+            "Each For you post tells you why it is there. Your other timelines stay plain.",
             "Hide a post or ask to see less of something like it, and change your mind any time.",
             "Learning from what you read needs your consent. What it learns stays private to your account and is never sent to other servers.",
             "You can pause or reset the learning and export your data. Your administrator decides whether the feed is offered."
@@ -140,7 +136,7 @@
         },
         {
           "heading": "Less of a scoreboard",
-          "body": "Like, boost and follower counts are hidden by default, so you can share without chasing numbers. You can show them if you like. My Feed stays in time order. For You is optional, explains its choices and lets you give feedback."
+          "body": "Like, boost and follower counts are hidden by default, so you can share without chasing numbers. You can show them if you like. My Feed stays in time order. For you is optional, explains its choices and lets you give feedback."
         },
         {
           "heading": "Control what reaches you",
@@ -154,7 +150,7 @@
       "docs": [
         {
           "href": "https://github.com/AlohaSocial/social/blob/main/docs/For-You.md",
-          "label": "How the For You feed works"
+          "label": "How the For you feed works"
         },
         {
           "href": "/docs/user#reading",
@@ -186,7 +182,7 @@
         },
         {
           "heading": "Reply, react, edit or archive",
-          "body": "Reply, boost, favourite or react with an emoji, and see who reacted with what.",
+          "body": "Reply, boost, like or react with an emoji, and see who reacted with what.",
           "bullets": [
             "Archive a post to take it off your profile and out of timelines, hashtag pages and search on your server. Nobody is notified, and you can bring it back from Settings.",
             "Edit a post, or delete it and write it again. Before anything happens, the dialog tells you that what you post next is a new post.",
@@ -260,10 +256,6 @@
         {
           "href": "/docs/user#finding-and-following-people",
           "label": "Directories, starter packs and trends"
-        },
-        {
-          "href": "/docs/user#finding-and-following-people",
-          "label": "Finding and following people"
         },
         {
           "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
@@ -351,7 +343,7 @@
           "body": "Aloha Social doesn’t need an outside GIF or map service. You add a place to a post by typing it, so nothing is looked up elsewhere. Your server fetches link previews itself and doesn’t pass them on to other servers.",
           "bullets": [
             "Hidden photo data, including GPS location, is removed before anything is stored or sent.",
-            "What For You learns stays with your account on your server and is never sent to other servers.",
+            "What For you learns stays with your account on your server and is never sent to other servers.",
             "Private notes about accounts are seen only by you.",
             "The emoji picker’s 881 animated Noto emoji come from your own server, not from Giphy or Tenor."
           ]
@@ -411,10 +403,6 @@
         {
           "value": "5",
           "label": "questions decide who may reach you"
-        },
-        {
-          "value": "0",
-          "label": "third-party services involved"
         }
       ],
       "sections": [
@@ -423,7 +411,7 @@
           "body": "Filters across the top — All, Mentions, Favourites, Boosts, Follows, Polls, Edits — and a New line where you left off. Likes on the same post arrive as one card with the faces stacked, instead of the same post twelve times over.",
           "bullets": [
             "A notification counts as read only after two seconds on screen, so the badge on your phone doesn’t clear for things you never saw.",
-            "“Eight people favourited your post” arrives as one line, not eight rows.",
+            "“Eight people liked your post” arrives as one line, not eight rows.",
             "Apps that understand Mastodon’s grouped notifications show them the same way."
           ]
         },
@@ -439,7 +427,7 @@
         },
         {
           "heading": "Your workspace bell rings too",
-          "body": "Mentions, favourites, boosts, new followers, follow requests, edits to posts you boosted and polls you voted in also reach your workspace’s notifications and its email digest. Each one opens Aloha Social, not a remote server.",
+          "body": "Mentions, likes, boosts, new followers, follow requests, edits to posts you boosted and polls you voted in also reach your workspace’s notifications and its email digest. Each one opens Aloha Social, not a remote server.",
           "bullets": [
             "Accept or decline a follow request right from the notification.",
             "Mute a conversation from any post’s menu. The thread stays in your timelines but stops notifying you until you unmute it."

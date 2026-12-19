@@ -1,0 +1,8 @@
+/* What's new (layouts/whats-new.html): the releases, and a side column on wide screens */
+.news-layout { display: grid; gap: 2.5rem; }
+.news-side { display: grid; gap: 1.25rem; align-content: start; }
+.news-item { scroll-margin-top: 6rem; }
+@media (min-width: 1024px) {
+  .news-layout { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3rem; }
+  .news-side { position: sticky; top: 6rem; }
+}

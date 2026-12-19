@@ -8,7 +8,7 @@ metaDescription: "Was diese Website protokolliert, was sie nie erhebt, wie lange
 
 **Keine Werbung. Keine Analyse. Kein Profiling.** Diese Seite ist die vollständige Datenschutzerklärung für aloha.social: was verarbeitet wird, auf welcher Rechtsgrundlage, wie lange und wie du uns erreichst. Wie die App mit Daten umgeht, beschreibt der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch).
 
-*Gültig ab 16. Dezember 2026.*
+*Gültig ab 19. Dezember 2026.*
 
 ---
 
@@ -31,10 +31,12 @@ E-Mail: [contact@aloha.social](mailto:contact@aloha.social)
 
 aloha.social ist eine **statisch generierte Website**. Es gibt keine Konten, keine Formulare, keine Kommentarfelder und keine Datenbanken mit Besuchern.
 
+**Diese Website veröffentlicht keine Beiträge und speichert keine Nutzerdaten.** Dein Konto, deine Beiträge und die Verbindung zum Fediverse, zu Bluesky und Eurosky liegen auf dem Aloha-Social-Server, den du wählst. Für die Daten dort ist der Betreiber dieses Servers verantwortlich, nicht diese Website.
+
 | Was | Beispiele | Warum | Rechtsgrundlage |
 |---|---|---|---|
 | Server-Logs | IP-Adresse, Uhrzeit, aufgerufene URL, Referrer, User-Agent | Auslieferung der Seite, Missbrauchsabwehr, Fehlerbehebung | Art. 6 Abs. 1 lit. f DSGVO — berechtigtes Interesse an einer funktionierenden, sicheren Website |
-| Deine Wahl des Farbschemas | `theme` im lokalen Speicher deines Browsers (`light` oder `dark`) | Speichern deiner Anzeigeeinstellung | Art. 6 Abs. 1 lit. a in Verbindung mit Art. 25 Abs. 2 DSGVO — die Speicherung von Informationen auf deinem Gerät ist auf das unbedingt Erforderliche beschränkt, daher ist keine Einwilligung nötig |
+| Deine Wahl des Farbschemas | `theme` im lokalen Speicher deines Browsers (`light` oder `dark`) | Speichern deiner Anzeigeeinstellung | Keine nötig: Die Einstellung verlässt dein Gerät nie, es werden also keine personenbezogenen Daten verarbeitet. Das Speichern ist für die von dir gewählte Darstellung unbedingt erforderlich, daher ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG) |
 | Sonst nichts | — | — | — |
 
 **Was nie erhoben wird:** keine Analyse, keine Werbe-IDs, kein Profiling, keine Fingerprints, keine eingebetteten Inhalte sozialer Medien, keine Schriftarten von Dritten, keine externen Content-Delivery-Netzwerke. Schriftarten und Bilder werden von dieser Domain ausgeliefert.
@@ -94,7 +96,7 @@ Auf einem Server, auf dem Aloha Social läuft, **bist du der Verantwortliche**, 
 - **Löschung und Datenübertragbarkeit** — vollständiger Export, Kontoumzüge, Löschung, die föderiert wird.
 - **Aufzeichnungen der Moderation** — jede Aktion der Moderation wird ins Audit-Log geschrieben.
 
-Die betrieblichen Pflichten beschreibt das [Administrationshandbuch](https://github.com/AlohaSocial/social/blob/main/docs/Admin.md), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (beide auf Englisch). Die [DSGVO-Seite](/de/gdpr) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
+Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/docs/admin) (auf Englisch), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (beide auf Englisch). Die [DSGVO-Seite](/de/gdpr) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
 
 ---
 

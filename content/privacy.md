@@ -8,7 +8,7 @@ metaDescription: "What this website logs, what it never collects, how long anyth
 
 **No ads. No analytics. No profiling.** This page is the full policy for aloha.social: what is processed, on what legal basis, for how long, and how to reach us. The app's data handling is described in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security).
 
-*Effective 16 December 2026.*
+*Effective 19 December 2026.*
 
 ---
 
@@ -31,10 +31,12 @@ Email: [contact@aloha.social](mailto:contact@aloha.social)
 
 aloha.social is a **statically generated website**. There are no accounts, no forms, no comment fields and no databases of visitors.
 
+**This website does not publish posts and holds no user data.** Your account, your posts and the connection to the Fediverse, Bluesky and Eurosky are on the Aloha Social server you choose. That server's operator is responsible for the data there, not this website.
+
 | What | Examples | Why | Legal basis |
 |---|---|---|---|
 | Server logs | IP address, time, requested URL, referrer, user agent | Delivering the page, preventing abuse, fixing errors | Art. 6 (1) (f) GDPR — legitimate interest in a working, secure website |
-| Your theme choice | `theme` in your browser's local storage (`light` or `dark`) | Remembering your display preference | Art. 6 (1) (a) in conjunction with Art. 25 (2) GDPR — storage of information on your device is limited to what is strictly necessary, so no consent is required |
+| Your theme choice | `theme` in your browser's local storage (`light` or `dark`) | Remembering your display preference | None needed: the setting never leaves your device, so no personal data is processed. Storing it is strictly necessary for the display you chose, so no consent is required (§ 25 (2) no. 2 TDDDG, the German Telecommunications Digital Services Data Protection Act) |
 | Nothing else | — | — | — |
 
 **What is never collected:** no analytics, no advertising identifiers, no profiling, no fingerprints, no social media embeds, no third-party fonts, no external content delivery networks. Fonts and images are served from this domain.
@@ -94,7 +96,7 @@ On a server running Aloha Social, **you are the controller** and this website ha
 - **Erasure and portability** — full export, account moves, deletion that federates.
 - **Records of moderation** — every moderator action is written to the audit log.
 
-The operational duties are described in the [administration guide](https://github.com/AlohaSocial/social/blob/main/docs/Admin.md), and how the software protects people in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security). The [GDPR page](/gdpr) collects the legal bases and rights in one place.
+The operational duties are described in the [administrator guide](/docs/admin), and how the software protects people in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security). The [GDPR page](/gdpr) collects the legal bases and rights in one place.
 
 ---
 

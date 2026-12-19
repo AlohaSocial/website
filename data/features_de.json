@@ -69,10 +69,6 @@
       "docs": [
         {
           "href": "/docs/user#writing-a-post",
-          "label": "Alles, was du einem Beitrag hinzufügen kannst (Englisch)"
-        },
-        {
-          "href": "/docs/user#writing-a-post",
           "label": "Einen Beitrag schreiben, Schritt für Schritt (Englisch)"
         },
         {
@@ -187,7 +183,7 @@
         },
         {
           "heading": "Antworten, reagieren, bearbeiten oder archivieren",
-          "body": "Antworte, booste, favorisiere oder reagiere mit einem Emoji, und sieh, wer womit reagiert hat.",
+          "body": "Antworte, booste, like oder reagiere mit einem Emoji, und sieh, wer womit reagiert hat.",
           "bullets": [
             "Archiviere einen Beitrag, um ihn von deinem Profil und aus Timelines, Hashtag-Seiten und der Suche auf deinem Server zu nehmen. Niemand wird benachrichtigt, und du kannst ihn in den Einstellungen zurückholen.",
             "Bearbeite einen Beitrag, oder lösche ihn und schreib ihn neu. Bevor etwas passiert, sagt dir der Dialog, dass das, was du als Nächstes postest, ein neuer Beitrag ist.",
@@ -205,7 +201,7 @@
           "bullets": [
             "Eine Benachrichtigung gilt erst als gelesen, wenn sie zwei Sekunden auf dem Bildschirm war, nicht schon beim Laden.",
             "Fünf Fragen entscheiden, wer dich erreichen darf. Beantworte jede mit „Erlauben“ oder „Zur Prüfung zurückhalten“, und stell Zusammenfassungen und Ruhezeiten direkt daneben ein.",
-            "Schalte ein Gespräch stumm, ohne es zu verlassen, und bearbeite Folgeanfragen direkt aus deinen Benachrichtigungen."
+            "Schalte ein Gespräch stumm, ohne es zu verlassen, und bearbeite Follow-Anfragen direkt aus deinen Benachrichtigungen."
           ]
         }
       ],
@@ -262,10 +258,6 @@
         {
           "href": "/docs/user#finding-and-following-people",
           "label": "Verzeichnisse, Starterpakete und Trends (Englisch)"
-        },
-        {
-          "href": "/docs/user#finding-and-following-people",
-          "label": "Leute finden und ihnen folgen (Englisch)"
         },
         {
           "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
@@ -413,10 +405,6 @@
         {
           "value": "5",
           "label": "Fragen entscheiden, wer dich erreichen darf"
-        },
-        {
-          "value": "0",
-          "label": "beteiligte Drittanbieterdienste"
         }
       ],
       "sections": [
@@ -425,7 +413,7 @@
           "body": "Filter oben — Alle, Erwähnungen, Favoriten, Boosts, Folgen, Umfragen, Bearbeitungen — und eine Linie „Neu“ dort, wo du aufgehört hast. Likes für denselben Beitrag kommen als eine Karte mit gestapelten Gesichtern, statt zwölfmal derselbe Beitrag.",
           "bullets": [
             "Eine Benachrichtigung gilt erst nach zwei Sekunden auf dem Bildschirm als gelesen, damit das Abzeichen auf deinem Smartphone nicht für Dinge verschwindet, die du nie gesehen hast.",
-            "„Acht Leute haben deinen Beitrag favorisiert“ kommt als eine Zeile, nicht als acht.",
+            "„Acht Leute haben deinen Beitrag geliked“ kommt als eine Zeile, nicht als acht.",
             "Apps, die die gruppierten Benachrichtigungen von Mastodon verstehen, zeigen sie genauso an."
           ]
         },
@@ -441,9 +429,9 @@
         },
         {
           "heading": "Auch die Glocke deines Workspace läutet",
-          "body": "Erwähnungen, Favoriten, Boosts, neue Follower, Folgeanfragen, Bearbeitungen an Beiträgen, die du geboostet hast, und Umfragen, an denen du teilgenommen hast, erreichen auch die Benachrichtigungen deines Workspace und seine E-Mail-Zusammenfassung. Jede davon öffnet Aloha Social, keinen fremden Server.",
+          "body": "Erwähnungen, Likes, Boosts, neue Follower, Follow-Anfragen, Bearbeitungen an Beiträgen, die du geboostet hast, und Umfragen, an denen du teilgenommen hast, erreichen auch die Benachrichtigungen deines Workspace und seine E-Mail-Zusammenfassung. Jede davon öffnet Aloha Social, keinen fremden Server.",
           "bullets": [
-            "Nimm eine Folgeanfrage direkt aus der Benachrichtigung an oder lehne sie ab.",
+            "Nimm eine Follow-Anfrage direkt aus der Benachrichtigung an oder lehne sie ab.",
             "Schalte ein Gespräch über das Menü eines beliebigen Beitrags stumm. Der Thread bleibt in deinen Timelines, benachrichtigt dich aber nicht mehr, bis du die Stummschaltung aufhebst."
           ]
         }
