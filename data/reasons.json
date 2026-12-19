@@ -223,10 +223,10 @@
       ]
     },
     {
-      "id": "privacy-by-default",
+      "id": "hosting",
       "index": "03",
-      "title": "Privacy by default",
-      "blurb": "No advertising, no trackers, and your data on servers you choose.",
+      "title": "Hosting",
+      "blurb": "Run your own server or find a friendly one, and bring your history with you.",
       "reasons": [
         {
           "number": 12,
@@ -236,15 +236,7 @@
             "No GIF service: the 881 built-in animated emoji are served from your own server.",
             "No trackers and no advertising."
           ]
-        }
-      ]
-    },
-    {
-      "id": "hosting",
-      "index": "04",
-      "title": "Hosting",
-      "blurb": "Run your own server or find a friendly one, and bring your history with you.",
-      "reasons": [
+        },
         {
           "number": 13,
           "title": "Self-hosting is easy.",
@@ -273,7 +265,7 @@
     },
     {
       "id": "audience",
-      "index": "05",
+      "index": "04",
       "title": "Finding people and growing an audience",
       "blurb": "Discovery from day one, private statistics for creators.",
       "reasons": [

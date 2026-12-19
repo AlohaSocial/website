@@ -41,7 +41,7 @@ highlights:
     icon: bell
     title: Nichts, das um Aufmerksamkeit bettelt
     body: Like- und Follower-Zahlen sind ausgeblendet, Fremde lassen dein Handy nicht klingeln, und der Feed „Für dich“ sagt dir, warum ein Beitrag drin ist.
-  - href: /de/why#privacy-by-default
+  - href: /de/why#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privat von Anfang an

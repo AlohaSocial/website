@@ -41,7 +41,7 @@ highlights:
     icon: bell
     title: Nothing begging for attention
     body: Like and follower counts are hidden, strangers can't make your phone buzz, and the “For you” feed tells you why each post is in it.
-  - href: /why#privacy-by-default
+  - href: /why#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Private by default
