@@ -63,7 +63,7 @@
   ],
   "REASON_COUNT": 16,
   "STORY": {
-    "intro": "Social media should be about people, not platforms: staying close to friends, discovering new things and sharing moments, without feeling overwhelmed, manipulated or in a constant race for attention. Today’s networks are shaped by advertising, tracking and algorithms built for engagement. Aloha offers a different way: an open, independent social network built around people, freedom and fun. No advertising. No tracking. No manipulative algorithms. Just social media as it should be.",
+    "intro": "Social media should be about people, not platforms. Today’s networks are built around advertising, tracking and engagement. Aloha is different: an open, independent social network built around people, freedom and fun. No advertising. No tracking. No manipulative algorithms.",
     "why_title": "Why?",
     "why": [
       "The world is in desperate need of a new and better social network. The dominant networks are in the hands of a few very rich corporations with an interest in manipulating the behaviour and opinions of their users. The current alternatives, Mastodon and Bluesky, do a lot of things right, but have not yet reached the mainstream. We believe there is room for a new network that is built on the existing federated protocols and is compatible with the Mastodon, Bluesky and Eurosky networks.",
