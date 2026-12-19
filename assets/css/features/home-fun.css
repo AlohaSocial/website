@@ -258,5 +258,4 @@ html.theme-night::after { background: radial-gradient(120% 80% at 50% -10%, rgb(
     border: 7px solid #1c2f37;
     border-radius: 2.1rem;
   }
-  .chrome-phone .chrome-bar { display: none; }
 }
