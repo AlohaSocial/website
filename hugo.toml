@@ -151,6 +151,11 @@ uglyURLs = true
       name = "Cookie Policy"
       url = "/cookies"
       weight = 50
+    # Google Play links to /delete-account; keep the address.
+    [[languages.en.menus.footer]]
+      name = "Delete your account"
+      url = "/delete-account"
+      weight = 60
 
   [languages.de]
     label = "Deutsch"
@@ -235,6 +240,10 @@ uglyURLs = true
       name = "Cookie-Richtlinie"
       url = "/de/cookies"
       weight = 50
+    [[languages.de.menus.footer]]
+      name = "Konto löschen"
+      url = "/de/delete-account"
+      weight = 60
 
 [sitemap]
   changeFreq = ""

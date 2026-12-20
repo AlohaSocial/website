@@ -4,7 +4,7 @@ The website for [Aloha Social](https://github.com/AlohaSocial), a fully open-sou
 
 The site is in English (at the root) and German (under `/de/`).
 
-The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, What's new, Legal Notice, Privacy Policy, GDPR and Cookie Policy.
+The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, What's new, Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
 
 ## Stack
 
