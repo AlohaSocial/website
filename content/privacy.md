@@ -1,12 +1,12 @@
 ---
 layout: markdown-page
 title: "Privacy Policy"
-description: "What this website logs, what it never collects, how long anything is kept, and the rights you have under the GDPR — plus what changes when you run the software yourself."
+description: "What this website and the Aloha Social apps process, what they never collect, how long anything is kept, and the rights you have under the GDPR — plus what changes when you run the software yourself."
 # Shorter text for search results; the description above is the page's lede.
-metaDescription: "What this website logs, what it never collects, how long anything is kept, and the rights you have under the GDPR."
+metaDescription: "What this website and the Aloha Social apps process, what they never collect, how long anything is kept, and your GDPR rights."
 ---
 
-**No ads. No analytics. No profiling.** This page is the full policy for aloha.social: what is processed, on what legal basis, for how long, and how to reach us. The app's data handling is described in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security).
+**No ads. No analytics. No profiling.** This page is the full policy for aloha.social and the Aloha Social mobile apps: what is processed, on what legal basis, for how long, and how to reach us. The server software's data handling is described in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security).
 
 *Effective 19 December 2026.*
 
@@ -14,7 +14,7 @@ metaDescription: "What this website logs, what it never collects, how long anyth
 
 ## Who is responsible
 
-The **controller** for this website is:
+The **controller** for this website and the mobile apps is:
 
 **Frank Karlitschek**\
 Bertolt-Brecht-Platz 2\
@@ -23,7 +23,7 @@ Germany\
 Email: [contact@aloha.social](mailto:contact@aloha.social)
 
 - **Contact:** by email to the address above. The [legal notice](/imprint) has the same details.
-- **Scope:** this policy covers **aloha.social**, the project's own website. It does not cover servers that run the Aloha Social software — on those, the operator of that server is the controller, and this site is not involved.
+- **Scope:** this policy covers **aloha.social**, the project's own website, and the [mobile apps](#the-mobile-apps). It does not cover servers that run the Aloha Social software — on those, the operator of that server is the controller, and this site is not involved.
 
 ---
 
@@ -87,6 +87,62 @@ Because this website processes so little, most of these requests concern your br
 
 ---
 
+## The mobile apps
+
+This section covers **Aloha for Android** (listed as Aloha Social on Google Play and F-Droid) and **Aloha for Apple platforms**. Both are developed by the Aloha Social project; the controller and privacy contact named above answer for them.
+
+### What we receive from the apps
+
+**Nothing.** The apps send no data to the Aloha Social project. There is no account with us, no analytics, no crash reporting of our own, no advertising, no advertising identifier and no tracking. We do not sell data, and there is none to sell.
+
+### What goes to your server
+
+The apps are clients for the server you sign in to: your own, or one someone runs for you. Everything you do in them is sent to that server, over an encrypted connection, so that it can work:
+
+| Data | Where it goes | Why |
+|---|---|---|
+| Your handle and the profile you edit (display name, bio, pictures) | Your server, and the servers that show your profile | Signing in, your profile |
+| Posts, replies, direct messages, photos, videos and polls | Your server, then the servers of the people they reach | Publishing and delivering them |
+| Follows, favourites, boosts, bookmarks, lists and followed tags | Your server | The features themselves |
+| Search queries | Your server | Searching |
+| Translation requests | Your server, which passes the text to the translation service it is set up with | Translating a post |
+| Drafts and files, if you connect your workspace's files | Your workspace's files (the Aloha Social folder) | Syncing drafts, saving and attaching files |
+
+**Your server's operator is the controller for this data**, not the Aloha Social project, and that server's privacy policy applies. The apps never see your password: you sign in on your server's own page, and the app receives only a token from it.
+
+### Other services the apps contact
+
+- **Other servers in the Fediverse.** Profile pictures and header images can load from the server that hosts them. That server sees your IP address and the request, as any website does. Links you open go to your browser.
+- **Push notifications (Android).** If you choose a UnifiedPush distributor in Settings, your server sends notifications to it encrypted (Web Push, RFC 8291): the distributor you picked sees when a notification arrives, not what it says. Without one, the app checks your server on its own schedule.
+- **Push notifications (Apple).** If you connect your workspace and allow notifications, they travel through Nextcloud GmbH's push proxy (push-notifications.nextcloud.com) and the Apple Push Notification service. The content is encrypted to your device; the proxy and Apple see the device token and the time. Without it, the app checks your server on its own schedule.
+- **On-device AI (Google Play build only).** Picture descriptions, text recognition and the other smart features run on your device, through Google's ML Kit and Android's AICore (Gemini Nano). The usage reports Google's ML Kit libraries would send are disabled in the app. AICore is part of Android and follows Android's own settings. The F-Droid build contains no Google library at all.
+- **Wear OS (Google Play build).** When you ask for your phone's account on your watch, it is handed over through Google Play services between your own two devices, and not stored.
+- **App stores.** Google Play, the App Store and F-Droid process your download under their own privacy policies. Google and Apple show us only aggregated statistics, and crash reports from people who allowed their device to share diagnostics with app developers; these do not identify you.
+
+### Permissions (Android)
+
+Internet and network state (to reach your server), notifications, foreground services (uploads and media playback), storage on old Android versions (to attach the files you pick) and biometrics (for the app lock). The app asks for no location, contacts, camera, microphone or calendar access. On Apple platforms, camera, microphone and photo library access are asked for only when you take, record or attach something.
+
+### On your device
+
+The apps keep a cache of what you read, your drafts, posts waiting to be sent, and your settings. Sign-in tokens are encrypted with the Android Keystore or kept in the Apple Keychain. On Android, the cache, drafts, unsent posts and tokens are left out of backups and device transfers. **Share diagnostics** in Settings builds a report on your device and shows it to you; it leaves only if you share it yourself.
+
+### Security
+
+Every connection to a server on the internet is encrypted (TLS). The Android release build refuses unencrypted connections; the Apple app allows them only on your local network. Tokens are stored encrypted, and the optional app lock keeps the app, and screenshots of it, closed.
+
+### Retention and deletion
+
+- **The Aloha Social project** keeps nothing from the apps, because it receives nothing.
+- **Your device:** an account's data until you sign it out; everything, including the app's settings, until you uninstall the app.
+- **Your server:** as long as its operator's policy says. To delete your account or part of your data, see [Delete your account](/delete-account) and [Delete some of your data](/delete-data).
+
+### Age
+
+The apps are meant for people aged 18 and over and are not directed at children.
+
+---
+
 ## If you run Aloha Social yourself
 
 On a server running Aloha Social, **you are the controller** and this website has no access to that data at all. The software is built so that your deployment can meet the same requirements:
@@ -102,4 +158,4 @@ The operational duties are described in the [administrator guide](/docs/admin), 
 
 ## Updates
 
-This policy is updated when the website or the law changes. The current version is always this page; the effective date is at the top.
+This policy is updated when the website, the apps or the law changes. The current version is always this page; the effective date is at the top.

@@ -1,12 +1,12 @@
 ---
 layout: markdown-page
 title: "Datenschutzerklärung"
-description: "Was diese Website protokolliert, was sie nie erhebt, wie lange etwas gespeichert wird und welche Rechte du nach der DSGVO hast — und was sich ändert, wenn du die Software selbst betreibst."
+description: "Was diese Website und die Aloha-Social-Apps verarbeiten, was sie nie erheben, wie lange etwas gespeichert wird und welche Rechte du nach der DSGVO hast — und was sich ändert, wenn du die Software selbst betreibst."
 # Shorter text for search results; the description above is the page's lede.
-metaDescription: "Was diese Website protokolliert, was sie nie erhebt, wie lange etwas gespeichert wird und welche Rechte du nach der DSGVO hast."
+metaDescription: "Was diese Website und die Aloha-Social-Apps verarbeiten, was sie nie erheben, wie lange etwas gespeichert wird und deine Rechte."
 ---
 
-**Keine Werbung. Keine Analyse. Kein Profiling.** Diese Seite ist die vollständige Datenschutzerklärung für aloha.social: was verarbeitet wird, auf welcher Rechtsgrundlage, wie lange und wie du uns erreichst. Wie die App mit Daten umgeht, beschreibt der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch).
+**Keine Werbung. Keine Analyse. Kein Profiling.** Diese Seite ist die vollständige Datenschutzerklärung für aloha.social und die mobilen Apps von Aloha Social: was verarbeitet wird, auf welcher Rechtsgrundlage, wie lange und wie du uns erreichst. Wie die Server-Software mit Daten umgeht, beschreibt der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch).
 
 *Gültig ab 19. Dezember 2026.*
 
@@ -14,7 +14,7 @@ metaDescription: "Was diese Website protokolliert, was sie nie erhebt, wie lange
 
 ## Wer verantwortlich ist
 
-**Verantwortlicher** für diese Website ist:
+**Verantwortlicher** für diese Website und die mobilen Apps ist:
 
 **Frank Karlitschek**\
 Bertolt-Brecht-Platz 2\
@@ -23,7 +23,7 @@ Deutschland\
 E-Mail: [contact@aloha.social](mailto:contact@aloha.social)
 
 - **Kontakt:** per E-Mail an die oben genannte Adresse. Das [Impressum](/de/imprint) enthält dieselben Angaben.
-- **Geltungsbereich:** Diese Erklärung gilt für **aloha.social**, die eigene Website des Projekts. Sie gilt nicht für Server, auf denen die Software Aloha Social läuft — dort ist der Betreiber des jeweiligen Servers der Verantwortliche, und diese Website ist nicht beteiligt.
+- **Geltungsbereich:** Diese Erklärung gilt für **aloha.social**, die eigene Website des Projekts, und die [mobilen Apps](#die-mobilen-apps). Sie gilt nicht für Server, auf denen die Software Aloha Social läuft — dort ist der Betreiber des jeweiligen Servers der Verantwortliche, und diese Website ist nicht beteiligt.
 
 ---
 
@@ -87,6 +87,62 @@ Weil diese Website so wenig verarbeitet, betreffen die meisten dieser Anfragen e
 
 ---
 
+## Die mobilen Apps
+
+Dieser Abschnitt gilt für **Aloha for Android** (bei Google Play und F-Droid als Aloha Social) und **Aloha for Apple platforms**. Beide entwickelt das Projekt Aloha Social; der oben genannte Verantwortliche ist auch hier dein Ansprechpartner für den Datenschutz.
+
+### Was wir von den Apps bekommen
+
+**Nichts.** Die Apps senden keine Daten an das Projekt Aloha Social. Es gibt kein Konto bei uns, keine Analyse, keine eigenen Absturzberichte, keine Werbung, keine Werbe-ID und kein Tracking. Wir verkaufen keine Daten, und es gibt auch keine zu verkaufen.
+
+### Was an deinen Server geht
+
+Die Apps sind Clients für den Server, bei dem du dich anmeldest: deinen eigenen oder einen, den jemand für dich betreibt. Alles, was du in ihnen tust, geht verschlüsselt an diesen Server, damit es funktioniert:
+
+| Daten | Wohin sie gehen | Wozu |
+|---|---|---|
+| Dein Handle und das Profil, das du bearbeitest (Anzeigename, Bio, Bilder) | Dein Server und die Server, die dein Profil anzeigen | Anmeldung, dein Profil |
+| Beiträge, Antworten, Direktnachrichten, Fotos, Videos und Umfragen | Dein Server, dann die Server der Leute, die sie erreichen | Veröffentlichen und Zustellen |
+| Follows, Favoriten, Boosts, Lesezeichen, Listen und gefolgte Hashtags | Dein Server | Die Funktionen selbst |
+| Suchanfragen | Dein Server | Suchen |
+| Übersetzungen | Dein Server, der den Text an den Übersetzungsdienst weitergibt, den er nutzt | Einen Beitrag übersetzen |
+| Entwürfe und Dateien, wenn du die Dateien deines Workspaces verbindest | Die Dateien deines Workspaces (Ordner Aloha Social) | Entwürfe abgleichen, Dateien speichern und anhängen |
+
+**Verantwortlicher für diese Daten ist der Betreiber deines Servers**, nicht das Projekt Aloha Social, und es gilt die Datenschutzerklärung dieses Servers. Die Apps sehen dein Passwort nie: Du meldest dich auf der Seite deines Servers an, und die App bekommt von ihm nur ein Token.
+
+### Andere Dienste, mit denen die Apps sprechen
+
+- **Andere Server im Fediverse.** Profil- und Titelbilder können von dem Server geladen werden, auf dem sie liegen. Dieser Server sieht deine IP-Adresse und die Anfrage, wie jede Website. Links, die du öffnest, gehen an deinen Browser.
+- **Push-Benachrichtigungen (Android).** Wenn du in den Einstellungen einen UnifiedPush-Distributor wählst, schickt dein Server ihm die Benachrichtigungen verschlüsselt (Web Push, RFC 8291): Der Distributor, den du gewählt hast, sieht, wann eine Benachrichtigung kommt, nicht, was darin steht. Ohne Distributor fragt die App selbst regelmäßig bei deinem Server nach.
+- **Push-Benachrichtigungen (Apple).** Wenn du deinen Workspace verbindest und Benachrichtigungen erlaubst, laufen sie über den Push-Proxy der Nextcloud GmbH (push-notifications.nextcloud.com) und den Apple Push Notification Service. Der Inhalt ist für dein Gerät verschlüsselt; Proxy und Apple sehen das Geräte-Token und die Uhrzeit. Ohne das fragt die App selbst regelmäßig bei deinem Server nach.
+- **KI auf dem Gerät (nur die Google-Play-Version).** Bildbeschreibungen, Texterkennung und die anderen smarten Funktionen laufen auf deinem Gerät, mit Googles ML Kit und Androids AICore (Gemini Nano). Die Nutzungsberichte, die Googles ML-Kit-Bibliotheken senden würden, sind in der App abgeschaltet. AICore ist Teil von Android und folgt Androids eigenen Einstellungen. Die F-Droid-Version enthält überhaupt keine Google-Bibliothek.
+- **Wear OS (Google-Play-Version).** Wenn du auf der Uhr das Konto deines Handys anforderst, wird es über die Google-Play-Dienste zwischen deinen beiden eigenen Geräten übergeben und nicht gespeichert.
+- **App-Stores.** Google Play, der App Store und F-Droid verarbeiten deinen Download nach ihren eigenen Datenschutzerklärungen. Google und Apple zeigen uns nur zusammengefasste Statistiken und Absturzberichte von Leuten, die ihrem Gerät erlaubt haben, Diagnosedaten mit App-Entwicklern zu teilen; die identifizieren dich nicht.
+
+### Berechtigungen (Android)
+
+Internet und Netzwerkstatus (um deinen Server zu erreichen), Benachrichtigungen, Vordergrunddienste (Uploads und Medienwiedergabe), Speicher auf älteren Android-Versionen (um die Dateien anzuhängen, die du auswählst) und Biometrie (für die App-Sperre). Die App fragt nicht nach Standort, Kontakten, Kamera, Mikrofon oder Kalender. Auf Apple-Geräten werden Kamera, Mikrofon und Fotomediathek erst angefragt, wenn du etwas aufnimmst oder anhängst.
+
+### Auf deinem Gerät
+
+Die Apps speichern einen Cache dessen, was du liest, deine Entwürfe, Beiträge, die noch gesendet werden, und deine Einstellungen. Anmelde-Tokens werden mit dem Android Keystore verschlüsselt oder im Apple-Schlüsselbund aufbewahrt. Unter Android bleiben Cache, Entwürfe, ungesendete Beiträge und Tokens aus Backups und Geräteumzügen heraus. **Share diagnostics** in den Einstellungen erstellt einen Bericht auf deinem Gerät und zeigt ihn dir; er verlässt das Gerät nur, wenn du ihn selbst teilst.
+
+### Sicherheit
+
+Jede Verbindung zu einem Server im Internet ist verschlüsselt (TLS). Die Android-Release-Version lehnt unverschlüsselte Verbindungen ab; die Apple-App erlaubt sie nur im lokalen Netzwerk. Tokens werden verschlüsselt gespeichert, und die optionale App-Sperre hält die App und Screenshots von ihr verschlossen.
+
+### Speicherdauer und Löschung
+
+- **Das Projekt Aloha Social** speichert nichts aus den Apps, weil es nichts bekommt.
+- **Dein Gerät:** die Daten eines Kontos, bis du es abmeldest; alles, auch die Einstellungen der App, bis du die App deinstallierst.
+- **Dein Server:** so lange, wie es die Regeln seines Betreibers vorsehen. Um dein Konto oder einen Teil deiner Daten zu löschen, lies [Dein Konto löschen](/de/delete-account) und [Einen Teil deiner Daten löschen](/de/delete-data).
+
+### Alter
+
+Die Apps sind für Menschen ab 18 Jahren gedacht und richten sich nicht an Kinder.
+
+---
+
 ## Wenn du Aloha Social selbst betreibst
 
 Auf einem Server, auf dem Aloha Social läuft, **bist du der Verantwortliche**, und diese Website hat überhaupt keinen Zugriff auf diese Daten. Die Software ist so gebaut, dass deine Installation dieselben Anforderungen erfüllen kann:
@@ -102,4 +158,4 @@ Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/docs/admin) (auf En
 
 ## Aktualisierungen
 
-Diese Erklärung wird aktualisiert, wenn sich die Website oder die Rechtslage ändert. Die aktuelle Fassung ist immer diese Seite; das Datum, ab dem sie gilt, steht oben.
+Diese Erklärung wird aktualisiert, wenn sich die Website, die Apps oder die Rechtslage ändern. Die aktuelle Fassung ist immer diese Seite; das Datum, ab dem sie gilt, steht oben.
