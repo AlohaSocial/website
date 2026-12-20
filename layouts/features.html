@@ -37,7 +37,7 @@
       {{- range $features }}
       <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex flex-col overflow-hidden">
         <div class="relative h-48 overflow-hidden border-b border-line bg-surface-2">
-          {{- $set := partial "img-set.html" (dict "src" .card "widths" (slice 480 800)) }}
+          {{- $set := partial "img-set.html" (dict "src" .card "widths" (slice 480 800 1200)) }}
           <picture class="contents">
             {{- with $set.webp }}<source type="image/webp" srcset="{{ . }}" sizes="(max-width: 1024px) 100vw, 600px">{{ end }}
             <img src="{{ $set.src }}"{{ with $set.srcset }} srcset="{{ . }}"{{ end }} alt="" width="{{ .cardWidth }}" height="{{ .cardHeight }}" loading="lazy" decoding="async" sizes="(max-width: 1024px) 100vw, 600px" class="object-cover transition-transform duration-500 group-hover:scale-[1.02]" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent">

@@ -43,7 +43,7 @@
     </div>
 
     <div class="relative mt-14">
-      {{ partial "ui/screenshot.html" (dict "src" "/img/readme/home.jpg" "alt" (T "home_screenshot_alt") "width" 1360 "height" 565 "priority" true "phone" (dict "src" "/img/readme/phone.jpg" "width" 780 "height" 1688)) }}
+      {{ partial "ui/screenshot.html" (dict "src" "/img/readme/home.jpg" "alt" (T "home_screenshot_alt") "width" 1360 "height" 565 "priority" true "sizes" "(max-width: 1280px) calc(100vw - 4rem), 1184px" "phone" (dict "src" "/img/readme/phone.jpg" "width" 780 "height" 1688)) }}
       <span class="hero-chip hero-chip-1 tint-sea" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "check-circle" "class" "size-4") }}</span>{{ T "home_chip_caught_up" }}</span>
       <span class="hero-chip hero-chip-2 tint-sun" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "bell" "class" "size-4") }}</span>{{ T "home_chip_notifications" }}</span>
       <span class="hero-chip hero-chip-3 tint-coral" aria-hidden="true"><span class="blob">{{ partial "icon.html" (dict "name" "shield-check" "class" "size-4") }}</span>{{ T "home_chip_location" }}</span>

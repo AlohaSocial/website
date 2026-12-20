@@ -10,10 +10,10 @@
   {{- $r := . }}
   {{- range $.widths | default (slice 480 800 1200) }}
     {{- if le . $r.Width }}
-      {{- $img := $r.Resize (printf "%dx jpg q80" .) -}}
+      {{- $img := $r.Resize (printf "%dx jpg q86" .) -}}
       {{- $set = $set | append (printf "%s %dw" $img.RelPermalink .) -}}
       {{- $src = $img.RelPermalink -}}
-      {{- $w := $r.Resize (printf "%dx webp q80" .) -}}
+      {{- $w := $r.Resize (printf "%dx webp q86" .) -}}
       {{- $webp = $webp | append (printf "%s %dw" $w.RelPermalink .) -}}
     {{- end }}
   {{- end }}

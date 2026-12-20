@@ -1,8 +1,8 @@
 {{- /* A screenshot in a rounded frame with a soft shadow (no fake browser bar).
-       dict "src" "" "alt" "" "width" 0 "height" 0 "caption" "" "priority" false "chromeless" false "class" ""
+       dict "src" "" "alt" "" "width" 0 "height" 0 "caption" "" "priority" false "chromeless" false "class" "" "sizes" ""
             "phone" (dict "src" "" "width" 0 "height" 0)   optional: shown instead below 640px, framed as a phone */ -}}
-{{- $sizes := cond (lt (int .width) 600) "(max-width: 1024px) 70vw, 380px" "(max-width: 1024px) 100vw, 960px" -}}
-{{- $set := partial "img-set.html" (dict "src" .src "widths" (cond (lt (int .width) 600) (slice 400) (slice 480 800 1200 1360))) -}}
+{{- $sizes := .sizes | default (cond (lt (int .width) 600) "(max-width: 1024px) 70vw, 380px" "(max-width: 1024px) 100vw, 960px") -}}
+{{- $set := partial "img-set.html" (dict "src" .src "widths" (cond (lt (int .width) 600) (slice 400) (slice 640 960 1360 1920 2720))) -}}
 {{- $sources := "" -}}
 {{- with .phone }}
   {{- $p := partial "img-set.html" (dict "src" .src "widths" (slice 390 780)) -}}

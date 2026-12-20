@@ -73,7 +73,7 @@ pathways:
     body: Wie ein Beitrag reist, was der Server signiert und was er speichert.
     href: https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md
     label: So funktioniert’s
-hello: Hallo!
+hello: Aloha!
 postcard:
   title: Ein Konto, viele Inseln.
   lede: Dein Server ist dein Zuhause. Beiträge segeln zu Freunden in anderen Netzwerken, und ihre Antworten segeln zurück.
