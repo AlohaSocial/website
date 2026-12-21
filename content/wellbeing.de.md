@@ -18,7 +18,7 @@ points:
   - title: Du weißt, wann du fertig bist
     body: Eine Markierung zeigt, wo deine ungelesenen Beiträge enden. Wenn du sie erreichst, bist du auf dem neuesten Stand, und Doomscrolling läuft ins Leere.
   - title: Ein Anstoß zur Pause
-    body: "Nach 30 Minuten Scrollen schlägt Aloha Social eine Pause vor. Ein Tipp, und du bist wieder da, wo du warst. Du [wählst die Zeit in den Einstellungen](/docs/user#time-for-a-break) (auf Englisch), von 15 Minuten bis zwei Stunden, oder aus."
+    body: "Nach 30 Minuten Scrollen schlägt Aloha Social eine Pause vor. Ein Tipp, und du bist wieder da, wo du warst. Du [wählst die Zeit in den Einstellungen](/de/docs/user#time-for-a-break), von 15 Minuten bis zwei Stunden, oder aus."
   - title: Benachrichtigungen, die auf dich warten
     body: Benachrichtigungen müssen nicht sofort kommen. Sie können gesammelt als Zusammenfassung eintreffen, damit sie dein Leben offline nicht stören.
   - title: Nur die Benachrichtigungen, die zählen

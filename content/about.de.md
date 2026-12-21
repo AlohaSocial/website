@@ -41,7 +41,7 @@ Die [Seite „Mitmachen“](/de/contribute) erklärt Schritt für Schritt, wie d
 
 - Fehler gefunden oder fehlt dir eine Funktion? [Eröffne ein Issue](https://github.com/AlohaSocial/social/issues).
 - Du willst Code oder Übersetzungen beitragen? Fang mit dem [Leitfaden für Mitwirkende](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md) an.
-- Du willst es für deine Organisation betreiben? Das [Admin-Handbuch](/docs/admin) (auf Englisch) beschreibt die Installation auf Nextcloud 34 bis 36 mit PHP 8.3 bis 8.5.
+- Du willst es für deine Organisation betreiben? Das [Admin-Handbuch](/de/docs/admin) beschreibt die Installation auf Nextcloud 34 bis 36 mit PHP 8.3 bis 8.5.
 - Du brauchst das Logo? Logos und Farben findest du in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Impressum

@@ -246,7 +246,7 @@
         {{- end }}
       </dl>
 
-      <a href="/docs/admin" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_read_admin_guide" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/docs/admin" }}" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_read_admin_guide" }}{{ $arrow }}</a>
     </div>
 
     {{ partial "ui/screenshot.html" (dict "src" "/img/readme/admin.jpg" "alt" (T "home_admin_alt") "width" 1360 "height" 900 "caption" (T "home_admin_caption")) }}
@@ -262,7 +262,7 @@
       <p class="mt-4 text-[16.5px] leading-relaxed text-sand/75">{{ T "home_cta_body" }}</p>
     </div>
     <div class="flex shrink-0 flex-col gap-3">
-      <a href="/docs/admin" class="btn btn-primary">{{ T "install_aloha" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="{{ relLangURL "/docs/admin" }}" class="btn btn-primary">{{ T "install_aloha" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
       <a href="https://github.com/AlohaSocial/social/tree/main/docs" class="btn border border-sand/45 text-sand hover:border-sand hover:bg-white/10">{{ T "home_for_developers" }}{{ $arrow }}</a>
     </div>
   </div>

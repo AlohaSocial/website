@@ -61,8 +61,8 @@ pathways:
   - icon: server
     title: Ich betreibe einen Server
     body: Installiere die App, verbinde sie mit dem Fediverse und moderiere sie im Alltag.
-    href: /docs/admin
-    label: Für Admins (Englisch)
+    href: /de/docs/admin
+    label: Für Admins
   - icon: code2
     title: Ich baue darauf auf
     body: Client-API, Föderationsprotokoll, Betrieb und Architektur sind alle auf GitHub dokumentiert.

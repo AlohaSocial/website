@@ -68,8 +68,8 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#writing-a-post",
-          "label": "Einen Beitrag schreiben, Schritt für Schritt (Englisch)"
+          "href": "/de/docs/user#writing-a-post",
+          "label": "Einen Beitrag schreiben, Schritt für Schritt"
         },
         {
           "href": "/de/clients",
@@ -153,12 +153,12 @@
           "label": "So funktioniert der Feed „Für dich“ (Englisch)"
         },
         {
-          "href": "/docs/user#reading",
-          "label": "Lesen: Feeds, Medien und Threads (Englisch)"
+          "href": "/de/docs/user#reading",
+          "label": "Lesen: Feeds, Medien und Threads"
         },
         {
-          "href": "/docs/user#keyboard-shortcuts",
-          "label": "Tastenkürzel (Englisch)"
+          "href": "/de/docs/user#keyboard-shortcuts",
+          "label": "Tastenkürzel"
         }
       ]
     },
@@ -207,12 +207,12 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#reading",
-          "label": "Threads und Beiträge lesen (Englisch)"
+          "href": "/de/docs/user#reading",
+          "label": "Threads und Beiträge lesen"
         },
         {
-          "href": "/docs/user#writing-a-post",
-          "label": "Auf einen Beitrag antworten (Englisch)"
+          "href": "/de/docs/user#writing-a-post",
+          "label": "Auf einen Beitrag antworten"
         }
       ]
     },
@@ -256,8 +256,8 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#finding-and-following-people",
-          "label": "Verzeichnisse, Starterpakete und Trends (Englisch)"
+          "href": "/de/docs/user#finding-and-following-people",
+          "label": "Verzeichnisse, Starterpakete und Trends"
         },
         {
           "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
@@ -313,12 +313,12 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#managing-your-account",
-          "label": "Dein Konto verwalten (Englisch)"
+          "href": "/de/docs/user#managing-your-account",
+          "label": "Dein Konto verwalten"
         },
         {
-          "href": "/docs/user#writing-a-post",
-          "label": "Einen Beitrag schreiben (Englisch)"
+          "href": "/de/docs/user#writing-a-post",
+          "label": "Einen Beitrag schreiben"
         },
         {
           "href": "https://github.com/AlohaSocial/social/blob/main/docs/Moving.md",
@@ -442,8 +442,8 @@
           "label": "Benachrichtigungsrichtlinie, Seite für Seite (Englisch)"
         },
         {
-          "href": "/docs/user#filtering-out-words",
-          "label": "Stummschalten und filtern (Englisch)"
+          "href": "/de/docs/user#filtering-out-words",
+          "label": "Stummschalten und filtern"
         }
       ]
     }

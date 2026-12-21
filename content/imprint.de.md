@@ -14,7 +14,7 @@ metaDescription: "Rechtliche Angaben für aloha.social: wer für die Website ver
 
 aloha.social ist die Website von **Aloha Social**, einem sozialen Netzwerk mit offenem Quellcode. Es ist eine informative, nicht kommerzielle Website: Sie verkauft nichts, nimmt keine Bestellungen an und hat keine Benutzerkonten. Die Software selbst wird offen entwickelt, auf [github.com/AlohaSocial](https://github.com/AlohaSocial).
 
-Wenn du Aloha Social auf deinem eigenen Server betreibst, bist **du** für diesen Server und die Daten darauf verantwortlich. Das [Admin-Handbuch](/docs/admin) (auf Englisch) beschreibt die Einstellungen, auf die es ankommt.
+Wenn du Aloha Social auf deinem eigenen Server betreibst, bist **du** für diesen Server und die Daten darauf verantwortlich. Das [Admin-Handbuch](/de/docs/admin) beschreibt die Einstellungen, auf die es ankommt.
 
 ---
 

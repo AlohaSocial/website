@@ -186,16 +186,15 @@ uglyURLs = true
       name = "Doku"
       url = "/de/docs"
       weight = 50
-    # The guides exist in English only.
     [[languages.de.menus.main]]
       parent = "docs"
       name = "Benutzerhandbuch"
-      url = "/docs/user"
+      url = "/de/docs/user"
       weight = 10
     [[languages.de.menus.main]]
       parent = "docs"
       name = "Admin-Handbuch"
-      url = "/docs/admin"
+      url = "/de/docs/admin"
       weight = 20
     [[languages.de.menus.main]]
       name = "Mitmachen"

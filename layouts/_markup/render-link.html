@@ -11,10 +11,11 @@
     {{- $dest = substr $dest 0 (sub (len $dest) 1) -}}
   {{- end -}}
 {{- end -}}
-{{- /* In a guide from source/upstream/: links to the other guide go to its page here,
-       links to other upstream .md files and ../ paths go to the repository on GitHub. */ -}}
+{{- /* In a guide from source/upstream/ (or its German translation in source/de/): links
+       to the other guide go to its page here, in the page's language; links to other
+       upstream .md files and ../ paths go to the repository on GitHub (English). */ -}}
 {{- if .Page.Params.docsource -}}
-  {{- $guides := dict "User-Guide.md" "/docs/user" "Admin.md" "/docs/admin" -}}
+  {{- $guides := dict "User-Guide.md" (relLangURL "/docs/user") "Admin.md" (relLangURL "/docs/admin") -}}
   {{- $repo := "https://github.com/AlohaSocial/social/blob/main/" -}}
   {{- with findRESubmatch `^(?:\./)?([A-Za-z0-9_-]+\.md)(#.*)?$` $dest 1 -}}
     {{- $m := index . 0 -}}

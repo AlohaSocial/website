@@ -10,8 +10,8 @@ The header links to Why Aloha Social?, Features, Well-being, Documentation (User
 
 - **Generator:** Hugo 0.170 or newer. The standard edition is enough; you don't need extended.
 - **Pages:** `content/`. Markdown pages use `layouts/markdown-page.html`; designed pages (home, why, features, clients, contribute, cli) have their own layouts.
-- **Documentation:** the user and admin guides are built from `source/upstream/*.md` (synced from AlohaSocial/social) by `content/docs/_content.gotmpl`.
-- **Languages:** English and German, set up in `[languages]` in `hugo.toml`. German pages are `content/<name>.de.md`, German interface strings `i18n/de.yaml` (English: `i18n/en.yaml`), German data `data/reasons_de.json` and `data/features_de.json`. The user and admin guides are English only.
+- **Documentation:** the user and admin guides are built from `source/upstream/*.md` (synced from AlohaSocial/social) by `content/docs/_content.gotmpl`, and in German from `source/de/*.md` (translated here) by `content/docs/_content.de.gotmpl`.
+- **Languages:** English and German, set up in `[languages]` in `hugo.toml`. German pages are `content/<name>.de.md`, German interface strings `i18n/de.yaml` (English: `i18n/en.yaml`), German data `data/reasons_de.json` and `data/features_de.json`. The user and admin guides have German translations in `source/de/`.
 - **Navigation:** `menus.main` (header) and `menus.footer` (footer) of each language in `hugo.toml`.
 - **Styling:** `assets/css/main.css`, compiled from Tailwind CSS 4 and committed. Hugo minifies and fingerprints it.
 - **Fonts:** Fredoka, Public Sans and IBM Plex Mono, self-hosted from `static/fonts`.
@@ -31,6 +31,7 @@ hugo --gc --minify   # the site in public/
 content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, about + legal pages; German twins as *.de.md
 i18n/            # en.yaml, de.yaml — interface strings for the templates
 source/upstream/ # User-Guide.md, Admin.md — synced from AlohaSocial/social, never hand-edit
+source/de/       # the German translations of those two guides, edited here
 data/            # site constants, icons, features, reasons (+ *_de.json in German)
 layouts/
 ├── _markup/     # render hooks: links, images, tables

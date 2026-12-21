@@ -29,7 +29,7 @@ safety:
 cta:
   title: Lust auf deinen eigenen Server?
   body: Aloha Social ist eine App, die du auf deinem eigenen Server installierst. Richte sie ein und lade deine Leute ein, dann können sie allen auf Mastodon, Pixelfed und im restlichen Fediverse folgen.
-  primary: { label: Aloha Social installieren, href: /docs/admin }
+  primary: { label: Aloha Social installieren, href: /de/docs/admin }
   secondary: { label: Zur Dokumentation, href: /de/docs }
 story_note: "der Grund, warum wir angefangen haben ♡"
 ---

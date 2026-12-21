@@ -152,7 +152,7 @@ Auf einem Server, auf dem Aloha Social läuft, **bist du der Verantwortliche**, 
 - **Löschung und Datenübertragbarkeit** — vollständiger Export, Kontoumzüge, Löschung, die föderiert wird.
 - **Aufzeichnungen der Moderation** — jede Aktion der Moderation wird ins Audit-Log geschrieben.
 
-Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/docs/admin) (auf Englisch), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (beide auf Englisch). Die [DSGVO-Seite](/de/gdpr) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
+Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/de/docs/admin), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch). Die [DSGVO-Seite](/de/gdpr) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
 
 ---
 

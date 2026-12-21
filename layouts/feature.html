@@ -109,7 +109,7 @@
         {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-5 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-coral") }}
       </a>
       {{- else }}
-      <a href="{{ $site.docs.user }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
+      <a href="{{ relLangURL $site.docs.user }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
         <span class="text-[1.15rem] text-ink-strong">{{ T "read_user_guide" }}</span>
         {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-5 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral") }}
       </a>

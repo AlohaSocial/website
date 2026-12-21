@@ -17,7 +17,7 @@ Die Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, auf Deutsch „DSGVO�
 | Du besuchst aloha.social | Du betreibst deinen eigenen Server | Du nutzt den Server von jemand anderem |
 |---|---|---|
 | Frank Karlitschek ist der Verantwortliche; die Verarbeitung ist minimal und in der [Datenschutzerklärung](/de/privacy) beschrieben. | **Du bist der Verantwortliche.** Das Projekt liefert die Software; es sieht deine Daten nie. | Der Betreiber dieses Servers ist der Verantwortliche; es gelten seine Bedingungen und Regeln. |
-| Anfragen über das [Impressum](/de/imprint). | Erfülle deine Pflichten mit dem [Admin-Handbuch](/docs/admin) (auf Englisch). | Frag dort direkt nach. |
+| Anfragen über das [Impressum](/de/imprint). | Erfülle deine Pflichten mit dem [Admin-Handbuch](/de/docs/admin). | Frag dort direkt nach. |
 
 ---
 
@@ -77,7 +77,7 @@ Die Sicherheitsreferenz: [Architekturdokument](https://github.com/AlohaSocial/so
 
 Das Projekt **verarbeitet keine personenbezogenen Daten im Auftrag deiner Installation** — du installierst die Software und betreibst sie auf deiner Infrastruktur. Zwischen dem Projekt und dir besteht kein Auftragsverarbeitungsverhältnis, daher ist für die Software selbst kein Auftragsverarbeitungsvertrag mit dem Projekt nötig.
 
-Verarbeitungen durch Dritte auf deiner Seite (Hosting, E-Mail-Zustellung, Push-Benachrichtigungen) sind deine Sache: Jeder dieser Dienste ist ein Auftragsverarbeiter oder ein eigener Verantwortlicher und braucht einen eigenen Vertrag oder eine eigene Rechtsgrundlage. Im [Admin-Handbuch](/docs/admin) (auf Englisch) steht, welche Dienste die Standardkonfiguration kontaktiert.
+Verarbeitungen durch Dritte auf deiner Seite (Hosting, E-Mail-Zustellung, Push-Benachrichtigungen) sind deine Sache: Jeder dieser Dienste ist ein Auftragsverarbeiter oder ein eigener Verantwortlicher und braucht einen eigenen Vertrag oder eine eigene Rechtsgrundlage. Im [Admin-Handbuch](/de/docs/admin) steht, welche Dienste die Standardkonfiguration kontaktiert.
 
 ---
 
@@ -97,7 +97,7 @@ Für diese Website ist kein Datenschutzbeauftragter benannt; Anfragen gehen an d
 ## Aufbewahrung
 
 - **Diese Website:** Server-Logs werden nach 14 Tagen automatisch gelöscht ([Datenschutzerklärung](/de/privacy)).
-- **Dein Server:** Bewahre nur auf, was du brauchst. Das [Audit-Log](/docs/admin) (auf Englisch) und die Zeiträume für Backups sind einstellbar; alles andere ist dein Aufbewahrungsplan, den du in deinem Verzeichnis nach Art. 30 festhältst.
+- **Dein Server:** Bewahre nur auf, was du brauchst. Das [Audit-Log](/de/docs/admin) und die Zeiträume für Backups sind einstellbar; alles andere ist dein Aufbewahrungsplan, den du in deinem Verzeichnis nach Art. 30 festhältst.
 
 ---
 
