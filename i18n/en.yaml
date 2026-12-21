@@ -164,7 +164,7 @@ contrib_cta_github: "Open Aloha Social on GitHub"
 
 # ------------------------------------------------------------ what's new
 news_eyebrow: "What's new"
-news_title: "Fresh from the workshop."
+news_title: "Release notes."
 news_lede: "The latest Aloha Social releases in plain words. Every release also has full notes on GitHub."
 news_sticker: "Release notes without the jargon"
 news_version: "Version {{ .Version }}"
