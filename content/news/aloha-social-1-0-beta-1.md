@@ -1,15 +1,16 @@
 ---
 newsType: release
-# Not released yet: shown first on /news as "Coming soon", left out of the
-# feed. When it ships, add its date and remove "upcoming".
-upcoming: true
-version: "1.0"
-description: "What changed in Aloha Social 1.0, in plain words."
-title: Aloha Social 1.0, the big one
+# Beta 1 of 1.0, released with the press release (same date, one minute earlier
+# so the press release comes first on /news). The final 1.0 follows in January 2027.
+version: "1.0 Beta 1"
+date: 2026-12-23T11:59:00+01:00
+publishDate: 2026-12-22T00:00:00+01:00
+description: "What is new in Beta 1 of Aloha Social 1.0, in plain words. The final 1.0 follows in January 2027."
+title: "Aloha Social 1.0 Beta 1: a first look at the big one"
 tint: sun
 changelog: true
 notes: https://github.com/AlohaSocial/social/blob/main/CHANGELOG.md
-intro: Everything since version 0.24.1, and there's a lot of it. These are the changes you'll notice most.
+intro: "This is Beta 1 of Aloha Social 1.0, not the final release: try it, tell us what you find, and expect a few rough edges. The final 1.0 follows in January 2027. Beta 1 has everything since version 0.24.1, and there's a lot of it. These are the changes you'll notice most."
 sections:
   - title: Bluesky and Eurosky, built in
     highlights:

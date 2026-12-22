@@ -28,7 +28,7 @@
         <h2 id="news-index" class="eyebrow">{{ T "news_index_title" }}</h2>
         <ul class="mt-4 space-y-2.5">
           {{- range $upcoming | append $released }}
-          {{- $id := .File.ContentBaseName }}{{ with .Params.version }}{{ $id = printf "v%s" (replace . "." "-") }}{{ end }}
+          {{- $id := .File.ContentBaseName }}{{ with .Params.version }}{{ $id = printf "v%s" (replace . "." "-" | urlize) }}{{ end }}
           <li><a href="#{{ $id }}" class="flex items-baseline justify-between gap-3 text-[14.5px] text-ink hover:text-coral"><span class="font-semibold">{{ with .Params.version }}{{ T "news_version" (dict "Version" .) }}{{ else }}{{ partial "news/label.html" . }}{{ end }}</span><span class="shrink-0 font-mono text-[12px] text-muted">{{ if .Params.upcoming }}{{ T "news_coming_soon" }}{{ else }}{{ time.Format (T "news_date_format") .Date }}{{ end }}</span></a></li>
           {{- end }}
         </ul>
