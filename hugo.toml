@@ -162,6 +162,10 @@ uglyURLs = true
       name = "Delete your account"
       url = "/delete-account"
       weight = 60
+    [[languages.en.menus.footer]]
+      name = "Child safety"
+      url = "/child-safety"
+      weight = 70
 
   [languages.de]
     label = "Deutsch"
@@ -252,6 +256,10 @@ uglyURLs = true
       name = "Konto löschen"
       url = "/de/delete-account"
       weight = 60
+    [[languages.de.menus.footer]]
+      name = "Schutz von Kindern"
+      url = "/de/child-safety"
+      weight = 70
 
   # French, Italian and Spanish (since 2026-12-22): like German, every page has a
   # twin <name>.<lang>.md; the news page and its feed stay English only.
@@ -351,6 +359,10 @@ uglyURLs = true
       name = "Supprimer son compte"
       url = "/fr/delete-account"
       weight = 60
+    [[languages.fr.menus.footer]]
+      name = "Protection de l'enfance"
+      url = "/fr/child-safety"
+      weight = 70
 
   [languages.it]
     label = "Italiano"
@@ -447,6 +459,10 @@ uglyURLs = true
       name = "Elimina l'account"
       url = "/it/delete-account"
       weight = 60
+    [[languages.it.menus.footer]]
+      name = "Tutela dei minori"
+      url = "/it/child-safety"
+      weight = 70
 
   [languages.es]
     label = "Español"
@@ -543,6 +559,10 @@ uglyURLs = true
       name = "Eliminar la cuenta"
       url = "/es/delete-account"
       weight = 60
+    [[languages.es.menus.footer]]
+      name = "Protección infantil"
+      url = "/es/child-safety"
+      weight = 70
 
 [sitemap]
   changeFreq = ""
