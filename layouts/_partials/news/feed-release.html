@@ -1,0 +1,15 @@
+{{- /* Release notes as plain HTML for the feed: intro, highlights (in sections or as
+       one list) and the link to the full notes. Input: the page. */ -}}
+{{- $h := "" -}}
+{{- with .Params.intro }}{{ $h = printf "%s<p>%s</p>" $h (. | htmlEscape) }}{{ end -}}
+{{- with .Params.highlights }}
+  {{- $h = printf "%s<ul>" $h }}{{ range . }}{{ $h = printf "%s<li>%s</li>" $h (. | htmlEscape) }}{{ end }}{{ $h = printf "%s</ul>" $h }}
+{{- end -}}
+{{- range .Params.sections }}
+  {{- $h = printf "%s<h3>%s</h3><ul>" $h (.title | htmlEscape) }}{{ range .highlights }}{{ $h = printf "%s<li>%s</li>" $h (. | htmlEscape) }}{{ end }}{{ $h = printf "%s</ul>" $h }}
+{{- end -}}
+{{- with .Params.notes }}
+  {{- $label := T "news_full_notes" }}{{ if $.Params.changelog }}{{ $label = T "news_full_changelog" }}{{ end }}
+  {{- $h = printf "%s<p><a href=\"%s\">%s</a></p>" $h . ($label | htmlEscape) }}
+{{- end -}}
+{{- return $h -}}

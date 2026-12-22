@@ -1,0 +1,7 @@
+{{- /* An item's date as the page shows it, or "Coming soon" for an upcoming release.
+       Input: the page. */ -}}
+{{- if .Params.upcoming -}}
+<span class="font-mono text-[12.5px] tracking-wide text-muted">{{ T "news_coming_soon" }}</span>
+{{- else -}}
+<time datetime="{{ .Date.Format "2006-01-02" }}" class="font-mono text-[12.5px] tracking-wide text-muted">{{ time.Format (T "news_date_format") .Date }}</time>
+{{- end -}}

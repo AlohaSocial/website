@@ -6,7 +6,7 @@ defaultContentLanguageInSubdir = false
 # Without this, Hugo writes a broken /en/ redirect (index.htmlen/index.html)
 # because of uglyURLs.
 disableDefaultSiteRedirect = true
-disableKinds = ["taxonomy", "term", "rss"]
+disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 # Hugo before 0.156 adds a generator tag to the home page; newer versions do not.
 disableHugoGeneratorInject = true
@@ -56,8 +56,11 @@ uglyURLs = true
     source = "static/img"
     target = "assets/img"
 
+# Only the news section has a feed: content/news/_index.md asks for "rss" itself.
 [outputs]
   home = ["html", "sitemap"]
+  section = ["html"]
+  page = ["html"]
 
 # Languages. Each has its own title, tagline, description and menus: the
 # header (menus.main; Documentation opens a dropdown with its children, the
@@ -132,8 +135,8 @@ uglyURLs = true
       url = "/contribute"
       weight = 15
     [[languages.en.menus.footer]]
-      name = "What's new"
-      url = "/whats-new"
+      name = "News"
+      url = "/news"
       weight = 17
     [[languages.en.menus.footer]]
       name = "Legal Notice"
@@ -220,8 +223,9 @@ uglyURLs = true
       url = "/de/contribute"
       weight = 15
     [[languages.de.menus.footer]]
-      name = "Neuigkeiten"
-      url = "/de/whats-new"
+      # The news page and its feed are in English only.
+      name = "News"
+      url = "/news"
       weight = 17
     [[languages.de.menus.footer]]
       name = "Impressum"

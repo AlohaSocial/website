@@ -1,4 +1,4 @@
-/* What's new (layouts/whats-new.html): the releases, and a side column on wide screens */
+/* News (layouts/news.html, layouts/news-item.html): the items, and a side column on wide screens */
 .news-layout { display: grid; gap: 2.5rem; }
 .news-side { display: grid; gap: 1.25rem; align-content: start; }
 .news-item { scroll-margin-top: 6rem; }

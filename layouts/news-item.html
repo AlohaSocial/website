@@ -1,0 +1,37 @@
+{{- define "main" }}
+{{- /* One news item at /news/<name>: release notes, a press release or other news
+       (content/news/<name>.md; see content/news/_index.md for the fields). */ -}}
+{{- $kind := .Params.newsType | default "news" }}
+{{- $isRelease := eq $kind "release" }}
+{{- $tint := .Params.tint | default (cond (eq $kind "press") "sea" "coral") }}
+{{- $sticker := "" }}
+{{- if .Params.upcoming }}{{ $sticker = T "news_coming_soon" }}{{ else }}{{ $sticker = time.Format (T "news_date_format") .Date }}{{ end }}
+{{- if $isRelease }}{{ $sticker = printf "%s · %s" (T "news_version" (dict "Version" .Params.version)) $sticker }}{{ end }}
+{{- $lede := .Description }}
+{{- if $isRelease }}{{ $lede = .Params.intro | default "" }}{{ end }}
+{{ partial "ui/page-header.html" (dict
+  "eyebrow" (partial "news/label.html" .)
+  "title" (.Title | htmlEscape)
+  "lede" ($lede | htmlEscape)
+  "sticker" $sticker
+  "tint" $tint) }}
+
+<section class="py-10 sm:py-14">
+  {{ partial "ui/container-open.html" (dict "class" "grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-start") }}
+    <article class="min-w-0 max-w-3xl">
+      {{- if $isRelease }}
+      <div class="tint-card tint-{{ $tint }} p-6 sm:p-8">
+        {{ partial "news/release-lists.html" (dict "page" . "h" 2) }}
+      </div>
+      {{- else }}
+      <div class="md-prose">{{ .Content }}</div>
+      {{- end }}
+    </article>
+
+    <aside class="space-y-5 lg:sticky lg:top-24">
+      <a href="{{ with .Parent }}{{ partial "clean-url.html" .RelPermalink }}{{ end }}" class="card card-hover group flex items-center gap-2 p-5 text-[14.5px] font-semibold text-coral">{{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4 transition group-hover:-translate-x-0.5") }}{{ T "news_back" }}</a>
+      {{ partial "news/side-cards.html" . }}
+    </aside>
+  </div>
+</section>
+{{- end }}

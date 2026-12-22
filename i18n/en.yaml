@@ -162,11 +162,24 @@ contrib_cta_title: "Say aloha on GitHub."
 contrib_cta_body: "Star the repository, pick an issue, or just drop by and say hi. We're glad you're here."
 contrib_cta_github: "Open Aloha Social on GitHub"
 
-# ------------------------------------------------------------ what's new
-news_eyebrow: "What's new"
-news_title: "Release notes."
-news_lede: "The latest Aloha Social releases in plain words. Every release also has full notes on GitHub."
-news_sticker: "Release notes without the jargon"
+# ------------------------------------------------------------------ news
+# /news and its feed are English only, so these strings have no German twins.
+news_eyebrow: "News"
+news_title: "Releases, press and news."
+news_lede: "Everything new in Aloha Social, newest first: release notes in plain words, press releases and other announcements."
+news_sticker: "Also as an RSS feed"
+news_kind_release: "Release notes"
+news_kind_press: "Press release"
+news_kind_news: "News"
+news_release_title: "Aloha Social {{ .Version }}: {{ .Title }}"
+news_read_press: "Read the press release"
+news_read_more: "Read more"
+news_back: "All news"
+news_feed_title: "Follow along"
+news_feed_body: "Get new releases and announcements in your feed reader."
+news_feed_link: "Subscribe with RSS"
+news_press_title: "For journalists"
+news_press_body: 'Questions and interview requests go to <a href="mailto:{{ .Email }}" class="font-semibold text-coral hover:underline">{{ .Email }}</a>.'
 news_version: "Version {{ .Version }}"
 # A Go time layout; Hugo puts the month name in the page's language.
 news_date_format: "2 January 2006"
@@ -196,5 +209,5 @@ impressum_privacy_text: "The controller for the processing of personal data on t
 impressum_disputes: "Consumer dispute resolution"
 impressum_disputes_text: "We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board (§ 36 VSBG)."
 news_coming_soon: "Coming soon"
-news_index_title: "All releases"
+news_index_title: "All news"
 news_full_changelog: "Full changelog on GitHub"

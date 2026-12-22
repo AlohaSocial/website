@@ -1,0 +1,32 @@
+{{- /* One item on /news. Release notes show in full; a press release or other news
+       shows its lead and a link to its own page. dict "page" <page> "first" bool. */ -}}
+{{- $p := .page -}}
+{{- $kind := $p.Params.newsType | default "news" -}}
+{{- $isRelease := eq $kind "release" -}}
+{{- $tint := $p.Params.tint | default (cond (eq $kind "press") "sea" "coral") -}}
+{{- $icon := "sparkles" }}{{ if eq $kind "press" }}{{ $icon = "file-text" }}{{ else if not $isRelease }}{{ $icon = "info" }}{{ end -}}
+{{- /* Release ids stay as on the old /whats-new page (#v0-24-1). */ -}}
+{{- $id := $p.File.ContentBaseName }}{{ if $isRelease }}{{ $id = printf "v%s" (replace $p.Params.version "." "-") }}{{ end -}}
+{{- $href := partial "clean-url.html" $p.RelPermalink -}}
+<li class="news-item" id="{{ $id }}">
+  <span class="news-dot tint-{{ $tint }}" aria-hidden="true">{{ partial "icon.html" (dict "name" $icon "class" "size-5" "stroke" 2) }}</span>
+  <article class="tint-card tint-{{ $tint }} p-6 sm:p-8">
+    {{- if .first }}
+    <span class="mascot-news">{{ partial "mascot.html" (dict "mood" "party" "size" "100%") }}</span>
+    {{- end }}
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="sticker sticker-right tint-{{ $tint }}" style="font-size:.85rem;padding:.25rem .8rem">{{ if $isRelease }}{{ T "news_version" (dict "Version" $p.Params.version) }}{{ else }}{{ partial "news/label.html" $p }}{{ end }}</span>
+      {{ partial "news/when.html" $p }}
+    </div>
+    <h2 class="mt-5 text-[1.85rem] leading-tight text-ink-strong"><a href="{{ $href }}" class="transition hover:text-coral">{{ $p.Title }}</a></h2>
+    {{- if $isRelease }}
+    {{- with $p.Params.intro }}
+    <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ . }}</p>
+    {{- end }}
+    {{ partial "news/release-lists.html" (dict "page" $p "h" 3) }}
+    {{- else }}
+    <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ $p.Description }}</p>
+    <a href="{{ $href }}" class="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral hover:underline">{{ if eq $kind "press" }}{{ T "news_read_press" }}{{ else }}{{ T "news_read_more" }}{{ end }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    {{- end }}
+  </article>
+</li>

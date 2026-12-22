@@ -161,17 +161,6 @@ contrib_cta_title: "Sag Aloha auf GitHub."
 contrib_cta_body: "Gib dem Repository einen Stern, schnapp dir ein Issue oder schau einfach vorbei und sag Hallo. Schön, dass du da bist."
 contrib_cta_github: "Aloha Social auf GitHub öffnen"
 
-# ------------------------------------------------------------ what's new
-news_eyebrow: "Neuigkeiten"
-news_title: "Versionshinweise."
-news_lede: "Die neuesten Versionen von Aloha Social in einfachen Worten. Zu jeder Version gibt es außerdem ausführliche Hinweise auf GitHub."
-news_sticker: "Versionshinweise ohne Fachchinesisch"
-news_version: "Version {{ .Version }}"
-news_date_format: "2. January 2006"
-news_full_notes: "Alle Versionshinweise auf GitHub (Englisch)"
-news_next_title: "Was kommt als Nächstes?"
-news_next_body: 'Die nächste Version entsteht offen, und das <a href="/docs/user" class="font-semibold text-coral hover:underline">Benutzerhandbuch</a> (auf Englisch) beschreibt sie schon. Schau der Arbeit auf <a href="https://github.com/AlohaSocial/social" target="_blank" rel="noopener noreferrer" class="font-semibold text-coral hover:underline">GitHub</a> zu, oder <a href="{{ .Contribute }}" class="font-semibold text-coral hover:underline">gestalte sie mit</a>.'
-
 # ---------------------------------------------------------- documentation
 docs_sticker: "Für Menschen geschrieben"
 docs_user_title: "Benutzerhandbuch"
@@ -191,6 +180,3 @@ impressum_privacy: "Datenschutz"
 impressum_privacy_text: "Verantwortlicher für die Verarbeitung personenbezogener Daten auf dieser Website im Sinne von Art. 4 Nr. 7 DSGVO ist {{ .Name }}, unter der oben genannten Anschrift. Fragen zu deinen Daten und Anträge nach Art. 15 bis 22 DSGVO richtest du an {{ .Email }}. Die [Datenschutzerklärung]({{ .Privacy }}) erklärt, was verarbeitet wird, auf welcher Rechtsgrundlage und wie lange, und dein Recht auf Beschwerde bei einer Aufsichtsbehörde."
 impressum_disputes: "Verbraucherstreitbeilegung"
 impressum_disputes_text: "Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG)."
-news_coming_soon: "Bald verfügbar"
-news_index_title: "Alle Versionen"
-news_full_changelog: "Vollständiges Änderungsprotokoll auf GitHub"

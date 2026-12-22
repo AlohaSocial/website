@@ -1,0 +1,8 @@
+{{- /* An item's title for the feed and the browser tab: release notes get their
+       version in front ("Aloha Social 0.24.1: Smoother timelines…") unless the
+       title already names it. Input: the page. */ -}}
+{{- $t := .Title -}}
+{{- with .Params.version -}}
+  {{- if not (strings.Contains $t .) }}{{ $t = T "news_release_title" (dict "Version" . "Title" $t) }}{{ end -}}
+{{- end -}}
+{{- return $t -}}

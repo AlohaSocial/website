@@ -1,0 +1,45 @@
+{{- /* The news feed, /news/index.xml (RSS 2.0, English only). It has what /news
+       has, except an upcoming release that is not out yet: every item in full,
+       with absolute links so feed readers can follow them. */ -}}
+{{- $items := (where .Pages "Params.upcoming" "!=" true).ByDate.Reverse -}}
+{{- $base := strings.TrimSuffix "/" site.BaseURL -}}
+{{- $self := partial "canonical.html" . -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Params.feedTitle | default .Title }}</title>
+    <link>{{ $self }}</link>
+    <description>{{ .Description }}</description>
+    <language>en</language>
+    {{- with $items }}
+    <lastBuildDate>{{ (index . 0).Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    <atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml"/>
+    {{- end }}
+    <image>
+      <url>{{ $base }}/brand/mark-192.png</url>
+      <title>{{ .Params.feedTitle | default .Title }}</title>
+      <link>{{ $self }}</link>
+    </image>
+    {{- range $items }}
+    {{- $link := partial "canonical.html" . }}
+    {{- $body := "" }}
+    {{- if eq .Params.newsType "release" }}
+      {{- $body = partial "news/feed-release.html" . }}
+    {{- else }}
+      {{- $body = printf "<p>%s</p>%s" (.Description | htmlEscape) (string .Content) }}
+    {{- end }}
+    {{- $body = replace $body "href=\"/" (printf "href=\"%s/" $base) }}
+    {{- $body = replace $body "src=\"/" (printf "src=\"%s/" $base) }}
+    <item>
+      <title>{{ partial "news/full-title.html" . }}</title>
+      <link>{{ $link }}</link>
+      <guid isPermaLink="true">{{ $link }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <category>{{ partial "news/label.html" . }}</category>
+      <description>{{ $body | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

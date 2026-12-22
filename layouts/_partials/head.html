@@ -26,6 +26,10 @@
 <meta name="application-name" content="{{ site.Title }}">
 <meta name="keywords" content="{{ with $keywords }}{{ delimit . "," }}{{ else }}{{ T "meta_keywords" }}{{ end }}">
 <link rel="canonical" href="{{ $canonical }}">
+{{- /* Every page, in every language, names the one news feed (English, /news/index.xml). */}}
+{{- with partial "news/feed-url.html" . }}
+<link rel="alternate" type="application/rss+xml" title="Aloha Social news" href="{{ . }}">
+{{- end }}
 {{- /* The same page in every language (English is x-default), when it has a translation. */}}
 {{- if and (not $is404) (gt (len .AllTranslations) 1) }}
 {{- range .AllTranslations }}

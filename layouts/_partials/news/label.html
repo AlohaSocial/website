@@ -1,0 +1,4 @@
+{{- /* What a news item is, for its sticker and the feed's category: "Release notes",
+       "Press release" or "News" (front-matter "newsType"). Input: the page. */ -}}
+{{- $l := T (printf "news_kind_%s" (.Params.newsType | default "news")) -}}
+{{- return $l -}}

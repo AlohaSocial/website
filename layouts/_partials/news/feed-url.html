@@ -1,0 +1,9 @@
+{{- /* The absolute URL of the news feed (/news/index.xml). The news section exists
+       in English only, so it is looked up in the default language's site; every
+       language links to that one feed. "" when the section is missing.
+       Call it as (partial "news/feed-url.html" .). */ -}}
+{{- $u := "" -}}
+{{- with (index (partial "sites.html" .) 0).GetPage "/news" -}}
+  {{- with .OutputFormats.Get "rss" }}{{ $u = .Permalink }}{{ end -}}
+{{- end -}}
+{{- return $u -}}

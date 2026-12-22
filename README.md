@@ -4,7 +4,7 @@ The website for [Aloha Social](https://github.com/AlohaSocial), a fully open-sou
 
 The site is in English (at the root) and German (under `/de/`).
 
-The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, What's new, Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
+The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, News (`/news`: release notes, press releases and other news, English only, with an RSS feed at `/news/index.xml` that every page names in its `<head>`), Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
 
 ## Stack
 
@@ -28,7 +28,7 @@ hugo --gc --minify   # the site in public/
 ## Project structure
 
 ```
-content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, about + legal pages; German twins as *.de.md
+content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, news/ (English only), about + legal pages; German twins as *.de.md
 i18n/            # en.yaml, de.yaml — interface strings for the templates
 source/upstream/ # User-Guide.md, Admin.md — synced from AlohaSocial/social, never hand-edit
 source/de/       # the German translations of those two guides, edited here
