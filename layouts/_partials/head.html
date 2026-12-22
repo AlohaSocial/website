@@ -7,10 +7,18 @@
 {{- if $is404 }}{{ $description = site.Params.description }}{{ end -}}
 {{- /* Canonical URLs carry no ".html", as on the Next.js site. */ -}}
 {{- $canonical := partial "canonical.html" . -}}
-{{- /* Content pages get their own Open Graph title and description; the home
-       and 404 pages use the site-wide block. */ -}}
-{{- $og := .Params.og -}}
-{{- if and (not $og) (eq .Layout "markdown-page") }}{{ $og = dict "title" .Title "description" .Description }}{{ end -}}
+{{- /* Open Graph (link previews): every page shares its own title and description,
+       the home and 404 pages the site-wide ones. Front matter "og" (title,
+       description, image, imageWidth, imageHeight, type) overrides them. News
+       items are articles with their date; release notes carry their version. */ -}}
+{{- $og := .Params.og | default dict -}}
+{{- $isNews := and .IsPage (eq .Section "news") -}}
+{{- $ogTitle := $siteTitle -}}
+{{- if not (or .IsHome $is404) }}{{ $ogTitle = .Params.metaTitle | default .Title }}{{ end -}}
+{{- if $isNews }}{{ $ogTitle = partial "news/full-title.html" . }}{{ end -}}
+{{- with $og.title }}{{ $ogTitle = . }}{{ end -}}
+{{- $ogDesc := $description }}{{ with $og.description }}{{ $ogDesc = . }}{{ end -}}
+{{- $ogType := "website" }}{{ if $isNews }}{{ $ogType = "article" }}{{ end }}{{ with $og.type }}{{ $ogType = . }}{{ end -}}
 {{- $keywords := .Params.keywords -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,37 +48,29 @@
 <link rel="alternate" hreflang="x-default" href="{{ partial "canonical.html" . }}">
 {{- end }}{{ end }}
 {{- end }}
-{{- with $og }}
-{{- with .title }}
-<meta property="og:title" content="{{ . }}">
-{{- end }}
-{{- with .description }}
-<meta property="og:description" content="{{ . }}">
-{{- end }}
-{{- with .image }}
-<meta property="og:image" content="{{ . | absURL }}">
-{{- end }}
-{{- with .imageWidth }}
-<meta property="og:image:width" content="{{ . }}">
-{{- end }}
-{{- with .imageHeight }}
-<meta property="og:image:height" content="{{ . }}">
-{{- end }}
-{{- with .type }}
-<meta property="og:type" content="{{ . }}">
-{{- end }}
-{{- else }}
-<meta property="og:title" content="{{ $siteTitle }}">
-<meta property="og:description" content="{{ site.Params.description }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $ogDesc }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:locale" content="{{ site.Language.Params.ogLocale }}">
+{{- with $og.image }}
+<meta property="og:image" content="{{ . | absURL }}">
+{{- with $og.imageWidth }}
+<meta property="og:image:width" content="{{ . }}">
+{{- end }}
+{{- with $og.imageHeight }}
+<meta property="og:image:height" content="{{ . }}">
+{{- end }}
+{{- else }}
 <meta property="og:image" content="{{ site.Params.ogImage | absURL }}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ T "og_image_alt" }}">
-<meta property="og:type" content="website">
+{{- end }}
+<meta property="og:type" content="{{ $ogType }}">
+{{- if and $isNews (not .Params.upcoming) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
 {{- /* X reads the og: tags above for title, description and picture. */}}
 <meta name="twitter:card" content="summary_large_image">

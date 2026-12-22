@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /static/
-Disallow: /*.json$
-Disallow: /*?*
 
 Sitemap: https://aloha.social/sitemap.xml
-Host: aloha.social

@@ -12,7 +12,9 @@ set -eu
 out="${1:-public}"
 hugo --gc --minify --panicOnWarning --noBuildLock -d "$out"
 list=$(mktemp)
-find "$out" -type f -name '*.html' ! -name index.html ! -path "$out/404.html" > "$list"
+# Every language's 404.html stays a file: the web server serves it for pages that
+# don't exist (ErrorDocument 404 /404.html, /de/404.html …).
+find "$out" -type f -name '*.html' ! -name index.html ! -name 404.html > "$list"
 while IFS= read -r f; do
   dir="${f%.html}"
   mkdir -p "$dir"
