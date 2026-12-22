@@ -1,0 +1,24 @@
+{{- /* Every language, for the language menu, in weight order (English first). Each is
+       dict "lang" "label" (its own name, "Français") "url" "title" "current" (bool).
+       "url" is this page in that language when it has a translation, else that
+       language's home (always so on the 404 page, and for the English-only /news);
+       "title" says which, in that language (languages.<lang>.params.switchTitle and
+       switchHome in hugo.toml). Call it as (partial "lang-targets.html" .). */ -}}
+{{- $page := . -}}
+{{- $cur := site.Language.Lang -}}
+{{- $out := slice -}}
+{{- range partial "sites.html" . -}}
+  {{- $l := .Language.Lang -}}
+  {{- $url := partial "clean-url.html" .Home.RelPermalink -}}
+  {{- $title := .Language.Params.switchHome -}}
+  {{- if eq $l $cur -}}
+    {{- if ne $page.Kind "404" }}{{ $url = partial "clean-url.html" $page.RelPermalink }}{{ end -}}
+    {{- $title = "" -}}
+  {{- else if ne $page.Kind "404" -}}
+    {{- range $page.Translations }}{{ if eq .Language.Lang $l }}
+      {{- $url = partial "clean-url.html" .RelPermalink }}{{ $title = .Language.Params.switchTitle }}
+    {{- end }}{{ end -}}
+  {{- end -}}
+  {{- $out = $out | append (dict "lang" $l "label" .Language.Params.label "url" $url "title" $title "current" (eq $l $cur)) -}}
+{{- end -}}
+{{- return $out -}}

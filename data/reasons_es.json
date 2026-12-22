@@ -1,0 +1,297 @@
+{
+  "BOILERPLATE": {
+    "intro": "Aloha Social es una red social totalmente de código abierto.",
+    "bullets": [
+      "Cada usuario recibe una cuenta que llega a toda la web social abierta: hoy a Mastodon, Pixelfed, PeerTube, GoToSocial y Akkoma, y también a Bluesky y Eurosky.",
+      "Reúne publicaciones, fotos, Shorts y canales de vídeo en una sola app diseñada con cuidado, sobre una infraestructura que controla la propia organización.",
+      "Hay apps de Aloha Social para móvil y escritorio en todas las plataformas principales.",
+      "No hay publicidad, ni rastreo, ni perfiles de ningún tipo.",
+      "Un feed personalizado opcional muestra abiertamente sus prioridades. Puedes cambiarlas en cualquier momento o desactivar el feed por completo.",
+      "Aloha Social es totalmente de código abierto y está diseñado con cuidado. Todo está federado, sin ninguna instancia central.",
+      "Aloha Social se puede activar en cualquier servidor Nextcloud con unos pocos clics. Puede funcionar junto con el resto de Nextcloud y sus funciones de colaboración, o de forma totalmente independiente, con todas las demás funciones de Nextcloud desactivadas.",
+      "Herramientas potentes te ayudan a pasarte a Aloha Social desde otras plataformas, y a irte después a otros servidores o plataformas."
+    ]
+  },
+  "HEADLINE_FIGURES": [
+    {
+      "value": "0",
+      "label": "anuncios o contenidos pagados"
+    },
+    {
+      "value": "881",
+      "label": "emojis animados, servidos desde tu propio servidor"
+    },
+    {
+      "value": "2 GB",
+      "label": "tamaño máximo de vídeo por publicación"
+    },
+    {
+      "value": "5",
+      "label": "formas de entrar: web, Android, Apple, escritorio y terminal, con una sola cuenta"
+    }
+  ],
+  "PITCH": "Aloha Social es la red social abierta que une a las personas entre plataformas, sin renunciar al control, a la privacidad ni a la diversión.",
+  "PROOF_POINTS": [
+    {
+      "fact": "Funciona con",
+      "value": "Mastodon, Pixelfed, PeerTube, GoToSocial, Akkoma y otros servidores ActivityPub; Bluesky y Eurosky cuando la administración lo configura"
+    },
+    {
+      "fact": "Apps",
+      "value": "App web en cualquier navegador moderno; apps nativas para Android y las plataformas de Apple; una app de escritorio para Windows, macOS y Linux; aloha para el terminal"
+    },
+    {
+      "fact": "Emojis animados integrados (sin Giphy ni Tenor)",
+      "value": "881, Google Noto, CC BY 4.0"
+    },
+    {
+      "fact": "Tamaño máximo de vídeo",
+      "value": "2 GB"
+    },
+    {
+      "fact": "Licencias",
+      "value": "App de servidor: AGPL-3.0-or-later; apps para Android y Apple y aloha para el terminal: MIT; app de escritorio: GPL-3.0-or-later"
+    },
+    {
+      "fact": "Requisitos",
+      "value": "Nextcloud 34 a 36, PHP 8.3 a 8.5"
+    },
+    {
+      "fact": "Código fuente",
+      "value": "github.com/AlohaSocial/social"
+    }
+  ],
+  "REASON_COUNT": 16,
+  "STORY": {
+    "intro": "Las redes sociales deberían girar en torno a las personas, no a las plataformas. Las redes de hoy están construidas en torno a la publicidad, el rastreo y la captación de atención. Aloha Social es diferente: una red social abierta e independiente, construida en torno a las personas, la libertad y la diversión. Sin publicidad. Sin rastreo. Sin algoritmos manipuladores.",
+    "why_title": "¿Por qué?",
+    "why": [
+      "El mundo necesita con urgencia una red social nueva y mejor. Las redes dominantes están en manos de unas pocas empresas muy ricas, interesadas en manipular el comportamiento y las opiniones de sus usuarios. Las alternativas actuales, Mastodon y Bluesky, hacen muchas cosas bien, pero todavía no han llegado al gran público. Creemos que hay sitio para una red nueva, construida sobre los protocolos federados existentes y compatible con las redes de Mastodon, Bluesky y Eurosky.",
+      "Aloha Social es una red social nueva y mejor. Se centra en el bienestar digital de sus usuarios, con el objetivo de amplificar los contenidos y los sentimientos buenos y divertidos, en lugar de las emociones negativas de las que se alimentan otras redes. Es muy fácil de usar y está hecha para todo el mundo, no solo para entusiastas de la tecnología: las interfaces de redes como Mastodon no son lo bastante amigables. Admite todas las formas modernas de red social, desde el microblogging de texto hasta compartir fotos, vídeos y vídeos cortos. Está totalmente federada y descentralizada, sin añadir complejidad para sus usuarios. No parte de cero: forma parte del Fediverso y habla ActivityPub y AT Protocol, así que es totalmente compatible con Mastodon, Bluesky, Eurosky, Pixelfed, PeerTube y otros. Es totalmente de código abierto y no muestra publicidad."
+    ]
+  },
+  "REASON_GROUPS": [
+    {
+      "id": "big-picture",
+      "index": "01",
+      "title": "La visión general",
+      "blurb": "Qué es Aloha Social, dónde funciona y a quién pertenece.",
+      "reasons": [
+        {
+          "number": 1,
+          "title": "Tu Nextcloud se convierte en un servidor de red social, integrado en todo el espacio de trabajo.",
+          "bullets": [
+            "Aloha Social es una app de Nextcloud, no otro servicio más que mantener.",
+            "Cada usuario recibe una identidad social, @you@your.cloud, sin cuenta nueva ni contraseña nueva.",
+            "Usa el inicio de sesión que la gente ya tiene, incluido el inicio de sesión único y la autenticación en dos pasos.",
+            "Los enlaces a publicaciones muestran una vista previa en Talk, Text y Deck.",
+            "Las publicaciones aparecen en la búsqueda unificada de Nextcloud.",
+            "Las notificaciones usan la campana de Nextcloud y su resumen por correo.",
+            "Las traducciones usan el propio proveedor de traducción de la organización."
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Todos los formatos en una sola app.",
+          "bullets": [
+            "Publicaciones cortas de texto, con encuestas, avisos de contenido, publicaciones programadas, el idioma de la publicación, emojis personalizados y tarjetas de color.",
+            "Citas, con el permiso de la autora o el autor original.",
+            "Se pueden adjuntar archivos de cualquier tipo habitual: PDF, documentos de oficina, EPUB y ZIP.",
+            "Fotos para fotógrafos: álbumes (colecciones), cuadrículas de fotos, etiquetas de personas, puntos focales que se recortan bien en otros servidores y siete ajustes antes de publicar.",
+            "Una página de portfolio pública para poner en tu currículum.",
+            "Las fotos HEIC y los vídeos .mov del iPhone se convierten automáticamente.",
+            "Shorts en un feed vertical a pantalla completa, con un estudio en el navegador: graba con cuenta atrás o sube un vídeo, recórtalo, elige el fotograma de portada, añade stickers y publica con hashtags en tendencia a un toque.",
+            "Los Shorts de 24 horas pueden desaparecer al cabo de un día, solo los ven tus seguidores, muestran quién los ha visto y también aparecen en la barra de historias de Pixelfed.",
+            "Canales de vídeo que funcionan con PeerTube en ambos sentidos: los vídeos publicados en Aloha Social se publican como vídeos reales de un canal de PeerTube, y los vídeos de PeerTube se reproducen en Aloha Social con capítulos y la opción de seguir viendo.",
+            "Vídeos de hasta 2 GB y un feed RSS para cada canal, para apps de pódcast."
+          ],
+          "body": "Lo que normalmente requiere Mastodon, Instagram, TikTok y YouTube juntos, con una sola cuenta y un solo perfil."
+        },
+        {
+          "number": 3,
+          "title": "Una cuenta para todo el mundo, en toda la web social abierta.",
+          "bullets": [
+            "Aloha Social se comunica con Mastodon, Bluesky, Eurosky, Pixelfed, PeerTube, GoToSocial y Akkoma.",
+            "Desde allí se puede seguir, responder, citar e impulsar a los usuarios de Aloha Social, y los usuarios de Aloha Social pueden hacer lo mismo a su vez.",
+            "El público, los miembros o los clientes pueden tener una cuenta solo social, sin acceso a archivos, chat ni nada más.",
+            "El registro puede ser abierto, requerir aprobación o funcionar por invitación."
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Compatibilidad total con Bluesky, Eurosky y el Fediverso.",
+          "bullets": [
+            "Cuando la administración lo activa, cada cuenta de Aloha Social es también una cuenta en Bluesky y Eurosky, alojada en su propio servidor, con un identificador como you.your.cloud. No hace falta ningún registro adicional ni contraseña de app.",
+            "La gente de Bluesky y Eurosky puede encontrar a los usuarios de Aloha Social, seguirlos, darles “Me gusta”, responderles y citarlos, y los usuarios de Aloha Social siguen sus cuentas en la misma cronología.",
+            "Las propias apps de Bluesky y Eurosky pueden iniciar sesión en Aloha Social.",
+            "Quienes ya usan Bluesky y Eurosky pueden mudar su cuenta a Aloha Social y conservar a sus seguidores.",
+            "Aloha Social es una de las pocas plataformas conectadas de forma nativa tanto al Fediverso como a la red AT Protocol de Bluesky y Eurosky, sin puente.",
+            "Las apps de Aloha Social para móvil y escritorio también se comunican con otros servidores AT Protocol y ActivityPub.",
+            "Las apps de móvil y escritorio existentes para AT Protocol y ActivityPub pueden conectarse a un servidor de Aloha Social."
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Nuevas apps de Aloha Social para cada plataforma, y las apps que la gente ya usa.",
+          "bullets": [
+            "Nuevas apps nativas para móvil y escritorio: iPhone, iPad, Android, Windows, macOS y Linux, además de Apple Watch, Apple TV y Vision Pro.",
+            "Quien llega por primera vez puede crear una cuenta directamente en la app.",
+            "Las apps de Mastodon, Pixelfed, Bluesky y Eurosky también pueden conectarse.",
+            "Sigue los estándares más recientes de la red: las políticas de notificaciones de Mastodon 4.3 y los controles de citas de Mastodon 4.5."
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Totalmente de código abierto y preparado para crecer.",
+          "bullets": [
+            "Todo Aloha Social es software libre —el servidor bajo la AGPL, las apps bajo las licencias MIT y GPL— y se desarrolla en abierto en github.com/AlohaSocial. Las contribuciones son muy bienvenidas.",
+            "Cualquiera puede ejecutarlo, examinarlo, adaptarlo y contribuir a él.",
+            "No hay núcleo cerrado, ni servicio en la nube propietario, ni dependencia de un proveedor.",
+            "En un servidor de pruebas con 400 000 publicaciones, la cronología de inicio carga en 50 ms.",
+            "Varios procesos de entrega pueden funcionar en paralelo.",
+            "Se puede fijar una cuota de vídeo por cuenta."
+          ]
+        },
+        {
+          "number": 7,
+          "title": "La experiencia de uso y el diseño, lo primero.",
+          "bullets": [
+            "Un diseño bonito, amable y minimalista.",
+            "La complejidad de la federación se oculta todo lo posible.",
+            "Una experiencia divertida y amable, a diferencia de otras redes sociales.",
+            "Un diseño de verdad para el móvil, y un modo oscuro que es el mismo diseño, no un añadido de última hora.",
+            "La app te pide un texto alternativo antes de publicar una imagen sin descripción.",
+            "Una etiqueta ALT en cada imagen con descripción.",
+            "El contenido generado por IA está claramente marcado.",
+            "Navegación completa con el teclado.",
+            "Respeto al ajuste de movimiento reducido del sistema."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calm-social-media",
+      "index": "02",
+      "title": "Redes sociales tranquilas y sanas",
+      "blurb": "Nos aseguramos de que Aloha Social sea un lugar agradable y amable que impulse los sentimientos positivos en lugar del odio.",
+      "reasons": [
+        {
+          "number": 8,
+          "title": "Una moderación que funciona.",
+          "bullets": [
+            "Un proceso de moderación que funciona bien: todo el contenido se puede denunciar, y un equipo distribuido de moderadores se ocupa de ello.",
+            "Las cuentas se pueden silenciar o suspender de forma permanente y las publicaciones se pueden retirar, todo ello registrado en el registro de auditoría de Nextcloud.",
+            "Una cola de revisión para el spam y para la primera publicación de una cuenta.",
+            "Las imágenes con una suma de comprobación conocida se pueden bloquear automáticamente.",
+            "Bloqueos de dominio que también limpian lo que un servidor bloqueado ya había enviado.",
+            "Cada servidor tiene sus propias normas, que sus usuarios aceptan.",
+            "Un panel que muestra qué tal funciona la entrega a otros servidores."
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Tú eliges quién puede llegar a ti.",
+          "bullets": [
+            "Una lista de servidores permitidos y otra de bloqueados para la federación de tu servidor, definidas por la administración o por cada persona.",
+            "Una lista completa de servidores bloqueados, mantenida por la administración o tomada de mastodon.social o de The Bad Space.",
+            "Las cuentas pueden ser privadas por defecto, de modo que los nuevos seguidores necesitan tu aprobación.",
+            "Bloquea todo el contenido que contenga ciertas palabras.",
+            "Silencia conversaciones y filtra las notificaciones que no quieres o que muy probablemente no sean relevantes."
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Sin sorpresas, sin presión, sin secretos.",
+          "bullets": [
+            "El contenido multimedia sensible está marcado y solo se muestra cuando lo confirmas.",
+            "El contenido generado por IA está claramente marcado.",
+            "Los contadores de “Me gusta”, “No me gusta”, seguidores e impulsos están ocultos por defecto.",
+            "Un marcador indica dónde terminan tus publicaciones sin leer, para que sepas cuándo has acabado.",
+            "Las notificaciones pueden llegar en un resumen en lugar de una a una, para que no interrumpan tu vida fuera de la pantalla.",
+            "El feed personalizado opcional muestra abiertamente sus prioridades.",
+            "Puedes cambiarlas o reiniciarlas en cualquier momento, o desactivar el feed."
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Tus datos nunca quedan atrapados.",
+          "bullets": [
+            "Siempre puedes mudarte de un servidor a otro.",
+            "Una cuenta se puede borrar por completo, sin dejar datos atrás."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hosting",
+      "index": "03",
+      "title": "Alojamiento",
+      "blurb": "Gestiona tu propio servidor o encuentra uno amable, y llévate tu historial contigo.",
+      "reasons": [
+        {
+          "number": 12,
+          "title": "Sin terceros.",
+          "bullets": [
+            "Sin servicio de mapas: los lugares de las publicaciones los nombran las personas, no los busca un servicio de geolocalización.",
+            "Sin servicio de GIF: los 881 emojis animados integrados se sirven desde tu propio servidor.",
+            "Sin rastreadores y sin publicidad."
+          ]
+        },
+        {
+          "number": 13,
+          "title": "Alojarlo tú mismo es fácil.",
+          "bullets": [
+            "Cualquiera puede alojar un servidor para sí, para sus amigos, su familia o su organización.",
+            "Si ya tienes un servidor Nextcloud, puedes activar la app Aloha Social con un clic.",
+            "¿Todavía no tienes Nextcloud? Hay varias formas sencillas de instalarlo con Docker o con una máquina virtual, y muchos proveedores ofrecen Nextcloud alojado."
+          ]
+        },
+        {
+          "number": 14,
+          "title": "Consigue una cuenta en un servidor alojado y llévate tu historial contigo.",
+          "bullets": [
+            "Consigue una cuenta a través de amigos o familiares que conozcas, o elige uno de los servidores que aparecen en las apps de móvil y escritorio y que alojan cuentas gratis.",
+            "Los servidores de Aloha Social pueden ofrecer una cantidad de cuentas gratuitas a la comunidad y anunciarlas en aloha.social.",
+            "Las apps de Aloha Social reciben una lista seleccionada de estos servidores, para que la gente pueda encontrar fácilmente un servidor y crear una cuenta gratuita.",
+            "Aloha Social importa publicaciones anteriores, con sus imágenes, desde Mastodon, GoToSocial, Pixelfed y la exportación de datos propia de Instagram.",
+            "Las publicaciones importadas no inundan las cronologías de los seguidores.",
+            "Las cuentas que sigues se pueden importar desde Mastodon, Pixelfed, GoToSocial y Akkoma.",
+            "También se pueden importar canales de PeerTube.",
+            "Una exportación completa con todas las imágenes y vídeos, con la estructura de archivo de Mastodon.",
+            "Las mudanzas de cuenta funcionan en ambos sentidos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "index": "04",
+      "title": "Encontrar personas y hacer crecer tu audiencia",
+      "blurb": "Descubrimiento desde el primer día y estadísticas privadas para creadores.",
+      "reasons": [
+        {
+          "number": 15,
+          "title": "Encuentra personas desde el primer día.",
+          "bullets": [
+            "Busca en varios directorios del Fediverso a la vez. Los servidores de Aloha Social pueden registrarse como proveedores de búsqueda en aloha.social, y todos los servidores de Aloha Social tienen a su disposición una lista seleccionada de proveedores de búsqueda.",
+            "Se te sugieren colegas de tu mismo servidor.",
+            "Los packs de inicio siguen a todo un grupo con un clic. Proceden de Bluesky y de servidores de Mastodon, y los servidores de Aloha Social tienen a su disposición una lista seleccionada para ofrecerla a sus usuarios.",
+            "Hashtags en tendencia, además de lo que se comenta en otros servidores.",
+            "Los relés llenan la cronología de un servidor nuevo."
+          ]
+        },
+        {
+          "number": 16,
+          "title": "Estadísticas privadas para creadores.",
+          "bullets": [
+            "Alcance e interacción de los últimos 30 días, comparados con los 30 anteriores.",
+            "Número de lecturas de cada una de tus publicaciones.",
+            "Las mejores horas para publicar y los hashtags que vale la pena usar.",
+            "Exportación a CSV o JSON.",
+            "Nadie más ve estas cifras."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 {{- /* The links come from the language's menus.main in hugo.toml. An entry with children (Documentation)
        becomes a dropdown; the entry with params.button (Apps & downloads) is the button on the right.
-       The language switch links to the same page in the other language (partial lang-target.html). */ -}}
+       The language menu lists every language and links to this page in it, or to that
+       language's home where the page has no translation (partial lang-targets.html). */ -}}
 {{- $path := .RelPermalink -}}
-{{- $other := partial "lang-target.html" . -}}
+{{- $langs := partial "lang-targets.html" . -}}
 {{- $links := slice }}{{ $button := false -}}
 {{- range site.Menus.main }}{{ if .Params.button }}{{ $button = . }}{{ else }}{{ $links = $links | append . }}{{ end }}{{ end -}}
 <header class="sticky top-0 z-50" data-site-header>
@@ -30,7 +31,14 @@
       </nav>
 
       <div class="ml-auto flex items-center gap-2 xl:ml-0">
-        <a href="{{ $other.url }}" hreflang="{{ $other.lang }}" lang="{{ $other.lang }}" aria-label="{{ $other.label }}" title="{{ $other.title }}" class="hidden h-9 items-center justify-center rounded-full border border-line bg-surface/70 px-2.5 font-mono text-[12px] font-semibold tracking-wide text-muted uppercase transition hover:border-coral hover:text-coral sm:flex">{{ $other.lang }}</a>
+        <details class="nav-menu lang-menu hidden sm:flex" data-nav-menu>
+          <summary aria-label="{{ T "lang_menu" }}: {{ site.Language.Params.label }}" title="{{ T "lang_menu" }}" class="flex h-9 items-center gap-1 rounded-full border border-line bg-surface/70 px-2.5 font-mono text-[12px] font-semibold tracking-wide text-muted uppercase transition hover:border-coral hover:text-coral">{{ site.Language.Lang }}{{ partial "icon.html" (dict "name" "chevron-right" "class" "size-3.5") }}</summary>
+          <div class="nav-menu-panel lang-menu-panel">
+            {{- range $langs }}
+            <a href="{{ .url }}" hreflang="{{ .lang }}" lang="{{ .lang }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if .current }} aria-current="true"{{ end }} class="flex items-center justify-between gap-4 rounded-lg px-3 py-2 text-[14px] font-medium transition {{ if .current }}bg-coral-soft text-coral{{ else }}text-ink hover:bg-surface-2{{ end }}"><span>{{ .label }}</span><span class="font-mono text-[11.5px] uppercase tracking-wide text-muted">{{ .lang }}</span></a>
+            {{- end }}
+          </div>
+        </details>
         <button type="button" data-theme-switch aria-label="{{ T "theme_switch" }}" title="{{ T "theme_switch" }}" class="grid size-9 place-items-center rounded-full border border-line bg-surface/70 text-muted transition hover:border-coral hover:text-coral">
           {{ partial "icon.html" (dict "name" "moon" "class" "size-4 block dark:hidden") }}
           {{ partial "icon.html" (dict "name" "sun" "class" "hidden size-4 dark:block") }}
@@ -63,7 +71,12 @@
         {{- end }}
         {{- end }}
         <div class="mt-2 border-t border-line pt-3">
-          <a href="{{ $other.url }}" hreflang="{{ $other.lang }}" lang="{{ $other.lang }}" title="{{ $other.title }}" class="flex items-center gap-2 rounded-lg px-3 py-3 text-[15px] font-medium text-muted transition hover:bg-surface-2">{{ partial "icon.html" (dict "name" "languages" "class" "size-4") }}{{ $other.label }}</a>
+          <p class="flex items-center gap-2 px-3 pb-1 pt-3 text-[13px] font-medium text-muted">{{ partial "icon.html" (dict "name" "languages" "class" "size-4") }}{{ T "lang_menu" }}</p>
+          <div class="flex flex-wrap gap-1 px-1">
+            {{- range $langs }}
+            <a href="{{ .url }}" hreflang="{{ .lang }}" lang="{{ .lang }}"{{ with .title }} title="{{ . }}"{{ end }}{{ if .current }} aria-current="true"{{ end }} class="rounded-lg px-3 py-2.5 text-[15px] font-medium transition {{ if .current }}bg-coral-soft text-coral{{ else }}text-ink hover:bg-surface-2{{ end }}">{{ .label }}</a>
+            {{- end }}
+          </div>
         </div>
       </nav>
     </div>

@@ -1,6 +1,6 @@
 baseURL = "https://aloha.social/"
-# English is the default language and lives at the root (/why); German lives
-# under /de/ (/de/why). See [languages] below.
+# English is the default language and lives at the root (/why); German, French,
+# Italian and Spanish live under /de/, /fr/, /it/, /es/ (/fr/why). See [languages] below.
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 # Without this, Hugo writes a broken /en/ redirect (index.htmlen/index.html)
@@ -78,6 +78,9 @@ uglyURLs = true
       # Language.Label or Language.Locale.
       label = "English"
       ogLocale = "en_US"
+      # The language menu's link titles, in this language (layouts/_partials/lang-targets.html).
+      switchTitle = "Read this page in English"
+      switchHome = "Go to the English home page"
       tagline = "The social network for your server."
       description = "A calm, open-source social network you run on your own server. One account reaches the Fediverse, Bluesky and Eurosky, with no ads and hidden like counts."
 
@@ -168,6 +171,8 @@ uglyURLs = true
     [languages.de.params]
       label = "Deutsch"
       ogLocale = "de_DE"
+      switchTitle = "Diese Seite auf Deutsch lesen"
+      switchHome = "Zur deutschen Startseite"
       tagline = "Das soziale Netzwerk für deinen Server."
       description = "Ein ruhiges soziales Netzwerk mit offenem Quellcode auf deinem eigenen Server. Ein Konto erreicht Fediverse, Bluesky und Eurosky, ohne Werbung und Like-Zahlen."
 
@@ -248,6 +253,297 @@ uglyURLs = true
       url = "/de/delete-account"
       weight = 60
 
+  # French, Italian and Spanish (since 2026-12-22): like German, every page has a
+  # twin <name>.<lang>.md; the news page and its feed stay English only.
+
+  [languages.fr]
+    label = "Français"
+    weight = 3
+    locale = "fr-FR"
+    title = "Aloha Social"
+    [languages.fr.params]
+      label = "Français"
+      ogLocale = "fr_FR"
+      switchTitle = "Lire cette page en français"
+      switchHome = "Aller à l'accueil en français"
+      tagline = "Le réseau social pour votre serveur."
+      description = "Un réseau social serein et open source, que vous hébergez sur votre propre serveur. Un seul compte pour le Fédivers, Bluesky et Eurosky, sans publicité et sans compteurs de J'aime."
+
+    [[languages.fr.menus.main]]
+      name = "Pourquoi Aloha Social ?"
+      url = "/fr/why"
+      weight = 10
+
+    [[languages.fr.menus.main]]
+      name = "Fonctions"
+      url = "/fr/features"
+      weight = 20
+
+    [[languages.fr.menus.main]]
+      name = "Bien-être"
+      url = "/fr/wellbeing"
+      weight = 30
+
+    [[languages.fr.menus.main]]
+      identifier = "docs"
+      name = "Docs"
+      url = "/fr/docs"
+      weight = 50
+
+    [[languages.fr.menus.main]]
+      parent = "docs"
+      name = "Guide d’utilisation"
+      url = "/fr/docs/user"
+      weight = 10
+
+    [[languages.fr.menus.main]]
+      parent = "docs"
+      name = "Guide d’administration"
+      url = "/fr/docs/admin"
+      weight = 20
+
+    [[languages.fr.menus.main]]
+      name = "Contribuer"
+      url = "/fr/contribute"
+      weight = 54
+
+    [[languages.fr.menus.main]]
+      name = "À propos"
+      url = "/fr/about"
+      weight = 56
+
+    [[languages.fr.menus.main]]
+      name = "Applis"
+      url = "/fr/clients"
+      weight = 60
+      [languages.fr.menus.main.params]
+        button = true
+
+    [[languages.fr.menus.footer]]
+      name = "À propos"
+      url = "/fr/about"
+      weight = 10
+    [[languages.fr.menus.footer]]
+      name = "Contribuer"
+      url = "/fr/contribute"
+      weight = 15
+    [[languages.fr.menus.footer]]
+      name = "News"
+      url = "/news"
+      weight = 17
+    [[languages.fr.menus.footer]]
+      name = "Mentions légales"
+      url = "/fr/imprint"
+      weight = 20
+    [[languages.fr.menus.footer]]
+      name = "Confidentialité"
+      url = "/fr/privacy"
+      weight = 30
+    [[languages.fr.menus.footer]]
+      name = "RGPD"
+      url = "/fr/gdpr"
+      weight = 40
+    [[languages.fr.menus.footer]]
+      name = "Cookies"
+      url = "/fr/cookies"
+      weight = 50
+    [[languages.fr.menus.footer]]
+      name = "Supprimer son compte"
+      url = "/fr/delete-account"
+      weight = 60
+
+  [languages.it]
+    label = "Italiano"
+    weight = 4
+    locale = "it-IT"
+    title = "Aloha Social"
+    [languages.it.params]
+      label = "Italiano"
+      ogLocale = "it_IT"
+      switchTitle = "Leggi questa pagina in italiano"
+      switchHome = "Vai alla home page in italiano"
+      tagline = "Il social network per il tuo server."
+      description = "Un social network tranquillo e open source che gestisci sul tuo server. Un solo account raggiunge il Fediverso, Bluesky ed Eurosky, senza pubblicità e con i Mi piace nascosti."
+
+    [[languages.it.menus.main]]
+      name = "Perché Aloha Social?"
+      url = "/it/why"
+      weight = 10
+
+    [[languages.it.menus.main]]
+      name = "Funzioni"
+      url = "/it/features"
+      weight = 20
+
+    [[languages.it.menus.main]]
+      name = "Benessere"
+      url = "/it/wellbeing"
+      weight = 30
+
+    [[languages.it.menus.main]]
+      identifier = "docs"
+      name = "Guide"
+      url = "/it/docs"
+      weight = 50
+
+    [[languages.it.menus.main]]
+      parent = "docs"
+      name = "Guida utente"
+      url = "/it/docs/user"
+      weight = 10
+
+    [[languages.it.menus.main]]
+      parent = "docs"
+      name = "Guida per gli admin"
+      url = "/it/docs/admin"
+      weight = 20
+
+    [[languages.it.menus.main]]
+      name = "Contribuisci"
+      url = "/it/contribute"
+      weight = 54
+
+    [[languages.it.menus.main]]
+      name = "Chi siamo"
+      url = "/it/about"
+      weight = 56
+
+    [[languages.it.menus.main]]
+      name = "App e download"
+      url = "/it/clients"
+      weight = 60
+      [languages.it.menus.main.params]
+        button = true
+
+    [[languages.it.menus.footer]]
+      name = "Chi siamo"
+      url = "/it/about"
+      weight = 10
+    [[languages.it.menus.footer]]
+      name = "Contribuisci"
+      url = "/it/contribute"
+      weight = 15
+    [[languages.it.menus.footer]]
+      name = "News"
+      url = "/news"
+      weight = 17
+    [[languages.it.menus.footer]]
+      name = "Note legali"
+      url = "/it/imprint"
+      weight = 20
+    [[languages.it.menus.footer]]
+      name = "Privacy"
+      url = "/it/privacy"
+      weight = 30
+    [[languages.it.menus.footer]]
+      name = "GDPR"
+      url = "/it/gdpr"
+      weight = 40
+    [[languages.it.menus.footer]]
+      name = "Cookie"
+      url = "/it/cookies"
+      weight = 50
+    [[languages.it.menus.footer]]
+      name = "Elimina l'account"
+      url = "/it/delete-account"
+      weight = 60
+
+  [languages.es]
+    label = "Español"
+    weight = 5
+    locale = "es-ES"
+    title = "Aloha Social"
+    [languages.es.params]
+      label = "Español"
+      ogLocale = "es_ES"
+      switchTitle = "Leer esta página en español"
+      switchHome = "Ir a la página de inicio en español"
+      tagline = "La red social para tu servidor."
+      description = "Una red social tranquila y de código abierto que alojas en tu propio servidor. Una sola cuenta llega al Fediverso, Bluesky y Eurosky, sin anuncios y con los Me gusta ocultos."
+
+    [[languages.es.menus.main]]
+      name = "¿Por qué Aloha Social?"
+      url = "/es/why"
+      weight = 10
+
+    [[languages.es.menus.main]]
+      name = "Funciones"
+      url = "/es/features"
+      weight = 20
+
+    [[languages.es.menus.main]]
+      name = "Bienestar"
+      url = "/es/wellbeing"
+      weight = 30
+
+    [[languages.es.menus.main]]
+      identifier = "docs"
+      name = "Guías"
+      url = "/es/docs"
+      weight = 50
+
+    [[languages.es.menus.main]]
+      parent = "docs"
+      name = "Guía de uso"
+      url = "/es/docs/user"
+      weight = 10
+
+    [[languages.es.menus.main]]
+      parent = "docs"
+      name = "Guía de administración"
+      url = "/es/docs/admin"
+      weight = 20
+
+    [[languages.es.menus.main]]
+      name = "Colaborar"
+      url = "/es/contribute"
+      weight = 54
+
+    [[languages.es.menus.main]]
+      name = "Sobre nosotros"
+      url = "/es/about"
+      weight = 56
+
+    [[languages.es.menus.main]]
+      name = "Apps y descargas"
+      url = "/es/clients"
+      weight = 60
+      [languages.es.menus.main.params]
+        button = true
+
+    [[languages.es.menus.footer]]
+      name = "Sobre nosotros"
+      url = "/es/about"
+      weight = 10
+    [[languages.es.menus.footer]]
+      name = "Colaborar"
+      url = "/es/contribute"
+      weight = 15
+    [[languages.es.menus.footer]]
+      name = "News"
+      url = "/news"
+      weight = 17
+    [[languages.es.menus.footer]]
+      name = "Aviso legal"
+      url = "/es/imprint"
+      weight = 20
+    [[languages.es.menus.footer]]
+      name = "Privacidad"
+      url = "/es/privacy"
+      weight = 30
+    [[languages.es.menus.footer]]
+      name = "RGPD"
+      url = "/es/gdpr"
+      weight = 40
+    [[languages.es.menus.footer]]
+      name = "Cookies"
+      url = "/es/cookies"
+      weight = 50
+    [[languages.es.menus.footer]]
+      name = "Eliminar la cuenta"
+      url = "/es/delete-account"
+      weight = 60
+
 [sitemap]
   changeFreq = ""
   priority = -1
@@ -255,10 +551,10 @@ uglyURLs = true
 # `hugo server` only. The server build serves /about from about/index.html; Hugo's dev
 # server doesn't, so every extensionless link would 404 locally. Rewrite
 # extensionless paths to their .html file (status 200 = serve, not redirect).
-# The German home (/de, /de/) is de/index.html; it must come first.
+# The homes of the other languages (/de, /fr/…) are <lang>/index.html; they must come first.
 [[server.redirects]]
-  fromRe = '^/de/?$'
-  to = '/de/index.html'
+  fromRe = '^/(de|fr|it|es)/?$'
+  to = '/$1/index.html'
   status = 200
 [[server.redirects]]
   fromRe = '^/([^.]+?)/?$'

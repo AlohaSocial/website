@@ -2,7 +2,7 @@
 
 The website for [Aloha Social](https://github.com/AlohaSocial), a fully open-source social network for Nextcloud. It is a small static site built with [Hugo](https://gohugo.io) alone: no Node, no npm, no other build tools.
 
-The site is in English (at the root) and German (under `/de/`).
+The site is in English (at the root), German (`/de/`), French (`/fr/`), Italian (`/it/`) and Spanish (`/es/`); a language menu in the header switches between them. Only the news page and its feed are English only.
 
 The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, News (`/news`: release notes, press releases and other news, English only, with an RSS feed at `/news/index.xml` that every page names in its `<head>`), Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
 
@@ -10,8 +10,8 @@ The header links to Why Aloha Social?, Features, Well-being, Documentation (User
 
 - **Generator:** Hugo 0.170 or newer. The standard edition is enough; you don't need extended.
 - **Pages:** `content/`. Markdown pages use `layouts/markdown-page.html`; designed pages (home, why, features, clients, contribute, cli) have their own layouts.
-- **Documentation:** the user and admin guides are built from `source/upstream/*.md` (synced from AlohaSocial/social) by `content/docs/_content.gotmpl`, and in German from `source/de/*.md` (translated here) by `content/docs/_content.de.gotmpl`.
-- **Languages:** English and German, set up in `[languages]` in `hugo.toml`. German pages are `content/<name>.de.md`, German interface strings `i18n/de.yaml` (English: `i18n/en.yaml`), German data `data/reasons_de.json` and `data/features_de.json`. The user and admin guides have German translations in `source/de/`.
+- **Documentation:** the user and admin guides are built from `source/upstream/*.md` (synced from AlohaSocial/social) by `content/docs/_content.gotmpl`, and in the other languages from `source/<lang>/*.md` (translated here) by `content/docs/_content.<lang>.gotmpl`.
+- **Languages:** English, German, French, Italian and Spanish, set up in `[languages]` in `hugo.toml`. Translated pages are `content/<name>.<lang>.md`, interface strings `i18n/<lang>.yaml`, data `data/reasons_<lang>.json` and `data/features_<lang>.json`. The user and admin guides have translations in `source/<lang>/`.
 - **Navigation:** `menus.main` (header) and `menus.footer` (footer) of each language in `hugo.toml`.
 - **Styling:** `assets/css/main.css`, compiled from Tailwind CSS 4 and committed. Hugo minifies and fingerprints it.
 - **Fonts:** Fredoka, Public Sans and IBM Plex Mono, self-hosted from `static/fonts`.
@@ -28,11 +28,11 @@ hugo --gc --minify   # the site in public/
 ## Project structure
 
 ```
-content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, news/ (English only), about + legal pages; German twins as *.de.md
+content/         # home, why, features, wellbeing, clients, cli, contribute, docs/, news/ (English only), about + legal pages; translated twins as *.de.md, *.fr.md, *.it.md, *.es.md
 i18n/            # en.yaml, de.yaml — interface strings for the templates
 source/upstream/ # User-Guide.md, Admin.md — synced from AlohaSocial/social, never hand-edit
-source/de/       # the German translations of those two guides, edited here
-data/            # site constants, icons, features, reasons (+ *_de.json in German)
+source/<lang>/   # the translations of those two guides (de, fr, it, es), edited here
+data/            # site constants, icons, features, reasons (+ *_de/_fr/_it/_es.json translations)
 layouts/
 ├── _markup/     # render hooks: links, images, tables
 ├── _partials/   # head, header, footer, logo, icon, toc-flatten, ui/*

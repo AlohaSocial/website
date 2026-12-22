@@ -1,0 +1,458 @@
+{
+  "FEATURES": [
+    {
+      "slug": "write",
+      "metaDescription": "Para cada publicación, elige público, sin listar, solo seguidores o directo. Una respuesta mantiene la audiencia de la publicación a la que responde.",
+      "nav": "Escribir",
+      "index": "01",
+      "title": "Escribe una publicación y elige quién la ve.",
+      "lede": "Para cada publicación, elige público, sin listar, solo seguidores o directo. Una respuesta mantiene la audiencia de la publicación a la que responde, así que basta un vistazo a la audiencia para saber quién la leerá.",
+      "image": "/img/readme/composer.jpg",
+      "card": "/img/readme/cards/composer.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "El editor de Aloha Social con una foto de una canoa adjunta, filtros de foto y una descripción para quienes no pueden verla",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 GB",
+          "label": "tamaño máximo de vídeo, subido por partes"
+        },
+        {
+          "value": "881",
+          "label": "emojis animados, servidos desde tu propio servidor"
+        },
+        {
+          "value": "4",
+          "label": "audiencias para elegir en cada publicación"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Decide quién la ve",
+          "body": "Elige público, sin listar, solo seguidores o directo para cada publicación. Una respuesta mantiene la audiencia de la publicación original y llega a las personas de la conversación. Cada publicación lleva además una etiqueta de idioma."
+        },
+        {
+          "heading": "Imágenes, vídeo y audio",
+          "body": "Añade fotos en JPEG, PNG, GIF, WebP, AVIF o HEIC, además de los formatos de vídeo y audio habituales. Los vídeos grandes se suben por partes, hasta 2 GB cada uno. Tu servidor puede fijar un límite menor.",
+          "bullets": [
+            "Los vídeos en .mov o HEVC se pueden convertir a un MP4 compatible con casi todo, si tu servidor lo ofrece.",
+            "Un vídeo que ya es un MP4 estándar nunca se vuelve a codificar, así que conserva toda su calidad.",
+            "Adjunta también documentos. Los archivos PDF, de texto, Markdown, CSV, ZIP, EPUB, ODF y de Office aparecen como una tarjeta que se puede pulsar para descargarlos.",
+            "Los vídeos que publicas en un canal aparecen también como vídeos de un canal de PeerTube, así que una sola subida llega a ambas audiencias."
+          ]
+        },
+        {
+          "heading": "Privacidad y texto alternativo",
+          "body": "Los datos ocultos de tus fotos, incluida la ubicación GPS, se eliminan antes de guardarlas o enviarlas. Puedes recortar una imagen y ajustar su color antes de publicar.",
+          "bullets": [
+            "Si una imagen no tiene descripción, la app te recuerda que añadas un texto alternativo. Aun así, puedes publicar sin él.",
+            "Haz clic o arrastra una cruz para marcar dónde está el motivo, y así un recorte cuadrado nunca le cortará la cabeza a nadie. Los demás servidores también reciben esta marca, así que recortan bien la imagen.",
+            "Unos marcadores de posición suaves reservan el sitio de cada imagen mientras carga, para que tu cronología no dé saltos."
+          ]
+        },
+        {
+          "heading": "Encuestas, avisos y citas",
+          "body": "Haz una pregunta con una encuesta de hasta cuatro opciones o añade un aviso de contenido a una publicación delicada. Las citas respetan el permiso de la autora o el autor original. Otros servidores pueden mostrar las citas y los emojis personalizados de otra manera.",
+          "bullets": [
+            "El selector de emojis tiene 881 emojis animados de Noto, servidos desde tu propio servidor y no desde Giphy o Tenor.",
+            "Cualquier texto de hasta 120 caracteres puede salir como texto grande sobre una tarjeta de color, y las palabras se pueden seguir buscando.",
+            "Juega un poco con /dice, /flip y /pick. El resultado se decide cuando sale la publicación y se comparte como texto normal, así que quienes leen en Mastodon ven el mismo resultado."
+          ]
+        },
+        {
+          "heading": "Envíala más tarde",
+          "body": "Elige una hora al menos cinco minutos más tarde y “Publicar” se convierte en “Programar”. Tus publicaciones en espera aparecen en Configuración, donde puedes cancelar cualquiera de ellas."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/es/docs/user#writing-a-post",
+          "label": "Escribir una publicación, paso a paso"
+        },
+        {
+          "href": "/es/clients",
+          "label": "Primeros pasos"
+        }
+      ]
+    },
+    {
+      "slug": "read",
+      "metaDescription": "Cambia entre las cuentas que sigues, las personas de tu servidor y las publicaciones de otros servidores. Las fotos y los vídeos tienen sus propias vistas.",
+      "nav": "Leer",
+      "index": "02",
+      "title": "Sigue a tu gente, tu servidor o toda la red.",
+      "lede": "Cambia entre las publicaciones de las cuentas que sigues, las de las personas de tu servidor y las de otros servidores. Las fotos y los vídeos tienen sus propias vistas.",
+      "image": "/img/readme/dark.jpg",
+      "card": "/img/readme/cards/dark.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "La cronología de Aloha Social en modo oscuro, con una publicación de fotos de Yosemite arriba",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "0",
+          "label": "contadores de “Me gusta” y de seguidores visibles por defecto"
+        },
+        {
+          "value": "j k l f b",
+          "label": "atajos de teclado; pulsa ? para verlos todos"
+        },
+        {
+          "value": "30 s",
+          "label": "entre comprobaciones de publicaciones nuevas cuando las actualizaciones en directo están desactivadas"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Para ti, y por qué está ahí cada publicación",
+          "body": "Un feed opcional que mezcla publicaciones que te pueden gustar. Tiene en cuenta las cuentas que sigues, de qué tratan las publicaciones, lo recientes que son y lo que le indicas. Cuando tu servidor está tranquilo, también puede traer publicaciones de otros servidores.",
+          "bullets": [
+            "Cada publicación de “Para ti” te dice por qué está ahí. Tus otras cronologías siguen siendo sencillas.",
+            "Oculta una publicación o pide ver menos cosas parecidas, y cambia de opinión cuando quieras.",
+            "Aprender de lo que lees requiere tu consentimiento. Lo que aprende queda en privado en tu cuenta y nunca se envía a otros servidores.",
+            "Puedes pausar o reiniciar el aprendizaje y exportar tus datos. Tu administrador o administradora decide si se ofrece este feed."
+          ]
+        },
+        {
+          "heading": "Shorts y vídeo vertical",
+          "body": "Los Shorts son vídeos verticales breves. Compártelos como una publicación normal o deja que desaparezcan a las 24 horas.",
+          "bullets": [
+            "Mira vídeos verticales uno tras otro en un feed a pantalla completa.",
+            "Los Shorts temporales son para tus seguidores y desaparecen al cabo de un día.",
+            "Otros servidores pueden mostrarlos de otra manera."
+          ]
+        },
+        {
+          "heading": "Fotos y vídeo",
+          "body": "Explora las publicaciones con imágenes y vídeos en sus propias vistas. Los vídeos de PeerTube se reproducen directamente en la cronología, con capítulos y la opción de seguir viendo. Cada canal tiene un feed RSS que puedes añadir a tu app de pódcast.",
+          "bullets": [
+            "Los vídeos de otros servidores también muestran capítulos y tu progreso, cuando esos servidores los comparten.",
+            "Mira las imágenes y los vídeos en tendencia junto a los temas en tendencia.",
+            "Los canales de vídeo funcionan con PeerTube en ambos sentidos: tus vídeos salen y los suyos se reproducen aquí."
+          ]
+        },
+        {
+          "heading": "Menos competición por cifras",
+          "body": "Los contadores de “Me gusta”, impulsos y seguidores están ocultos por defecto, para que puedas compartir sin perseguir cifras. Puedes mostrarlos si quieres. “Mi feed” sigue en orden cronológico. “Para ti” es opcional, explica sus elecciones y te permite darle tu opinión."
+        },
+        {
+          "heading": "Controla lo que te llega",
+          "body": "Elige qué actividad espera a que la revises en lugar de avisarte. Los resúmenes y las horas de silencio te permiten decidir cuándo llegan las notificaciones. Puedes bloquear, silenciar o filtrar palabras directamente desde un perfil o una publicación."
+        },
+        {
+          "heading": "Teclado y movimiento reducido",
+          "body": "Muévete por la app web con el teclado. Aloha Social respeta el ajuste de movimiento reducido de tu dispositivo. Las publicaciones nuevas llegan en directo y, cuando las actualizaciones en directo no están configuradas, la app las busca cada 30 segundos."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/For-You.md",
+          "label": "Cómo funciona el feed “Para ti” (en inglés)"
+        },
+        {
+          "href": "/es/docs/user#reading",
+          "label": "Leer: feeds, multimedia e hilos"
+        },
+        {
+          "href": "/es/docs/user#keyboard-shortcuts",
+          "label": "Atajos de teclado"
+        }
+      ]
+    },
+    {
+      "slug": "converse",
+      "nav": "Conversar",
+      "index": "03",
+      "title": "Sigue una conversación y responde en el lugar adecuado.",
+      "lede": "Abre una publicación para leer sus respuestas en orden y contestar justo al mensaje que quieres. Las notificaciones y las herramientas de moderación están ahí cuando las necesitas.",
+      "image": "/img/readme/thread.jpg",
+      "card": "/img/readme/cards/thread.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "Una publicación de fotos abierta en su propia página, con quién le ha dado “Me gusta” y las respuestas debajo",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Hilos que mantienen su forma",
+          "body": "Cada respuesta aparece debajo de la publicación a la que contesta, de la más antigua a la más reciente, con una línea al lado para que veas quién habla con quién. Si tu servidor no tiene la publicación a la que contesta una respuesta, la respuesta conserva su lugar en el tiempo en vez de desaparecer. Cuando faltan respuestas, la página te lo dice."
+        },
+        {
+          "heading": "Responder, reaccionar, editar o archivar",
+          "body": "Responde, impulsa, dale “Me gusta” o reacciona con un emoji, y mira quién ha reaccionado con qué.",
+          "bullets": [
+            "Archiva una publicación para quitarla de tu perfil y de las cronologías, las páginas de hashtags y la búsqueda de tu servidor. No se avisa a nadie y puedes recuperarla desde Configuración.",
+            "Edita una publicación, o bórrala y vuelve a escribirla. Antes de que pase nada, el diálogo te avisa de que lo que publiques después será una publicación nueva.",
+            "La línea “Editado” debajo de una publicación abre todas sus versiones.",
+            "Guarda en marcadores las publicaciones a las que quieras volver. Solo tú ves tus marcadores."
+          ]
+        },
+        {
+          "heading": "Traducción, con etiqueta honesta",
+          "body": "Si tu servidor ofrece traducción, puedes traducir una publicación en otro idioma allí mismo. Aloha Social indica el servicio, para que sepas que estás leyendo una traducción automática."
+        },
+        {
+          "heading": "Notificaciones que se portan bien",
+          "body": "Todo está en una sola página, con filtros arriba, una línea “Nuevo” donde lo dejaste, y una serie de “Me gusta” en la misma publicación se muestra como una sola tarjeta con las caras apiladas.",
+          "bullets": [
+            "Una notificación solo cuenta como leída cuando lleva dos segundos en pantalla, no en el momento en que se carga.",
+            "Cinco preguntas deciden quién puede llegar a ti. Responde a cada una con “Permitir” o “Retener para revisión”, y configura los resúmenes y las horas de silencio justo al lado.",
+            "Silencia una conversación sin salir de ella y gestiona las solicitudes de seguimiento directamente desde tus notificaciones."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "/es/docs/user#reading",
+          "label": "Hilos y lectura de publicaciones"
+        },
+        {
+          "href": "/es/docs/user#writing-a-post",
+          "label": "Responder a una publicación"
+        }
+      ]
+    },
+    {
+      "slug": "discover",
+      "nav": "Descubrir",
+      "index": "04",
+      "title": "Encuentra personas y temas en toda la red.",
+      "lede": "Busca personas y hashtags en tu servidor y en los directorios públicos que haya activado tu administración. Los resultados muestran qué directorios han respondido.",
+      "image": "/img/readme/discover.jpg",
+      "card": "/img/readme/cards/discover.jpg",
+      "cardWidth": 1560,
+      "cardHeight": 1008,
+      "alt": "La página Descubrir con una cuadrícula de fotos de personas del servidor",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Busca en los directorios de otros servidores",
+          "body": "Escribe un nombre, un usuario o un tema. Aloha Social consulta directamente los directorios públicos de otros servidores. No necesita una cuenta en ellos ni guarda una copia de nadie. Los directorios que no han respondido aparecen debajo de los resultados, para que una lista corta nunca parezca un Fediverso vacío."
+        },
+        {
+          "heading": "Personas que ya conoces",
+          "body": "Aloha Social puede sugerirte personas de tu propia organización, usando los datos de perfil que ya tiene tu espacio de trabajo. Tu administración gestiona estos ajustes."
+        },
+        {
+          "heading": "Packs de inicio y tendencias",
+          "bullets": [
+            "Packs de inicio: un grupo de cuentas con nombre que puedes seguir con un solo botón. Tu administración puede crear los suyos.",
+            "Hashtags en tendencia en el periodo que elijas, de una hora a diez días. La hora más activa y los diez días más activos son de verdad listas distintas.",
+            "Mira de qué hablan otros servidores y encuentra un hashtag en todos ellos. Las etiquetas se ordenan según cuántos servidores las mencionan, para que un servidor enorme no tape a los demás.",
+            "Imágenes y vídeos en tendencia."
+          ],
+          "body": "En un servidor pequeño, la lista de tendencias solo muestra lo que han publicado hoy unas pocas personas, y en uno nuevo está vacía. Por eso Aloha Social también pregunta a otros servidores y te dice de quién es la respuesta que ves: “muy comentado en mastodon.social y misskey.io” en lugar de una cifra salida de la nada."
+        },
+        {
+          "heading": "Explorar y buscar",
+          "body": "La barra lateral te lleva a los hashtags que sigues, a tus listas y a las tendencias locales. La búsqueda encuentra personas, hashtags y publicaciones que puedes ver."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/es/docs/user#finding-and-following-people",
+          "label": "Directorios, packs de inicio y tendencias"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
+          "label": "Bluesky, y lo que se transmite (en inglés)"
+        }
+      ]
+    },
+    {
+      "slug": "profile",
+      "metaDescription": "Añade un banner, una biografía y datos de perfil. Un enlace recibe una marca de verificado cuando la página que indicas enlaza de vuelta, y las herramientas de tu cuenta están en tu perfil.",
+      "nav": "Perfil",
+      "index": "05",
+      "title": "Un perfil con tus propias palabras y herramientas para tu cuenta.",
+      "lede": "Añade un banner, una biografía y datos de perfil. Un enlace recibe una marca de verificado cuando la página que indicas enlaza de vuelta. Tus publicaciones y las herramientas de tu cuenta están ahí mismo, en tu perfil.",
+      "image": "/img/readme/profile.jpg",
+      "card": "/img/readme/cards/profile.jpg",
+      "cardWidth": 1520,
+      "cardHeight": 980,
+      "alt": "Un perfil con un banner de un fiordo, un retrato, una biografía corta y una cuadrícula de fotos",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Enlaces verificados",
+          "body": "Añade un enlace a tu web o a otro perfil. Cuando esa página enlaza de vuelta a ti, tu enlace recibe una marca. El editor muestra qué enlaces están verificados y cuándo se comprobó cada uno por última vez, y te da la línea que debes pegar en la otra página."
+        },
+        {
+          "heading": "Hashtags destacados y Highlights",
+          "body": "Fija hasta diez hashtags debajo de tu biografía para contar de qué va tu cuenta, con tus propias palabras. El editor empieza con las etiquetas que ya usas más, así que nunca te encuentras con una casilla vacía. Highlights muestra un gráfico de tus publicaciones de doce semanas y las etiquetas a las que siempre vuelves."
+        },
+        {
+          "heading": "Colecciones y cuentas de equipo",
+          "bullets": [
+            "Las colecciones funcionan como los álbumes de Pixelfed y tienen su propia pestaña en tu perfil. Cada una se abre como una página con sus publicaciones, en forma de cuadrícula.",
+            "Conecta una cuenta de equipo a un grupo, y los miembros del grupo podrán publicar desde la cuenta compartida.",
+            "El equipo y la moderación pueden ver quién ha escrito cada publicación. Nadie más puede verlo."
+          ],
+          "body": "Una cuenta de equipo funciona como cualquier otra cuenta. La gente de Mastodon y Pixelfed puede seguirla, la moderación puede ocuparse de ella y tiene sus propios seguidores."
+        },
+        {
+          "heading": "Estadísticas privadas de la cuenta",
+          "body": "Compara tus últimos 30 días con los 30 anteriores, incluido el alcance estimado, las interacciones, los “Me gusta” y los impulsos, con detalles de cada publicación. El informe es solo para ti.",
+          "bullets": [
+            "Descubre qué formatos, días, horas y hashtags han funcionado mejor y cuánta actividad tienen tus seguidores.",
+            "Las cifras salen de lo que tu servidor puede ver. Las notas del informe explican qué puede medir.",
+            "Exporta el informe en CSV o JSON para tus propios registros."
+          ]
+        },
+        {
+          "heading": "Archivos y mudanzas de cuenta",
+          "body": "Importa tus publicaciones y las cuentas que sigues desde los servicios compatibles, y exporta un archivo en un formato compatible con Mastodon. Cuando te mudas a otro servidor, se puede avisar a tus seguidores de adónde te has ido, siempre que ese servidor lo admita. Las publicaciones importadas son copias, y las originales se quedan donde estaban."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/es/docs/user#managing-your-account",
+          "label": "Gestionar tu cuenta"
+        },
+        {
+          "href": "/es/docs/user#writing-a-post",
+          "label": "Escribir una publicación"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Moving.md",
+          "label": "Mudar una cuenta (en inglés)"
+        }
+      ]
+    },
+    {
+      "slug": "safety",
+      "nav": "Seguridad",
+      "index": "06",
+      "title": "Protege tu atención y tu cuenta.",
+      "lede": "Bloquea o silencia cuentas, filtra palabras, decide quién puede llegar a ti y denuncia publicaciones ante tu equipo de moderación.",
+      "image": "/img/readme/settings.jpg",
+      "card": "/img/readme/cards/settings.jpg",
+      "cardWidth": 1720,
+      "cardHeight": 1108,
+      "alt": "Configuración de la cuenta de Aloha Social para la visibilidad predeterminada, la posibilidad de ser descubierto, los filtros y la mudanza de la cuenta",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Tus datos se quedan en tu servidor",
+          "body": "Aloha Social no necesita ningún servicio externo de GIF ni de mapas. Para añadir un lugar a una publicación, lo escribes, así que no se consulta nada fuera. Tu servidor obtiene él mismo las vistas previas de los enlaces y no las pasa a otros servidores.",
+          "bullets": [
+            "Los datos ocultos de las fotos, incluida la ubicación GPS, se eliminan antes de guardar o enviar nada.",
+            "Lo que aprende “Para ti” se queda con tu cuenta en tu servidor y nunca se envía a otros servidores.",
+            "Las notas privadas sobre cuentas solo las ves tú.",
+            "Los 881 emojis animados de Noto del selector de emojis vienen de tu propio servidor, no de Giphy ni de Tenor."
+          ]
+        },
+        {
+          "heading": "Bloquear, silenciar, filtrar",
+          "bullets": [
+            "Bloquear corta la conexión en ambos sentidos y oculta a esa persona en todas partes.",
+            "Silenciar oculta a alguien de tus cronologías, y de tus notificaciones si quieres, sin que lo sepa nunca. Elige una hora, un día, siete días, treinta días o hasta que lo quites.",
+            "Los filtros de palabras funcionan en todas las cronologías de la app. Las publicaciones que coinciden se pliegan tras el nombre del filtro o se quitan del todo, y un filtro puede caducar solo.",
+            "Bloquea un dominio entero solo para ti, silencia una conversación u oculta los impulsos de alguien. O pulsa la campana para enterarte cada vez que publique."
+          ],
+          "body": "No se avisa a nadie y no se borra nada. La parte superior de la página muestra lo que está oculto en ese momento, para que nunca te preguntes por qué a una conversación le faltan partes."
+        },
+        {
+          "heading": "Quién puede llegar a ti",
+          "body": "Decide qué hacer con las notificaciones de personas a las que no sigues, personas que no te siguen, cuentas recién creadas, menciones privadas que no has pedido y cuentas que tu servidor ha limitado. Permite cada grupo o retenlo para revisarlo. Las cuentas nuevas empiezan con ajustes tranquilos."
+        },
+        {
+          "heading": "Denunciar y filtrar",
+          "body": "Denuncia una publicación ante el equipo de moderación de tu servidor. Las denuncias sobre personas de otros servidores se pueden reenviar sin revelar quién eres. Los filtros de palabras ocultan o pliegan las publicaciones que coinciden, y un ajuste te permite ocultar las publicaciones marcadas como generadas por IA."
+        },
+        {
+          "heading": "Para la administración",
+          "body": "El equipo de moderación puede revisar denuncias, limitar o suspender cuentas, retirar publicaciones y deshacer decisiones. Cada acción queda registrada en un registro de auditoría con el nombre de quien moderó. La administración configura las colas de revisión, los bloqueos de dominio y cuánto tiempo se conserva el contenido de otros servidores."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security",
+          "label": "Seguridad y privacidad en la app (en inglés)"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Quién puede llegar a ti, y las solicitudes (en inglés)"
+        }
+      ]
+    },
+    {
+      "slug": "notify",
+      "nav": "Avisos",
+      "index": "07",
+      "title": "Notificaciones que esperan en silencio hasta que importan.",
+      "lede": "Una sola página con filtros arriba, una línea “Nuevo” donde lo dejaste, y cinco preguntas que deciden quién puede llegar a hacer sonar tu campana.",
+      "image": "/img/readme/notifications.jpg",
+      "card": "/img/readme/cards/notifications.jpg",
+      "cardWidth": 1400,
+      "cardHeight": 904,
+      "alt": "La página Actividades con filtros arriba e impulsos nuevos de tus fotos",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 s",
+          "label": "en pantalla antes de que una notificación cuente como leída"
+        },
+        {
+          "value": "5",
+          "label": "preguntas deciden quién puede llegar a ti"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Una página, no un montón",
+          "body": "Filtros arriba —Todo, Menciones, Favoritos, Refuerzos, Seguidos, Encuestas, Ediciones— y una línea “Nuevo” donde lo dejaste. Los “Me gusta” en la misma publicación llegan como una sola tarjeta con las caras apiladas, en lugar de la misma publicación doce veces.",
+          "bullets": [
+            "Una notificación solo cuenta como leída tras dos segundos en pantalla, así que el indicador de tu móvil no se borra por cosas que nunca has visto.",
+            "“A ocho personas les ha gustado tu publicación” llega como una sola línea, no como ocho filas.",
+            "Las apps que entienden las notificaciones agrupadas de Mastodon las muestran igual."
+          ]
+        },
+        {
+          "heading": "Quién puede llegar a ti",
+          "body": "Cinco preguntas sobre quien te escribe: ¿sigues a esa persona?, ¿te sigue?, ¿es nueva aquí?, ¿es una mención privada que no has pedido? y ¿la ha limitado tu servidor? Responde a cada una con “Permitir” o “Retener para revisión” en Configuración → Notificaciones, justo al lado de los resúmenes y las horas de silencio.",
+          "bullets": [
+            "Alguien retenido puede seguir escribiéndote. Todo lo que envía espera agrupado en la parte superior de Actividades, sin campana, sin notificación push y sin correo.",
+            "Decide una sola vez. Si aceptas, queda permitido hasta que cambies de opinión. Si descartas, lo que envió desaparece.",
+            "Las cuentas nuevas empiezan tranquilas: se retienen los desconocidos, las cuentas recién creadas, las menciones privadas no pedidas y las cuentas limitadas.",
+            "Las apps que entienden la política de notificaciones de Mastodon también pueden usarla, incluida su opción de descartar las notificaciones por completo."
+          ]
+        },
+        {
+          "heading": "También suena la campana de tu espacio de trabajo",
+          "body": "Las menciones, los “Me gusta”, los impulsos, los nuevos seguidores, las solicitudes de seguimiento, las ediciones de publicaciones que impulsaste y las encuestas en las que votaste llegan también a las notificaciones de tu espacio de trabajo y a su resumen por correo. Cada una abre Aloha Social, no un servidor remoto.",
+          "bullets": [
+            "Acepta o rechaza una solicitud de seguimiento directamente desde la notificación.",
+            "Silencia una conversación desde el menú de cualquier publicación. El hilo sigue en tus cronologías, pero deja de avisarte hasta que lo vuelvas a activar."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "La política de notificaciones, página a página (en inglés)"
+        },
+        {
+          "href": "/es/docs/user#filtering-out-words",
+          "label": "Silenciar y filtrar"
+        }
+      ]
+    }
+  ],
+  "FEATURE_SLUGS": [
+    "write",
+    "read",
+    "converse",
+    "discover",
+    "profile",
+    "safety",
+    "notify"
+  ]
+}

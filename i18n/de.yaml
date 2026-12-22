@@ -13,9 +13,8 @@ nav_all_docs: "Gesamte Dokumentation"
 theme_switch: "Farbschema wechseln"
 menu_open: "Menü öffnen"
 menu_close: "Menü schließen"
-# The title of the link to the other language is written in that language.
-lang_switch_title: "Read this page in English"
-lang_switch_home: "Go to the English home page"
+# The language menu in the header (its link titles come from hugo.toml).
+lang_menu: "Sprache"
 footer_tagline: "Aloha Social — Open Source, föderiert, selbst gehostet"
 footer_source: "Quellcode auf GitHub"
 footer_free: "Frei und quelloffen"

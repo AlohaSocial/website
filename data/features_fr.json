@@ -1,0 +1,458 @@
+{
+  "FEATURES": [
+    {
+      "slug": "write",
+      "metaDescription": "Pour chaque publication, choisissez public, non listé, abonnés uniquement ou direct. Une réponse garde l’audience de la publication à laquelle elle répond.",
+      "nav": "Écrire",
+      "index": "01",
+      "title": "Écrivez une publication et choisissez qui la voit.",
+      "lede": "Pour chaque publication, choisissez public, non listé, abonnés uniquement ou direct. Une réponse garde l’audience de la publication à laquelle elle répond : un coup d’œil à l’audience vous dit qui la lira.",
+      "image": "/img/readme/composer.jpg",
+      "card": "/img/readme/cards/composer.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "L’éditeur d’Aloha Social avec une photo de canoë jointe, des filtres photo et une description pour les personnes qui ne peuvent pas la voir",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 Go",
+          "label": "taille maximale d’une vidéo, envoyée morceau par morceau"
+        },
+        {
+          "value": "881",
+          "label": "emoji animés, servis depuis votre propre serveur"
+        },
+        {
+          "value": "4",
+          "label": "audiences au choix pour chaque publication"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Dites qui la voit",
+          "body": "Choisissez public, non listé, abonnés uniquement ou direct pour chaque publication. Une réponse garde l’audience de la publication d’origine et va aux personnes de la conversation. Chaque publication porte aussi une indication de langue."
+        },
+        {
+          "heading": "Images, vidéo et audio",
+          "body": "Ajoutez des photos en JPEG, PNG, GIF, WebP, AVIF ou HEIC, ainsi que les formats vidéo et audio courants. Les grandes vidéos sont envoyées morceau par morceau, jusqu’à 2 Go chacune. Votre serveur peut fixer une limite plus basse.",
+          "bullets": [
+            "Les vidéos en .mov ou HEVC peuvent être converties en MP4, un format lu presque partout, si votre serveur le propose.",
+            "Une vidéo qui est déjà un MP4 standard n’est jamais réencodée : elle garde toute sa qualité.",
+            "Joignez aussi des documents. Les fichiers PDF, texte, Markdown, CSV, ZIP, EPUB, ODF et Office apparaissent sous forme de carte, sur laquelle on appuie pour les télécharger.",
+            "Les vidéos que vous publiez sur une chaîne apparaissent aussi comme vidéos d’une chaîne PeerTube : un seul envoi touche les deux publics."
+          ]
+        },
+        {
+          "heading": "Vie privée et texte alternatif",
+          "body": "Les données cachées de vos photos, y compris la position GPS, sont supprimées avant qu’elles ne soient enregistrées ou envoyées. Vous pouvez recadrer une image et ajuster ses couleurs avant de publier.",
+          "bullets": [
+            "Si une image n’a pas de description, un rappel vous invite à ajouter un texte alternatif. Vous pouvez quand même publier sans.",
+            "Cliquez ou faites glisser un viseur pour marquer où se trouve le sujet : un recadrage carré ne coupera jamais la tête de quelqu’un. Les autres serveurs reçoivent aussi ce repère et recadrent correctement.",
+            "Des aperçus flous gardent la place de chaque image pendant son chargement, pour que votre fil ne saute pas."
+          ]
+        },
+        {
+          "heading": "Sondages, avertissements et citations",
+          "body": "Posez une question avec un sondage de quatre options au maximum, ou ajoutez un avertissement de contenu à une publication sensible. Les citations respectent l’autorisation de l’auteur ou de l’autrice d’origine. D’autres serveurs peuvent afficher différemment les citations et les emoji personnalisés.",
+          "bullets": [
+            "Le sélecteur d’emoji propose 881 emoji Noto animés, servis depuis votre propre serveur plutôt que depuis Giphy ou Tenor.",
+            "Tout texte de 120 caractères au plus peut partir en grand sur une carte colorée, et les mots restent trouvables par la recherche.",
+            "Amusez-vous un peu avec /dice, /flip et /pick. Le résultat est fixé au moment où la publication part et partagé en texte simple : les personnes sur Mastodon voient le même résultat."
+          ]
+        },
+        {
+          "heading": "Envoyer plus tard",
+          "body": "Choisissez une heure au moins cinq minutes plus tard, et « Publier » devient « Programmer ». Vos publications en attente sont listées dans les Paramètres, où vous pouvez annuler chacune d’elles."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/fr/docs/user#writing-a-post",
+          "label": "Écrire une publication, étape par étape"
+        },
+        {
+          "href": "/fr/clients",
+          "label": "Bien démarrer"
+        }
+      ]
+    },
+    {
+      "slug": "read",
+      "metaDescription": "Passez des comptes que vous suivez aux personnes de votre serveur et aux publications d’autres serveurs. Photos et vidéos ont leurs propres vues.",
+      "nav": "Lire",
+      "index": "02",
+      "title": "Suivez vos proches, votre serveur ou le réseau tout entier.",
+      "lede": "Passez des publications des comptes que vous suivez à celles des personnes de votre serveur, ou à celles venues d’autres serveurs. Photos et vidéos ont leurs propres vues.",
+      "image": "/img/readme/dark.jpg",
+      "card": "/img/readme/cards/dark.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "Le fil d’Aloha Social en mode sombre, avec en haut une publication photo prise à Yosemite",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "0",
+          "label": "compteurs de « J’aime » et d’abonnés affichés par défaut"
+        },
+        {
+          "value": "j k l f b",
+          "label": "raccourcis clavier ; appuyez sur ? pour tous les voir"
+        },
+        {
+          "value": "30 s",
+          "label": "entre deux vérifications de nouvelles publications quand les mises à jour en direct sont désactivées"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "« Pour vous », et pourquoi chaque publication s’y trouve",
+          "body": "Un fil facultatif qui ajoute des publications susceptibles de vous plaire. Il tient compte des comptes que vous suivez, des sujets des publications, de leur fraîcheur et de vos retours. Quand votre serveur est calme, il peut aussi aller chercher des publications sur d’autres serveurs.",
+          "bullets": [
+            "Chaque publication de « Pour vous » indique pourquoi elle est là. Vos autres fils restent simples.",
+            "Masquez une publication ou demandez à voir moins de choses de ce genre, et changez d’avis quand vous voulez.",
+            "Apprendre de ce que vous lisez nécessite votre consentement. Ce que le fil apprend reste privé, lié à votre compte, et n’est jamais envoyé à d’autres serveurs.",
+            "Vous pouvez mettre l’apprentissage en pause ou le réinitialiser, et exporter vos données. L’administration de votre serveur décide si ce fil est proposé."
+          ]
+        },
+        {
+          "heading": "Shorts et vidéos verticales",
+          "body": "Les Shorts sont de courtes vidéos verticales. Partagez-en un comme une publication normale, ou laissez-le disparaître au bout de 24 heures.",
+          "bullets": [
+            "Regardez des vidéos verticales l’une après l’autre dans un fil en plein écran.",
+            "Les Shorts temporaires sont réservés à vos abonnés et disparaissent au bout d’une journée.",
+            "D’autres serveurs peuvent les afficher différemment."
+          ]
+        },
+        {
+          "heading": "Photos et vidéo",
+          "body": "Parcourez les publications de photos et de vidéos dans leurs propres vues. Les vidéos PeerTube se lisent directement dans le fil, avec les chapitres et « reprendre la lecture ». Chaque chaîne a un flux RSS que vous pouvez ajouter à votre application de podcasts.",
+          "bullets": [
+            "Les vidéos d’autres serveurs affichent aussi les chapitres et votre progression, quand ces serveurs les partagent.",
+            "Voyez les images et vidéos tendance à côté des sujets tendance.",
+            "Les chaînes vidéo fonctionnent avec PeerTube dans les deux sens : vos vidéos partent là-bas, et les leurs se lisent ici."
+          ]
+        },
+        {
+          "heading": "Moins de tableau des scores",
+          "body": "Les compteurs de « J’aime », de boosts et d’abonnés sont masqués par défaut : vous pouvez partager sans courir après les chiffres. Vous pouvez les afficher si vous le souhaitez. « Mon fil » reste dans l’ordre chronologique. « Pour vous » est facultatif, explique ses choix et vous laisse donner votre avis."
+        },
+        {
+          "heading": "Choisissez ce qui vous parvient",
+          "body": "Choisissez quelles activités attendent votre examen au lieu de déclencher une alerte. Les récapitulatifs et les heures calmes vous laissent décider quand les notifications arrivent. Vous pouvez bloquer, masquer ou filtrer des mots directement depuis un profil ou une publication."
+        },
+        {
+          "heading": "Clavier et animations réduites",
+          "body": "Naviguez dans l’app web au clavier. Aloha Social respecte le réglage de votre appareil qui réduit les animations. Les nouvelles publications arrivent en direct ; quand les mises à jour en direct ne sont pas configurées, l’app vérifie toutes les 30 secondes s’il y en a."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/For-You.md",
+          "label": "Comment fonctionne le fil « Pour vous » (en anglais)"
+        },
+        {
+          "href": "/fr/docs/user#reading",
+          "label": "Lire : fils, médias et discussions"
+        },
+        {
+          "href": "/fr/docs/user#keyboard-shortcuts",
+          "label": "Raccourcis clavier"
+        }
+      ]
+    },
+    {
+      "slug": "converse",
+      "nav": "Discuter",
+      "index": "03",
+      "title": "Suivez une conversation et répondez au bon endroit.",
+      "lede": "Ouvrez une publication pour lire ses réponses dans l’ordre et répondre exactement au message voulu. Les notifications et les outils de modération sont là quand vous en avez besoin.",
+      "image": "/img/readme/thread.jpg",
+      "card": "/img/readme/cards/thread.jpg",
+      "cardWidth": 1360,
+      "cardHeight": 880,
+      "alt": "Une publication photo ouverte sur sa propre page, avec les personnes qui l’ont aimée et les réponses en dessous",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Des discussions qui gardent leur forme",
+          "body": "Chaque réponse se place sous la publication à laquelle elle répond, de la plus ancienne à la plus récente, avec une ligne sur le côté pour voir qui parle à qui. Si votre serveur n’a pas la publication à laquelle répond une réponse, celle-ci garde sa place dans le temps au lieu de disparaître. Quand des réponses manquent, la page vous le signale."
+        },
+        {
+          "heading": "Répondre, réagir, modifier ou archiver",
+          "body": "Répondez, boostez, aimez ou réagissez avec un emoji, et voyez qui a réagi avec quoi.",
+          "bullets": [
+            "Archivez une publication pour la retirer de votre profil, des fils, des pages de hashtags et de la recherche sur votre serveur. Personne n’est prévenu, et vous pouvez la restaurer depuis les Paramètres.",
+            "Modifiez une publication, ou supprimez-la et réécrivez-la. Avant que quoi que ce soit ne se passe, la boîte de dialogue vous indique que ce que vous publierez ensuite sera une nouvelle publication.",
+            "La mention « Modifié » sous une publication ouvre toutes ses versions.",
+            "Ajoutez en signet les publications auxquelles vous voulez revenir. Vos signets ne sont visibles que par vous."
+          ]
+        },
+        {
+          "heading": "Une traduction clairement signalée",
+          "body": "Si votre serveur propose la traduction, vous pouvez traduire sur place une publication écrite dans une autre langue. Aloha Social nomme le service utilisé, pour que vous sachiez que vous lisez une traduction automatique."
+        },
+        {
+          "heading": "Des notifications bien élevées",
+          "body": "Tout est sur une seule page, avec des filtres en haut, une ligne « Nouveau » là où vous en étiez, et une série de « J’aime » sur la même publication réunie en une seule carte avec les visages empilés.",
+          "bullets": [
+            "Une notification ne compte comme lue qu’après deux secondes à l’écran, pas dès son chargement.",
+            "Cinq questions décident qui peut vous joindre. Répondez à chacune par « Autoriser » ou « Retenir pour examen », et réglez juste à côté les récapitulatifs et les heures calmes.",
+            "Masquez une conversation sans la quitter, et gérez les demandes d’abonnement directement depuis vos notifications."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "/fr/docs/user#reading",
+          "label": "Discussions et lecture des publications"
+        },
+        {
+          "href": "/fr/docs/user#writing-a-post",
+          "label": "Répondre à une publication"
+        }
+      ]
+    },
+    {
+      "slug": "discover",
+      "nav": "Découvrir",
+      "index": "04",
+      "title": "Trouvez des personnes et des sujets dans tout le réseau.",
+      "lede": "Cherchez des personnes et des hashtags sur votre serveur et dans les annuaires publics que l’administration de votre serveur a activés. Les résultats indiquent quels annuaires ont répondu.",
+      "image": "/img/readme/discover.jpg",
+      "card": "/img/readme/cards/discover.jpg",
+      "cardWidth": 1560,
+      "cardHeight": 1008,
+      "alt": "La page Découvrir avec une grille de photos de personnes du serveur",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Cherchez dans les annuaires d’autres serveurs",
+          "body": "Tapez un nom, un identifiant ou un sujet. Aloha Social interroge directement les annuaires publics d’autres serveurs. Il n’a besoin d’aucun compte chez eux et ne garde de copie de personne. Les annuaires qui n’ont pas répondu sont listés sous les résultats : une liste courte ne donne jamais l’impression d’un Fédivers vide."
+        },
+        {
+          "heading": "Les personnes que vous connaissez déjà",
+          "body": "Aloha Social peut vous suggérer des personnes de votre propre organisation, à partir des informations de profil que votre espace de travail possède déjà. L’administration de votre serveur gère ces réglages."
+        },
+        {
+          "heading": "Packs de démarrage et tendances",
+          "bullets": [
+            "Packs de démarrage : un groupe de comptes portant un nom, que vous pouvez suivre d’un seul bouton. Les administrateurs de votre serveur composent les leurs.",
+            "Les hashtags tendance sur la période de votre choix, d’une heure à dix jours. L’heure la plus active et les dix jours les plus actifs donnent vraiment des listes différentes.",
+            "Voyez de quoi parlent les autres serveurs, et trouvez un hashtag sur tous à la fois. Les tags sont classés selon le nombre de serveurs qui les mentionnent : un serveur géant n’écrase pas les autres.",
+            "Images et vidéos tendance."
+          ],
+          "body": "Sur un petit serveur, la liste des tendances ne montre que ce que quelques personnes ont publié aujourd’hui, et sur un nouveau serveur elle est vide. Aloha Social interroge aussi d’autres serveurs et vous dit de qui vient la réponse : « très actif sur mastodon.social et misskey.io » plutôt qu’un chiffre sorti de nulle part."
+        },
+        {
+          "heading": "Explorer et chercher",
+          "body": "La barre latérale vous mène aux hashtags que vous suivez, à vos listes et aux tendances locales. La recherche trouve les personnes, les hashtags et les publications que vous avez le droit de voir."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/fr/docs/user#finding-and-following-people",
+          "label": "Annuaires, packs de démarrage et tendances"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Atproto-Compatibility.md",
+          "label": "Bluesky, et ce qui passe d’un réseau à l’autre (en anglais)"
+        }
+      ]
+    },
+    {
+      "slug": "profile",
+      "metaDescription": "Ajoutez une bannière, une bio et des informations de profil. Un lien reçoit une coche de vérification quand la page indiquée renvoie vers vous, et vos outils de compte se trouvent sur votre profil.",
+      "nav": "Profil",
+      "index": "05",
+      "title": "Un profil avec vos propres mots, et des outils pour votre compte.",
+      "lede": "Ajoutez une bannière, une bio et des informations de profil. Un lien reçoit une coche de vérification quand la page indiquée renvoie vers vous. Vos publications et vos outils de compte sont là, sur votre profil.",
+      "image": "/img/readme/profile.jpg",
+      "card": "/img/readme/cards/profile.jpg",
+      "cardWidth": 1520,
+      "cardHeight": 980,
+      "alt": "Un profil avec une bannière de fjord, un portrait, une courte bio et une grille de photos",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Liens vérifiés",
+          "body": "Ajoutez un lien vers votre site web ou vers un autre profil. Quand cette page renvoie vers vous, votre lien reçoit une coche. L’éditeur montre quels liens sont vérifiés et quand chacun a été contrôlé pour la dernière fois, et vous donne la ligne à coller sur l’autre page."
+        },
+        {
+          "heading": "Hashtags mis en avant et Highlights",
+          "body": "Épinglez jusqu’à dix hashtags sous votre bio pour dire, avec vos mots, de quoi parle votre compte. L’éditeur part des tags que vous utilisez déjà le plus, pour que vous ne soyez jamais face à une case vide. « Highlights » affiche un graphique de vos publications sur douze semaines et les tags auxquels vous revenez sans cesse."
+        },
+        {
+          "heading": "Collections et comptes d’équipe",
+          "bullets": [
+            "Les collections fonctionnent comme les albums de Pixelfed et ont leur propre onglet sur votre profil. Chacune s’ouvre comme une page de ses publications, affichées en grille.",
+            "Reliez un compte d’équipe à un groupe : les membres du groupe peuvent publier depuis le compte partagé.",
+            "L’équipe et les modérateurs peuvent voir qui a écrit chaque publication. Personne d’autre ne le peut."
+          ],
+          "body": "Un compte d’équipe fonctionne comme n’importe quel autre compte. Les gens sur Mastodon et Pixelfed peuvent le suivre, les modérateurs peuvent s’en occuper, et il a ses propres abonnés."
+        },
+        {
+          "heading": "Statistiques de compte privées",
+          "body": "Comparez vos 30 derniers jours aux 30 précédents, avec la portée estimée, les interactions, les « J’aime » et les boosts, et le détail de chaque publication. Ce rapport n’est que pour vous.",
+          "bullets": [
+            "Découvrez quels formats de publication, jours, heures et hashtags ont le mieux marché, et à quel point vos abonnés sont actifs.",
+            "Les chiffres viennent de ce que votre serveur peut voir. Les notes du rapport expliquent ce qu’il peut mesurer.",
+            "Exportez le rapport en CSV ou en JSON pour vos propres archives."
+          ]
+        },
+        {
+          "heading": "Archives et déménagement de compte",
+          "body": "Importez vos publications et vos abonnements depuis les services pris en charge, et exportez une archive dans un format compatible avec Mastodon. Quand vous déménagez sur un autre serveur, vos abonnés peuvent être informés de votre nouvelle adresse, à condition que ce serveur le prenne en charge. Les publications importées sont des copies ; les originaux restent où ils étaient."
+        }
+      ],
+      "docs": [
+        {
+          "href": "/fr/docs/user#managing-your-account",
+          "label": "Gérer votre compte"
+        },
+        {
+          "href": "/fr/docs/user#writing-a-post",
+          "label": "Écrire une publication"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Moving.md",
+          "label": "Déménager un compte (en anglais)"
+        }
+      ]
+    },
+    {
+      "slug": "safety",
+      "nav": "Sécurité",
+      "index": "06",
+      "title": "Protégez votre attention et votre compte.",
+      "lede": "Bloquez ou masquez des comptes, filtrez des mots, décidez qui peut vous joindre et signalez des publications à vos modérateurs.",
+      "image": "/img/readme/settings.jpg",
+      "card": "/img/readme/cards/settings.jpg",
+      "cardWidth": 1720,
+      "cardHeight": 1108,
+      "alt": "Les paramètres de compte d’Aloha Social pour la visibilité par défaut, la découvrabilité, les filtres et le déménagement du compte",
+      "width": 1360,
+      "height": 900,
+      "sections": [
+        {
+          "heading": "Vos données restent sur votre serveur",
+          "body": "Aloha Social n’a besoin d’aucun service externe de GIF ou de cartes. Vous ajoutez un lieu à une publication en le tapant : rien n’est recherché ailleurs. Votre serveur récupère lui-même les aperçus de liens et ne les transmet pas aux autres serveurs.",
+          "bullets": [
+            "Les données cachées des photos, y compris la position GPS, sont supprimées avant tout enregistrement ou envoi.",
+            "Ce que « Pour vous » apprend reste lié à votre compte sur votre serveur et n’est jamais envoyé à d’autres serveurs.",
+            "Les notes privées sur des comptes ne sont visibles que par vous.",
+            "Les 881 emoji Noto animés du sélecteur d’emoji viennent de votre propre serveur, pas de Giphy ni de Tenor."
+          ]
+        },
+        {
+          "heading": "Bloquer, masquer, filtrer",
+          "bullets": [
+            "Bloquer coupe le lien dans les deux sens et cache la personne partout.",
+            "Masquer retire quelqu’un de vos fils, et de vos notifications si vous le voulez, sans que la personne le sache jamais. Choisissez une heure, un jour, sept jours, trente jours ou jusqu’à ce que vous leviez le masquage.",
+            "Les filtres de mots s’appliquent à tous les fils de l’app. Les publications correspondantes sont repliées derrière le nom du filtre ou retirées complètement, et un filtre peut expirer tout seul.",
+            "Bloquez tout un domaine juste pour vous, masquez une conversation ou masquez les boosts de quelqu’un. Ou appuyez sur la cloche pour être prévenu chaque fois que cette personne publie."
+          ],
+          "body": "Personne n’est prévenu et rien n’est supprimé. Le haut de la page montre ce qui est actuellement masqué : vous ne vous demandez jamais pourquoi il manque des morceaux à une conversation."
+        },
+        {
+          "heading": "Qui peut vous joindre",
+          "body": "Décidez comment traiter les notifications des personnes que vous ne suivez pas, des personnes qui ne vous suivent pas, des comptes tout récents, des mentions privées non sollicitées et des comptes que votre serveur a limités. Autorisez chaque groupe, ou retenez-le pour examen. Les nouveaux comptes démarrent avec des réglages calmes."
+        },
+        {
+          "heading": "Signaler et filtrer",
+          "body": "Signalez une publication aux modérateurs de votre serveur. Les signalements concernant des personnes d’autres serveurs peuvent être transmis sans révéler qui vous êtes. Les filtres de mots cachent ou replient les publications correspondantes, et un réglage vous permet de masquer les publications marquées comme générées par IA."
+        },
+        {
+          "heading": "Pour les administrateurs",
+          "body": "Les modérateurs peuvent examiner les signalements, limiter ou suspendre des comptes, retirer des publications et annuler des décisions. Chaque action est enregistrée dans un journal d’audit avec le nom du modérateur. Les administrateurs configurent les files d’examen, les blocages de domaines et la durée de conservation des contenus venant d’autres serveurs."
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security",
+          "label": "Sécurité et vie privée dans l’app (en anglais)"
+        },
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Qui peut vous joindre, et les demandes (en anglais)"
+        }
+      ]
+    },
+    {
+      "slug": "notify",
+      "nav": "Notifier",
+      "index": "07",
+      "title": "Des notifications qui restent discrètes jusqu’à ce qu’elles comptent.",
+      "lede": "Une seule page avec des filtres en haut, une ligne « Nouveau » là où vous en étiez, et cinq questions qui décident qui a le droit de faire sonner votre cloche.",
+      "image": "/img/readme/notifications.jpg",
+      "card": "/img/readme/cards/notifications.jpg",
+      "cardWidth": 1400,
+      "cardHeight": 904,
+      "alt": "La page Activités avec des filtres en haut et de nouveaux boosts de vos photos",
+      "width": 1360,
+      "height": 900,
+      "facts": [
+        {
+          "value": "2 s",
+          "label": "à l’écran avant qu’une notification compte comme lue"
+        },
+        {
+          "value": "5",
+          "label": "questions décident qui peut vous joindre"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Une page, pas une pile",
+          "body": "Des filtres en haut — Tout, Mentions, Favoris, Boosts, Abonnements, Sondages, Modifications — et une ligne « Nouveau » là où vous en étiez. Les « J’aime » sur une même publication arrivent en une seule carte avec les visages empilés, au lieu de la même publication douze fois de suite.",
+          "bullets": [
+            "Une notification ne compte comme lue qu’après deux secondes à l’écran : le badge de votre téléphone ne s’efface pas pour des choses que vous n’avez jamais vues.",
+            "« Huit personnes ont aimé votre publication » arrive en une ligne, pas en huit.",
+            "Les apps qui comprennent les notifications groupées de Mastodon les affichent de la même façon."
+          ]
+        },
+        {
+          "heading": "Qui peut vous joindre",
+          "body": "Cinq questions sur la personne qui vous écrit : la suivez-vous, vous suit-elle, est-elle nouvelle ici, s’agit-il d’une mention privée que vous n’avez pas demandée, et votre serveur l’a-t-il limitée ? Répondez à chacune par « Autoriser » ou « Retenir pour examen » dans Paramètres → Notifications, juste à côté des récapitulatifs et des heures calmes.",
+          "bullets": [
+            "Une personne retenue peut quand même vous écrire. Tout ce qu’elle envoie attend, regroupé en haut d’Activités, sans cloche, sans notification push ni e-mail.",
+            "Décidez une fois pour toutes. Acceptez, et la personne est autorisée jusqu’à ce que vous changiez d’avis. Ignorez, et ce qu’elle a envoyé disparaît.",
+            "Les nouveaux comptes démarrent au calme : les inconnus, les comptes tout récents, les mentions privées non sollicitées et les comptes limités sont retenus.",
+            "Les apps qui comprennent la politique de notifications de Mastodon peuvent aussi l’utiliser, y compris son option pour écarter complètement des notifications."
+          ]
+        },
+        {
+          "heading": "La cloche de votre espace de travail sonne aussi",
+          "body": "Les mentions, « J’aime », boosts, nouveaux abonnés, demandes d’abonnement, modifications de publications que vous avez boostées et sondages auxquels vous avez répondu arrivent aussi dans les notifications de votre espace de travail et dans son récapitulatif par e-mail. Chacune ouvre Aloha Social, pas un serveur distant.",
+          "bullets": [
+            "Acceptez ou refusez une demande d’abonnement directement depuis la notification.",
+            "Masquez une conversation depuis le menu de n’importe quelle publication. La discussion reste dans vos fils mais ne vous envoie plus de notifications, jusqu’à ce que vous la réactiviez."
+          ]
+        }
+      ],
+      "docs": [
+        {
+          "href": "https://github.com/AlohaSocial/social/blob/main/docs/Notification-Policy.md",
+          "label": "Politique de notifications, page par page (en anglais)"
+        },
+        {
+          "href": "/fr/docs/user#filtering-out-words",
+          "label": "Masquer et filtrer"
+        }
+      ]
+    }
+  ],
+  "FEATURE_SLUGS": [
+    "write",
+    "read",
+    "converse",
+    "discover",
+    "profile",
+    "safety",
+    "notify"
+  ]
+}

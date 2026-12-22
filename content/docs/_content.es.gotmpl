@@ -1,0 +1,24 @@
+{{- /* The Spanish user and admin guides, one page each, from source/es/ — translations
+       of source/upstream/ made for this site (see AGENTS.md, "German guides"). They are
+       already cleaned up (no "# title", no skipped sections) and every heading carries
+       the English page's id ({#reading}), so /docs/user#reading and /es/docs/user#reading
+       point at the same section. HTML comments (the source note at the top) are dropped. */ -}}
+{{- $guides := slice
+  (dict "file" "User-Guide.md" "path" "user" "title" "Guía de uso"
+        "description" "Todo lo que hace una persona con cuenta en Aloha Social: publicar, leer, seguir, filtrar y cuidar su cuenta.")
+  (dict "file" "Admin.md" "path" "admin" "title" "Guía de administración"
+        "description" "Gestionar un servidor de Aloha Social: las comprobaciones antes de federar, la moderación, los usuarios externos, la configuración y el crecimiento.") -}}
+{{- range $guides -}}
+  {{- if os.FileExists (printf "source/%s/%s" "es" .file) -}}
+  {{- $md := os.ReadFile (printf "source/es/%s" .file) -}}
+  {{- $md = replaceRE `(?s)<!--.*?-->` "" $md -}}
+  {{- $.AddPage (dict
+      "kind" "page"
+      "path" .path
+      "title" .title
+      "description" .description
+      "layout" "markdown-page"
+      "content" (dict "mediaType" "text/markdown" "value" $md)
+      "params" (dict "docsource" .file "eyebrow" "Documentación")) -}}
+  {{- end -}}
+{{- end -}}

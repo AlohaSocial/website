@@ -1,0 +1,3 @@
+/* The language menu in the header (layouts/_partials/header.html): its panel opens
+   towards the left, under the button at the right edge of the header. */
+.lang-menu-panel { left: auto; right: 0; min-width: 11.5rem; }
