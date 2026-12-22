@@ -27,6 +27,9 @@
     {{- else }}
     <p class="mt-3 text-[15.5px] leading-relaxed text-muted">{{ $p.Description }}</p>
     <a href="{{ $href }}" class="mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-coral hover:underline">{{ if eq $kind "press" }}{{ T "news_read_press" }}{{ else }}{{ T "news_read_more" }}{{ end }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+    {{- with partial "news/pdf.html" $p }}
+    <a href="{{ .RelPermalink }}" type="application/pdf" class="mt-3 flex w-fit items-center gap-1.5 text-[14px] font-semibold text-coral hover:underline">{{ partial "icon.html" (dict "name" "file-text" "class" "size-4") }}{{ T "news_pdf" }}</a>
+    {{- end }}
     {{- end }}
   </article>
 </li>

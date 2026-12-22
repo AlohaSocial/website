@@ -25,6 +25,9 @@
       </div>
       {{- else }}
       <div class="md-prose">{{ .Content }}</div>
+      {{- with partial "news/pdf.html" . }}
+      <a href="{{ .RelPermalink }}" type="application/pdf" class="btn btn-outline mt-8 inline-flex items-center gap-2">{{ partial "icon.html" (dict "name" "file-text" "class" "size-4") }}{{ T "news_pdf" }}</a>
+      {{- end }}
       {{- end }}
     </article>
 

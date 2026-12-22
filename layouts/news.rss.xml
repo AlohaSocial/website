@@ -29,6 +29,9 @@
       {{- $body = partial "news/feed-release.html" . }}
     {{- else }}
       {{- $body = printf "<p>%s</p>%s" (.Description | htmlEscape) (string .Content) }}
+      {{- with partial "news/pdf.html" . }}
+        {{- $body = printf "%s<p><a href=\"%s\">%s</a></p>" $body .Permalink (T "news_pdf" | htmlEscape) }}
+      {{- end }}
     {{- end }}
     {{- $body = replace $body "href=\"/" (printf "href=\"%s/" $base) }}
     {{- $body = replace $body "src=\"/" (printf "src=\"%s/" $base) }}

@@ -1,0 +1,10 @@
+{{- /* The PDF that belongs to a news item (front matter "pdf": a file in the item's
+       folder, e.g. content/news/aloha-social-beta-1/), or false. Asking for its
+       link publishes it, so an embargoed item's PDF goes out with the item.
+       Input: the page. */ -}}
+{{- $r := false -}}
+{{- with .Params.pdf -}}
+  {{- $r = $.Resources.Get . -}}
+  {{- if not $r }}{{ errorf "news/pdf.html: %s has no file %q" $.File.Path . }}{{ end -}}
+{{- end -}}
+{{- return $r -}}
