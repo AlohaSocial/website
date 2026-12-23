@@ -82,6 +82,9 @@
         <span class="eyebrow">{{ $p.install.eyebrow }}</span>
         <h2 id="cli-install" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ $p.install.title }}</h2>
         <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{{ $p.install.lede | markdownify }}</p>
+        {{- with $site.downloads.cli }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6">{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}{{ $p.install.download }}</a>
+        {{- end }}
         <pre class="cli-code mt-6" aria-label="{{ T "cli_commands_label" }}"><code>{{ range $k, $c := $p.install.now }}{{ if $k }}
 {{ end }}<span class="cli-prompt" aria-hidden="true">$ </span>{{ $c }}{{ end }}</code></pre>
         <p class="mt-4 text-[14.5px] leading-relaxed text-muted">{{ $p.install.requirements | markdownify }}</p>

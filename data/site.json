@@ -22,7 +22,7 @@
       "android_fdroid": "",
       "desktop_windows": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
       "desktop_linux": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
-      "cli_homebrew": ""
+      "cli": "https://github.com/AlohaSocial/cli/releases/latest"
     }
   }
 }

@@ -97,17 +97,17 @@ tour:
 install:
   eyebrow: Installieren
   title: Hol dir aloha.
-  lede: Ein kleines Programm für macOS, Linux und Windows, auf Intel und ARM. Das erste Release ist unterwegs; bis dahin baust du es mit Go und meldest dich an.
+  lede: Ein kleines Programm für macOS, Linux und Windows, auf Intel und ARM. Lade es für dein System herunter oder installiere es mit Go, und melde dich dann an.
+  download: Herunterladen
   now:
     - go install github.com/alohasocial/cli/cmd/aloha@latest
     - aloha login dein.server
   requirements: "Zum Bauen brauchst du Go 1.26 oder neuer. aloha funktioniert mit jedem Aloha-Social-Server und auch mit anderen Mastodon-kompatiblen Servern, dort ohne die Extras von Aloha Social. Alle Befehle stehen in der [README](https://github.com/AlohaSocial/cli#readme) (Englisch)."
-  soon_title: Mit dem ersten Release
+  soon_title: Paketmanager
   soon:
     - { label: "macOS und Linux (Homebrew)", command: "brew install alohasocial/tap/aloha" }
     - { label: Windows, command: "winget install AlohaSocial.CLI" }
     - { label: "Windows (Scoop)", command: "scoop install aloha" }
-    - { label: "Debian, Ubuntu, Fedora", command: ".deb- und .rpm-Pakete" }
   soon_note: Bald verfügbar
 
 cta:

@@ -138,7 +138,7 @@ apps:
       system: macOS, Linux e Windows
       icon: terminal
       note: "aloha legge, pubblica e modera dalla riga di comando, oppure a schermo intero nel tuo terminale. Funziona anche via SSH."
-      stores: [{ label: Homebrew, key: cli_homebrew }]
+      stores: [{ label: Scarica, key: cli }]
       more: { label: Scopri aloha, href: /it/cli/ }
 compare_columns: [App web, Android, Apple, Desktop, Terminale]
 compare:
