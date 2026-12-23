@@ -124,7 +124,7 @@ clients_compare_caption: "Confronto tra le app web, Android, Apple, desktop e da
 cli_commands_label: "Comandi"
 clients_client: "App"
 clients_cta_title: "Installa Aloha Social e aprilo ovunque."
-clients_cta_body: "Prima configura il server. Poi accedi dal browser, dalle app per Android e Apple e, quando sarà disponibile, dall'app desktop, sempre con lo stesso account."
+clients_cta_body: "Prima configura il server. Poi accedi dal browser, dalle app per Android e Apple e dall'app desktop, sempre con lo stesso account."
 clients_cta_compat: "Note sulla compatibilità (EN)"
 
 # ----------------------------------------------------------- contribute

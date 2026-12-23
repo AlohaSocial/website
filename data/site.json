@@ -20,8 +20,8 @@
       "apple_mac": "",
       "android_play": "",
       "android_fdroid": "",
-      "desktop_windows": "",
-      "desktop_linux": "",
+      "desktop_windows": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
+      "desktop_linux": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
       "cli_homebrew": ""
     }
   }

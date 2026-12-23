@@ -124,7 +124,7 @@ clients_compare_caption: "Comparaison des applications web, Android, Apple, de b
 cli_commands_label: "Commandes"
 clients_client: "Application"
 clients_cta_title: "Installez Aloha Social et ouvrez-le partout."
-clients_cta_body: "Installez d’abord le serveur. Connectez-vous ensuite depuis votre navigateur, les applications Android et Apple et, dès sa sortie, l’application de bureau, toujours avec le même compte."
+clients_cta_body: "Installez d’abord le serveur. Connectez-vous ensuite depuis votre navigateur, les applications Android et Apple et l’application de bureau, toujours avec le même compte."
 clients_cta_compat: "Notes de compatibilité (EN)"
 
 # ----------------------------------------------------------- contribute
