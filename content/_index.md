@@ -31,22 +31,22 @@ compatibleServices:
     description: Optional, when the administrator sets it up
 # Why-Aloha-Social highlights, linked to their reasons on /why.
 highlights:
-  - href: /why#big-picture
+  - href: /why/#big-picture
     preview: /img/readme/profile.jpg
     icon: key-round
     title: One login, nothing new to learn
     body: Everyone on your server gets a social address like @you@your.cloud and signs in with the login they already have, including single sign-on and two-factor.
-  - href: /why#calm-social-media
+  - href: /why/#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
     title: Nothing begging for attention
     body: Like and follower counts are hidden, strangers can't make your phone buzz, and the “For you” feed tells you why each post is in it.
-  - href: /why#hosting
+  - href: /why/#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Private by default
     body: There are no ads and no tracking code, and no map or GIF service gets to watch what you do. Your photos' location data is removed before anyone else sees them.
-  - href: /why#big-picture
+  - href: /why/#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Works for organisations
@@ -56,12 +56,12 @@ pathways:
   - icon: users
     title: I want to use it
     body: Find a friendly server in the Aloha Directory, or join through your organisation or community.
-    href: /clients
+    href: /clients/
     label: Get started
   - icon: server
     title: I run a server
     body: Install the app, connect it to the Fediverse, and moderate it day to day.
-    href: /docs/admin
+    href: /docs/admin/
     label: For administrators
   - icon: code2
     title: I build on it

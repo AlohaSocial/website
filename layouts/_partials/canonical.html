@@ -1,6 +1,4 @@
-{{- /* The canonical URL of a page: no ".html" and no trailing slash, so the English
-       home is https://aloha.social and the German one https://aloha.social/de.
-       A 404 page points at its language's home. */ -}}
+{{- /* The canonical URL of a page, with the slash at the end that the web server uses
+       (https://aloha.social/why/). A 404 page points at its language's home. */ -}}
 {{- $p := cond (eq .Kind "404") .Site.Home . -}}
-{{- $u := $p.Permalink | strings.TrimSuffix ".html" | strings.TrimSuffix "/index" | strings.TrimSuffix "/" -}}
-{{- return $u -}}
+{{- return $p.Permalink -}}

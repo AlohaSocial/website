@@ -105,6 +105,6 @@
 {{ partial "ui/cta-band.html" (dict
   "title" $p.cta.title
   "body" $p.cta.body
-  "primary" (dict "label" $p.cta.primary "href" (relLangURL "/clients"))
+  "primary" (dict "label" $p.cta.primary "href" (relLangURL "/clients/"))
   "secondary" (dict "label" $p.source_label "href" $site.cli "external" true)) }}
 {{- end }}

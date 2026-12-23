@@ -6,7 +6,7 @@ description: "How to delete posts, messages, pictures and other data from your A
 
 **You can delete any post, message or picture and keep your account.** Your data is stored on the server you chose, not with the Aloha Social project, so whatever you delete is deleted there, and your server passes the deletion on to the servers your posts reached.
 
-To delete the whole account instead, see [Delete your account](/delete-account).
+To delete the whole account instead, see [Delete your account](/delete-account/).
 
 ## In the app
 

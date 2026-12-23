@@ -14,7 +14,7 @@ metaDescription: "Información legal de aloha.social: quién es responsable del 
 
 aloha.social es el sitio web de **Aloha Social**, una red social de código abierto. Es un sitio informativo y no comercial: no vende nada, no acepta pedidos y no tiene cuentas de usuario. El software se desarrolla de forma abierta en [github.com/AlohaSocial](https://github.com/AlohaSocial).
 
-Si usas Aloha Social en tu propio servidor, **tú** eres responsable de ese servidor y de los datos que contiene. La [guía de administración](/es/docs/admin) describe los ajustes importantes.
+Si usas Aloha Social en tu propio servidor, **tú** eres responsable de ese servidor y de los datos que contiene. La [guía de administración](/es/docs/admin/) describe los ajustes importantes.
 
 ---
 

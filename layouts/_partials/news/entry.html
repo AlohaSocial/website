@@ -7,7 +7,7 @@
 {{- $icon := "sparkles" }}{{ if eq $kind "press" }}{{ $icon = "file-text" }}{{ else if not $isRelease }}{{ $icon = "info" }}{{ end -}}
 {{- /* Release ids stay as on the old /whats-new page (#v0-24-1). */ -}}
 {{- $id := $p.File.ContentBaseName }}{{ if $isRelease }}{{ $id = printf "v%s" (replace $p.Params.version "." "-" | urlize) }}{{ end -}}
-{{- $href := partial "clean-url.html" $p.RelPermalink -}}
+{{- $href := $p.RelPermalink -}}
 <li class="news-item" id="{{ $id }}">
   <span class="news-dot tint-{{ $tint }}" aria-hidden="true">{{ partial "icon.html" (dict "name" $icon "class" "size-5" "stroke" 2) }}</span>
   <article class="tint-card tint-{{ $tint }} p-6 sm:p-8">

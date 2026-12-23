@@ -6,7 +6,7 @@ description: "So löschst du Beiträge, Nachrichten, Bilder und andere Daten aus
 
 **Du kannst jeden Beitrag, jede Nachricht und jedes Bild löschen und dein Konto behalten.** Deine Daten liegen auf dem Server, den du gewählt hast, nicht beim Projekt Aloha Social. Was du löschst, wird dort gelöscht, und dein Server gibt die Löschung an die Server weiter, die deine Beiträge erreicht haben.
 
-Wenn du stattdessen das ganze Konto löschen willst, lies [Dein Konto löschen](/de/delete-account).
+Wenn du stattdessen das ganze Konto löschen willst, lies [Dein Konto löschen](/de/delete-account/).
 
 ## In der App
 

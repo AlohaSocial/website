@@ -56,7 +56,7 @@ No hay ninguna cuenta, ningún registro en el servidor ni ningún identificador 
 
 Esta página describe solo **aloha.social**. Los servidores que ejecutan el software Aloha Social los operan sus propios responsables, que pueden tomar sus propias decisiones; el software del proyecto no incluye ningún código de seguimiento ni de publicidad. Cuando usas uno de esos servidores, se aplican la política de privacidad y las normas de quien lo opera.
 
-Cómo trata los datos el propio sitio web del proyecto se describe en la [política de privacidad](/es/privacy); tus derechos según el RGPD se reúnen en la [página sobre el RGPD](/es/gdpr).
+Cómo trata los datos el propio sitio web del proyecto se describe en la [política de privacidad](/es/privacy/); tus derechos según el RGPD se reúnen en la [página sobre el RGPD](/es/gdpr/).
 
 ---
 

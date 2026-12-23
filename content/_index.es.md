@@ -31,22 +31,22 @@ compatibleServices:
     description: Opcional, si la administración lo configura
 # Why-Aloha-Social highlights, linked to their reasons on /why.
 highlights:
-  - href: /es/why#big-picture
+  - href: /es/why/#big-picture
     preview: /img/readme/profile.jpg
     icon: key-round
     title: Un solo inicio de sesión, nada nuevo que aprender
     body: Todas las personas de tu servidor reciben una dirección social como @tunombre@tu.cloud y entran con el usuario que ya tienen, incluido el inicio de sesión único y la verificación en dos pasos.
-  - href: /es/why#calm-social-media
+  - href: /es/why/#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
     title: Nada que pida atención a gritos
     body: El número de “Me gusta” y de seguidores está oculto, los desconocidos no pueden hacer vibrar tu teléfono y el feed “Para ti” te dice por qué aparece cada publicación.
-  - href: /es/why#hosting
+  - href: /es/why/#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privado desde el principio
     body: No hay anuncios ni código de seguimiento, y ningún servicio de mapas o de GIF puede ver lo que haces. Los datos de ubicación de tus fotos se eliminan antes de que nadie más las vea.
-  - href: /es/why#big-picture
+  - href: /es/why/#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Sirve para organizaciones
@@ -56,12 +56,12 @@ pathways:
   - icon: users
     title: Quiero usarlo
     body: Encuentra un servidor amable en el Aloha Directory, o únete a través de tu organización o comunidad.
-    href: /es/clients
+    href: /es/clients/
     label: Empezar
   - icon: server
     title: Tengo un servidor
     body: Instala la app, conéctala al Fediverso y modérala en el día a día.
-    href: /es/docs/admin
+    href: /es/docs/admin/
     label: Para administradores
   - icon: code2
     title: Quiero desarrollar con él

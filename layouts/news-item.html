@@ -32,7 +32,7 @@
     </article>
 
     <aside class="space-y-5 lg:sticky lg:top-24">
-      <a href="{{ with .Parent }}{{ partial "clean-url.html" .RelPermalink }}{{ end }}" class="card card-hover group flex items-center gap-2 p-5 text-[14.5px] font-semibold text-coral">{{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4 transition group-hover:-translate-x-0.5") }}{{ T "news_back" }}</a>
+      <a href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}" class="card card-hover group flex items-center gap-2 p-5 text-[14.5px] font-semibold text-coral">{{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4 transition group-hover:-translate-x-0.5") }}{{ T "news_back" }}</a>
       {{ partial "news/side-cards.html" . }}
     </aside>
   </div>

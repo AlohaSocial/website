@@ -37,9 +37,9 @@
     <p class="mt-8 max-w-2xl text-[17.5px] leading-relaxed text-muted sm:text-[18.5px]">{{ T "home_lede" }}</p>
 
     <div class="mt-8 flex flex-wrap gap-3">
-      <a href="{{ relLangURL "/clients" }}" class="btn btn-primary">{{ T "get_started" }}{{ $arrow }}</a>
-      <a href="{{ relLangURL "/why" }}" class="btn btn-outline">{{ T "home_reasons_button" $count }}{{ $arrow }}</a>
-      <a href="{{ relLangURL "/features" }}" class="btn btn-quiet">{{ T "explore_features" }}</a>
+      <a href="{{ relLangURL "/clients/" }}" class="btn btn-primary">{{ T "get_started" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/why/" }}" class="btn btn-outline">{{ T "home_reasons_button" $count }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/features/" }}" class="btn btn-quiet">{{ T "explore_features" }}</a>
     </div>
 
     <div class="relative mt-14">
@@ -119,13 +119,13 @@
         <h2 class="mt-5 text-[2.1rem] leading-[1.08] tracking-[-0.025em] text-ink-strong sm:text-[2.9rem]">{{ T "home_posts_title" }}</h2>
         <p class="mt-5 max-w-2xl text-[16.5px] leading-relaxed text-muted">{{ T "home_posts_lede" }}</p>
       </div>
-      <a href="{{ relLangURL "/features" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_browse_features" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/features/" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_browse_features" }}{{ $arrow }}</a>
     </div>
 
     <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6" data-reveal="" data-stagger>
       {{- range (partial "lang-data.html" "features").FEATURES }}
       <li class="min-w-0">
-        <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="group card card-hover flex h-full flex-col overflow-hidden rounded-2xl">
+        <a href="{{ relLangURL (printf "/features/%s/" .slug) }}" class="group card card-hover flex h-full flex-col overflow-hidden rounded-2xl">
           <span class="relative block aspect-[1.55] overflow-hidden bg-surface-2">
             {{- $set := partial "img-set.html" (dict "src" .card "widths" (slice 480 800)) }}
             {{- $sizes := "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" }}
@@ -146,7 +146,7 @@
       </li>
       {{- end }}
       <li class="min-w-0">
-        <a href="{{ relLangURL "/why" }}" class="tint-card group h-full tint-sun">
+        <a href="{{ relLangURL "/why/" }}" class="tint-card group h-full tint-sun">
           <span class="blob">{{ partial "icon.html" (dict "name" "sparkles" "class" "size-6" "stroke" 2) }}</span>
           <span class="mt-5 block font-brand text-[1.45rem] leading-tight font-semibold tracking-[-0.025em] text-ink-strong">{{ T "more_reasons_title" $count }}</span>
           <span class="mt-2 block text-[14.5px] leading-relaxed text-muted">{{ T "home_more_reasons_body" }}</span>
@@ -166,7 +166,7 @@
         <h2 id="why-heading" class="mt-5 max-w-2xl text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "home_why_title" }}</h2>
         <p class="mt-4 max-w-2xl text-[16px] leading-relaxed text-muted">{{ T "home_why_lede" $count }}</p>
       </div>
-      <a href="{{ relLangURL "/why" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "read_all_reasons" $count }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/why/" }}" class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "read_all_reasons" $count }}{{ $arrow }}</a>
     </div>
 
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
@@ -185,7 +185,7 @@
 
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
       {{- range $r.REASON_GROUPS }}
-      <a href="{{ relLangURL "/why" }}#{{ .id }}" class="font-mono text-[12.5px] text-muted transition hover:text-coral"><span class="text-coral">{{ .index }}</span> {{ .title }}</a>
+      <a href="{{ relLangURL "/why/" }}#{{ .id }}" class="font-mono text-[12.5px] text-muted transition hover:text-coral"><span class="text-coral">{{ .index }}</span> {{ .title }}</a>
       {{- end }}
     </div>
   </div>
@@ -203,7 +203,7 @@
       {{- end }}
     </dl>
     <p class="mt-8 font-mono text-[12px] tracking-[0.1em] text-muted uppercase">
-      <a href="{{ relLangURL "/why" }}#proof" class="transition hover:text-coral">{{ T "home_all_facts" }}</a>
+      <a href="{{ relLangURL "/why/" }}#proof" class="transition hover:text-coral">{{ T "home_all_facts" }}</a>
     </p>
   </div>
 </section>
@@ -246,7 +246,7 @@
         {{- end }}
       </dl>
 
-      <a href="{{ relLangURL "/docs/admin" }}" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_read_admin_guide" }}{{ $arrow }}</a>
+      <a href="{{ relLangURL "/docs/admin/" }}" class="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-coral">{{ T "home_read_admin_guide" }}{{ $arrow }}</a>
     </div>
 
     {{ partial "ui/screenshot.html" (dict "src" "/img/readme/admin.jpg" "alt" (T "home_admin_alt") "width" 1360 "height" 900 "caption" (T "home_admin_caption")) }}
@@ -262,7 +262,7 @@
       <p class="mt-4 text-[16.5px] leading-relaxed text-sand/75">{{ T "home_cta_body" }}</p>
     </div>
     <div class="flex shrink-0 flex-col gap-3">
-      <a href="{{ relLangURL "/docs/admin" }}" class="btn btn-primary">{{ T "install_aloha" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
+      <a href="{{ relLangURL "/docs/admin/" }}" class="btn btn-primary">{{ T "install_aloha" }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}</a>
       <a href="https://github.com/AlohaSocial/social/tree/main/docs" class="btn border border-sand/45 text-sand hover:border-sand hover:bg-white/10">{{ T "home_for_developers" }}{{ $arrow }}</a>
     </div>
   </div>

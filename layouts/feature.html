@@ -71,7 +71,7 @@
             <span class="eyebrow">{{ T "all_features" }}</span>
             <ol class="mt-4 space-y-2">
               {{- range $i, $item := $features }}
-              <li><a href="{{ relLangURL (printf "/features/%s" $item.slug) }}" class="flex items-baseline gap-2 text-[14px] transition hover:text-coral {{ if eq $i $index }}font-semibold text-coral{{ else }}text-muted{{ end }}"><span class="font-mono text-[11px]">{{ $item.index }}</span>{{ $item.nav }}</a></li>
+              <li><a href="{{ relLangURL (printf "/features/%s/" $item.slug) }}" class="flex items-baseline gap-2 text-[14px] transition hover:text-coral {{ if eq $i $index }}font-semibold text-coral{{ else }}text-muted{{ end }}"><span class="font-mono text-[11px]">{{ $item.index }}</span>{{ $item.nav }}</a></li>
               {{- end }}
             </ol>
           </div>
@@ -86,7 +86,7 @@
   {{ partial "ui/container-open.html" dict }}
     <nav class="grid gap-4 sm:grid-cols-2">
       {{- with $prev }}
-      <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="card card-hover group flex items-center gap-4 p-6">
+      <a href="{{ relLangURL (printf "/features/%s/" .slug) }}" class="card card-hover group flex items-center gap-4 p-6">
         {{ $arrowLeft }}
         <span>
           <span class="block font-mono text-[11.5px] tracking-widest text-coral">{{ .index }}</span>
@@ -94,14 +94,14 @@
         </span>
       </a>
       {{- else }}
-      <a href="{{ relLangURL "/features" }}" class="card card-hover group flex items-center gap-4 p-6">
+      <a href="{{ relLangURL "/features/" }}" class="card card-hover group flex items-center gap-4 p-6">
         {{ $arrowLeft }}
         <span class="text-[1.15rem] text-ink-strong">{{ T "all_features" }}</span>
       </a>
       {{- end }}
 
       {{- with $next }}
-      <a href="{{ relLangURL (printf "/features/%s" .slug) }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
+      <a href="{{ relLangURL (printf "/features/%s/" .slug) }}" class="card card-hover group flex items-center justify-end gap-4 p-6 sm:text-right">
         <span>
           <span class="block font-mono text-[11.5px] tracking-widest text-coral">{{ .index }}</span>
           <span class="mt-1 block text-[1.3rem] leading-tight text-ink-strong">{{ .nav }}</span>

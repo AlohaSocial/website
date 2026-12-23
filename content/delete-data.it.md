@@ -6,7 +6,7 @@ description: "Come eliminare post, messaggi, immagini e altri dati dal tuo accou
 
 **Puoi eliminare qualsiasi post, messaggio o immagine e tenere il tuo account.** I tuoi dati sono salvati sul server che hai scelto, non presso il progetto Aloha Social: ciò che elimini viene eliminato lì, e il tuo server trasmette l'eliminazione ai server raggiunti dai tuoi post.
 
-Se invece vuoi eliminare l'intero account, leggi [Elimina il tuo account](/it/delete-account).
+Se invece vuoi eliminare l'intero account, leggi [Elimina il tuo account](/it/delete-account/).
 
 ## Nell'app
 

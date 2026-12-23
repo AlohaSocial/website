@@ -8,11 +8,11 @@ Website for **Aloha Social** (aloha.social), built with Hugo and nothing else. `
 |---|---|
 | `hugo server` | Dev server at http://localhost:1313 |
 | `hugo --gc --minify --panicOnWarning` | The full build, as CI runs it |
-| `tools/build-server.sh` | The build for aloha.social's Apache server: every page as `<name>/index.html` in `public/` |
+| `tools/build-server.sh` | The build for aloha.social's Apache server, in `public/`: removes leftovers of earlier builds and fails when an internal link has no slash at the end |
 
 **Verification loop for every change:**
 1. Edit.
-2. `hugo --gc --minify --panicOnWarning`.
+2. `tools/build-server.sh`.
 3. Look at the changed pages in light and dark mode, at desktop and phone width.
 4. Commit, then push.
 
@@ -23,14 +23,18 @@ Do not push without a clean build.
 The site is in **English** (default, at the root: `/why`), **German** (`/de/why`), **French** (`/fr/why`), **Italian** (`/it/why`) and **Spanish** (`/es/why`; the last three since 2026-12-22). All are set up in `[languages]` in `hugo.toml`, each with its own title, tagline, description, menus and the language menu's link titles (`params.switchTitle`, `switchHome`). Only `/news` and its feed are English only, on purpose.
 
 - **Every new visible string needs all five languages.** Template text goes into `i18n/en.yaml`, `de.yaml`, `fr.yaml`, `it.yaml` and `es.yaml` and is rendered with `T "key"` (placeholders: `T "key" (dict "Count" 3)`). That includes `aria-label`, `alt`, `title` and JSON-LD text.
-- **Translated pages are twins by filename:** `content/why.md` and `content/why.de.md`, `why.fr.md`, `why.it.md`, `why.es.md`; also `content/features/_index.<lang>.md` and `content/docs/_index.<lang>.md`. Front-matter keys stay the same; only the values are translated. A page set with `url:` needs the language prefix (`url: /fr/features.html`).
+- **Translated pages are twins by filename:** `content/why.md` and `content/why.de.md`, `why.fr.md`, `why.it.md`, `why.es.md`; also `content/features/_index.<lang>.md` and `content/docs/_index.<lang>.md`. Front-matter keys stay the same; only the values are translated.
 - **Data files:** `data/reasons_<lang>.json` and `data/features_<lang>.json` (de, fr, it, es) have the same structure as `reasons.json` and `features.json` (same ids, slugs and numbers). Templates read them with `partial "lang-data.html" "reasons"`, which takes `<name>_<lang>` when it exists and the English file otherwise. Keep all of them in step when a reason or feature changes.
-- **Links:** in templates, use `relLangURL "/why"` (gives `/why`, `/de/why`, `/fr/why`…); in translated content and data, write `/<lang>/…`, except `/news` (English only). The user and admin guides exist in every language (`/docs/user`, `/de/docs/user`, `/fr/docs/user`…); translated text links to its own language's guides. Links to other upstream documents on GitHub stay English, and translated text marks those "(Englisch)", "(en anglais)", "(in inglese)", "(en inglés)" or "(EN)".
+- **Links:** in templates, use `relLangURL "/why/"` (gives `/why/`, `/de/why/`, `/fr/why/`…); in translated content and data, write `/<lang>/…/`, except `/news/` (English only). The user and admin guides exist in every language (`/docs/user`, `/de/docs/user`, `/fr/docs/user`…); translated text links to its own language's guides. Links to other upstream documents on GitHub stay English, and translated text marks those "(Englisch)", "(en anglais)", "(in inglese)", "(en inglés)" or "(EN)".
 - **The feature pages** are built for every language by `content/features/_content.gotmpl` (`.EnableAllLanguages`), from the data file of each language. The guides have one adapter per language: `content/docs/_content.gotmpl` (English) and `content/docs/_content.<lang>.gotmpl` (reading `source/<lang>/`; a language without its guide files gets no guide pages).
 - **Language menu:** a small dropdown next to the theme button (from `sm`; a `<details class="nav-menu">` showing the current code, e.g. `FR`) and a row of all languages at the end of the mobile menu. Each language links to the same page in that language (`.Translations`), or to that language's home when there is none, e.g. on `/news` (`_partials/lang-targets.html`; panel CSS in `assets/css/features/lang-menu.css`). `head.html` adds `hreflang` links (with `x-default` for English), `baseof.html` sets `<html lang>`, and `/sitemap.xml` lists the pages of every language.
 - **German style:** informal "du", short sentences, "Beiträge" for posts, Timeline, Feed and Shorts as they are, "dein Server" / "dein Workspace". Legal references in German notation (§ 18 Abs. 2 MStV, Art. 6 Abs. 1 lit. f DSGVO).
 - **French, Italian and Spanish style:** French uses "vous", Italian "tu", Spanish "tú" (neutral, no vosotros), as the app's own translations do; button and menu names as the app shows them in that language (`l10n/<lang>.json` in AlohaSocial/social). French typography: a no-break space before : ; ? ! and inside « ».
 - **Width:** German, French, Italian and Spanish labels are longer. The header uses short labels ("Doku", "Docs", "Guide", "Guías"; French "Fonctions" and "Applis") so that it fits at 1280px; check new labels at 1280px and on a 320px phone.
+
+## Page addresses
+
+Every page is written as `<name>/index.html` and lives at `/<name>/` (since 2026-12-23; before that Hugo wrote `<name>.html` and the build script moved the files). **Every internal link ends in a slash**, before any `#anchor`: `/why/`, `/de/docs/user/#reading`, `relLangURL "/why/"`. Without the slash the web server answers with a redirect first, which costs every click a round trip; `tools/build-server.sh` lists such links and fails. Old addresses without the slash keep working through that redirect. In text, this file writes addresses without it. The news feed's `guid`s stay without the slash, so feed readers don't show old items as new.
 
 ## Hugo versions
 
@@ -44,7 +48,7 @@ The site builds with Hugo 0.154 (Ubuntu's package on devel) up to the current re
 ## Content architecture
 
 - **Navigation** lives in `hugo.toml`, once per language (`[[languages.en.menus.main]]`, `[[languages.de.menus.main]]` …):
-  - `menus.main` is the header: Why Aloha Social?, Features, Well-being, Documentation (a dropdown with User guide and Admin guide), Contribute, About Us and Apps & downloads (the entry with `params.button`, shown as the button on the right). Since 2026-12-19 there is no separate Get started page: every "Get started" button leads to `/clients`, and `/get-started` (`/de/get-started`) redirects there through `aliases: [get-started]` in `content/clients(.de).md`. Write aliases without a leading slash: Hugo 0.154 and current Hugo resolve a slash differently for German. `layouts/alias.html` makes the redirect page point at the clean URL (`/clients`, not `clients.html`).
+  - `menus.main` is the header: Why Aloha Social?, Features, Well-being, Documentation (a dropdown with User guide and Admin guide), Contribute, About Us and Apps & downloads (the entry with `params.button`, shown as the button on the right). Since 2026-12-19 there is no separate Get started page: every "Get started" button leads to `/clients`, and `/get-started` (`/de/get-started`) redirects there through `aliases: [get-started]` in `content/clients(.de).md`. Write aliases without a leading slash: Hugo 0.154 and current Hugo resolve a slash differently for German. `layouts/alias.html` is the redirect page.
   - `menus.footer` is the footer: About Us, Contribute, News (`/news`, the same English page from every language), Legal Notice (`/imprint`), Privacy Policy, GDPR, Cookie Policy, Delete your account.
   - `/delete-account` and `/delete-data` (Andy, PR #10, 2026-12-19) are the pages Google Play requires for deleting an account or part of its data; the Play listing links to them, so never move or rename them. They use the Android app's real labels (the German pages quote them in English while the app has no German translation). The privacy policy's "The mobile apps" section belongs with them: update all three when the apps change what they send or store.
   - The desktop navigation starts at `xl` (1280px); below that the header shows the mobile menu. Eight items do not fit at `lg`.
@@ -68,7 +72,7 @@ The site builds with Hugo 0.154 (Ubuntu's package on devel) up to the current re
 ## Adding a page
 
 1. Add `content/<name>.md` with `layout: markdown-page`, `title` and `description`, and its twins `content/<name>.de.md`, `.fr.md`, `.it.md` and `.es.md`.
-2. To link it, add an entry to `menus.main` (header) or `menus.footer` (footer) of every language in `hugo.toml`, with `url = "/<name>"`, `"/de/<name>"`, `"/fr/<name>"`, `"/it/<name>"` and `"/es/<name>"`.
+2. To link it, add an entry to `menus.main` (header) or `menus.footer` (footer) of every language in `hugo.toml`, with `url = "/<name>/"`, `"/de/<name>/"`, `"/fr/<name>/"`, `"/it/<name>/"` and `"/es/<name>/"`.
 
 ## Styling
 
@@ -83,7 +87,7 @@ The site builds with Hugo 0.154 (Ubuntu's package on devel) up to the current re
   Then put back the comment header at the top of `main.css`.
 - **Playful components** (end of `assets/css/main.css` and `tools/tailwind/input.css`, "playful touches"): `flower flower-1/2/3` (floating brand flowers; `ui/page-header.html` adds them to every big header), `sticker` (tilted label; `page-header` takes `sticker` and `tint`, Markdown pages set them in front matter), `tint-card` + `blob` with `tint-coral/sea/sun`, `fun-figure`, `reason-num`, `flower-dot`, `hero-chip`, `wave-top` (wave above deep-sea bands and the footer), `logo-mark`. Keep them calm: soft tints, slow motion, all motion off under reduced motion. Inline `style` values with `clamp()` or `rgb()` are stripped by Go templates; use a class.
 - **Feature files (since 2026-12-16):** small, hand-written CSS lives in `assets/css/features/<feature>.css` (appended to the stylesheet automatically by `_partials/head.html`; no Tailwind needed), small scripts in `assets/js/features/<feature>.js` (imported at the end of `assets/js/site.js`; they run before site.js's own code, so wait a tick if you need its effects). Current features: `home-fun` (greeting bubble and logo bloom, night sky, petals and glow on the theme switch, the federation postcard `_partials/home/postcard.html`, the counts demo, peel-up stickers, napping flowers on "Coming soon" tiles), `notes` (`_partials/ui/note.html`, hand-written notes), `mascot` (`_partials/mascot.html`, moods wave/nap/surf/search/party), `garden` (the Well-being garden), `quiz` (the "Find your way" quiz on /clients), `loop-video` (looping screen recordings, `_partials/ui/loop-video.html`: poster first, nothing downloaded until it is on screen, a small pause button; still under reduced motion, on phones and with data saver until play is pressed), `news` (the side column on /news and its item pages), `lang-menu` (the language menu's panel in the header). Every animation stops under prefers-reduced-motion.
-- **Shared partials** in `layouts/_partials/ui/`: `container-open`, `page-header`, `section-heading`, `cta-band`, `checklist`, `screenshot`, `fact`. Helpers in `layouts/_partials/`: `lang-data` (data file per language), `lang-target` (language switch), `canonical` (canonical URL), `clean-url` (a link without `.html`).
+- **Shared partials** in `layouts/_partials/ui/`: `container-open`, `page-header`, `section-heading`, `cta-band`, `checklist`, `screenshot`, `fact`. Helpers in `layouts/_partials/`: `lang-data` (data file per language), `lang-target` (language switch), `canonical` (canonical URL).
 - **Hand-added CSS:** `lg:flex`, `lg:hidden`, `lg:ml-0`, `xl:flex`, `xl:hidden`, `xl:ml-0` and `max-h-[36rem]` in the utilities layer, and the `.nav-menu` dropdown next to `.card`. The dropdown is in `tools/tailwind/input.css` too, and so is the rule just before it that hyphenates German headings on phones (`:lang(de)`).
 - **Icons:** `partial "icon.html" (dict "name" "arrow-right" "class" "size-4")`. Add a Lucide icon by pasting its SVG children (from lucide.dev) into `data/icons.json` under its kebab-case name.
 

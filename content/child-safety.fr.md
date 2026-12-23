@@ -45,4 +45,4 @@ Le point de contact pour la protection de l'enfance, pour les personnes qui util
 
 **Frank Karlitschek**\
 E-mail : [contact@aloha.social](mailto:contact@aloha.social)\
-Les [mentions légales](/fr/imprint) indiquent l'adresse postale.
+Les [mentions légales](/fr/imprint/) indiquent l'adresse postale.

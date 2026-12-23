@@ -22,7 +22,7 @@ Bertolt-Brecht-Platz 2\
 Germania\
 Email: [contact@aloha.social](mailto:contact@aloha.social)
 
-- **Contatto:** via email all'indirizzo qui sopra. Le [note legali](/it/imprint) riportano gli stessi dati.
+- **Contatto:** via email all'indirizzo qui sopra. Le [note legali](/it/imprint/) riportano gli stessi dati.
 - **Ambito:** questa informativa riguarda **aloha.social**, il sito del progetto, e le [app mobili](#le-app-mobili). Non riguarda i server su cui gira il software Aloha Social: lì il titolare del trattamento è il gestore di quel server, e questo sito non è coinvolto.
 
 ---
@@ -45,7 +45,7 @@ aloha.social è un **sito generato in modo statico**. Non ci sono account, modul
 
 ## Cookie e archiviazione locale
 
-Questo sito **non imposta cookie**. L'unica cosa salvata sul tuo dispositivo è la preferenza per il tema nell'archiviazione locale, che è tecnicamente necessaria e non è un cookie. Il dettaglio completo, compreso come eliminarla, è nella pagina [cookie policy](/it/cookies).
+Questo sito **non imposta cookie**. L'unica cosa salvata sul tuo dispositivo è la preferenza per il tema nell'archiviazione locale, che è tecnicamente necessaria e non è un cookie. Il dettaglio completo, compreso come eliminarla, è nella pagina [cookie policy](/it/cookies/).
 
 ---
 
@@ -135,7 +135,7 @@ Ogni connessione a un server su internet è cifrata (TLS). La versione di rilasc
 
 - **Il progetto Aloha Social** non conserva nulla delle app, perché non riceve nulla.
 - **Il tuo dispositivo:** i dati di un account finché non lo disconnetti; tutto, comprese le impostazioni dell'app, finché non disinstalli l'app.
-- **Il tuo server:** per il tempo previsto dalle regole del suo gestore. Per eliminare il tuo account o una parte dei tuoi dati, leggi [Elimina il tuo account](/it/delete-account) ed [Elimina una parte dei tuoi dati](/it/delete-data).
+- **Il tuo server:** per il tempo previsto dalle regole del suo gestore. Per eliminare il tuo account o una parte dei tuoi dati, leggi [Elimina il tuo account](/it/delete-account/) ed [Elimina una parte dei tuoi dati](/it/delete-data/).
 
 ### Età
 
@@ -152,7 +152,7 @@ Su un server su cui gira Aloha Social, **il titolare del trattamento sei tu**, e
 - **Cancellazione e portabilità:** esportazione completa, trasferimento dell'account, eliminazione che si propaga nella federazione.
 - **Registro della moderazione:** ogni azione della moderazione viene scritta nel registro di audit.
 
-Gli obblighi operativi sono descritti nella [guida per amministratori](/it/docs/admin), e come il software protegge le persone nella [sezione sulla sicurezza del documento di architettura](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (in inglese). La [pagina sul GDPR](/it/gdpr) raccoglie in un unico posto basi giuridiche e diritti.
+Gli obblighi operativi sono descritti nella [guida per amministratori](/it/docs/admin/), e come il software protegge le persone nella [sezione sulla sicurezza del documento di architettura](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (in inglese). La [pagina sul GDPR](/it/gdpr/) raccoglie in un unico posto basi giuridiche e diritti.
 
 ---
 

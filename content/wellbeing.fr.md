@@ -19,7 +19,7 @@ points:
   - title: Vous savez quand vous avez fini
     body: Un repère indique où s'arrêtent vos publications non lues. Quand vous l'atteignez, vous êtes à jour, et le doomscrolling tourne court.
   - title: Une invitation à faire une pause
-    body: "Après 30 minutes de défilement, Aloha Social vous propose une pause. Un geste, et vous revenez là où vous étiez. Vous [choisissez la durée dans les Paramètres](/fr/docs/user#time-for-a-break), de 15 minutes à deux heures, ou vous désactivez le rappel."
+    body: "Après 30 minutes de défilement, Aloha Social vous propose une pause. Un geste, et vous revenez là où vous étiez. Vous [choisissez la durée dans les Paramètres](/fr/docs/user/#time-for-a-break), de 15 minutes à deux heures, ou vous désactivez le rappel."
   - title: Des notifications qui vous attendent
     body: Les notifications n'ont pas à arriver à l'instant même. Elles peuvent être regroupées dans un résumé, pour ne pas interrompre votre vie hors ligne.
   - title: Seulement les notifications qui comptent
@@ -51,11 +51,11 @@ further:
   - icon: shield
     title: Fonctions de sécurité
     body: Masquer, bloquer, filtrer, signaler, et les réglages par défaut qui vont avec.
-    href: /fr/features/safety
+    href: /fr/features/safety/
   - icon: sparkles
     title: Pourquoi Aloha Social
     body: Toutes les raisons qui le rendent différent, des réglages calmes par défaut aux exports libres.
-    href: /fr/why
+    href: /fr/why/
   - icon: lock
     title: Sécurité et vie privée dans l'application
     body: Ce qui est stocké, ce qui quitte votre serveur, et pourquoi (en anglais).

@@ -19,7 +19,7 @@ points:
   - title: You know when you are done
     body: A marker shows where your unread posts end. When you reach it, you are caught up, and doomscrolling has nowhere to go.
   - title: A nudge to take a break
-    body: "After 30 minutes of scrolling, Aloha Social suggests a break. One tap and you are back where you were. You [choose the time in Settings](/docs/user#time-for-a-break), from 15 minutes to two hours, or off."
+    body: "After 30 minutes of scrolling, Aloha Social suggests a break. One tap and you are back where you were. You [choose the time in Settings](/docs/user/#time-for-a-break), from 15 minutes to two hours, or off."
   - title: Notifications that wait for you
     body: Notifications don't have to arrive the moment they happen. They can come as a digest, so they don't interrupt your offline life.
   - title: Only the notifications that matter
@@ -51,11 +51,11 @@ further:
   - icon: shield
     title: Safety features
     body: Mute, block, filters, reports and the defaults behind them.
-    href: /features/safety
+    href: /features/safety/
   - icon: sparkles
     title: Why Aloha Social
     body: All the reasons it is different, from calm defaults to free exports.
-    href: /why
+    href: /why/
   - icon: lock
     title: Security and privacy in the app
     body: What is stored, what leaves your server, and why.

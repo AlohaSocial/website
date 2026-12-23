@@ -45,4 +45,4 @@ Il punto di contatto per la tutela dei minori, per chi usa le app, per le autori
 
 **Frank Karlitschek**\
 E-mail: [contact@aloha.social](mailto:contact@aloha.social)\
-Le [note legali](/it/imprint) riportano l'indirizzo postale.
+Le [note legali](/it/imprint/) riportano l'indirizzo postale.

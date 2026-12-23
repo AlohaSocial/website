@@ -45,4 +45,4 @@ Ansprechpartner für den Schutz von Kindern, für Menschen, die die Apps nutzen,
 
 **Frank Karlitschek**\
 E-Mail: [contact@aloha.social](mailto:contact@aloha.social)\
-Die Postanschrift steht im [Impressum](/de/imprint).
+Die Postanschrift steht im [Impressum](/de/imprint/).

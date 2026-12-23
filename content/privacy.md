@@ -22,7 +22,7 @@ Bertolt-Brecht-Platz 2\
 Germany\
 Email: [contact@aloha.social](mailto:contact@aloha.social)
 
-- **Contact:** by email to the address above. The [legal notice](/imprint) has the same details.
+- **Contact:** by email to the address above. The [legal notice](/imprint/) has the same details.
 - **Scope:** this policy covers **aloha.social**, the project's own website, and the [mobile apps](#the-mobile-apps). It does not cover servers that run the Aloha Social software — on those, the operator of that server is the controller, and this site is not involved.
 
 ---
@@ -45,7 +45,7 @@ aloha.social is a **statically generated website**. There are no accounts, no fo
 
 ## Cookies and local storage
 
-This website sets **no cookies**. The single item stored on your device is the theme preference in local storage, which is technically necessary and not a cookie. The full breakdown, including how to delete it, is on the [cookie policy](/cookies) page.
+This website sets **no cookies**. The single item stored on your device is the theme preference in local storage, which is technically necessary and not a cookie. The full breakdown, including how to delete it, is on the [cookie policy](/cookies/) page.
 
 ---
 
@@ -135,7 +135,7 @@ Every connection to a server on the internet is encrypted (TLS). The Android rel
 
 - **The Aloha Social project** keeps nothing from the apps, because it receives nothing.
 - **Your device:** an account's data until you sign it out; everything, including the app's settings, until you uninstall the app.
-- **Your server:** as long as its operator's policy says. To delete your account or part of your data, see [Delete your account](/delete-account) and [Delete some of your data](/delete-data).
+- **Your server:** as long as its operator's policy says. To delete your account or part of your data, see [Delete your account](/delete-account/) and [Delete some of your data](/delete-data/).
 
 ### Age
 
@@ -152,7 +152,7 @@ On a server running Aloha Social, **you are the controller** and this website ha
 - **Erasure and portability** — full export, account moves, deletion that federates.
 - **Records of moderation** — every moderator action is written to the audit log.
 
-The operational duties are described in the [administrator guide](/docs/admin), and how the software protects people in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security). The [GDPR page](/gdpr) collects the legal bases and rights in one place.
+The operational duties are described in the [administrator guide](/docs/admin/), and how the software protects people in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security). The [GDPR page](/gdpr/) collects the legal bases and rights in one place.
 
 ---
 

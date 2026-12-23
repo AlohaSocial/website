@@ -21,7 +21,7 @@ account:
         - "Abre **Aplicaciones** en Nextcloud, busca **Aloha Social** y haz clic en **Descargar y activar**. También está en la [Nextcloud App Store](https://apps.nextcloud.com/apps/social)."
         - Haz las comprobaciones de la guía de administración y después invita a tu gente. Cada persona entra con la cuenta que ya tiene y recibe una dirección como @tunombre@tu.cloud.
       links:
-        - { label: Leer la guía de administración, href: /es/docs/admin }
+        - { label: Leer la guía de administración, href: /es/docs/admin/ }
         - { label: Conseguir Nextcloud, href: "https://nextcloud.com/install/" }
     - label: El servidor de otra persona
       icon: users
@@ -33,7 +33,7 @@ account:
         - Descarga las apps de abajo e inicia sesión. Tu cuenta funciona en todos tus dispositivos.
       links:
         - { label: Buscar un servidor, href: "https://directory.aloha.social/" }
-        - { label: Leer la guía de uso, href: /es/docs/user }
+        - { label: Leer la guía de uso, href: /es/docs/user/ }
 # "Find your way" quiz above the two paths. The order of the questions and answers
 # and the decision rules live in layouts/clients.html; this block is only the copy.
 quiz:
@@ -57,7 +57,7 @@ quiz:
       text: Ya casi estás. Añade Aloha Social a tu Nextcloud desde la App Store y en unos minutos tendrás tu propia red social.
       links:
         - { label: Nextcloud App Store, href: "https://apps.nextcloud.com/apps/social" }
-        - { label: Leer la guía de administración, href: /es/docs/admin }
+        - { label: Leer la guía de administración, href: /es/docs/admin/ }
     install:
       title: Instala Nextcloud por tu cuenta
       text: ¿Te gusta trastear? Genial. Instala Nextcloud en tu propio ordenador o servidor y luego añade Aloha Social desde la App Store.
@@ -139,7 +139,7 @@ apps:
       icon: terminal
       note: "aloha lee, publica y modera desde la línea de comandos, o a pantalla completa en tu terminal. También funciona por SSH."
       stores: [{ label: Homebrew, key: cli_homebrew }]
-      more: { label: Conoce aloha, href: /es/cli }
+      more: { label: Conoce aloha, href: /es/cli/ }
 compare_columns: [App web, Android, Apple, Escritorio, Terminal]
 compare:
   - row: Funciona en

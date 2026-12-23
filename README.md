@@ -44,7 +44,7 @@ tools/tailwind/  # Tailwind source of assets/css/main.css (only needed to add ne
 
 ## Deployment
 
-aloha.social runs on its own web server (Apache with Ubuntu's defaults). `tools/build-server.sh` builds the site into `public/` and moves every page to `<name>/index.html`, so `/about` and `/privacy` work without rewrite rules. Copy the contents of `public/` into the server's document root.
+aloha.social runs on its own web server (Apache with Ubuntu's defaults). `tools/build-server.sh` builds the site into `public/` (every page as `<name>/index.html`, leftovers of earlier builds removed) and checks that internal links end in a slash. Copy the contents of `public/` into the server's document root and delete what is no longer there (`rsync --delete`).
 
 `.github/workflows/ci.yml` builds the site on every pull request (warnings fail the build).
 

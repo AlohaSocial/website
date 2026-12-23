@@ -56,7 +56,7 @@ Il n'y a ni compte, ni enregistrement côté serveur, ni identifiant de cookie 
 
 Cette page ne décrit que **aloha.social**. Les serveurs qui font tourner le logiciel Aloha Social sont gérés par leurs exploitants, qui peuvent faire leurs propres choix ; le logiciel du projet ne contient aucun code de suivi ni de publicité. Lorsque vous utilisez un tel serveur, ce sont la politique de confidentialité et les règles de son exploitant qui s'appliquent.
 
-La façon dont le site du projet traite lui-même les données est décrite dans la [politique de confidentialité](/fr/privacy) ; vos droits selon le RGPD sont rassemblés sur la [page RGPD](/fr/gdpr).
+La façon dont le site du projet traite lui-même les données est décrite dans la [politique de confidentialité](/fr/privacy/) ; vos droits selon le RGPD sont rassemblés sur la [page RGPD](/fr/gdpr/).
 
 ---
 

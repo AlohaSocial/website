@@ -31,22 +31,22 @@ compatibleServices:
     description: Optional, wenn die Admins es einrichten
 # Die Highlights von "Warum Aloha Social", verlinkt mit ihren Gründen auf /de/why.
 highlights:
-  - href: /de/why#big-picture
+  - href: /de/why/#big-picture
     preview: /img/readme/profile.jpg
     icon: key-round
     title: Eine Anmeldung, nichts Neues zu lernen
     body: Alle auf deinem Server bekommen eine soziale Adresse wie @du@deine.cloud und melden sich mit dem Login an, den sie schon haben, einschließlich Single Sign-on und Zwei-Faktor.
-  - href: /de/why#calm-social-media
+  - href: /de/why/#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
     title: Nichts, das um Aufmerksamkeit bettelt
     body: Like- und Follower-Zahlen sind ausgeblendet, Fremde lassen dein Handy nicht klingeln, und der Feed „Für dich“ sagt dir, warum ein Beitrag drin ist.
-  - href: /de/why#hosting
+  - href: /de/why/#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privat von Anfang an
     body: Es gibt keine Werbung und keinen Tracking-Code, und kein Karten- oder GIF-Dienst schaut dir über die Schulter. Die Standortdaten deiner Fotos werden entfernt, bevor jemand anderes sie sieht.
-  - href: /de/why#big-picture
+  - href: /de/why/#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Passt auch für Organisationen
@@ -56,12 +56,12 @@ pathways:
   - icon: users
     title: Ich will es nutzen
     body: Finde einen freundlichen Server im Aloha Directory, oder tritt über deine Organisation oder Community bei.
-    href: /de/clients
+    href: /de/clients/
     label: Loslegen
   - icon: server
     title: Ich betreibe einen Server
     body: Installiere die App, verbinde sie mit dem Fediverse und moderiere sie im Alltag.
-    href: /de/docs/admin
+    href: /de/docs/admin/
     label: Für Admins
   - icon: code2
     title: Ich baue darauf auf

@@ -56,7 +56,7 @@ Es gibt kein Konto, keinen Eintrag auf dem Server und keine Cookie-Kennung, desh
 
 Diese Seite beschreibt nur **aloha.social**. Server, auf denen die Software Aloha Social läuft, werden von ihren Betreibern betrieben, die eigene Entscheidungen treffen können; die Software des Projekts enthält keinen Tracking- oder Werbe-Code. Wenn du einen solchen Server nutzt, gelten die Datenschutzerklärung und die Regeln seines Betreibers.
 
-Wie die Website des Projekts selbst mit Daten umgeht, beschreibt die [Datenschutzerklärung](/de/privacy); deine Rechte nach der DSGVO sind auf der [DSGVO-Seite](/de/gdpr) zusammengefasst.
+Wie die Website des Projekts selbst mit Daten umgeht, beschreibt die [Datenschutzerklärung](/de/privacy/); deine Rechte nach der DSGVO sind auf der [DSGVO-Seite](/de/gdpr/) zusammengefasst.
 
 ---
 

@@ -1,8 +1,6 @@
-{{- /* Redirect page for a front-matter alias (/get-started → /clients). It points
-       at the clean URL, because tools/build-server.sh turns clients.html into
-       clients/index.html and Hugo's default would send people to clients.html. */ -}}
+{{- /* Redirect page for a front-matter alias (/get-started/ → /clients/). */ -}}
 {{- $canonical := partial "canonical.html" .Page -}}
-{{- $to := partial "clean-url.html" .Page.RelPermalink -}}
+{{- $to := .Page.RelPermalink -}}
 <!doctype html>
 <html lang="{{ .Page.Language.Lang }}">
 <head>

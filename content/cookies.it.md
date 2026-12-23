@@ -56,7 +56,7 @@ Non c'è nessun account, nessuna registrazione sul server e nessun identificator
 
 Questa pagina descrive solo **aloha.social**. I server su cui gira il software Aloha Social sono gestiti dai rispettivi gestori, che possono fare le proprie scelte; il software del progetto non contiene codice di tracciamento o pubblicitario. Quando usi uno di questi server, valgono l'informativa sulla privacy e le regole del suo gestore.
 
-Il trattamento dei dati da parte del sito del progetto è descritto nell'[informativa sulla privacy](/it/privacy); i tuoi diritti secondo il GDPR sono raccolti nella [pagina sul GDPR](/it/gdpr).
+Il trattamento dei dati da parte del sito del progetto è descritto nell'[informativa sulla privacy](/it/privacy/); i tuoi diritti secondo il GDPR sono raccolti nella [pagina sul GDPR](/it/gdpr/).
 
 ---
 

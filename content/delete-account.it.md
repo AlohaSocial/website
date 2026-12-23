@@ -6,7 +6,7 @@ description: "Come eliminare il tuo account Aloha Social e tutto ciò che contie
 
 **Il tuo account si trova sul tuo server, non da noi.** Aloha Social ti collega a un server che scegli tu: il tuo o uno gestito da qualcun altro per te. Il tuo account e tutto ciò che contiene (post, messaggi, immagini, persone che segui e il tuo profilo) sono salvati su quel server. Il progetto Aloha Social non ha dati del tuo account, quindi l'account si elimina lì.
 
-Per eliminare solo una parte dei tuoi dati e tenere l'account, leggi [Elimina una parte dei tuoi dati](/it/delete-data).
+Per eliminare solo una parte dei tuoi dati e tenere l'account, leggi [Elimina una parte dei tuoi dati](/it/delete-data/).
 
 ## Nell'app
 
@@ -29,4 +29,4 @@ Accedi al sito del tuo server ed elimina l'account dalle impostazioni dell'accou
 - **Il tuo accesso allo spazio di lavoro** su un server Aloha Social resta: eliminare l'account social non lo elimina. Chiedi all'admin dello spazio di lavoro di rimuoverlo.
 - **Le bozze sincronizzate** restano nella cartella Aloha Social/Drafts tra i file del tuo spazio di lavoro, finché non le elimini lì.
 - **Il tuo dispositivo:** disconnettendoti rimuovi l'account e ciò che l'app aveva salvato per esso. Le impostazioni dell'app ed eventuali altri account restano finché non disinstalli l'app, che rimuove tutto.
-- **Questo progetto:** nulla, perché non ha mai avuto i dati del tuo account. I log del server di questo sito sono descritti nell'[informativa sulla privacy](/it/privacy).
+- **Questo progetto:** nulla, perché non ha mai avuto i dati del tuo account. I log del server di questo sito sono descritti nell'[informativa sulla privacy](/it/privacy/).

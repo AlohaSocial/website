@@ -54,7 +54,7 @@ There is no account, no server-side record and no cookie identifier, so removing
 
 This page describes **aloha.social** only. Servers running the Aloha Social software are operated by their operators and may make their own choices; the project's software ships no tracking or advertising code. When you use such a server, its operator's privacy policy and rules apply.
 
-The project website's own data handling is described in the [privacy policy](/privacy); your rights under the GDPR are collected on the [GDPR page](/gdpr).
+The project website's own data handling is described in the [privacy policy](/privacy/); your rights under the GDPR are collected on the [GDPR page](/gdpr/).
 
 ---
 

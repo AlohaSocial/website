@@ -11,8 +11,8 @@
     <h1 class="mt-4 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ T "notfound_title" }}</h1>
     <p class="mt-4 max-w-md text-[16.5px] leading-relaxed text-muted">{{ T "notfound_body" }}</p>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-      <a href="{{ partial "clean-url.html" site.Home.RelPermalink }}" class="btn btn-primary">{{ partial "icon.html" (dict "name" "home" "class" "size-4") }}{{ T "notfound_home" }}</a>
-      <a href="{{ relLangURL "/features" }}" class="btn btn-outline">{{ T "explore_features" }}</a>
+      <a href="{{ site.Home.RelPermalink }}" class="btn btn-primary">{{ partial "icon.html" (dict "name" "home" "class" "size-4") }}{{ T "notfound_home" }}</a>
+      <a href="{{ relLangURL "/features/" }}" class="btn btn-outline">{{ T "explore_features" }}</a>
     </div>
     <p class="mt-10"><span class="sticker tint-sun">{{ partial "icon.html" (dict "name" "heart" "class" "size-4" "stroke" 2.2) }}{{ T "notfound_sticker" }}</span></p>
   </div>

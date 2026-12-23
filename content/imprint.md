@@ -12,7 +12,7 @@ description: "Legal information (Impressum) for aloha.social: who is responsible
 
 aloha.social is the website of **Aloha Social**, an open-source social network. It is an informational, non-commercial site: it sells nothing, takes no orders and has no user accounts. The software itself is developed in the open at [github.com/AlohaSocial](https://github.com/AlohaSocial).
 
-If you run Aloha Social on your own server, **you** are responsible for that server and the data on it. The [administrator guide](/docs/admin) describes the settings that matter.
+If you run Aloha Social on your own server, **you** are responsible for that server and the data on it. The [administrator guide](/docs/admin/) describes the settings that matter.
 
 ---
 

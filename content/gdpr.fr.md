@@ -8,7 +8,7 @@ metaDescription: "Droits, bases légales et obligations selon le RGPD en un seul
 
 Le règlement général sur la protection des données (règlement (UE) 2016/679, « RGPD » en français, « GDPR » en anglais, « DSGVO » en allemand) encadre la façon dont les données personnelles peuvent être traitées dans l'UE. Cette page montre où se situent les obligations : ce que fait **ce site**, ce que fait **le logiciel** et ce que **vous** devez faire quand vous exploitez un serveur.
 
-**Ce site ne diffuse aucune publication et ne détient aucune donnée d'utilisateur.** Votre compte, vos publications et la connexion au Fédivers, à Bluesky et à Eurosky se trouvent sur le serveur Aloha Social que vous choisissez, et c'est son exploitant qui est responsable de ces données. Pour le peu que ce site traite lui-même, lisez la [politique de confidentialité](/fr/privacy).
+**Ce site ne diffuse aucune publication et ne détient aucune donnée d'utilisateur.** Votre compte, vos publications et la connexion au Fédivers, à Bluesky et à Eurosky se trouvent sur le serveur Aloha Social que vous choisissez, et c'est son exploitant qui est responsable de ces données. Pour le peu que ce site traite lui-même, lisez la [politique de confidentialité](/fr/privacy/).
 
 ---
 
@@ -16,8 +16,8 @@ Le règlement général sur la protection des données (règlement (UE) 2016/679
 
 | Vous visitez aloha.social | Vous exploitez votre propre serveur | Vous utilisez le serveur de quelqu'un d'autre |
 |---|---|---|
-| Frank Karlitschek est le responsable du traitement ; le traitement est minimal et décrit dans la [politique de confidentialité](/fr/privacy). | **C'est vous le responsable du traitement.** Le projet fournit le logiciel ; il ne voit jamais vos données. | C'est l'exploitant de ce serveur qui est le responsable du traitement ; ses conditions et ses règles s'appliquent. |
-| Écrivez via les [mentions légales](/fr/imprint). | Remplissez vos obligations avec le [guide d'administration](/fr/docs/admin). | Adressez-vous directement à l'exploitant. |
+| Frank Karlitschek est le responsable du traitement ; le traitement est minimal et décrit dans la [politique de confidentialité](/fr/privacy/). | **C'est vous le responsable du traitement.** Le projet fournit le logiciel ; il ne voit jamais vos données. | C'est l'exploitant de ce serveur qui est le responsable du traitement ; ses conditions et ses règles s'appliquent. |
+| Écrivez via les [mentions légales](/fr/imprint/). | Remplissez vos obligations avec le [guide d'administration](/fr/docs/admin/). | Adressez-vous directement à l'exploitant. |
 
 ---
 
@@ -33,7 +33,7 @@ Elles s'appliquent sur le serveur Aloha Social que vous choisissez, pas sur ce s
 | Journaux, sauvegardes, prévention des abus | Art. 6 (1) (c) / (f) — obligation légale et intérêt légitime à un service sûr | Votre serveur, son hébergement |
 | Notifications que vous avez activées | Art. 6 (1) (a) / (b) — selon le type de notification | Votre serveur |
 | Modération et recours | Art. 6 (1) (c) / (f) — lorsque la loi ou des intérêts légitimes exigent d'agir contre les abus | Votre serveur, journal d'audit |
-| Journaux du serveur de ce site | Art. 6 (1) (f) — exploitation d'un site sûr | Hébergement du site ([politique de confidentialité](/fr/privacy)) |
+| Journaux du serveur de ce site | Art. 6 (1) (f) — exploitation d'un site sûr | Hébergement du site ([politique de confidentialité](/fr/privacy/)) |
 
 **Les catégories particulières (Art. 9)** ne sont pas traitées, par conception : ne publiez pas de données de santé, biométriques ou similaires sur d'autres personnes.
 
@@ -54,7 +54,7 @@ Le responsable du traitement du serveur qui détient vos données doit répondre
 | Retrait du consentement | Art. 7 (3) | Révoquez à tout moment les notifications et autres autorisations similaires |
 | Réclamation | Art. 77 | Auprès de votre autorité de contrôle — sans devoir d'abord vous adresser au responsable du traitement |
 
-Les demandes concernant **ce site** sont à envoyer à l'adresse e-mail indiquée dans les [mentions légales](/fr/imprint).
+Les demandes concernant **ce site** sont à envoyer à l'adresse e-mail indiquée dans les [mentions légales](/fr/imprint/).
 
 ---
 
@@ -77,27 +77,27 @@ La référence en matière de sécurité : le [document d'architecture](https:/
 
 Le projet **ne traite pas de données personnelles pour le compte de votre installation** — vous installez le logiciel et le faites tourner sur votre propre infrastructure. Il n'y a pas de relation de sous-traitance entre le projet et vous ; aucun contrat de sous-traitance (DPA) avec le projet n'est donc nécessaire pour le logiciel lui-même.
 
-Les traitements effectués par des tiers de votre côté (hébergement, envoi d'e-mails, notifications push) relèvent de votre responsabilité : chacun de ces services est un sous-traitant ou un responsable du traitement distinct, et nécessite son propre contrat ou sa propre base légale. Le [guide d'administration](/fr/docs/admin) indique quels services la configuration standard contacte.
+Les traitements effectués par des tiers de votre côté (hébergement, envoi d'e-mails, notifications push) relèvent de votre responsabilité : chacun de ces services est un sous-traitant ou un responsable du traitement distinct, et nécessite son propre contrat ou sa propre base légale. Le [guide d'administration](/fr/docs/admin/) indique quels services la configuration standard contacte.
 
 ---
 
 ## Délégué à la protection des données (Art. 37)
 
-Aucun délégué à la protection des données (DPO) n'est désigné pour ce site ; les demandes sont à envoyer à l'adresse e-mail indiquée dans les [mentions légales](/fr/imprint). C'est à vous d'évaluer si *votre* installation en a besoin — cela dépend de l'ampleur et de la nature de vos traitements. Dès que les conditions de l'Art. 37 sont remplies, la désignation est obligatoire.
+Aucun délégué à la protection des données (DPO) n'est désigné pour ce site ; les demandes sont à envoyer à l'adresse e-mail indiquée dans les [mentions légales](/fr/imprint/). C'est à vous d'évaluer si *votre* installation en a besoin — cela dépend de l'ampleur et de la nature de vos traitements. Dès que les conditions de l'Art. 37 sont remplies, la désignation est obligatoire.
 
 ---
 
 ## Transferts internationaux (chapitre V)
 
-- **Ce site :** il tourne sur un serveur situé dans un centre de données en Allemagne (voir la [politique de confidentialité](/fr/privacy)) ; rien n'est transféré hors de l'UE/EEE.
+- **Ce site :** il tourne sur un serveur situé dans un centre de données en Allemagne (voir la [politique de confidentialité](/fr/privacy/)) ; rien n'est transféré hors de l'UE/EEE.
 - **Votre serveur :** la fédération est internationale par nature — les publications que vous diffusez sont distribuées à des serveurs dans d'autres pays, chacun étant un responsable du traitement indépendant. La base légale de la distribution est votre décision de publier pour le public que vous avez choisi (Art. 6 (1) (a) / (f)) ; le serveur destinataire devient responsable de sa propre copie.
 
 ---
 
 ## Conservation
 
-- **Ce site :** les journaux du serveur sont supprimés automatiquement au bout de 14 jours ([politique de confidentialité](/fr/privacy)).
-- **Votre serveur :** ne conservez que ce dont vous avez besoin. Le [journal d'audit](/fr/docs/admin) et les durées de conservation des sauvegardes sont configurables ; pour tout le reste, c'est à vous de fixer vos durées de conservation et de les consigner dans votre registre de l'Art. 30.
+- **Ce site :** les journaux du serveur sont supprimés automatiquement au bout de 14 jours ([politique de confidentialité](/fr/privacy/)).
+- **Votre serveur :** ne conservez que ce dont vous avez besoin. Le [journal d'audit](/fr/docs/admin/) et les durées de conservation des sauvegardes sont configurables ; pour tout le reste, c'est à vous de fixer vos durées de conservation et de les consigner dans votre registre de l'Art. 30.
 
 ---
 

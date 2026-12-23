@@ -19,7 +19,7 @@ points:
   - title: Sabes cuándo has terminado
     body: Una marca indica dónde terminan tus publicaciones sin leer. Cuando llegas a ella, estás al día, y el doomscrolling no tiene adónde ir.
   - title: Un recordatorio para descansar
-    body: "Después de 30 minutos haciendo scroll, Aloha Social te sugiere un descanso. Con un toque vuelves a donde estabas. Tú [eliges el tiempo en Configuración](/es/docs/user#time-for-a-break), de 15 minutos a dos horas, o lo desactivas."
+    body: "Después de 30 minutos haciendo scroll, Aloha Social te sugiere un descanso. Con un toque vuelves a donde estabas. Tú [eliges el tiempo en Configuración](/es/docs/user/#time-for-a-break), de 15 minutos a dos horas, o lo desactivas."
   - title: Notificaciones que te esperan
     body: Las notificaciones no tienen por qué llegar en el momento en que ocurren. Pueden llegar en un resumen, para no interrumpir tu vida fuera de la pantalla.
   - title: Solo las notificaciones que importan
@@ -51,11 +51,11 @@ further:
   - icon: shield
     title: Funciones de seguridad
     body: Silenciar, bloquear, filtros, denuncias y los ajustes por defecto que hay detrás.
-    href: /es/features/safety
+    href: /es/features/safety/
   - icon: sparkles
     title: Por qué Aloha Social
     body: Todas las razones por las que es diferente, desde los ajustes tranquilos por defecto hasta la exportación libre.
-    href: /es/why
+    href: /es/why/
   - icon: lock
     title: Seguridad y privacidad en la app
     body: Qué se guarda, qué sale de tu servidor y por qué (en inglés).

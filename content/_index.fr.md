@@ -31,22 +31,22 @@ compatibleServices:
     description: En option, si l'administration le met en place
 # Why-Aloha-Social highlights, linked to their reasons on /fr/why.
 highlights:
-  - href: /fr/why#big-picture
+  - href: /fr/why/#big-picture
     preview: /img/readme/profile.jpg
     icon: key-round
     title: Une seule connexion, rien de nouveau à apprendre
     body: Chaque personne sur votre serveur reçoit une adresse sociale comme @vous@votre.cloud et se connecte avec l'identifiant qu'elle a déjà, authentification unique (SSO) et double authentification comprises.
-  - href: /fr/why#calm-social-media
+  - href: /fr/why/#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
     title: Rien qui réclame votre attention
     body: Les compteurs de « J'aime » et d'abonnés sont masqués, des inconnus ne peuvent pas faire vibrer votre téléphone, et le fil « Pour vous » vous dit pourquoi chaque publication s'y trouve.
-  - href: /fr/why#hosting
+  - href: /fr/why/#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privé par défaut
     body: Pas de publicité, pas de code de pistage, et aucun service de cartes ou de GIF ne peut observer ce que vous faites. Les données de localisation de vos photos sont supprimées avant que quiconque d'autre ne les voie.
-  - href: /fr/why#big-picture
+  - href: /fr/why/#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Adapté aux organisations
@@ -56,12 +56,12 @@ pathways:
   - icon: users
     title: Je veux l'utiliser
     body: Trouvez un serveur accueillant dans l'Aloha Directory, ou rejoignez-en un par votre organisation ou votre communauté.
-    href: /fr/clients
+    href: /fr/clients/
     label: Commencer
   - icon: server
     title: J'administre un serveur
     body: Installez l'application, connectez-la au Fédivers et modérez-la au quotidien.
-    href: /fr/docs/admin
+    href: /fr/docs/admin/
     label: Pour les admins
   - icon: code2
     title: Je développe avec

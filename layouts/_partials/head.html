@@ -5,7 +5,7 @@
 {{- if $is404 }}{{ $title = printf "%s — %s" (T "notfound_meta_title") site.Title }}{{ end -}}
 {{- $description := .Params.metaDescription | default .Description | default site.Params.description -}}
 {{- if $is404 }}{{ $description = site.Params.description }}{{ end -}}
-{{- /* Canonical URLs carry no ".html", as on the Next.js site. */ -}}
+{{- /* Canonical URLs end in a slash, as the web server serves the pages. */ -}}
 {{- $canonical := partial "canonical.html" . -}}
 {{- /* Open Graph (link previews): every page shares its own title and description,
        the home and 404 pages the site-wide ones. Front matter "og" (title,

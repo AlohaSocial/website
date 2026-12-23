@@ -22,7 +22,7 @@ Bertolt-Brecht-Platz 2\
 Deutschland\
 E-Mail: [contact@aloha.social](mailto:contact@aloha.social)
 
-- **Kontakt:** per E-Mail an die oben genannte Adresse. Das [Impressum](/de/imprint) enthält dieselben Angaben.
+- **Kontakt:** per E-Mail an die oben genannte Adresse. Das [Impressum](/de/imprint/) enthält dieselben Angaben.
 - **Geltungsbereich:** Diese Erklärung gilt für **aloha.social**, die eigene Website des Projekts, und die [mobilen Apps](#die-mobilen-apps). Sie gilt nicht für Server, auf denen die Software Aloha Social läuft — dort ist der Betreiber des jeweiligen Servers der Verantwortliche, und diese Website ist nicht beteiligt.
 
 ---
@@ -45,7 +45,7 @@ aloha.social ist eine **statisch generierte Website**. Es gibt keine Konten, kei
 
 ## Cookies und lokaler Speicher
 
-Diese Website setzt **keine Cookies**. Das einzige, was auf deinem Gerät gespeichert wird, ist die Einstellung des Farbschemas im lokalen Speicher; sie ist technisch notwendig und kein Cookie. Die vollständige Aufstellung, einschließlich der Anleitung zum Löschen, steht in der [Cookie-Richtlinie](/de/cookies).
+Diese Website setzt **keine Cookies**. Das einzige, was auf deinem Gerät gespeichert wird, ist die Einstellung des Farbschemas im lokalen Speicher; sie ist technisch notwendig und kein Cookie. Die vollständige Aufstellung, einschließlich der Anleitung zum Löschen, steht in der [Cookie-Richtlinie](/de/cookies/).
 
 ---
 
@@ -135,7 +135,7 @@ Jede Verbindung zu einem Server im Internet ist verschlüsselt (TLS). Die Androi
 
 - **Das Projekt Aloha Social** speichert nichts aus den Apps, weil es nichts bekommt.
 - **Dein Gerät:** die Daten eines Kontos, bis du es abmeldest; alles, auch die Einstellungen der App, bis du die App deinstallierst.
-- **Dein Server:** so lange, wie es die Regeln seines Betreibers vorsehen. Um dein Konto oder einen Teil deiner Daten zu löschen, lies [Dein Konto löschen](/de/delete-account) und [Einen Teil deiner Daten löschen](/de/delete-data).
+- **Dein Server:** so lange, wie es die Regeln seines Betreibers vorsehen. Um dein Konto oder einen Teil deiner Daten zu löschen, lies [Dein Konto löschen](/de/delete-account/) und [Einen Teil deiner Daten löschen](/de/delete-data/).
 
 ### Alter
 
@@ -152,7 +152,7 @@ Auf einem Server, auf dem Aloha Social läuft, **bist du der Verantwortliche**, 
 - **Löschung und Datenübertragbarkeit** — vollständiger Export, Kontoumzüge, Löschung, die föderiert wird.
 - **Aufzeichnungen der Moderation** — jede Aktion der Moderation wird ins Audit-Log geschrieben.
 
-Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/de/docs/admin), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch). Die [DSGVO-Seite](/de/gdpr) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
+Die betrieblichen Pflichten beschreibt das [Admin-Handbuch](/de/docs/admin/), und wie die Software Menschen schützt, der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch). Die [DSGVO-Seite](/de/gdpr/) fasst die Rechtsgrundlagen und Rechte an einer Stelle zusammen.
 
 ---
 

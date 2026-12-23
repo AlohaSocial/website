@@ -68,11 +68,11 @@
       ],
       "docs": [
         {
-          "href": "/fr/docs/user#writing-a-post",
+          "href": "/fr/docs/user/#writing-a-post",
           "label": "Écrire une publication, étape par étape"
         },
         {
-          "href": "/fr/clients",
+          "href": "/fr/clients/",
           "label": "Bien démarrer"
         }
       ]
@@ -153,11 +153,11 @@
           "label": "Comment fonctionne le fil « Pour vous » (en anglais)"
         },
         {
-          "href": "/fr/docs/user#reading",
+          "href": "/fr/docs/user/#reading",
           "label": "Lire : fils, médias et discussions"
         },
         {
-          "href": "/fr/docs/user#keyboard-shortcuts",
+          "href": "/fr/docs/user/#keyboard-shortcuts",
           "label": "Raccourcis clavier"
         }
       ]
@@ -206,11 +206,11 @@
       ],
       "docs": [
         {
-          "href": "/fr/docs/user#reading",
+          "href": "/fr/docs/user/#reading",
           "label": "Discussions et lecture des publications"
         },
         {
-          "href": "/fr/docs/user#writing-a-post",
+          "href": "/fr/docs/user/#writing-a-post",
           "label": "Répondre à une publication"
         }
       ]
@@ -254,7 +254,7 @@
       ],
       "docs": [
         {
-          "href": "/fr/docs/user#finding-and-following-people",
+          "href": "/fr/docs/user/#finding-and-following-people",
           "label": "Annuaires, packs de démarrage et tendances"
         },
         {
@@ -311,11 +311,11 @@
       ],
       "docs": [
         {
-          "href": "/fr/docs/user#managing-your-account",
+          "href": "/fr/docs/user/#managing-your-account",
           "label": "Gérer votre compte"
         },
         {
-          "href": "/fr/docs/user#writing-a-post",
+          "href": "/fr/docs/user/#writing-a-post",
           "label": "Écrire une publication"
         },
         {
@@ -440,7 +440,7 @@
           "label": "Politique de notifications, page par page (en anglais)"
         },
         {
-          "href": "/fr/docs/user#filtering-out-words",
+          "href": "/fr/docs/user/#filtering-out-words",
           "label": "Masquer et filtrer"
         }
       ]

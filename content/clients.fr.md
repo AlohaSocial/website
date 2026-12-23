@@ -21,7 +21,7 @@ account:
         - "Ouvrez **Applications** dans Nextcloud, cherchez **Aloha Social** et cliquez sur **Télécharger et activer**. L'application se trouve aussi dans le [Nextcloud App Store](https://apps.nextcloud.com/apps/social)."
         - Effectuez les vérifications du guide d'administration, puis invitez vos proches. Chacun se connecte avec le compte qu'il a déjà et reçoit une adresse comme @vous@votre.cloud.
       links:
-        - { label: Lire le guide d'administration, href: /fr/docs/admin }
+        - { label: Lire le guide d'administration, href: /fr/docs/admin/ }
         - { label: Obtenir Nextcloud, href: "https://nextcloud.com/install/" }
     - label: Le serveur de quelqu'un d'autre
       icon: users
@@ -33,7 +33,7 @@ account:
         - Téléchargez les applications ci-dessous et connectez-vous. Votre compte fonctionne sur tous vos appareils.
       links:
         - { label: Trouver un serveur, href: "https://directory.aloha.social/" }
-        - { label: Lire le guide d'utilisation, href: /fr/docs/user }
+        - { label: Lire le guide d'utilisation, href: /fr/docs/user/ }
 # "Find your way" quiz above the two paths. The order of the questions and answers
 # and the decision rules live in layouts/clients.html; this block is only the copy.
 quiz:
@@ -57,7 +57,7 @@ quiz:
       text: Vous y êtes presque. Ajoutez Aloha Social à votre Nextcloud depuis l'App Store, et votre propre réseau social est prêt en quelques minutes.
       links:
         - { label: Nextcloud App Store, href: "https://apps.nextcloud.com/apps/social" }
-        - { label: Lire le guide d'administration, href: /fr/docs/admin }
+        - { label: Lire le guide d'administration, href: /fr/docs/admin/ }
     install:
       title: Installez Nextcloud vous-même
       text: Vous aimez bricoler ? Parfait. Installez Nextcloud sur votre ordinateur ou votre serveur, puis ajoutez Aloha Social depuis l'App Store.
@@ -139,7 +139,7 @@ apps:
       icon: terminal
       note: "aloha lit, publie et modère en ligne de commande, ou en plein écran dans votre terminal. Fonctionne aussi via SSH."
       stores: [{ label: Homebrew, key: cli_homebrew }]
-      more: { label: Découvrir aloha, href: /fr/cli }
+      more: { label: Découvrir aloha, href: /fr/cli/ }
 compare_columns: [Application web, Android, Apple, Ordinateur, Terminal]
 compare:
   - row: Fonctionne sur

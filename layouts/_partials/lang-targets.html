@@ -9,14 +9,14 @@
 {{- $out := slice -}}
 {{- range partial "sites.html" . -}}
   {{- $l := .Language.Lang -}}
-  {{- $url := partial "clean-url.html" .Home.RelPermalink -}}
+  {{- $url := .Home.RelPermalink -}}
   {{- $title := .Language.Params.switchHome -}}
   {{- if eq $l $cur -}}
-    {{- if ne $page.Kind "404" }}{{ $url = partial "clean-url.html" $page.RelPermalink }}{{ end -}}
+    {{- if ne $page.Kind "404" }}{{ $url = $page.RelPermalink }}{{ end -}}
     {{- $title = "" -}}
   {{- else if ne $page.Kind "404" -}}
     {{- range $page.Translations }}{{ if eq .Language.Lang $l }}
-      {{- $url = partial "clean-url.html" .RelPermalink }}{{ $title = .Language.Params.switchTitle }}
+      {{- $url = .RelPermalink }}{{ $title = .Language.Params.switchTitle }}
     {{- end }}{{ end -}}
   {{- end -}}
   {{- $out = $out | append (dict "lang" $l "label" .Language.Params.label "url" $url "title" $title "current" (eq $l $cur)) -}}

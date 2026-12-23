@@ -68,11 +68,11 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#writing-a-post",
+          "href": "/docs/user/#writing-a-post",
           "label": "Writing a post, step by step"
         },
         {
-          "href": "/clients",
+          "href": "/clients/",
           "label": "Getting started"
         }
       ]
@@ -153,11 +153,11 @@
           "label": "How the For you feed works"
         },
         {
-          "href": "/docs/user#reading",
+          "href": "/docs/user/#reading",
           "label": "Reading: feeds, media and threads"
         },
         {
-          "href": "/docs/user#keyboard-shortcuts",
+          "href": "/docs/user/#keyboard-shortcuts",
           "label": "Keyboard shortcuts"
         }
       ]
@@ -206,11 +206,11 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#reading",
+          "href": "/docs/user/#reading",
           "label": "Threads and reading posts"
         },
         {
-          "href": "/docs/user#writing-a-post",
+          "href": "/docs/user/#writing-a-post",
           "label": "Replying to a post"
         }
       ]
@@ -254,7 +254,7 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#finding-and-following-people",
+          "href": "/docs/user/#finding-and-following-people",
           "label": "Directories, starter packs and trends"
         },
         {
@@ -311,11 +311,11 @@
       ],
       "docs": [
         {
-          "href": "/docs/user#managing-your-account",
+          "href": "/docs/user/#managing-your-account",
           "label": "Managing your account"
         },
         {
-          "href": "/docs/user#writing-a-post",
+          "href": "/docs/user/#writing-a-post",
           "label": "Writing a post"
         },
         {
@@ -440,7 +440,7 @@
           "label": "Notification policy, page by page"
         },
         {
-          "href": "/docs/user#filtering-out-words",
+          "href": "/docs/user/#filtering-out-words",
           "label": "Muting and filtering"
         }
       ]

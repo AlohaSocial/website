@@ -8,7 +8,7 @@ metaDescription: "Derechos, bases jurídicas y obligaciones según el RGPD en un
 
 El Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, “RGPD” en español, “GDPR” en inglés, “DSGVO” en alemán) regula cómo pueden tratarse los datos personales en la UE. Esta página reúne dónde recae cada obligación: qué hace **este sitio web**, qué hace **el software** y qué tienes que hacer **tú** cuando operas un servidor.
 
-**Este sitio web no difunde publicaciones y no guarda datos de usuarios.** Tu cuenta, tus publicaciones y la conexión con el Fediverso, Bluesky y Eurosky están en el servidor de Aloha Social que elijas, y quien lo opera es responsable de esos datos. Lo poco que trata este sitio web por sí mismo se explica en la [política de privacidad](/es/privacy).
+**Este sitio web no difunde publicaciones y no guarda datos de usuarios.** Tu cuenta, tus publicaciones y la conexión con el Fediverso, Bluesky y Eurosky están en el servidor de Aloha Social que elijas, y quien lo opera es responsable de esos datos. Lo poco que trata este sitio web por sí mismo se explica en la [política de privacidad](/es/privacy/).
 
 ---
 
@@ -16,8 +16,8 @@ El Reglamento General de Protección de Datos (Reglamento (UE) 2016/679, “RGPD
 
 | Visitas aloha.social | Operas tu propio servidor | Usas el servidor de otra persona |
 |---|---|---|
-| Frank Karlitschek es el responsable del tratamiento; el tratamiento es mínimo y se describe en la [política de privacidad](/es/privacy). | **Tú eres el responsable del tratamiento.** El proyecto proporciona el software; nunca ve tus datos. | Quien opera ese servidor es el responsable del tratamiento; se aplican sus condiciones y normas. |
-| Consulta a través del [aviso legal](/es/imprint). | Cumple tus obligaciones con la [guía de administración](/es/docs/admin). | Pregúntale directamente. |
+| Frank Karlitschek es el responsable del tratamiento; el tratamiento es mínimo y se describe en la [política de privacidad](/es/privacy/). | **Tú eres el responsable del tratamiento.** El proyecto proporciona el software; nunca ve tus datos. | Quien opera ese servidor es el responsable del tratamiento; se aplican sus condiciones y normas. |
+| Consulta a través del [aviso legal](/es/imprint/). | Cumple tus obligaciones con la [guía de administración](/es/docs/admin/). | Pregúntale directamente. |
 
 ---
 
@@ -33,7 +33,7 @@ Se aplican en el servidor de Aloha Social que elijas, no en este sitio web. El s
 | Registros, copias de seguridad, prevención de abusos | Art. 6 (1) (c) / (f): obligación legal e interés legítimo en un servicio seguro | Tu servidor, su alojamiento |
 | Notificaciones que activaste | Art. 6 (1) (a) / (b): según el tipo de notificación | Tu servidor |
 | Moderación y recursos | Art. 6 (1) (c) / (f): cuando la ley o los intereses legítimos exigen actuar contra los abusos | Tu servidor, registro de auditoría |
-| Registros del servidor de este sitio web | Art. 6 (1) (f): funcionamiento de un sitio web seguro | Alojamiento del sitio web ([política de privacidad](/es/privacy)) |
+| Registros del servidor de este sitio web | Art. 6 (1) (f): funcionamiento de un sitio web seguro | Alojamiento del sitio web ([política de privacidad](/es/privacy/)) |
 
 **Las categorías especiales (Art. 9)** no se tratan por diseño: no publiques datos de salud, biométricos o similares sobre otras personas.
 
@@ -54,7 +54,7 @@ El responsable del servidor que guarda tus datos debe responder a estas solicitu
 | Retirada del consentimiento | Art. 7 (3) | Revoca las notificaciones y similares en cualquier momento |
 | Reclamación | Art. 77 | Ante tu autoridad de control, sin necesidad de preguntar antes al responsable |
 
-Las solicitudes sobre **este sitio web** se envían a la dirección de correo electrónico del [aviso legal](/es/imprint).
+Las solicitudes sobre **este sitio web** se envían a la dirección de correo electrónico del [aviso legal](/es/imprint/).
 
 ---
 
@@ -77,27 +77,27 @@ La referencia de seguridad: [documento de arquitectura](https://github.com/Aloha
 
 El proyecto **no trata datos personales por cuenta de tu instalación**: tú instalas el software y lo ejecutas en tu propia infraestructura. No existe ninguna relación de encargo del tratamiento entre el proyecto y tú, así que para el software en sí no hace falta ningún contrato de encargo del tratamiento con el proyecto.
 
-El tratamiento por parte de terceros de tu lado (alojamiento, envío de correo, notificaciones push) es asunto tuyo: cada uno de ellos es un encargado del tratamiento o un responsable independiente, y necesita su propio contrato o su propia base jurídica. Consulta en la [guía de administración](/es/docs/admin) con qué servicios contacta la configuración estándar.
+El tratamiento por parte de terceros de tu lado (alojamiento, envío de correo, notificaciones push) es asunto tuyo: cada uno de ellos es un encargado del tratamiento o un responsable independiente, y necesita su propio contrato o su propia base jurídica. Consulta en la [guía de administración](/es/docs/admin/) con qué servicios contacta la configuración estándar.
 
 ---
 
 ## Delegado de protección de datos (Art. 37)
 
-Para este sitio web no se ha designado ningún delegado de protección de datos; las consultas se envían a la dirección de correo electrónico del [aviso legal](/es/imprint). Si *tu* instalación necesita uno es algo que debes valorar tú: depende de la escala y del tipo de tratamiento que hagas. En cuanto se cumplen las condiciones del Art. 37, designarlo es obligatorio.
+Para este sitio web no se ha designado ningún delegado de protección de datos; las consultas se envían a la dirección de correo electrónico del [aviso legal](/es/imprint/). Si *tu* instalación necesita uno es algo que debes valorar tú: depende de la escala y del tipo de tratamiento que hagas. En cuanto se cumplen las condiciones del Art. 37, designarlo es obligatorio.
 
 ---
 
 ## Transferencias internacionales (Capítulo V)
 
-- **Este sitio web:** funciona en un servidor de un centro de datos en Alemania (consulta la [política de privacidad](/es/privacy)); no se transfiere nada fuera de la UE/del EEE.
+- **Este sitio web:** funciona en un servidor de un centro de datos en Alemania (consulta la [política de privacidad](/es/privacy/)); no se transfiere nada fuera de la UE/del EEE.
 - **Tu servidor:** la federación es internacional por naturaleza: las publicaciones que haces se entregan a servidores de otros países, cada uno de los cuales es un responsable independiente. La base jurídica de la entrega es tu decisión de publicar para el público que elegiste (Art. 6 (1) (a) / (f)); el servidor que la recibe pasa a ser responsable de su propia copia.
 
 ---
 
 ## Conservación
 
-- **Este sitio web:** los registros del servidor se borran automáticamente a los 14 días ([política de privacidad](/es/privacy)).
-- **Tu servidor:** guarda solo lo que necesites. El [registro de auditoría](/es/docs/admin) y los plazos de las copias de seguridad se pueden configurar; todo lo demás forma parte de tu plan de conservación, que debes dejar por escrito en tu registro del Art. 30.
+- **Este sitio web:** los registros del servidor se borran automáticamente a los 14 días ([política de privacidad](/es/privacy/)).
+- **Tu servidor:** guarda solo lo que necesites. El [registro de auditoría](/es/docs/admin/) y los plazos de las copias de seguridad se pueden configurar; todo lo demás forma parte de tu plan de conservación, que debes dejar por escrito en tu registro del Art. 30.
 
 ---
 

@@ -31,22 +31,22 @@ compatibleServices:
     description: Facoltativo, se l'admin lo configura
 # Why-Aloha-Social highlights, linked to their reasons on /why.
 highlights:
-  - href: /it/why#big-picture
+  - href: /it/why/#big-picture
     preview: /img/readme/profile.jpg
     icon: key-round
     title: Un solo accesso, niente di nuovo da imparare
     body: Tutti sul tuo server ricevono un indirizzo social come @tu@tua.cloud e accedono con le credenziali che hanno già, compresi single sign-on e autenticazione a due fattori.
-  - href: /it/why#calm-social-media
+  - href: /it/why/#calm-social-media
     preview: /img/readme/notifications.jpg
     icon: bell
     title: Niente che implora attenzione
     body: I conteggi dei “Mi piace” e dei follower sono nascosti, gli sconosciuti non possono far vibrare il tuo telefono e il feed “Per te” ti dice perché ogni post è lì.
-  - href: /it/why#hosting
+  - href: /it/why/#hosting
     preview: /img/readme/composer.jpg
     icon: lock
     title: Privato fin dall'inizio
     body: Non ci sono pubblicità né codice di tracciamento, e nessun servizio di mappe o di GIF può osservare quello che fai. I dati sulla posizione delle tue foto vengono rimossi prima che qualcun altro le veda.
-  - href: /it/why#big-picture
+  - href: /it/why/#big-picture
     preview: /img/readme/admin.jpg
     icon: users
     title: Adatto anche alle organizzazioni
@@ -56,12 +56,12 @@ pathways:
   - icon: users
     title: Voglio usarlo
     body: Trova un server accogliente nell'Aloha Directory, oppure entra tramite la tua organizzazione o comunità.
-    href: /it/clients
+    href: /it/clients/
     label: Inizia
   - icon: server
     title: Gestisco un server
     body: Installa l'app, collegala al Fediverso e moderala giorno per giorno.
-    href: /it/docs/admin
+    href: /it/docs/admin/
     label: Per chi amministra
   - icon: code2
     title: Ci costruisco sopra

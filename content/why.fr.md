@@ -13,7 +13,7 @@ safety:
   - icon: shield
     title: Comment Aloha Social vous protège
     body: Masquer, bloquer, filtrer des mots et signaler, et les réglages calmes avec lesquels chaque nouveau compte démarre.
-    href: /fr/features/safety
+    href: /fr/features/safety/
   - icon: lock
     title: La vie privée dans Aloha Social
     body: Ce que l'application stocke, ce qui quitte votre serveur et ce qui est retiré des photos, dans la section sécurité du document d'architecture (en anglais).
@@ -21,15 +21,15 @@ safety:
   - icon: scale
     title: RGPD / GDPR
     body: Vos droits au titre du RGPD, les bases légales du traitement et ce que doit faire l'exploitant d'un serveur.
-    href: /fr/gdpr
+    href: /fr/gdpr/
   - icon: sparkles
     title: Le bien-être dans Aloha Social
     body: Pourquoi les compteurs sont masqués, les notifications vous attendent et le fil a une fin.
-    href: /fr/wellbeing
+    href: /fr/wellbeing/
 cta:
   title: Envie de lancer le vôtre ?
   body: "Aloha Social est une application que vous installez sur votre propre serveur. Configurez-la et invitez vos proches : ils pourront suivre n'importe qui sur Mastodon, Pixelfed et le reste du Fédivers."
-  primary: { label: Installer Aloha Social, href: /fr/docs/admin }
-  secondary: { label: Lire la documentation, href: /fr/docs }
+  primary: { label: Installer Aloha Social, href: /fr/docs/admin/ }
+  secondary: { label: Lire la documentation, href: /fr/docs/ }
 story_note: "la raison pour laquelle tout a commencé ♡"
 ---

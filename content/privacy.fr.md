@@ -22,7 +22,7 @@ Bertolt-Brecht-Platz 2\
 Allemagne\
 E-mail : [contact@aloha.social](mailto:contact@aloha.social)
 
-- **Contact :** par e-mail à l'adresse ci-dessus. Les [mentions légales](/fr/imprint) donnent les mêmes informations.
+- **Contact :** par e-mail à l'adresse ci-dessus. Les [mentions légales](/fr/imprint/) donnent les mêmes informations.
 - **Champ d'application :** cette politique couvre **aloha.social**, le site du projet lui-même, et les [applications mobiles](#les-applications-mobiles). Elle ne couvre pas les serveurs qui font tourner le logiciel Aloha Social — sur ceux-ci, c'est l'exploitant du serveur qui est responsable du traitement, et ce site n'intervient pas.
 
 ---
@@ -45,7 +45,7 @@ aloha.social est un **site statique**, généré à l'avance. Il n'y a ni compte
 
 ## Cookies et stockage local
 
-Ce site ne dépose **aucun cookie**. Le seul élément enregistré sur votre appareil est la préférence de thème dans le stockage local ; elle est techniquement nécessaire et ce n'est pas un cookie. Le détail complet, y compris la façon de la supprimer, se trouve sur la page [Politique relative aux cookies](/fr/cookies).
+Ce site ne dépose **aucun cookie**. Le seul élément enregistré sur votre appareil est la préférence de thème dans le stockage local ; elle est techniquement nécessaire et ce n'est pas un cookie. Le détail complet, y compris la façon de la supprimer, se trouve sur la page [Politique relative aux cookies](/fr/cookies/).
 
 ---
 
@@ -135,7 +135,7 @@ Toute connexion à un serveur sur Internet est chiffrée (TLS). La version publi
 
 - **Le projet Aloha Social** ne conserve rien des applications, puisqu'il ne reçoit rien.
 - **Votre appareil :** les données d'un compte jusqu'à ce que vous le déconnectiez ; tout, y compris les réglages de l'application, jusqu'à ce que vous désinstalliez l'application.
-- **Votre serveur :** aussi longtemps que le prévoit la politique de son exploitant. Pour supprimer votre compte ou une partie de vos données, consultez [Supprimer votre compte](/fr/delete-account) et [Supprimer une partie de vos données](/fr/delete-data).
+- **Votre serveur :** aussi longtemps que le prévoit la politique de son exploitant. Pour supprimer votre compte ou une partie de vos données, consultez [Supprimer votre compte](/fr/delete-account/) et [Supprimer une partie de vos données](/fr/delete-data/).
 
 ### Âge
 
@@ -152,7 +152,7 @@ Sur un serveur qui fait tourner Aloha Social, **c'est vous le responsable du tra
 - **Effacement et portabilité** — export complet, déménagement de compte, suppression qui se propage par la fédération.
 - **Traçabilité de la modération** — chaque action de modération est inscrite dans le journal d'audit.
 
-Les obligations d'exploitation sont décrites dans le [guide d'administration](/fr/docs/admin), et la façon dont le logiciel protège les personnes dans la [section sécurité du document d'architecture](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en anglais). La [page RGPD](/fr/gdpr) rassemble les bases légales et les droits en un seul endroit.
+Les obligations d'exploitation sont décrites dans le [guide d'administration](/fr/docs/admin/), et la façon dont le logiciel protège les personnes dans la [section sécurité du document d'architecture](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en anglais). La [page RGPD](/fr/gdpr/) rassemble les bases légales et les droits en un seul endroit.
 
 ---
 

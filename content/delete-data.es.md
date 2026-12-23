@@ -6,7 +6,7 @@ description: "Cómo borrar publicaciones, mensajes, imágenes y otros datos de t
 
 **Puedes borrar cualquier publicación, mensaje o imagen y conservar tu cuenta.** Tus datos se guardan en el servidor que elegiste, no en el proyecto Aloha Social, así que todo lo que borres se borra allí, y tu servidor transmite el borrado a los servidores a los que llegaron tus publicaciones.
 
-Si prefieres borrar toda la cuenta, consulta [Borrar tu cuenta](/es/delete-account).
+Si prefieres borrar toda la cuenta, consulta [Borrar tu cuenta](/es/delete-account/).
 
 ## En la app
 

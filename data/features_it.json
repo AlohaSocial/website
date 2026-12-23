@@ -68,11 +68,11 @@
       ],
       "docs": [
         {
-          "href": "/it/docs/user#writing-a-post",
+          "href": "/it/docs/user/#writing-a-post",
           "label": "Scrivere un post, passo per passo"
         },
         {
-          "href": "/it/clients",
+          "href": "/it/clients/",
           "label": "Per iniziare"
         }
       ]
@@ -153,11 +153,11 @@
           "label": "Come funziona il feed “Per te” (in inglese)"
         },
         {
-          "href": "/it/docs/user#reading",
+          "href": "/it/docs/user/#reading",
           "label": "Leggere: feed, media e thread"
         },
         {
-          "href": "/it/docs/user#keyboard-shortcuts",
+          "href": "/it/docs/user/#keyboard-shortcuts",
           "label": "Scorciatoie da tastiera"
         }
       ]
@@ -207,11 +207,11 @@
       ],
       "docs": [
         {
-          "href": "/it/docs/user#reading",
+          "href": "/it/docs/user/#reading",
           "label": "Thread e lettura dei post"
         },
         {
-          "href": "/it/docs/user#writing-a-post",
+          "href": "/it/docs/user/#writing-a-post",
           "label": "Rispondere a un post"
         }
       ]
@@ -256,7 +256,7 @@
       ],
       "docs": [
         {
-          "href": "/it/docs/user#finding-and-following-people",
+          "href": "/it/docs/user/#finding-and-following-people",
           "label": "Directory, starter pack e tendenze"
         },
         {
@@ -313,11 +313,11 @@
       ],
       "docs": [
         {
-          "href": "/it/docs/user#managing-your-account",
+          "href": "/it/docs/user/#managing-your-account",
           "label": "Gestire il tuo account"
         },
         {
-          "href": "/it/docs/user#writing-a-post",
+          "href": "/it/docs/user/#writing-a-post",
           "label": "Scrivere un post"
         },
         {
@@ -442,7 +442,7 @@
           "label": "La politica di notifica, pagina per pagina (in inglese)"
         },
         {
-          "href": "/it/docs/user#filtering-out-words",
+          "href": "/it/docs/user/#filtering-out-words",
           "label": "Silenziare e filtrare"
         }
       ]

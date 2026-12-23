@@ -22,7 +22,7 @@ Bertolt-Brecht-Platz 2\
 Alemania\
 Correo electrónico: [contact@aloha.social](mailto:contact@aloha.social)
 
-- **Contacto:** por correo electrónico a la dirección indicada arriba. El [aviso legal](/es/imprint) contiene los mismos datos.
+- **Contacto:** por correo electrónico a la dirección indicada arriba. El [aviso legal](/es/imprint/) contiene los mismos datos.
 - **Ámbito:** esta política se aplica a **aloha.social**, el sitio web del propio proyecto, y a las [apps móviles](#las-apps-móviles). No se aplica a los servidores que ejecutan el software Aloha Social: en ellos, el responsable del tratamiento es quien opera ese servidor, y este sitio no interviene.
 
 ---
@@ -45,7 +45,7 @@ aloha.social es un **sitio web generado de forma estática**. No hay cuentas, ni
 
 ## Cookies y almacenamiento local
 
-Este sitio web **no usa cookies**. Lo único que se guarda en tu dispositivo es la preferencia de tema en el almacenamiento local, que es técnicamente necesaria y no es una cookie. El desglose completo, incluido cómo borrarla, está en la página de la [política de cookies](/es/cookies).
+Este sitio web **no usa cookies**. Lo único que se guarda en tu dispositivo es la preferencia de tema en el almacenamiento local, que es técnicamente necesaria y no es una cookie. El desglose completo, incluido cómo borrarla, está en la página de la [política de cookies](/es/cookies/).
 
 ---
 
@@ -135,7 +135,7 @@ Toda conexión con un servidor en internet está cifrada (TLS). La versión de p
 
 - **El proyecto Aloha Social** no guarda nada de las apps, porque no recibe nada.
 - **Tu dispositivo:** los datos de una cuenta, hasta que cierres su sesión; todo, incluidos los ajustes de la app, hasta que desinstales la app.
-- **Tu servidor:** durante el tiempo que indique la política de quien lo opera. Para borrar tu cuenta o parte de tus datos, consulta [Borrar tu cuenta](/es/delete-account) y [Borrar parte de tus datos](/es/delete-data).
+- **Tu servidor:** durante el tiempo que indique la política de quien lo opera. Para borrar tu cuenta o parte de tus datos, consulta [Borrar tu cuenta](/es/delete-account/) y [Borrar parte de tus datos](/es/delete-data/).
 
 ### Edad
 
@@ -152,7 +152,7 @@ En un servidor que ejecuta Aloha Social, **tú eres el responsable del tratamien
 - **Supresión y portabilidad**: exportación completa, traslados de cuenta y un borrado que se federa.
 - **Registro de la moderación**: cada acción de moderación se anota en el registro de auditoría.
 
-Las obligaciones de funcionamiento se describen en la [guía de administración](/es/docs/admin), y cómo protege el software a las personas, en la [sección de seguridad del documento de arquitectura](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en inglés). La [página sobre el RGPD](/es/gdpr) reúne en un solo lugar las bases jurídicas y los derechos.
+Las obligaciones de funcionamiento se describen en la [guía de administración](/es/docs/admin/), y cómo protege el software a las personas, en la [sección de seguridad del documento de arquitectura](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en inglés). La [página sobre el RGPD](/es/gdpr/) reúne en un solo lugar las bases jurídicas y los derechos.
 
 ---
 

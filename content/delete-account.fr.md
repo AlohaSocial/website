@@ -6,7 +6,7 @@ description: "Comment supprimer votre compte Aloha Social et tout ce qu'il conti
 
 **Votre compte se trouve sur votre serveur, pas chez nous.** Aloha Social vous relie à un serveur de votre choix : le vôtre, ou un serveur que quelqu'un gère pour vous. Votre compte et tout ce qu'il contient (publications, messages, images, abonnements et votre profil) sont enregistrés sur ce serveur. Le projet Aloha Social ne détient aucune donnée de compte vous concernant : c'est donc là-bas que le compte est supprimé.
 
-Pour ne supprimer qu'une partie de vos données et garder le compte, consultez [Supprimer une partie de vos données](/fr/delete-data).
+Pour ne supprimer qu'une partie de vos données et garder le compte, consultez [Supprimer une partie de vos données](/fr/delete-data/).
 
 ## Dans l'application
 
@@ -29,4 +29,4 @@ Connectez-vous sur le site web de votre serveur et supprimez le compte dans les 
 - **Votre compte d'accès à l'espace de travail** sur un serveur Aloha Social est conservé : supprimer le compte social ne le supprime pas. Demandez à l'administration de l'espace de travail de le retirer.
 - **Les brouillons synchronisés** restent dans le dossier Aloha Social/Drafts des fichiers de votre espace de travail jusqu'à ce que vous les y supprimiez.
 - **Votre appareil :** la déconnexion efface le compte et ce que l'application avait enregistré pour lui. Les réglages propres à l'application et les autres comptes restent jusqu'à ce que vous désinstalliez l'application, ce qui efface tout.
-- **Ce projet :** rien, car il n'a jamais eu vos données de compte. Les journaux du serveur de ce site sont décrits dans la [politique de confidentialité](/fr/privacy).
+- **Ce projet :** rien, car il n'a jamais eu vos données de compte. Les journaux du serveur de ce site sont décrits dans la [politique de confidentialité](/fr/privacy/).

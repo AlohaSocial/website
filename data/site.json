@@ -5,8 +5,8 @@
     "cli": "https://github.com/AlohaSocial/cli",
     "nextcloud": "https://nextcloud.com",
     "docs": {
-      "admin": "/docs/admin",
-      "user": "/docs/user",
+      "admin": "/docs/admin/",
+      "user": "/docs/user/",
       "api": "https://github.com/AlohaSocial/social/blob/main/docs/API.md",
       "occ": "https://github.com/AlohaSocial/social/blob/main/docs/OCC-Commands.md",
       "mastodon": "https://github.com/AlohaSocial/social/blob/main/docs/Mastodon-Compatibility.md",

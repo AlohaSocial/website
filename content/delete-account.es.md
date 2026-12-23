@@ -6,7 +6,7 @@ description: "Cómo borrar tu cuenta de Aloha Social y todo lo que contiene, en 
 
 **Tu cuenta está en tu servidor, no con nosotros.** Aloha Social te conecta con un servidor que eliges tú: el tuyo propio o uno que alguien opera para ti. Tu cuenta y todo lo que contiene (publicaciones, mensajes, imágenes, seguimientos y tu perfil) se guardan en ese servidor. El proyecto Aloha Social no tiene ningún dato de tu cuenta, así que la cuenta se borra allí.
 
-Si solo quieres borrar parte de tus datos y conservar la cuenta, consulta [Borrar parte de tus datos](/es/delete-data).
+Si solo quieres borrar parte de tus datos y conservar la cuenta, consulta [Borrar parte de tus datos](/es/delete-data/).
 
 ## En la app
 
@@ -29,4 +29,4 @@ Inicia sesión en el sitio web de tu servidor y borra la cuenta en los ajustes d
 - **Tu inicio de sesión en el espacio de trabajo** de un servidor de Aloha Social se mantiene: borrar la cuenta social no lo borra. Pide a la administración del espacio de trabajo que lo elimine.
 - **Los borradores sincronizados** se quedan en la carpeta Aloha Social/Drafts de los archivos de tu espacio de trabajo hasta que los borres allí.
 - **Tu dispositivo:** al cerrar la sesión se eliminan la cuenta y lo que la app guardó para ella. Los ajustes propios de la app y las demás cuentas se mantienen hasta que desinstales la app, lo que lo elimina todo.
-- **Este proyecto:** nada, porque nunca tuvo los datos de tu cuenta. Los registros del servidor de este sitio web se describen en la [política de privacidad](/es/privacy).
+- **Este proyecto:** nada, porque nunca tuvo los datos de tu cuenta. Los registros del servidor de este sitio web se describen en la [política de privacidad](/es/privacy/).

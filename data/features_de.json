@@ -68,11 +68,11 @@
       ],
       "docs": [
         {
-          "href": "/de/docs/user#writing-a-post",
+          "href": "/de/docs/user/#writing-a-post",
           "label": "Einen Beitrag schreiben, Schritt für Schritt"
         },
         {
-          "href": "/de/clients",
+          "href": "/de/clients/",
           "label": "Loslegen"
         }
       ]
@@ -153,11 +153,11 @@
           "label": "So funktioniert der Feed „Für dich“ (Englisch)"
         },
         {
-          "href": "/de/docs/user#reading",
+          "href": "/de/docs/user/#reading",
           "label": "Lesen: Feeds, Medien und Threads"
         },
         {
-          "href": "/de/docs/user#keyboard-shortcuts",
+          "href": "/de/docs/user/#keyboard-shortcuts",
           "label": "Tastenkürzel"
         }
       ]
@@ -207,11 +207,11 @@
       ],
       "docs": [
         {
-          "href": "/de/docs/user#reading",
+          "href": "/de/docs/user/#reading",
           "label": "Threads und Beiträge lesen"
         },
         {
-          "href": "/de/docs/user#writing-a-post",
+          "href": "/de/docs/user/#writing-a-post",
           "label": "Auf einen Beitrag antworten"
         }
       ]
@@ -256,7 +256,7 @@
       ],
       "docs": [
         {
-          "href": "/de/docs/user#finding-and-following-people",
+          "href": "/de/docs/user/#finding-and-following-people",
           "label": "Verzeichnisse, Starterpakete und Trends"
         },
         {
@@ -313,11 +313,11 @@
       ],
       "docs": [
         {
-          "href": "/de/docs/user#managing-your-account",
+          "href": "/de/docs/user/#managing-your-account",
           "label": "Dein Konto verwalten"
         },
         {
-          "href": "/de/docs/user#writing-a-post",
+          "href": "/de/docs/user/#writing-a-post",
           "label": "Einen Beitrag schreiben"
         },
         {
@@ -442,7 +442,7 @@
           "label": "Benachrichtigungsrichtlinie, Seite für Seite (Englisch)"
         },
         {
-          "href": "/de/docs/user#filtering-out-words",
+          "href": "/de/docs/user/#filtering-out-words",
           "label": "Stummschalten und filtern"
         }
       ]

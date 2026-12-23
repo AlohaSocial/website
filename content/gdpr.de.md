@@ -8,7 +8,7 @@ metaDescription: "Rechte, Rechtsgrundlagen und Pflichten nach der DSGVO an einer
 
 Die Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, auf Deutsch „DSGVO“, auf Englisch „GDPR“) regelt, wie personenbezogene Daten in der EU verarbeitet werden dürfen. Diese Seite zeigt, wo die Pflichten liegen: was **diese Website** tut, was **die Software** tut und was **du** tun musst, wenn du einen Server betreibst.
 
-**Diese Website veröffentlicht keine Beiträge und speichert keine Nutzerdaten.** Dein Konto, deine Beiträge und die Verbindung zum Fediverse, zu Bluesky und Eurosky liegen auf dem Aloha-Social-Server, den du wählst, und dessen Betreiber ist für diese Daten verantwortlich. Das Wenige, das diese Website selbst verarbeitet, steht in der [Datenschutzerklärung](/de/privacy).
+**Diese Website veröffentlicht keine Beiträge und speichert keine Nutzerdaten.** Dein Konto, deine Beiträge und die Verbindung zum Fediverse, zu Bluesky und Eurosky liegen auf dem Aloha-Social-Server, den du wählst, und dessen Betreiber ist für diese Daten verantwortlich. Das Wenige, das diese Website selbst verarbeitet, steht in der [Datenschutzerklärung](/de/privacy/).
 
 ---
 
@@ -16,8 +16,8 @@ Die Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, auf Deutsch „DSGVO�
 
 | Du besuchst aloha.social | Du betreibst deinen eigenen Server | Du nutzt den Server von jemand anderem |
 |---|---|---|
-| Frank Karlitschek ist der Verantwortliche; die Verarbeitung ist minimal und in der [Datenschutzerklärung](/de/privacy) beschrieben. | **Du bist der Verantwortliche.** Das Projekt liefert die Software; es sieht deine Daten nie. | Der Betreiber dieses Servers ist der Verantwortliche; es gelten seine Bedingungen und Regeln. |
-| Anfragen über das [Impressum](/de/imprint). | Erfülle deine Pflichten mit dem [Admin-Handbuch](/de/docs/admin). | Frag dort direkt nach. |
+| Frank Karlitschek ist der Verantwortliche; die Verarbeitung ist minimal und in der [Datenschutzerklärung](/de/privacy/) beschrieben. | **Du bist der Verantwortliche.** Das Projekt liefert die Software; es sieht deine Daten nie. | Der Betreiber dieses Servers ist der Verantwortliche; es gelten seine Bedingungen und Regeln. |
+| Anfragen über das [Impressum](/de/imprint/). | Erfülle deine Pflichten mit dem [Admin-Handbuch](/de/docs/admin/). | Frag dort direkt nach. |
 
 ---
 
@@ -33,7 +33,7 @@ Diese gelten auf dem Aloha-Social-Server, den du wählst, nicht auf dieser Websi
 | Logs, Backups, Missbrauchsabwehr | Art. 6 Abs. 1 lit. c / f — rechtliche Verpflichtung und berechtigtes Interesse an einem sicheren Dienst | Dein Server, sein Hosting |
 | Benachrichtigungen, die du eingeschaltet hast | Art. 6 Abs. 1 lit. a / b — je nach Art der Benachrichtigung | Dein Server |
 | Moderation und Einsprüche | Art. 6 Abs. 1 lit. c / f — wo das Gesetz oder berechtigte Interessen ein Vorgehen gegen Missbrauch erfordern | Dein Server, Audit-Log |
-| Server-Logs dieser Website | Art. 6 Abs. 1 lit. f — Betrieb einer sicheren Website | Hosting der Website ([Datenschutzerklärung](/de/privacy)) |
+| Server-Logs dieser Website | Art. 6 Abs. 1 lit. f — Betrieb einer sicheren Website | Hosting der Website ([Datenschutzerklärung](/de/privacy/)) |
 
 **Besondere Kategorien (Art. 9)** werden konzeptbedingt nicht verarbeitet: Poste keine Gesundheits-, biometrischen oder ähnlichen Daten über andere Menschen.
 
@@ -54,7 +54,7 @@ Der Verantwortliche des Servers, auf dem deine Daten liegen, muss diese Anfragen
 | Widerruf der Einwilligung | Art. 7 Abs. 3 | Benachrichtigungen und Ähnliches jederzeit widerrufen |
 | Beschwerde | Art. 77 | Bei deiner Aufsichtsbehörde — ohne vorher den Verantwortlichen fragen zu müssen |
 
-Anfragen zu **dieser Website** gehen an die E-Mail-Adresse im [Impressum](/de/imprint).
+Anfragen zu **dieser Website** gehen an die E-Mail-Adresse im [Impressum](/de/imprint/).
 
 ---
 
@@ -77,27 +77,27 @@ Die Sicherheitsreferenz: [Architekturdokument](https://github.com/AlohaSocial/so
 
 Das Projekt **verarbeitet keine personenbezogenen Daten im Auftrag deiner Installation** — du installierst die Software und betreibst sie auf deiner Infrastruktur. Zwischen dem Projekt und dir besteht kein Auftragsverarbeitungsverhältnis, daher ist für die Software selbst kein Auftragsverarbeitungsvertrag mit dem Projekt nötig.
 
-Verarbeitungen durch Dritte auf deiner Seite (Hosting, E-Mail-Zustellung, Push-Benachrichtigungen) sind deine Sache: Jeder dieser Dienste ist ein Auftragsverarbeiter oder ein eigener Verantwortlicher und braucht einen eigenen Vertrag oder eine eigene Rechtsgrundlage. Im [Admin-Handbuch](/de/docs/admin) steht, welche Dienste die Standardkonfiguration kontaktiert.
+Verarbeitungen durch Dritte auf deiner Seite (Hosting, E-Mail-Zustellung, Push-Benachrichtigungen) sind deine Sache: Jeder dieser Dienste ist ein Auftragsverarbeiter oder ein eigener Verantwortlicher und braucht einen eigenen Vertrag oder eine eigene Rechtsgrundlage. Im [Admin-Handbuch](/de/docs/admin/) steht, welche Dienste die Standardkonfiguration kontaktiert.
 
 ---
 
 ## Datenschutzbeauftragter (Art. 37)
 
-Für diese Website ist kein Datenschutzbeauftragter benannt; Anfragen gehen an die E-Mail-Adresse im [Impressum](/de/imprint). Ob *deine* Installation einen braucht, musst du selbst beurteilen — das hängt vom Umfang und von der Art deiner Verarbeitung ab. Sobald die Voraussetzungen des Art. 37 erfüllt sind, ist die Benennung Pflicht.
+Für diese Website ist kein Datenschutzbeauftragter benannt; Anfragen gehen an die E-Mail-Adresse im [Impressum](/de/imprint/). Ob *deine* Installation einen braucht, musst du selbst beurteilen — das hängt vom Umfang und von der Art deiner Verarbeitung ab. Sobald die Voraussetzungen des Art. 37 erfüllt sind, ist die Benennung Pflicht.
 
 ---
 
 ## Internationale Übermittlungen (Kapitel V)
 
-- **Diese Website:** Sie läuft auf einem Server in einem Rechenzentrum in Deutschland (siehe die [Datenschutzerklärung](/de/privacy)); nichts wird außerhalb der EU/des EWR übermittelt.
+- **Diese Website:** Sie läuft auf einem Server in einem Rechenzentrum in Deutschland (siehe die [Datenschutzerklärung](/de/privacy/)); nichts wird außerhalb der EU/des EWR übermittelt.
 - **Dein Server:** Föderation ist von Natur aus international — Beiträge, die du veröffentlichst, werden an Server in anderen Ländern zugestellt, die jeweils eigenständige Verantwortliche sind. Rechtsgrundlage für die Zustellung ist deine Entscheidung, für das gewählte Publikum zu veröffentlichen (Art. 6 Abs. 1 lit. a / f); der empfangende Server wird für seine eigene Kopie verantwortlich.
 
 ---
 
 ## Aufbewahrung
 
-- **Diese Website:** Server-Logs werden nach 14 Tagen automatisch gelöscht ([Datenschutzerklärung](/de/privacy)).
-- **Dein Server:** Bewahre nur auf, was du brauchst. Das [Audit-Log](/de/docs/admin) und die Zeiträume für Backups sind einstellbar; alles andere ist dein Aufbewahrungsplan, den du in deinem Verzeichnis nach Art. 30 festhältst.
+- **Diese Website:** Server-Logs werden nach 14 Tagen automatisch gelöscht ([Datenschutzerklärung](/de/privacy/)).
+- **Dein Server:** Bewahre nur auf, was du brauchst. Das [Audit-Log](/de/docs/admin/) und die Zeiträume für Backups sind einstellbar; alles andere ist dein Aufbewahrungsplan, den du in deinem Verzeichnis nach Art. 30 festhältst.
 
 ---
 

@@ -185,7 +185,7 @@ news_version: "Version {{ .Version }}"
 news_date_format: "2 January 2006"
 news_full_notes: "Full release notes on GitHub"
 news_next_title: "What's coming next?"
-news_next_body: 'The next version is being built in the open, and the <a href="/docs/user" class="font-semibold text-coral hover:underline">user guide</a> already describes it. Watch the work happen on <a href="https://github.com/AlohaSocial/social" target="_blank" rel="noopener noreferrer" class="font-semibold text-coral hover:underline">GitHub</a>, or <a href="{{ .Contribute }}" class="font-semibold text-coral hover:underline">help shape it</a>.'
+news_next_body: 'The next version is being built in the open, and the <a href="/docs/user/" class="font-semibold text-coral hover:underline">user guide</a> already describes it. Watch the work happen on <a href="https://github.com/AlohaSocial/social" target="_blank" rel="noopener noreferrer" class="font-semibold text-coral hover:underline">GitHub</a>, or <a href="{{ .Contribute }}" class="font-semibold text-coral hover:underline">help shape it</a>.'
 
 # ---------------------------------------------------------- documentation
 # The guides are English only. Titles and descriptions match

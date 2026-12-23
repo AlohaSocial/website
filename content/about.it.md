@@ -37,15 +37,15 @@ L'app server è software libero sotto licenza AGPL-3.0-or-later; i client per An
 
 ## Partecipa
 
-La [pagina Contribuisci](/it/contribute) spiega passo per passo tutti i modi per aiutare.
+La [pagina Contribuisci](/it/contribute/) spiega passo per passo tutti i modi per aiutare.
 
 - Hai trovato un bug o ti manca una funzione? [Apri una issue](https://github.com/AlohaSocial/social/issues).
 - Vuoi inviare codice o traduzioni? Parti dalla [guida per chi contribuisce](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
-- Vuoi gestirlo per la tua organizzazione? La [guida per amministratori](/it/docs/admin) spiega l'installazione su Nextcloud da 34 a 36 con PHP da 8.3 a 8.5.
+- Vuoi gestirlo per la tua organizzazione? La [guida per amministratori](/it/docs/admin/) spiega l'installazione su Nextcloud da 34 a 36 con PHP da 8.3 a 8.5.
 - Ti serve il logo? Loghi e colori sono in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Note legali (Impressum)
 
 {{% impressum level=3 %}}
 
-Altre informazioni legali, su responsabilità, diritto d'autore e marchi, sono nella pagina delle [note legali](/it/imprint).
+Altre informazioni legali, su responsabilità, diritto d'autore e marchi, sono nella pagina delle [note legali](/it/imprint/).

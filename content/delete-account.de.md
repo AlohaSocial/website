@@ -6,7 +6,7 @@ description: "So löschst du dein Aloha-Social-Konto mit allem, was dazugehört,
 
 **Dein Konto liegt auf deinem Server, nicht bei uns.** Aloha Social verbindet dich mit einem Server deiner Wahl: deinem eigenen oder einem, den jemand für dich betreibt. Dein Konto und alles darin (Beiträge, Nachrichten, Bilder, Follows und dein Profil) sind auf diesem Server gespeichert. Das Projekt Aloha Social hat keine Kontodaten von dir, deshalb wird das Konto dort gelöscht.
 
-Wenn du nur einen Teil deiner Daten löschen und das Konto behalten willst, lies [Einen Teil deiner Daten löschen](/de/delete-data).
+Wenn du nur einen Teil deiner Daten löschen und das Konto behalten willst, lies [Einen Teil deiner Daten löschen](/de/delete-data/).
 
 ## In der App
 
@@ -29,4 +29,4 @@ Melde dich auf der Website deines Servers an und lösche das Konto in den Kontoe
 - **Dein Workspace-Login** auf einem Aloha-Social-Server bleibt: Das Löschen des Social-Kontos löscht ihn nicht. Bitte den Admin des Workspaces, ihn zu entfernen.
 - **Synchronisierte Entwürfe** bleiben im Ordner Aloha Social/Drafts in den Dateien deines Workspaces, bis du sie dort löschst.
 - **Dein Gerät:** Wenn du dich abmeldest, entfernt die App das Konto und was sie dafür gespeichert hat. Die Einstellungen der App und andere Konten bleiben, bis du die App deinstallierst; dann ist alles weg.
-- **Dieses Projekt:** nichts, denn es hatte deine Kontodaten nie. Die Server-Logs dieser Website beschreibt die [Datenschutzerklärung](/de/privacy).
+- **Dieses Projekt:** nichts, denn es hatte deine Kontodaten nie. Die Server-Logs dieser Website beschreibt die [Datenschutzerklärung](/de/privacy/).

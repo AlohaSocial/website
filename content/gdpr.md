@@ -6,7 +6,7 @@ description: "The GDPR rights, legal bases and controller duties in one place �
 
 The General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR" in English, "DSGVO" in German) governs how personal data may be processed in the EU. This page collects where the obligations fall: what **this website** does, what **the software** does, and what **you** have to do when you operate a server.
 
-**This website does not publish posts and holds no user data.** Your account, your posts and the connection to the Fediverse, Bluesky and Eurosky are on the Aloha Social server you choose, and its operator is responsible for that data. For the little this website itself processes, read the [privacy policy](/privacy).
+**This website does not publish posts and holds no user data.** Your account, your posts and the connection to the Fediverse, Bluesky and Eurosky are on the Aloha Social server you choose, and its operator is responsible for that data. For the little this website itself processes, read the [privacy policy](/privacy/).
 
 ---
 
@@ -14,8 +14,8 @@ The General Data Protection Regulation (Regulation (EU) 2016/679, "GDPR" in Engl
 
 | You visit aloha.social | You run your own server | You use someone else's server |
 |---|---|---|
-| Frank Karlitschek is the controller; processing is minimal and described in the [privacy policy](/privacy). | **You are the controller.** The project ships the software; it never sees your data. | That server's operator is the controller; their terms and rules apply. |
-| Ask via the [legal notice](/imprint). | Fulfil duties with the [admin guide](/docs/admin). | Ask them directly. |
+| Frank Karlitschek is the controller; processing is minimal and described in the [privacy policy](/privacy/). | **You are the controller.** The project ships the software; it never sees your data. | That server's operator is the controller; their terms and rules apply. |
+| Ask via the [legal notice](/imprint/). | Fulfil duties with the [admin guide](/docs/admin/). | Ask them directly. |
 
 ---
 
@@ -31,7 +31,7 @@ These apply on the Aloha Social server you choose, not on this website. The soft
 | Logs, backups, abuse prevention | Art. 6 (1) (c) / (f) — legal obligation and legitimate interest in a secure service | Your server, its hosting |
 | Notifications you switched on | Art. 6 (1) (a) / (b) — depending on the type of notification | Your server |
 | Moderation and appeals | Art. 6 (1) (c) / (f) — where the law or legitimate interests require action against abuse | Your server, audit log |
-| This website's server logs | Art. 6 (1) (f) — operating a secure website | Website hosting ([privacy policy](/privacy)) |
+| This website's server logs | Art. 6 (1) (f) — operating a secure website | Website hosting ([privacy policy](/privacy/)) |
 
 **Special categories (Art. 9)** are not processed by design: do not post health, biometric or similar data about other people.
 
@@ -52,7 +52,7 @@ The controller of the server holding your data must answer these requests. With 
 | Withdraw consent | Art. 7 (3) | Revoke notifications and similar at any time |
 | Complaint | Art. 77 | To your supervisory authority — no need to ask the controller first |
 
-Requests about **this website** go to the email address in the [legal notice](/imprint).
+Requests about **this website** go to the email address in the [legal notice](/imprint/).
 
 ---
 
@@ -75,27 +75,27 @@ The security reference: [architecture document](https://github.com/AlohaSocial/s
 
 The project **does not process personal data on behalf of your deployment** — you install the software and run it on your infrastructure. There is no processor relationship between the project and you, so no DPA with the project is needed for the software itself.
 
-Processing by third parties on your side (hosting, mail delivery, push notifications) is your affair: each of those is a processor or a separate controller and needs its own contract or legal basis. Check the [admin guide](/docs/admin) for which services the standard configuration contacts.
+Processing by third parties on your side (hosting, mail delivery, push notifications) is your affair: each of those is a processor or a separate controller and needs its own contract or legal basis. Check the [admin guide](/docs/admin/) for which services the standard configuration contacts.
 
 ---
 
 ## Data Protection Officer (Art. 37)
 
-No Data Protection Officer is appointed for this website; enquiries go to the email address in the [legal notice](/imprint). Whether *your* deployment needs one is your assessment — it depends on scale and the kind of processing you do. Once the conditions in Art. 37 are met, appointing one is mandatory.
+No Data Protection Officer is appointed for this website; enquiries go to the email address in the [legal notice](/imprint/). Whether *your* deployment needs one is your assessment — it depends on scale and the kind of processing you do. Once the conditions in Art. 37 are met, appointing one is mandatory.
 
 ---
 
 ## International transfers (Chapter V)
 
-- **This website:** it runs on a server in a data centre in Germany (see the [privacy policy](/privacy)); nothing is transferred outside the EU/EEA.
+- **This website:** it runs on a server in a data centre in Germany (see the [privacy policy](/privacy/)); nothing is transferred outside the EU/EEA.
 - **Your server:** federation is international by nature — posts you publish are delivered to servers in other countries, each of which is an independent controller. The legal basis for delivery is your decision to publish to the audience you chose (Art. 6 (1) (a) / (f)); the receiving server becomes responsible for its own copy.
 
 ---
 
 ## Retention
 
-- **This website:** server logs are deleted automatically after 14 days ([privacy policy](/privacy)).
-- **Your server:** keep only what you need. The [audit log](/docs/admin) and backup windows are configurable; anything else is your retention schedule to write down in your Art. 30 record.
+- **This website:** server logs are deleted automatically after 14 days ([privacy policy](/privacy/)).
+- **Your server:** keep only what you need. The [audit log](/docs/admin/) and backup windows are configurable; anything else is your retention schedule to write down in your Art. 30 record.
 
 ---
 

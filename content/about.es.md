@@ -37,15 +37,15 @@ La app de servidor es software libre bajo AGPL-3.0-or-later; las apps para Andro
 
 ## Participa
 
-La [página Colaborar](/es/contribute) explica paso a paso todas las formas de ayudar.
+La [página Colaborar](/es/contribute/) explica paso a paso todas las formas de ayudar.
 
 - ¿Has encontrado un error o echas en falta una función? [Abre una incidencia](https://github.com/AlohaSocial/social/issues).
 - ¿Quieres aportar código o traducciones? Empieza por la [guía para colaboradores](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
-- ¿Quieres usarlo en tu organización? La [guía de administración](/es/docs/admin) explica la instalación en Nextcloud 34 a 36 con PHP 8.3 a 8.5.
+- ¿Quieres usarlo en tu organización? La [guía de administración](/es/docs/admin/) explica la instalación en Nextcloud 34 a 36 con PHP 8.3 a 8.5.
 - ¿Necesitas el logotipo? Los logotipos y los colores están en [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Aviso legal (Impressum)
 
 {{% impressum level=3 %}}
 
-Encontrarás más información legal, sobre responsabilidad, derechos de autor y marcas, en la página del [aviso legal](/es/imprint).
+Encontrarás más información legal, sobre responsabilidad, derechos de autor y marcas, en la página del [aviso legal](/es/imprint/).

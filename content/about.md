@@ -37,15 +37,15 @@ The server app is free software under AGPL-3.0-or-later; the Android and Apple c
 
 ## Take part
 
-The [contribute page](/contribute) explains every way to help, step by step.
+The [contribute page](/contribute/) explains every way to help, step by step.
 
 - Found a bug or missing a feature? [Open an issue](https://github.com/AlohaSocial/social/issues).
 - Want to send code or translations? Start with the [contributor guide](https://github.com/AlohaSocial/social/blob/main/CONTRIBUTING.md).
-- Want to run it for your organisation? The [administrator guide](/docs/admin) covers installation on Nextcloud 34 to 36 with PHP 8.3 to 8.5.
+- Want to run it for your organisation? The [administrator guide](/docs/admin/) covers installation on Nextcloud 34 to 36 with PHP 8.3 to 8.5.
 - Need the logo? Logos and colours are in [AlohaSocial/Logos](https://github.com/AlohaSocial/Logos).
 
 ## Legal notice (Impressum)
 
 {{% impressum level=3 %}}
 
-More legal information, on liability, copyright and trademarks, is on the [legal notice](/imprint) page.
+More legal information, on liability, copyright and trademarks, is on the [legal notice](/imprint/) page.

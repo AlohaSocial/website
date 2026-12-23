@@ -45,4 +45,4 @@ El punto de contacto para la protección infantil, para quienes usan las apps, p
 
 **Frank Karlitschek**\
 Correo: [contact@aloha.social](mailto:contact@aloha.social)\
-El [aviso legal](/es/imprint) indica la dirección postal.
+El [aviso legal](/es/imprint/) indica la dirección postal.

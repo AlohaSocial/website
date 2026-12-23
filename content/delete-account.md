@@ -6,7 +6,7 @@ description: "How to delete your Aloha Social account and everything in it, in t
 
 **Your account lives on your server, not with us.** Aloha Social connects you to a server you choose: your own, or one someone runs for you. Your account and everything in it (posts, messages, pictures, follows and your profile) are stored on that server. The Aloha Social project holds no account data about you, so the account is deleted there.
 
-To delete only some of your data and keep the account, see [Delete some of your data](/delete-data).
+To delete only some of your data and keep the account, see [Delete some of your data](/delete-data/).
 
 ## In the app
 
@@ -29,4 +29,4 @@ Sign in to your server's website and delete the account in its account settings.
 - **Your workspace login** on an Aloha Social server stays: deleting the social account does not delete it. Ask the workspace's administrator to remove it.
 - **Synced drafts** stay in the Aloha Social/Drafts folder of your workspace's files until you delete them there.
 - **Your device:** signing out removes the account and what the app stored for it. The app's own settings and any other accounts stay until you uninstall the app, which removes everything.
-- **This project:** nothing, because it never had your account data. This website's own server logs are described in the [privacy policy](/privacy).
+- **This project:** nothing, because it never had your account data. This website's own server logs are described in the [privacy policy](/privacy/).

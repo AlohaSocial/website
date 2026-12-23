@@ -6,7 +6,7 @@ description: "Comment supprimer des publications, des messages, des images et d'
 
 **Vous pouvez supprimer n'importe quelle publication, n'importe quel message ou n'importe quelle image et garder votre compte.** Vos données sont enregistrées sur le serveur que vous avez choisi, pas chez le projet Aloha Social : ce que vous supprimez est donc supprimé là-bas, et votre serveur transmet la suppression aux serveurs que vos publications ont atteints.
 
-Pour supprimer plutôt le compte entier, consultez [Supprimer votre compte](/fr/delete-account).
+Pour supprimer plutôt le compte entier, consultez [Supprimer votre compte](/fr/delete-account/).
 
 ## Dans l'application
 

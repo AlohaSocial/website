@@ -45,4 +45,4 @@ The point of contact for child safety, for people who use the apps, for authorit
 
 **Frank Karlitschek**\
 Email: [contact@aloha.social](mailto:contact@aloha.social)\
-The [legal notice](/imprint) has the postal address.
+The [legal notice](/imprint/) has the postal address.
