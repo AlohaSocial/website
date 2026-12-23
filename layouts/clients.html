@@ -134,7 +134,7 @@
     <div class="quiz-apps-note">{{ partial "ui/note.html" (dict "text" . "arrow" "down") }}</div>
     {{- end }}
 
-    <ul class="download-grid mt-10" data-stagger>
+    <ul class="download-grid mt-10" data-stagger data-release-repo="{{ $site.download_assets.repo }}">
       {{- range $i, $d := $p.apps.platforms }}
       <li class="download-tile">
         <div class="flex items-start gap-4">
@@ -154,7 +154,12 @@
           {{- range . }}
           {{- $url := index $site.downloads .key }}
           {{- if $url }}
-          <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary download-btn">{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}{{ .label }}</a>
+          {{- if eq .key "desktop_linux" }}
+          <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary download-btn" data-download-dialog="linux-download" aria-haspopup="dialog">{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}{{ .label }}</a>
+          {{- else }}
+          {{- $asset := index $site.download_assets .key }}
+          <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary download-btn"{{ with $asset }} data-release-asset="{{ . }}"{{ end }}>{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}{{ .label }}</a>
+          {{- end }}
           {{- else }}
           {{- $missing = true }}
           <span class="download-soon">{{ .label }}</span>
@@ -170,6 +175,45 @@
       </li>
       {{- end }}
     </ul>
+    {{- $linuxURL := $site.downloads.desktop_linux }}
+    {{- if $linuxURL }}
+    <dialog id="linux-download" class="download-dialog" aria-labelledby="linux-download-title">
+      <div class="download-dialog-body">
+        <div class="download-dialog-head">
+          <div>
+            <h2 id="linux-download-title" class="download-dialog-title">{{ T "downloads_linux_title" }}</h2>
+            <p class="download-dialog-lede">{{ T "downloads_linux_lede" }}</p>
+          </div>
+          <button type="button" class="download-dialog-close" data-download-close aria-label="{{ T "downloads_close" }}">{{ partial "icon.html" (dict "name" "x" "class" "size-5") }}</button>
+        </div>
+        <ul class="download-options">
+          <li>
+            <a class="download-option" href="{{ $linuxURL }}" target="_blank" rel="noopener noreferrer" data-release-asset="{{ $site.download_assets.linux_appimage }}">
+              <span class="download-option-icon">{{ partial "icon.html" (dict "name" "download" "class" "size-5") }}</span>
+              <span class="download-option-copy">
+                <span class="download-option-name">{{ T "downloads_linux_appimage" }}</span>
+                <span class="download-option-note">{{ T "downloads_linux_appimage_note" }}</span>
+              </span>
+              <span class="download-option-go">{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}</span>
+            </a>
+          </li>
+          <li>
+            <a class="download-option" href="{{ $linuxURL }}" target="_blank" rel="noopener noreferrer" data-release-asset="{{ $site.download_assets.linux_flatpak }}">
+              <span class="download-option-icon">{{ partial "icon.html" (dict "name" "download" "class" "size-5") }}</span>
+              <span class="download-option-copy">
+                <span class="download-option-name">{{ T "downloads_linux_flatpak" }}</span>
+                <span class="download-option-note">{{ T "downloads_linux_flatpak_note" }}</span>
+              </span>
+              <span class="download-option-go">{{ partial "icon.html" (dict "name" "arrow-down-to-line" "class" "size-4") }}</span>
+            </a>
+          </li>
+        </ul>
+        <p class="download-dialog-foot">
+          <a href="{{ $linuxURL }}" target="_blank" rel="noopener noreferrer">{{ T "downloads_linux_other" }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "size-3.5") }}</a>
+        </p>
+      </div>
+    </dialog>
+    {{- end }}
     <p class="mt-8 max-w-3xl text-[15px] leading-relaxed text-muted">{{ $p.apps.footnote | markdownify }}</p>
   </div>
 </section>

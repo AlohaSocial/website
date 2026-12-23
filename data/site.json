@@ -20,9 +20,15 @@
       "apple_mac": "",
       "android_play": "",
       "android_fdroid": "",
-      "desktop_windows": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
-      "desktop_linux": "https://github.com/AlohaSocial/Qt/releases/tag/v1.0.0",
+      "desktop_windows": "https://github.com/AlohaSocial/Qt/releases/latest",
+      "desktop_linux": "https://github.com/AlohaSocial/Qt/releases/latest",
       "cli": "https://github.com/AlohaSocial/cli/releases/latest"
+    },
+    "download_assets": {
+      "repo": "AlohaSocial/Qt",
+      "desktop_windows": "-windows-x86_64-setup.exe",
+      "linux_appimage": "-linux-x86_64.AppImage",
+      "linux_flatpak": "-linux-x86_64.flatpak"
     }
   }
 }

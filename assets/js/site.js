@@ -101,3 +101,4 @@ import "./features/counts.js";
 import "./features/postcard.js";
 import "./features/quiz.js";
 import "./features/loop-video.js";
+import "./features/downloads.js";
