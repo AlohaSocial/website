@@ -140,6 +140,9 @@ gives each post its timeline and hashtag rows and `Cron\SearchIndex` puts its
 words into the content search; a post that keeps failing is passed over rather
 than holding every post after it back, and this check counts what was passed
 over. See [Posts the index repairs skipped](#posts-the-index-repairs-skipped).
+While a backfill an upgrade queued is still under way (`search_index_ready`,
+`stream_author_hosts_filled` or `thread_roots_filled` is not `1`) it says so,
+as information only: it goes on with every cron run.
 
 **Aloha Social: table growth.** A warning when retention is off and the post
 tables have grown past the size where that starts to cost: more than a million
@@ -338,6 +341,45 @@ does not trust — a private CA during setup — set `social.checkssl` to `false
 in `config.php` to stop the probe verifying it. That switch is for the probe
 only, not for federation.
 
+### Accounts on another domain than Nextcloud
+
+Accounts can be named after `example.org` while Nextcloud runs on
+`cloud.example.org`: that is what the app setting `social_address` is for. See
+what is set, where empty means that accounts use the Nextcloud host:
+
+```bash
+occ config:app:get social social_address
+```
+
+Other servers then look accounts up on `example.org`, so its web server has to
+send two kinds of address on to Nextcloud. For nginx:
+
+```nginx
+location = /.well-known/webfinger {
+    return 301 https://cloud.example.org$request_uri;
+}
+# the profile link Nextcloud shows for a fediverse address
+location ~ ^/@[^/]+$ {
+    return 302 https://cloud.example.org/apps/social$request_uri;
+}
+```
+
+The setup check warns when `example.org` does not answer. It asks from this
+server: if `example.org` resolves to a local address here, the check cannot reach
+it although others can.
+
+Decide on this before the first account exists. An account's handle changes with
+the setting, and other servers keep the old one until they look it up again. To
+name accounts after the Nextcloud host again, delete the setting:
+
+```bash
+occ config:app:delete social social_address
+```
+
+In the web server's log, a request for `example.org@cloud.example.org` is
+normal: it is another server checking the account Aloha Social itself signs its
+requests with, which is named after the domain.
+
 ### The address Aloha Social is set up for
 
 Aloha Social builds every id from its stored `cloud_url` and the server now reports
@@ -471,7 +513,7 @@ delete the row the log names, then `occ social:check:install --index --force`
 rebuilds the side rows of everything, and `occ config:app:delete social
 search_index_ready` followed by `occ config:app:delete social
 search_index_cursor` has the search backfill start again from the first post
-on the next cron run. Reset the counters with `occ config:app:delete social
+within a day, when `Cron\BackfillWatch` next runs. Reset the counters with `occ config:app:delete social
 index_skipped` and `occ config:app:delete social search_index_skipped` once
 the posts are dealt with.
 
@@ -551,15 +593,18 @@ app, some of what is lost is protection:
   API request; a request already refused is not written), the inbox
   throttle (`inbox_throttle`), the
   records of Linked Data signatures and of signed requests already accepted,
-  which are what refuse a replayed activity, the `Idempotency-Key` record that
-  keeps a client's retried post from being published twice, and the
-  statistics page's fifteen-minute copy. All of it works; each costs a few
-  queries.
+  which are what refuse a replayed activity, the limit on how often an
+  unknown signer's key is fetched, the `Idempotency-Key` record that
+  keeps a client's retried post from being published twice, the statistics
+  page's fifteen-minute copy, and what other servers answered: the network
+  figures, other servers' trends and directories, follow suggestions, and
+  Bluesky's trends, labelers and app permissions. All of it works; each
+  costs a few queries.
 - **Always in the database**, memcache or not: the per-server delivery and
   fetch breakers (`social_host_breaker`), which every process and the cron
   share.
-- **Worked out again on every request**: the network figures, peer trends
-  and follow suggestions.
+- **Not kept at all**: the results of the setup checks, the word lists For
+  you compares articles by, and a minute's reuse of a Bluesky name search.
 
 APCu (`memcache.local = \OC\Memcache\APCu`) is enough for all of it on a
 single web server; Redis is what several need. With APCu alone each web
@@ -638,7 +683,9 @@ network can reach everything it needs, and
 [docs/Atproto-Live-Test.md](Atproto-Live-Test.md) goes through the rest by hand.
 
 **Requirements**, each a check on the Bluesky card and in the Overview's setup
-checks, and the card refuses to switch Bluesky on while one fails:
+checks, and the card refuses to switch Bluesky on while one fails. On the card,
+the (i) behind a check that is not fine says what to do about it, with the
+commands and rules for this server:
 
 - **https** on the instance host. A PDS is reached by relays and apps on the
   public network, and a plain-http one is not a PDS to them; the one exception is
@@ -664,6 +711,11 @@ checks, and the card refuses to switch Bluesky on while one fails:
   RewriteRule ^/?xrpc/(.*)$ http://127.0.0.1/index.php/apps/social/xrpc/$1 [P,QSA,L]
   RewriteRule ^/?\.well-known/did\.json$ http://127.0.0.1/index.php/apps/social/.well-known/did.json [P,QSA,L]
   ```
+
+  `curl https://<host>/xrpc/_health` answers with the app's version once they
+  work. "301 Moved Permanently" means the rules work but `http://127.0.0.1` only
+  redirects to https: point them at the address your `/api/` rule uses, or set up
+  the loopback listener the file describes.
 
   Apache needs `mod_proxy_wstunnel` for the first of them; nginx the
   `Upgrade`/`Connection` headers the shipped block sets, and
@@ -738,6 +790,11 @@ checks, and the card refuses to switch Bluesky on while one fails:
   Bluesky off, both here and in the apps.
 
 **Switching on.** The Bluesky card checks the requirements and flips the switch.
+Start the daemon before: it waits until Bluesky is on, and the switch refuses
+while it is not running. While Bluesky is off, Re-check cannot judge what this
+server only offers with it on, and says so; the switch checks that too.
+The exception is the handle addresses: a new server has no identity to look up
+yet, so the switch only warns about them. Re-check once the identities exist.
 Then `php occ social:atproto:identities` gives every existing account its
 identity (new accounts, and any account the command missed, get one on their
 first public post), and `php occ social:atproto:crawl` tells the relays to
@@ -848,7 +905,7 @@ social:atproto:crawl` and the relays re-read every repository.
 one stays valid for the directory's 72-hour window.
 
 **Switching off** keeps every identity and repository and stops the daemon's
-work, the maintenance job and the publisher; the handles stop resolving until
+work (it closes its connections within a few seconds and waits), the maintenance job and the publisher; the handles stop resolving until
 it is switched on again.
 
 ## The administration page
@@ -1222,10 +1279,8 @@ are rows of this app.
 The [Aloha Directory](https://directory.aloha.social) is where the Aloha apps
 find a server to suggest to people who sign up. Curators review every server
 before it is listed and check it every hour afterwards. Taking part is
-optional. Reading its lists is on by default, but they are read and used only
-once a root key is pinned in the app or configured in `directory_root_keys`;
-until then nothing is fetched from the directory and no search goes to its
-providers.
+optional. Reading its lists is on by default: the server fetches them once a day
+and checks them against the directory's root key, which is pinned in the app.
 
 **Being listed.** Under *Administration → Aloha Social → Sign-ups → Aloha
 Directory*:
@@ -1276,10 +1331,11 @@ found and what is logged, and how many days searches stay in the logs, at most
 checks the signature against the directory's root key and refuses an older list
 than the one it has. A list counts only while a key that signed it is still
 trusted: when the directory revokes a list key, the server drops what only that
-key signed and accepts the next signed list. It reads nothing while no root key
-is configured. This version of the app pins none yet, because the directory
-does not publish a signed key set yet; the section says so under the search
-switch. `directory_root_keys` sets one for a staging directory.
+key signed and accepts the next signed list. The app pins the root key shown on
+[directory.aloha.social/keys](https://directory.aloha.social/keys).
+`directory_root_keys` replaces it for a staging directory; while that setting
+holds no usable key, nothing is read and the section says so under the search
+switch.
 
 ## Moderating
 
@@ -1487,7 +1543,7 @@ the moderation routes accept.
 | `cloud_url` | *(empty)* | The base address every id is built from, confirmed by an administrator on the setup screen (see [Before it federates](#before-it-federates)). Changing it by hand does not rewrite the ids already issued. |
 | `setup_admins_notified` | *(empty)* | When the administrators were told, as a Unix timestamp, that somebody opened the app before it was set up. Written once so they are told once. Bookkeeping, not a setting. |
 | `social_url` | *(empty)* | The app's own base URL (`…/apps/social/`), which every id is minted from and which profile links, WebFinger and NodeInfo use. Derived from `cloud_url` — never from the request — the first time the app is opened with `cloud_url` set, and again by `occ social:reset`. |
-| `social_address` | *(empty)* | The hostname accounts are federated under, when it is not the host of `cloud_url`. Only set this if the fediverse address genuinely differs from the Nextcloud host, and only before the first account exists. |
+| `social_address` | *(empty)* | The hostname accounts are federated under, when it is not the host of `cloud_url`. Only set this if the fediverse address genuinely differs from the Nextcloud host, and only before the first account exists. The domain then needs [redirects to Nextcloud](#accounts-on-another-domain-than-nextcloud). |
 | `service` | `1` | Unused; a leftover of the original installer. |
 | `installed_version` | | Written by the upgrade machinery. |
 | `media_cache_purged` | *(written by the purge)* | What the last purge of the media cache removed, as JSON with the moment it ran: files and bytes, per kind, and the rows whose files were already gone. Written by `Cron\MediaSweep` and by `occ social:media:purge` (not by a dry run); the Storage card shows it. Bookkeeping, not a setting; stored lazily, so Nextcloud loads it only when it is read. |
@@ -1496,6 +1552,8 @@ the moderation routes accept.
 | `directory_known` | *(written by the job)* | What `Cron\Cache` last found out about the servers the Discover page may ask: the `fediverse.info` server list and each federated peer's NodeInfo software, as JSON with when each was read. Bookkeeping, not a setting: the page reads this rather than asking those servers while somebody waits. |
 | `polls_swept` | `0` | How far the closed-poll sweep has got, as a timestamp. |
 | `stream_author_hosts_filled` | `0` | Set to `1` by `Cron\StreamAuthorHosts` once every post carries the host of its author in `social_stream.author_host`. Until then the domain-block and silenced-instance filters also match a post by its actor id, which is slower. Bookkeeping, not a setting. |
+| `thread_roots_filled` | *(unset)* | Set to `1` by `Cron\ThreadRoots` once every stored direct message has the root of its thread. Bookkeeping: `Cron\BackfillWatch` queues the job again while it is missing. |
+| `stream_card_urls_filled` | `0` | Set to `1` by `Cron\BackfillCardUrls` once every link preview carries the hash of its address in `social_stream_card.url_prim`. Until then the timeline of a link also looks at the previews without one, which is slower. Bookkeeping, not a setting. |
 | `story_secret` | *(generated)* | The secret a 24-hour short's fetch capability (the bearcap Pixelfed fetches it with) is derived from, made the first time one is published. Changing it invalidates every outstanding capability at once, which is the only revocation it needs: a 24-hour short lives a day. Never set this by hand. |
 | `cache_cron_start` | `0` | Which of `Cron\Cache`'s steps the next pass begins with. Written by the job when it runs out of its five-minute budget, so the steps at the end of its list are not the ones that never run on a busy instance; a pass that finishes starts from the top again. Bookkeeping, not a setting. |
 | `poster_backfill_cursor` | `0` | The nid of the last stored video `Cron\VideoPosters` looked at for a poster frame. Written by the job, five videos every fifteen minutes; a video it could not take a frame from is behind it and is not tried again by the job — `occ social:media:posters` tries every video that still has none. Bookkeeping, not a setting: delete it to have the job go through every video again. |
@@ -1550,7 +1608,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `nsfw_policy` | `default` | What happens to media somebody marked sensitive, for readers who have not chosen for themselves. PeerTube's three NSFW policies under Mastodon's names for the same three states: `show_all` (PeerTube's *display*), `default` (its *blur* — covered, the blurhash showing, one press away, and what this app has always done) and `hide_all` (its *hide* — not drawn, and no button to draw it). Anybody can override it for themselves under **Settings** in the app, and "follow the instance" stays a state of its own, so changing this moves everybody who is following it and nobody who has chosen. A **content warning is a different thing** and always covers its post, whatever this says. |
 | `review_videos` | `0` | Whether every post with a video on it waits for a moderator. The third rule of the review queue, beside a new account's first post and the spam rules, and the one an instance that hosts video wants: a video is minutes of somebody's attention and a great deal of somebody else's disk. **Unlike the other two it is not about the account** — a trusted account with a thousand posts behind it is held by it too, every time, because what it is about is the video. A moderator's own video is not held, and neither is a direct message. Under **Administration → Aloha Social → Moderation → Posts waiting for review**, as **Hold every post with a video on it**. |
 | `inbox_throttle` | `300` | Incoming inbox requests allowed per minute, per source address (an IPv6 address by its /64) before the signature is checked, and four times that per verified origin host. `0` accepts everything, which is what an instance behind its own rate limiter wants. |
-| `rate_limit_user` | `900` | How many client API requests one **signed-in account** may make per window, whether it comes with its Nextcloud session or with a Mastodon app's token. The routes that fan out — search, the directories, the follow graph — carry limits of their own and Nextcloud enforces those (for a token the app does, as Nextcloud does not know the token's account); this is the budget for everything else, which was some three hundred routes with no limit at all. Generous on purpose: it exists to stop a scraper reading the whole instance at machine speed, not to pace an app. One budget for the whole API, not one per route. `0` switches it off, which is what an instance behind its own limiter wants. Federation, the internal queue and the routes that serve bytes (attachments, avatars, emoji, GIFs) are never counted — one public page is forty requests for pictures, and deliveries arrive in bursts from a handful of addresses. |
+| `rate_limit_user` | `900` | How many client API requests one **signed-in account** may make per window, whether it comes with its Nextcloud session or with a Mastodon app's token. The routes that fan out — search, the directories, the follow graph, threads, an account's collections, related hashtags — carry limits of their own and Nextcloud enforces those (for a token the app does, as Nextcloud does not know the token's account); this is the budget for everything else, which was some three hundred routes with no limit at all. Generous on purpose: it exists to stop a scraper reading the whole instance at machine speed, not to pace an app. One budget for the whole API, not one per route. `0` switches it off, which is what an instance behind its own limiter wants. Federation, the internal queue and the routes that serve bytes (attachments, avatars, emoji, GIFs) are never counted, and an account's RSS feed has a limit of its own, 300 a minute per address — one public page is forty requests for pictures, and deliveries arrive in bursts from a handful of addresses. |
 | `rate_limit_anon` | `300` | The same budget for a caller with **no account**, counted per address (an IPv6 address by its /64). |
 | `rate_limit_window` | `300` | How long that window is, in seconds. |
 | `token_max_days` | `365` | How many days an OAuth access token works from the moment it was issued, **however much it is used**, for an app that has never refreshed it. Almost every Mastodon app is one of those — Mastodon itself issues tokens that never expire and no refresh tokens, so the apps never learned to refresh — and for them this is how often they ask the person to sign in again; a year keeps that to once a year, as before. An app that refreshes is not affected: past this its access token is refused, it refreshes, and from then on `refreshed_token_hours` applies. Each person sees when an app signs out by itself under **Settings → Apps → Authorized apps**. `0` lets a token in use live for ever. |
@@ -1559,6 +1617,8 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `follow_limit` | `100` | How many follows **one account** may send in an hour. A compromised account, or one running a script, can fan out follows to thousands of servers from this instance's address in a few minutes — every one a signed request this instance is answerable for. An hour rather than a day because what this catches is a burst, and high enough that importing a follow list from another server still goes through. Counted from the rows, so it holds on an instance with no memcache. `0` is no limit. |
 | `atproto_opaque_records` | `10000` | How many records **one account** may keep in its Bluesky repository in collections Aloha Social has no role for — anything other than posts, likes, reposts, follows, blocks, the profile, the chat setting, lists, list items, starter packs, feed generators, gates and profile links. Apps can write such records and this server stores and publishes them as written, so without a cap one app could fill the repository and every relay copying it. A write past the cap is refused with an `InvalidRequest` error naming the limits; deleting such records stays possible. Records brought by a move are counted but never refused. `0` is no limit. |
 | `atproto_opaque_mb` | `50` | The same cap in megabytes: the total size of those records, as stored. `0` is no limit. |
+| `atproto_kept_records` | `100000` | How many lists, list items, starter packs, feed generators, thread and post gates and profile links **one account** may keep in its Bluesky repository, counted together. Bluesky apps write these and this server stores and publishes them as written; the limit is far above what a person collects and there to stop an app that writes without end. A write past it is refused with an `InvalidRequest` error naming the limits; deleting stays possible, and what this server writes itself or a move brings is counted but never refused. `0` is no limit. |
+| `atproto_kept_mb` | `100` | The same cap in megabytes: the total size of those records, as stored. `0` is no limit. |
 | `atproto_move_repo_mb` | `256` | The largest repository, in megabytes, a Bluesky account moving here may bring, whether this server downloads it (*Bring your Bluesky account here*) or a tool sends it (`com.atproto.repo.importRepo`). The repository is read into memory whole and takes about three times its size while it is checked and written, so the limit that applies is also never more than a quarter of PHP's `memory_limit` in the process doing it: the background job for a move started here, the web server for a tool's import. With Nextcloud's recommended 512 MB that is 128 MB; raise `memory_limit` (for `php-cli` and the web server) together with this to take larger accounts. A repository over the limit stops the move with `repo-too-large` (a tool gets **413**). An account of 100,000 posts and likes is roughly 30 to 50 MB. `0` is no limit but memory's. |
 | `domain_media_quota` | `0` | How many megabytes of media **one other server** may keep here. Every picture on a post somebody here follows is fetched and cached, and nothing bounded that by where it came from: one server posting large images at a high rate fills the disk of every instance that follows anybody on it. The server is the host of the file's own address (its `url`), which for a Mastodon instance is often a separate media host. Counted from the figure the daily storage walk takes, plus successfully cached bytes from that host since — rejected or unreadable downloads do not spend quota. The figure is up to a day coarse and errs towards refusing early. Off by default, because an instance that has been federating for a year and acquires a quota on upgrade would start refusing the pictures of the servers it talks to most. Who is holding what is under **Administration → Aloha Social → Storage**. |
 | `secure_mode` | `0` | Refuse ActivityPub fetches that are not signed. Mastodon's secure mode. Turning it on makes this instance invisible to every peer that does not sign what it asks for, and to every anonymous reader; it is a decision about who to federate with, not a hardening step to apply by default. |
@@ -1594,7 +1654,7 @@ both validate the ranges given here, and every one can be set with `occ`.
 | `federate_blocks` | `1` | Whether a user's own blocks are federated to the blocked account's instance. `0` keeps them local. |
 | `publish_video_objects` | `auto` | The wire shape of a post that is one video, per receiving server: ActivityPub `Video` (PeerTube's shape, which PeerTube requires; a `Note` it drops) or `Note` with the video attached (which Pixelfed requires; Mastodon reads either). **`auto`**: `Video` to servers running PeerTube, `Note` to everybody else. A server's software is read from its NodeInfo: from the directory's cache when it is there, and otherwise asked by the delivery job just before the post is sent (at most 8 servers per worker run, two requests each, through the same outbound guard and access list as every delivery; an answer is kept a week, no answer a day). The inline delivery inside the posting request never asks; such a row is left to the queue worker. The post's own address answers PeerTube's fetch with the `Video` too, decided by the host that signed the fetch. **`on`** (or `1`): `Video` to every server not known to be Pixelfed, with no lookups. **`off`** (or `0`): `Note` to every server, PeerTube included, and no channel is made for an account's videos — PeerTube then never shows them. Accounts get their video channel (the `Group` PeerTube files a `Video` under) the first time they post a video, unless this is `off`. |
 | `starter_pack_sources` | unset | Where starter packs are read in from, as a JSON array: a handle (`"user@host"`) reads every public collection of that account, an `https://` address reads that one collection, and `"bluesky:suggested"` reads Bluesky's suggested starter packs while Bluesky is on. Unset reads the collections @Gargron curates on mastodon.social (`Gargron@mastodon.social`) and Bluesky's suggestions; `[]` reads none and removes what was read. Read once a day, or now with `occ social:starter-packs:refresh`. Only collections marked discoverable and not sensitive are offered, and only the members whose own server authorized their inclusion (FEP-7aa9), at most 50 a pack. An account you silenced or suspended, one on a server you block or silence, and a Bluesky account you block is left out of every pack, and a pack by such a curator is not offered. A server that does not answer on the day keeps what was read from it last time. The `starter_packs` value set to `[]` hides these packs too. |
-| `network_stats` | `1` | Whether the statistics page may ask [FediDB](https://fedidb.com) how big the fediverse is — servers, accounts, accounts that posted in the last month — to show beside the number of servers this one federates with. One request every six hours for the whole instance, carrying no account, no query and nothing about this instance; a survey that does not answer is left alone for half an hour. Set it to `0` and the section is absent rather than zeroed: an instance that makes no outbound request to draw a page is a legitimate thing to want. The same value governs the **growth** section below it, which asks [Fediverse Observer](https://fediverse.observer) for the last two years month by month — FediDB publishes a snapshot and no history, so the shape over time comes from a second survey, once a day. The two do not agree about the totals, because they crawl different servers and count dormant accounts differently, so the page keeps them apart and names each: a page that averaged them would produce a number neither survey would stand behind. |
+| `network_stats` | `1` | Whether the statistics page may ask [FediDB](https://fedidb.com) how big the fediverse is — servers, accounts, accounts that posted in the last month — to show beside the number of servers this one federates with. One request every six hours for the whole instance, carrying no account, no query and nothing about this instance; a survey that does not answer is left alone for half an hour. The request is made by a background job after somebody opened the page with figures that are due, never while the page loads: until it has run once the section is missing, and the last figures stay for up to thirty days while a survey is down. Set it to `0` and the section is absent rather than zeroed: an instance that makes no outbound request to draw a page is a legitimate thing to want. The same value governs the **growth** section below it, which asks [Fediverse Observer](https://fediverse.observer) for the last two years month by month — FediDB publishes a snapshot and no history, so the shape over time comes from a second survey, once a day. The two do not agree about the totals, because they crawl different servers and count dormant accounts differently, so the page keeps them apart and names each: a page that averaged them would produce a number neither survey would stand behind. |
 | `rules` | *(empty)* | The instance rules shown by `/api/v1/instance/rules`, one per line. |
 | `verification_account` | *(empty)* | The local account this server verifies accounts in the name of, by actor id; set under Moderation → Verified accounts (administrators only). See [Moderating](#moderating). |
 | `review_first_post` | `0` | Hold the first post of an account that has published nothing here yet, for a moderator to see before it goes out. Off by default; turn it on where accounts are handed to strangers. An administrator's own posts are never held — a moderator waiting on themselves is a circle, and on a new instance the first post is theirs. |
@@ -1628,7 +1688,7 @@ Set from the External users cards; these are the keys they write.
 |-----|---------|---------|
 | `directory_advertise` | `0` | Whether the server takes part: heartbeats are sent while it is on. Set by *Ask to be listed* and *Leave the directory*. |
 | `directory_advertised_accounts` | *(empty)* | The most free accounts the heartbeat reports. Empty reports all of them. |
-| `directory_aloha_list` | `1` | Whether search asks the curated providers of `search.json`. Has no effect until a root key is pinned or configured. |
+| `directory_aloha_list` | `1` | Whether search asks the curated providers of `search.json`. |
 | `directory_list_mirror` | *(empty)* | An `https://` address to read the lists from instead of the directory. |
 | `directory_url` | `https://directory.aloha.social` | The directory itself; change it only for a staging directory. |
 | `directory_root_keys` | *(empty)* | A JSON object of root key ids and base64url public keys, used instead of the keys the app pins. For a staging directory. |
@@ -1856,8 +1916,10 @@ across runs: a dead server costs one timeout per wait, not one per row. An
 instance whose accounts are followed across tens of thousands of servers still
 outgrows that with a popular post, and `occ social:worker` is the same delivery
 in a loop that does not stop; **several may run at once**, see
-[OCC-Commands.md](OCC-Commands.md) for a systemd unit. The worker still delivers
-one row at a time, so it is more processes, not wider ones, that add capacity.
+[OCC-Commands.md](OCC-Commands.md) for a systemd unit. Each delivers in the same
+waves of twenty servers, so it is more processes, not wider ones, that add
+capacity. It also sends the push notifications of Mastodon apps within seconds,
+which otherwise wait for the next cron run.
 
 **Watch the cron actually finish.** The steps are budgeted at 300 seconds a pass
 and resume where they stopped, so a pass that runs out of time is normal. A pass
@@ -1918,7 +1980,8 @@ The other row passes run after the upgrade, as background jobs
 (`Cron\Backfill*`): which posts are news, the one spelling of each hashtag,
 the counters, the quote counts, when favourites and bookmarks were set, and
 the poll of each vote. Each works for up to a minute per cron run and queues
-itself again until it is done. Until a job reaches a row the app shows it
+itself again until it is done; one whose process is killed goes on an hour
+later from where that run started. Until a job reaches a row the app shows it
 degraded rather than wrong: an older post is not in the News timeline yet,
 misses the timeline of a tag it spelled differently, shows zero likes,
 boosts and replies, an older favourite or bookmark sorts last in its list,
