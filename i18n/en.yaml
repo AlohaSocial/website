@@ -133,6 +133,8 @@ downloads_linux_flatpak: "Flatpak"
 downloads_linux_flatpak_note: "A single-file bundle for systems with Flatpak."
 downloads_linux_other: "All files and checksums on GitHub"
 downloads_close: "Close"
+platforms_choose: "Choose a platform"
+downloads_source: "View on GitHub"
 
 # ----------------------------------------------------------- contribute
 contrib_eyebrow: "Contribute"

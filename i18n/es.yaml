@@ -133,6 +133,8 @@ downloads_linux_flatpak: "Flatpak"
 downloads_linux_flatpak_note: "Un paquete único para sistemas con Flatpak."
 downloads_linux_other: "Todos los archivos y sumas de comprobación en GitHub"
 downloads_close: "Cerrar"
+platforms_choose: "Elige una plataforma"
+downloads_source: "Ver en GitHub"
 
 # ----------------------------------------------------------- contribute
 contrib_eyebrow: "Colaborar"

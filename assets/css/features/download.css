@@ -1,5 +1,7 @@
 /* Download picker on /clients (layouts/clients.html, assets/js/features/downloads.js):
    the Linux button opens this dialog to choose AppImage or Flatpak. */
+.download-github { color: var(--ink); }
+.download-github svg { flex-shrink: 0; }
 .download-dialog {
   width: min(30rem, calc(100vw - 2rem));
   max-width: none;

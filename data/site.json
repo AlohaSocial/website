@@ -29,6 +29,13 @@
       "desktop_windows": "-windows-x86_64-setup.exe",
       "linux_appimage": "-linux-x86_64.AppImage",
       "linux_flatpak": "-linux-x86_64.flatpak"
+    },
+    "app_repos": {
+      "web": "https://github.com/AlohaSocial/social",
+      "android": "https://github.com/AlohaSocial/Android",
+      "apple": "https://github.com/AlohaSocial/Apple",
+      "desktop": "https://github.com/AlohaSocial/Qt",
+      "terminal": "https://github.com/AlohaSocial/cli"
     }
   }
 }
