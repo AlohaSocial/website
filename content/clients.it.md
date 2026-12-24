@@ -85,56 +85,67 @@ apps:
   footnote: "Per iniziare non ti serve un'app. L'app web arriva con ogni server e funziona in qualsiasi browser moderno, anche sul telefono. Anche le app di Mastodon e Pixelfed possono accedere."
   platforms:
     - name: Web
+      group: web
       system: Qualsiasi browser moderno
       icon: globe2
       note: Arriva con ogni server Aloha Social. Basta aprire l'indirizzo del tuo server e accedere.
       badge: Nessun download
     - name: Android
+      group: android
       system: Telefoni, tablet e pieghevoli
       icon: smartphone
       note: Un'app nativa in Material Design, con widget e lettura offline.
       stores: [{ label: Google Play, key: android_play }, { label: F-Droid, key: android_fdroid }]
     - name: Linux
+      group: desktop
       system: Desktop Linux
       icon: terminal
       note: La stessa app desktop, con l'aspetto del tuo sistema.
       stores: [{ label: Scarica, key: desktop_linux }]
     - name: iPhone
+      group: apple
       system: iOS
       icon: smartphone
       note: L'app completa, con widget, condivisione e notifiche.
       stores: [{ label: App Store, key: apple }]
     - name: iPad
+      group: apple
       system: iPadOS
       icon: tablet
       note: La stessa app, pensata per lo schermo più grande.
       stores: [{ label: App Store, key: apple }]
     - name: Mac
+      group: apple
       system: macOS
       icon: laptop
       note: Un'app Mac nativa con vere finestre, menu e scorciatoie da tastiera.
       stores: [{ label: Mac App Store, key: apple_mac }]
     - name: Apple Watch
+      group: apple
       system: watchOS
       icon: watch
       note: Timeline, notifiche e risposte rapide al polso. Arriva con l'app per iPhone.
       stores: [{ label: App Store, key: apple }]
     - name: Apple TV
+      group: apple
       system: tvOS
       icon: tv
       note: Video e Shorts sul grande schermo.
       stores: [{ label: App Store, key: apple }]
     - name: Windows
+      group: desktop
       system: Windows 11
       icon: monitor
       note: L'app desktop, con un'icona nell'area di notifica.
       stores: [{ label: Scarica, key: desktop_windows }]
     - name: Apple Vision Pro
+      group: apple
       system: visionOS
       icon: glasses
       note: La tua timeline, le foto e i video, sospesi nella tua stanza.
       stores: [{ label: App Store, key: apple }]
     - name: Terminale
+      group: terminal
       system: macOS, Linux e Windows
       icon: terminal
       note: "aloha legge, pubblica e modera dalla riga di comando, oppure a schermo intero nel tuo terminale. Funziona anche via SSH."

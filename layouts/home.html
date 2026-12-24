@@ -73,19 +73,20 @@
 {{- /* ------------------------------------------------ counts demo */}}
 {{- with .Params.counts_demo }}
 <section class="py-16 sm:py-20" aria-labelledby="counts-heading">
-  {{ partial "ui/container-open.html" (dict "class" "grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-center") }}
-    <div data-reveal="">
-      <span class="eyebrow">{{ .eyebrow }}</span>
-      <h2 id="counts-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ .title }}</h2>
-      <p class="mt-4 max-w-xl text-[16.5px] leading-relaxed text-muted">{{ .lede }}</p>
-      <div class="mt-6">{{ partial "ui/note.html" (dict "text" .note "arrow" "right") }}</div>
-    </div>
-    <div class="counts-demo" data-counts>
-      <label class="counts-switch">
-        <input type="checkbox" data-counts-toggle>
-        <span class="counts-switch-track" aria-hidden="true"><span class="counts-switch-thumb"></span></span>
-        <span>{{ .switch }}</span>
-      </label>
+  {{ partial "ui/container-open.html" dict }}
+    <div class="counts-demo grid gap-12 lg:grid-cols-2 lg:gap-16 lg:items-center" data-counts>
+      <div data-reveal="">
+        <span class="eyebrow">{{ .eyebrow }}</span>
+        <h2 id="counts-heading" class="mt-5 text-[2.1rem] leading-[1.1] tracking-[-0.025em] text-ink-strong sm:text-[2.7rem]">{{ .title }}</h2>
+        <p class="mt-4 max-w-xl text-[16.5px] leading-relaxed text-muted">{{ .lede }}</p>
+        {{- /* a hand-written note pointing down at the like-counts switch */}}
+        <div class="counts-note">{{ partial "ui/note.html" (dict "text" .note "arrow" "down") }}</div>
+        <label class="counts-switch">
+          <input type="checkbox" data-counts-toggle>
+          <span class="counts-switch-track" aria-hidden="true"><span class="counts-switch-thumb"></span></span>
+          <span>{{ .switch }}</span>
+        </label>
+      </div>
       <article class="counts-post" aria-label="{{ .post_label }}">
         <header class="counts-post-head">
           {{- with .avatar }}

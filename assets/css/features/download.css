@@ -1,0 +1,88 @@
+/* Download picker on /clients (layouts/clients.html, assets/js/features/downloads.js):
+   the Linux button opens this dialog to choose AppImage or Flatpak. */
+.download-github { color: var(--ink); }
+.download-github svg { flex-shrink: 0; }
+.download-dialog {
+  width: min(30rem, calc(100vw - 2rem));
+  max-width: none;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  padding: 0;
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+}
+.download-dialog::backdrop {
+  background: rgb(4 14 18 / 0.55);
+  backdrop-filter: blur(2px);
+}
+.download-dialog-body { padding: 1.5rem; }
+@media (min-width: 640px) { .download-dialog-body { padding: 1.75rem; } }
+
+.download-dialog-head { display: flex; align-items: flex-start; gap: 1rem; }
+.download-dialog-title { font-size: 1.5rem; line-height: 1.15; color: var(--ink-strong); }
+.download-dialog-lede { margin-top: 0.35rem; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.download-dialog-close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.download-dialog-close:hover { border-color: var(--coral); color: var(--coral); }
+
+.download-options { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+.download-option {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--canvas);
+  padding: 0.9rem 1rem;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.download-option:hover {
+  border-color: var(--coral);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+.download-option-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.9rem;
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+.download-option-copy { display: grid; gap: 0.15rem; min-width: 0; }
+.download-option-name { font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--ink-strong); }
+.download-option-note { font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+.download-option-go { flex-shrink: 0; margin-left: auto; color: var(--coral); }
+
+.download-dialog-foot { margin-top: 1.1rem; font-size: 0.9rem; }
+.download-dialog-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  font-weight: 600;
+  color: var(--coral);
+}
+.download-dialog-foot a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .download-option { transition: none; }
+  .download-option:hover { transform: none; }
+}

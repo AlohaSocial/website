@@ -85,56 +85,67 @@ apps:
   footnote: "Pas besoin d'application pour commencer. L'application web est fournie avec chaque serveur et fonctionne dans tout navigateur moderne, y compris sur téléphone. Les applications Mastodon et Pixelfed peuvent aussi s'y connecter."
   platforms:
     - name: Web
+      group: web
       system: Tout navigateur moderne
       icon: globe2
       note: Fournie avec chaque serveur Aloha Social. Ouvrez simplement l'adresse de votre serveur et connectez-vous.
       badge: Aucun téléchargement
     - name: Android
+      group: android
       system: Téléphones, tablettes et appareils pliables
       icon: smartphone
       note: Une application native conçue avec Material Design, avec widgets et lecture hors ligne.
       stores: [{ label: Google Play, key: android_play }, { label: F-Droid, key: android_fdroid }]
     - name: Linux
+      group: desktop
       system: Ordinateurs sous Linux
       icon: terminal
       note: La même application de bureau, qui suit l'apparence de votre système.
       stores: [{ label: Télécharger, key: desktop_linux }]
     - name: iPhone
+      group: apple
       system: iOS
       icon: smartphone
       note: L'application complète, avec widgets, partage et notifications.
       stores: [{ label: App Store, key: apple }]
     - name: iPad
+      group: apple
       system: iPadOS
       icon: tablet
       note: La même application, pensée pour un plus grand écran.
       stores: [{ label: App Store, key: apple }]
     - name: Mac
+      group: apple
       system: macOS
       icon: laptop
       note: Une application Mac native, avec de vraies fenêtres, des menus et des raccourcis clavier.
       stores: [{ label: Mac App Store, key: apple_mac }]
     - name: Apple Watch
+      group: apple
       system: watchOS
       icon: watch
       note: Fil, notifications et réponses rapides à votre poignet. Fournie avec l'application iPhone.
       stores: [{ label: App Store, key: apple }]
     - name: Apple TV
+      group: apple
       system: tvOS
       icon: tv
       note: Vidéos et Shorts sur grand écran.
       stores: [{ label: App Store, key: apple }]
     - name: Windows
+      group: desktop
       system: Windows 11
       icon: monitor
       note: L'application de bureau, avec une icône dans la zone de notification.
       stores: [{ label: Télécharger, key: desktop_windows }]
     - name: Apple Vision Pro
+      group: apple
       system: visionOS
       icon: glasses
       note: Votre fil, vos photos et vos vidéos, en suspension dans votre pièce.
       stores: [{ label: App Store, key: apple }]
     - name: Terminal
+      group: terminal
       system: macOS, Linux et Windows
       icon: terminal
       note: "aloha lit, publie et modère en ligne de commande, ou en plein écran dans votre terminal. Fonctionne aussi via SSH."

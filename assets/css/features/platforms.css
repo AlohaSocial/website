@@ -1,0 +1,62 @@
+/* Platform picker on /clients (layouts/clients.html, assets/js/features/platforms.js):
+   the download tiles are grouped by platform. The tabs stay hidden until the
+   script shows them, so without JavaScript every tile is visible under its
+   group title. */
+/* the hand-written note above the tabs: its arrow points at the Web app tab */
+.platform-note {
+  margin-top: 1.5rem;
+  margin-bottom: -0.75rem;
+  padding-inline-start: 1.75rem;
+}
+.platform-note .hand-note { max-width: 22rem; }
+.platform-note .hand-note-down { align-items: flex-start; text-align: left; }
+
+.platform-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.platform-tabs[hidden] { display: none; }
+.platform-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.45rem 1.05rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.platform-tab:hover { border-color: var(--coral); color: var(--coral); }
+.platform-tab[aria-selected="true"] {
+  border-color: var(--coral);
+  background: var(--coral-soft);
+  font-weight: 600;
+  color: var(--coral);
+}
+@media (forced-colors: active) {
+  .platform-tab[aria-selected="true"] { outline: 2px solid Highlight; }
+}
+
+.platform-panel[hidden] { display: none; }
+.platform-panel-title {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  color: var(--ink-strong);
+}
+.platform-picker[data-platform-picker-ready] .platform-panel-title { display: none; }
+.platform-panel .download-grid {
+  margin-top: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-tab { transition: none; }
+}

@@ -156,7 +156,3 @@
   .quiz-result { animation: none; }
   .quiz-pill, .quiz-pill::before { transition: none; }
 }
-
-/* the hand-written note above the download tiles, its arrow pointing at the Web tile */
-.quiz-apps-note { margin-top: 1.5rem; margin-bottom: -1.5rem; padding-inline-start: 1.5rem; }
-.quiz-apps-note .hand-note { max-width: 22rem; }
