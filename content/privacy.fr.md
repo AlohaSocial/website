@@ -8,7 +8,7 @@ metaDescription: "Ce que ce site et les applications Aloha Social traitent, ce q
 
 **Pas de publicité. Pas de mesure d'audience. Pas de profilage.** Cette page est la politique complète d'aloha.social et des applications mobiles Aloha Social : ce qui est traité, sur quelle base légale, pendant combien de temps, et comment nous joindre. La façon dont le logiciel serveur traite les données est décrite dans la [section sécurité du document d'architecture](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en anglais).
 
-*En vigueur à compter du 19 décembre 2026.*
+*En vigueur à compter du 30 décembre 2026.*
 
 ---
 
@@ -114,7 +114,7 @@ Les applications sont des clients du serveur auquel vous vous connectez : le v�
 
 - **Les autres serveurs du Fédivers.** Les photos de profil et les bannières peuvent être chargées depuis le serveur qui les héberge. Ce serveur voit votre adresse IP et la requête, comme n'importe quel site web. Les liens que vous ouvrez s'ouvrent dans votre navigateur.
 - **Notifications push (Android).** Si vous choisissez un distributeur UnifiedPush dans les réglages, votre serveur lui envoie les notifications chiffrées (Web Push, RFC 8291) : le distributeur que vous avez choisi voit quand une notification arrive, pas ce qu'elle dit. Sans distributeur, l'application interroge elle-même votre serveur à son propre rythme.
-- **Notifications push (Apple).** Si vous connectez votre espace de travail et autorisez les notifications, elles passent par le proxy push de Nextcloud GmbH (push-notifications.nextcloud.com) et par le service Apple Push Notification. Le contenu est chiffré pour votre appareil ; le proxy et Apple voient le jeton de l'appareil et l'heure. Sans cela, l'application interroge elle-même votre serveur à son propre rythme.
+- **Notifications push (Apple).** Si vous connectez votre espace de travail et autorisez les notifications, elles passent par le proxy push de Nextcloud GmbH (push-notifications.nextcloud.com) et par le service Apple Push Notification. Votre serveur chiffre le contenu pour votre appareil, et seul votre appareil possède la clé : ni Nextcloud GmbH ni Apple ne peuvent le lire. Hormis le contenu d'une notification chiffrée, vos publications, vos messages et les données de votre compte ne passent pas par le proxy ; l'application et votre serveur les échangent directement. Pour remettre une notification, le proxy et Apple voient le jeton de l'appareil et l'heure. Le proxy voit aussi un identifiant d'appareil pseudonyme et, lors de l'enregistrement de l'application, votre adresse IP. Sans notifications push, l'application interroge elle-même votre serveur à son propre rythme.
 - **IA sur l'appareil (version Google Play uniquement).** Les descriptions d'images, la reconnaissance de texte et les autres fonctions intelligentes s'exécutent sur votre appareil, grâce à ML Kit de Google et à AICore d'Android (Gemini Nano). Les rapports d'utilisation que les bibliothèques ML Kit de Google enverraient sont désactivés dans l'application. AICore fait partie d'Android et suit les réglages propres d'Android. La version F-Droid ne contient aucune bibliothèque Google.
 - **Wear OS (version Google Play).** Quand vous demandez sur votre montre le compte de votre téléphone, il est transmis par les services Google Play entre vos deux propres appareils, et n'est pas conservé.
 - **Boutiques d'applications.** Google Play, l'App Store et F-Droid traitent votre téléchargement selon leurs propres politiques de confidentialité. Google et Apple ne nous montrent que des statistiques agrégées, ainsi que les rapports de plantage des personnes qui ont autorisé leur appareil à partager des diagnostics avec les développeurs d'applications ; ceux-ci ne vous identifient pas.
@@ -139,7 +139,7 @@ Toute connexion à un serveur sur Internet est chiffrée (TLS). La version publi
 
 ### Âge
 
-Les applications sont destinées aux personnes de 18 ans et plus et ne s'adressent pas aux enfants.
+Les applications pour les plateformes Apple sont destinées aux personnes de 16 ans et plus, l'application Android aux personnes de 18 ans et plus. Aucune ne s'adresse aux enfants. Votre serveur peut exiger un âge plus élevé.
 
 ---
 

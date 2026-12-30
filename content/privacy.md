@@ -8,7 +8,7 @@ metaDescription: "What this website and the Aloha Social apps process, what they
 
 **No ads. No analytics. No profiling.** This page is the full policy for aloha.social and the Aloha Social mobile apps: what is processed, on what legal basis, for how long, and how to reach us. The server software's data handling is described in the [security section of the architecture document](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security).
 
-*Effective 19 December 2026.*
+*Effective 30 December 2026.*
 
 ---
 
@@ -114,7 +114,7 @@ The apps are clients for the server you sign in to: your own, or one someone run
 
 - **Other servers in the Fediverse.** Profile pictures and header images can load from the server that hosts them. That server sees your IP address and the request, as any website does. Links you open go to your browser.
 - **Push notifications (Android).** If you choose a UnifiedPush distributor in Settings, your server sends notifications to it encrypted (Web Push, RFC 8291): the distributor you picked sees when a notification arrives, not what it says. Without one, the app checks your server on its own schedule.
-- **Push notifications (Apple).** If you connect your workspace and allow notifications, they travel through Nextcloud GmbH's push proxy (push-notifications.nextcloud.com) and the Apple Push Notification service. The content is encrypted to your device; the proxy and Apple see the device token and the time. Without it, the app checks your server on its own schedule.
+- **Push notifications (Apple).** If you connect your workspace and allow notifications, they travel through Nextcloud GmbH's push proxy (push-notifications.nextcloud.com) and the Apple Push Notification service. Your server encrypts the content for your device, and only your device has the key: neither Nextcloud GmbH nor Apple can read it. Apart from what an encrypted notification says, your posts, messages and account data do not go through the proxy; the app and your server exchange them directly. To deliver a notification, the proxy and Apple see the device token and the time. The proxy also sees a pseudonymous device identifier and, when the app registers, your IP address. Without push notifications, the app checks your server on its own schedule.
 - **On-device AI (Google Play build only).** Picture descriptions, text recognition and the other smart features run on your device, through Google's ML Kit and Android's AICore (Gemini Nano). The usage reports Google's ML Kit libraries would send are disabled in the app. AICore is part of Android and follows Android's own settings. The F-Droid build contains no Google library at all.
 - **Wear OS (Google Play build).** When you ask for your phone's account on your watch, it is handed over through Google Play services between your own two devices, and not stored.
 - **App stores.** Google Play, the App Store and F-Droid process your download under their own privacy policies. Google and Apple show us only aggregated statistics, and crash reports from people who allowed their device to share diagnostics with app developers; these do not identify you.
@@ -139,7 +139,7 @@ Every connection to a server on the internet is encrypted (TLS). The Android rel
 
 ### Age
 
-The apps are meant for people aged 18 and over and are not directed at children.
+The apps for Apple platforms are meant for people aged 16 and over, the Android app for people aged 18 and over. None of them is directed at children. The server you use can set a higher age.
 
 ---
 

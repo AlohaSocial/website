@@ -8,7 +8,7 @@ metaDescription: "Qué tratan este sitio web y las apps de Aloha Social, qué no
 
 **Sin anuncios. Sin analítica. Sin perfiles.** Esta página es la política completa de aloha.social y de las apps móviles de Aloha Social: qué se trata, con qué base jurídica, durante cuánto tiempo y cómo contactar con nosotros. Cómo trata los datos el software del servidor se describe en la [sección de seguridad del documento de arquitectura](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (en inglés).
 
-*Vigente desde el 19 de diciembre de 2026.*
+*Vigente desde el 30 de diciembre de 2026.*
 
 ---
 
@@ -114,7 +114,7 @@ Las apps son clientes del servidor en el que inicias sesión: el tuyo propio o u
 
 - **Otros servidores del Fediverso.** Las fotos de perfil y las imágenes de cabecera pueden cargarse desde el servidor que las aloja. Ese servidor ve tu dirección IP y la solicitud, como cualquier sitio web. Los enlaces que abres van a tu navegador.
 - **Notificaciones push (Android).** Si eliges un distribuidor de UnifiedPush en los ajustes, tu servidor le envía las notificaciones cifradas (Web Push, RFC 8291): el distribuidor que elegiste ve cuándo llega una notificación, no lo que dice. Sin distribuidor, la propia app consulta tu servidor periódicamente.
-- **Notificaciones push (Apple).** Si conectas tu espacio de trabajo y permites las notificaciones, estas pasan por el proxy de notificaciones push de Nextcloud GmbH (push-notifications.nextcloud.com) y por el Apple Push Notification service. El contenido va cifrado para tu dispositivo; el proxy y Apple ven el token del dispositivo y la hora. Sin esto, la propia app consulta tu servidor periódicamente.
+- **Notificaciones push (Apple).** Si conectas tu espacio de trabajo y permites las notificaciones, estas pasan por el proxy de notificaciones push de Nextcloud GmbH (push-notifications.nextcloud.com) y por el Apple Push Notification service. Tu servidor cifra el contenido para tu dispositivo y solo tu dispositivo tiene la clave: ni Nextcloud GmbH ni Apple pueden leerlo. Salvo el contenido de una notificación cifrada, tus publicaciones, mensajes y datos de la cuenta no pasan por el proxy; la app y tu servidor los intercambian directamente. Para entregar una notificación, el proxy y Apple ven el token del dispositivo y la hora. El proxy ve también un identificador seudónimo del dispositivo y, cuando la app se registra, tu dirección IP. Sin notificaciones push, la propia app consulta tu servidor periódicamente.
 - **IA en el dispositivo (solo la versión de Google Play).** Las descripciones de imágenes, el reconocimiento de texto y las demás funciones inteligentes se ejecutan en tu dispositivo, mediante ML Kit de Google y AICore de Android (Gemini Nano). Los informes de uso que enviarían las bibliotecas ML Kit de Google están desactivados en la app. AICore forma parte de Android y sigue los ajustes propios de Android. La versión de F-Droid no contiene ninguna biblioteca de Google.
 - **Wear OS (versión de Google Play).** Cuando pides en tu reloj la cuenta de tu teléfono, se transfiere a través de los servicios de Google Play entre tus dos propios dispositivos, y no se guarda.
 - **Tiendas de apps.** Google Play, la App Store y F-Droid tratan tu descarga según sus propias políticas de privacidad. Google y Apple solo nos muestran estadísticas agregadas e informes de fallos de personas que permitieron a su dispositivo compartir diagnósticos con los desarrolladores de apps; estos no te identifican.
@@ -139,7 +139,7 @@ Toda conexión con un servidor en internet está cifrada (TLS). La versión de p
 
 ### Edad
 
-Las apps están pensadas para personas de 18 años o más y no están dirigidas a menores.
+Las apps para plataformas de Apple están pensadas para personas de 16 años o más, y la app para Android, para personas de 18 años o más. Ninguna está dirigida a niños. Tu servidor puede exigir una edad mayor.
 
 ---
 

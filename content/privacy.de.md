@@ -8,7 +8,7 @@ metaDescription: "Was diese Website und die Aloha-Social-Apps verarbeiten, was s
 
 **Keine Werbung. Keine Analyse. Kein Profiling.** Diese Seite ist die vollständige Datenschutzerklärung für aloha.social und die mobilen Apps von Aloha Social: was verarbeitet wird, auf welcher Rechtsgrundlage, wie lange und wie du uns erreichst. Wie die Server-Software mit Daten umgeht, beschreibt der [Sicherheitsabschnitt des Architekturdokuments](https://github.com/AlohaSocial/social/blob/main/docs/Architecture.md#security) (auf Englisch).
 
-*Gültig ab 19. Dezember 2026.*
+*Gültig ab 30. Dezember 2026.*
 
 ---
 
@@ -114,7 +114,7 @@ Die Apps sind Clients für den Server, bei dem du dich anmeldest: deinen eigenen
 
 - **Andere Server im Fediverse.** Profil- und Titelbilder können von dem Server geladen werden, auf dem sie liegen. Dieser Server sieht deine IP-Adresse und die Anfrage, wie jede Website. Links, die du öffnest, gehen an deinen Browser.
 - **Push-Benachrichtigungen (Android).** Wenn du in den Einstellungen einen UnifiedPush-Distributor wählst, schickt dein Server ihm die Benachrichtigungen verschlüsselt (Web Push, RFC 8291): Der Distributor, den du gewählt hast, sieht, wann eine Benachrichtigung kommt, nicht, was darin steht. Ohne Distributor fragt die App selbst regelmäßig bei deinem Server nach.
-- **Push-Benachrichtigungen (Apple).** Wenn du deinen Workspace verbindest und Benachrichtigungen erlaubst, laufen sie über den Push-Proxy der Nextcloud GmbH (push-notifications.nextcloud.com) und den Apple Push Notification Service. Der Inhalt ist für dein Gerät verschlüsselt; Proxy und Apple sehen das Geräte-Token und die Uhrzeit. Ohne das fragt die App selbst regelmäßig bei deinem Server nach.
+- **Push-Benachrichtigungen (Apple).** Wenn du deinen Workspace verbindest und Benachrichtigungen erlaubst, laufen sie über den Push-Proxy der Nextcloud GmbH (push-notifications.nextcloud.com) und den Apple Push Notification Service. Dein Server verschlüsselt den Inhalt für dein Gerät, und nur dein Gerät hat den Schlüssel: Weder die Nextcloud GmbH noch Apple können ihn lesen. Abgesehen vom Inhalt einer verschlüsselten Benachrichtigung laufen deine Beiträge, Nachrichten und Kontodaten nicht über den Proxy; App und Server tauschen sie direkt aus. Um eine Benachrichtigung zuzustellen, sehen Proxy und Apple das Geräte-Token und die Uhrzeit. Der Proxy sieht außerdem eine pseudonyme Gerätekennung und beim Registrieren der App deine IP-Adresse. Ohne Push-Benachrichtigungen fragt die App selbst regelmäßig bei deinem Server nach.
 - **KI auf dem Gerät (nur die Google-Play-Version).** Bildbeschreibungen, Texterkennung und die anderen smarten Funktionen laufen auf deinem Gerät, mit Googles ML Kit und Androids AICore (Gemini Nano). Die Nutzungsberichte, die Googles ML-Kit-Bibliotheken senden würden, sind in der App abgeschaltet. AICore ist Teil von Android und folgt Androids eigenen Einstellungen. Die F-Droid-Version enthält überhaupt keine Google-Bibliothek.
 - **Wear OS (Google-Play-Version).** Wenn du auf der Uhr das Konto deines Handys anforderst, wird es über die Google-Play-Dienste zwischen deinen beiden eigenen Geräten übergeben und nicht gespeichert.
 - **App-Stores.** Google Play, der App Store und F-Droid verarbeiten deinen Download nach ihren eigenen Datenschutzerklärungen. Google und Apple zeigen uns nur zusammengefasste Statistiken und Absturzberichte von Leuten, die ihrem Gerät erlaubt haben, Diagnosedaten mit App-Entwicklern zu teilen; die identifizieren dich nicht.
@@ -139,7 +139,7 @@ Jede Verbindung zu einem Server im Internet ist verschlüsselt (TLS). Die Androi
 
 ### Alter
 
-Die Apps sind für Menschen ab 18 Jahren gedacht und richten sich nicht an Kinder.
+Die Apps für Apple-Plattformen sind für Menschen ab 16 Jahren gedacht, die Android-App für Menschen ab 18 Jahren. Keine davon richtet sich an Kinder. Dein Server kann ein höheres Alter verlangen.
 
 ---
 
