@@ -3245,7 +3245,7 @@ pre.code {
   border: 1px solid var(--line);
   border-radius: 0.35rem;
   padding: 0.1em 0.35em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .md-prose pre {
   background: var(--surface);
