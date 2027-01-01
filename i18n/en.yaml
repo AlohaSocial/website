@@ -19,7 +19,7 @@ lang_menu: "Language"
 footer_tagline: "Aloha Social — Open source, federated, self-hosted"
 footer_source: "Source on GitHub"
 footer_free: "Free and open source"
-footer_copyright: "© 2026 Aloha Social contributors"
+footer_copyright: "© {{ .Year }} Aloha Social contributors"
 on_this_page: "On this page"
 
 # ------------------------------------------------------- shared labels
