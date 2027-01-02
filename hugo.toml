@@ -62,9 +62,9 @@ uglyURLs = false
   page = ["html"]
 
 # Languages. Each has its own title, tagline, description and menus: the
-# header (menus.main; Documentation opens a dropdown with its children, the
-# entry with params.button is the "Apps & downloads" button on the right) and
-# the footer (menus.footer). German pages are content/<name>.de.md, German UI
+# header (menus.main; Documentation and About Us open a dropdown with their
+# children, the entry with params.button is the "Apps & downloads" button on
+# the right) and the footer (menus.footer). German pages are content/<name>.de.md, German UI
 # strings are in i18n/de.yaml, German data in data/<name>_de.json.
 [languages]
   [languages.en]
@@ -83,8 +83,9 @@ uglyURLs = false
       tagline = "The social network for your server."
       description = "A calm, open-source social network you run on your own server. One account reaches the Fediverse, Bluesky and Eurosky, with no ads and hidden like counts."
 
-    # The header navigation. Documentation opens a dropdown with its children;
-    # the entry with params.button is the "Apps & downloads" button on the right.
+    # The header navigation. Documentation and About Us open a dropdown
+    # with their children; the entry with params.button is the "Apps & downloads"
+    # button on the right.
     [[languages.en.menus.main]]
       name = "Why Aloha Social?"
       url = "/why/"
@@ -113,13 +114,20 @@ uglyURLs = false
       url = "/docs/admin/"
       weight = 20
     [[languages.en.menus.main]]
-      name = "Contribute"
-      url = "/contribute/"
-      weight = 54
-    [[languages.en.menus.main]]
+      identifier = "about"
       name = "About Us"
       url = "/about/"
       weight = 56
+    [[languages.en.menus.main]]
+      parent = "about"
+      name = "News"
+      url = "/news/"
+      weight = 10
+    [[languages.en.menus.main]]
+      parent = "about"
+      name = "Contribute"
+      url = "/contribute/"
+      weight = 20
     [[languages.en.menus.main]]
       name = "Apps & downloads"
       url = "/clients/"
@@ -208,13 +216,21 @@ uglyURLs = false
       url = "/de/docs/admin/"
       weight = 20
     [[languages.de.menus.main]]
-      name = "Mitmachen"
-      url = "/de/contribute/"
-      weight = 54
-    [[languages.de.menus.main]]
+      identifier = "about"
       name = "Über uns"
       url = "/de/about/"
       weight = 56
+    [[languages.de.menus.main]]
+      parent = "about"
+      # The news page and its feed are in English only.
+      name = "News"
+      url = "/news/"
+      weight = 10
+    [[languages.de.menus.main]]
+      parent = "about"
+      name = "Mitmachen"
+      url = "/de/contribute/"
+      weight = 20
     [[languages.de.menus.main]]
       name = "Apps & Downloads"
       url = "/de/clients/"
@@ -310,14 +326,22 @@ uglyURLs = false
       weight = 20
 
     [[languages.fr.menus.main]]
-      name = "Contribuer"
-      url = "/fr/contribute/"
-      weight = 54
-
-    [[languages.fr.menus.main]]
+      identifier = "about"
       name = "À propos"
       url = "/fr/about/"
       weight = 56
+
+    [[languages.fr.menus.main]]
+      parent = "about"
+      name = "News"
+      url = "/news/"
+      weight = 10
+
+    [[languages.fr.menus.main]]
+      parent = "about"
+      name = "Contribuer"
+      url = "/fr/contribute/"
+      weight = 20
 
     [[languages.fr.menus.main]]
       name = "Applis"
@@ -410,14 +434,22 @@ uglyURLs = false
       weight = 20
 
     [[languages.it.menus.main]]
-      name = "Contribuisci"
-      url = "/it/contribute/"
-      weight = 54
-
-    [[languages.it.menus.main]]
+      identifier = "about"
       name = "Chi siamo"
       url = "/it/about/"
       weight = 56
+
+    [[languages.it.menus.main]]
+      parent = "about"
+      name = "News"
+      url = "/news/"
+      weight = 10
+
+    [[languages.it.menus.main]]
+      parent = "about"
+      name = "Contribuisci"
+      url = "/it/contribute/"
+      weight = 20
 
     [[languages.it.menus.main]]
       name = "App e download"
@@ -510,14 +542,22 @@ uglyURLs = false
       weight = 20
 
     [[languages.es.menus.main]]
-      name = "Colaborar"
-      url = "/es/contribute/"
-      weight = 54
-
-    [[languages.es.menus.main]]
+      identifier = "about"
       name = "Sobre nosotros"
       url = "/es/about/"
       weight = 56
+
+    [[languages.es.menus.main]]
+      parent = "about"
+      name = "News"
+      url = "/news/"
+      weight = 10
+
+    [[languages.es.menus.main]]
+      parent = "about"
+      name = "Colaborar"
+      url = "/es/contribute/"
+      weight = 20
 
     [[languages.es.menus.main]]
       name = "Apps y descargas"

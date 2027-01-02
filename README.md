@@ -4,7 +4,7 @@ The website for [Aloha Social](https://github.com/AlohaSocial), a fully open-sou
 
 The site is in English (at the root), German (`/de/`), French (`/fr/`), Italian (`/it/`) and Spanish (`/es/`); a language menu in the header switches between them. Only the news page and its feed are English only.
 
-The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), Contribute, About Us and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, News (`/news`: release notes, press releases and other news, English only, with an RSS feed at `/news/index.xml` that every page names in its `<head>`), Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
+The header links to Why Aloha Social?, Features, Well-being, Documentation (User guide, Admin guide), About Us (News, Contribute) and Apps & downloads (`/clients`; the old `/get-started` redirects there). The footer links to About Us, Contribute, News (`/news`: release notes, press releases and other news, English only, with an RSS feed at `/news/index.xml` that every page names in its `<head>`), Legal Notice, Privacy Policy, GDPR, Cookie Policy and Delete your account (`/delete-account`, with `/delete-data` for deleting part of an account; Google Play links to both).
 
 ## Stack
 
@@ -16,7 +16,7 @@ The header links to Why Aloha Social?, Features, Well-being, Documentation (User
 - **Styling:** `assets/css/main.css`, compiled from Tailwind CSS 4 and committed. Hugo minifies and fingerprints it.
 - **Fonts:** Fredoka, Public Sans and IBM Plex Mono, self-hosted from `static/fonts`.
 - **Icons:** Lucide SVG paths in `data/icons.json`, rendered by `layouts/_partials/icon.html`.
-- **JavaScript:** `assets/js/site.js`, built with Hugo's own `js.Build`. It drives the header, the mobile menu, the Documentation dropdown and the theme switch.
+- **JavaScript:** `assets/js/site.js`, built with Hugo's own `js.Build`. It drives the header, the mobile menu, the Documentation and About Us dropdowns and the theme switch.
 
 ## Development
 

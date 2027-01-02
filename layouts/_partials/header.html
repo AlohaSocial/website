@@ -1,5 +1,6 @@
-{{- /* The links come from the language's menus.main in hugo.toml. An entry with children (Documentation)
-       becomes a dropdown; the entry with params.button (Apps & downloads) is the button on the right.
+{{- /* The links come from the language's menus.main in hugo.toml. An entry with children (Documentation,
+       About Us) becomes a dropdown that starts with a link to the entry's own page; the entry with
+       params.button (Apps & downloads) is the button on the right.
        The language menu lists every language and links to this page in it, or to that
        language's home where the page has no translation (partial lang-targets.html). */ -}}
 {{- $path := .RelPermalink -}}
@@ -14,11 +15,12 @@
       <nav aria-label="{{ T "nav_main" }}" class="ml-auto hidden items-center gap-1 xl:flex">
         {{- range $links }}
         {{- $active := hasPrefix $path .URL }}
+        {{- range .Children }}{{ if hasPrefix $path .URL }}{{ $active = true }}{{ end }}{{ end }}
         {{- if .HasChildren }}
         <details class="nav-menu" data-nav-menu>
           <summary class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium transition-colors {{ if $active }}text-coral{{ else }}text-ink/75 hover:text-ink{{ end }}">{{ .Name }}{{ partial "icon.html" (dict "name" "chevron-right" "class" "size-3.5") }}</summary>
           <div class="nav-menu-panel">
-            <a href="{{ .URL }}" class="block rounded-lg px-3 py-2 text-[14px] font-medium text-ink transition hover:bg-surface-2">{{ T "nav_all_docs" }}</a>
+            <a href="{{ .URL }}"{{ if eq $path .URL }} aria-current="page"{{ end }} class="block rounded-lg px-3 py-2 text-[14px] font-medium transition {{ if eq $path .URL }}bg-coral-soft text-coral{{ else }}text-ink hover:bg-surface-2{{ end }}">{{ if eq .Identifier "docs" }}{{ T "nav_all_docs" }}{{ else }}{{ .Name }}{{ end }}</a>
             {{- range .Children }}
             <a href="{{ .URL }}"{{ if hasPrefix $path .URL }} aria-current="page"{{ end }} class="block rounded-lg px-3 py-2 text-[14px] font-medium transition {{ if hasPrefix $path .URL }}bg-coral-soft text-coral{{ else }}text-ink hover:bg-surface-2{{ end }}">{{ .Name }}</a>
             {{- end }}
@@ -56,7 +58,7 @@
       </div>
     </div>
 
-    <div data-mobile-menu aria-hidden="true" inert class="overflow-hidden border-t border-line transition-[max-height,opacity] duration-300 xl:hidden max-h-0 opacity-0">
+    <div data-mobile-menu aria-hidden="true" inert class="overflow-y-auto border-t border-line transition-[max-height,opacity] duration-300 xl:hidden max-h-0 opacity-0">
       <nav id="mobile-navigation" aria-label="{{ T "nav_mobile" }}" class="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4 sm:px-8 lg:px-12">
         {{- range $links }}
         {{- $active := and (hasPrefix $path .URL) (not (and .HasChildren (ne $path .URL))) }}
