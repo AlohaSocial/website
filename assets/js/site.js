@@ -1,4 +1,4 @@
-// Header, theme switch, mobile menu and the Documentation dropdown — the
+// Header, theme switch, mobile menu and the navigation dropdowns — the
 // interactive parts of the site, in plain JavaScript.
 
 const header = () => {
@@ -17,7 +17,7 @@ const header = () => {
     bar.classList.toggle("bg-canvas/85", !solid);
     bar.classList.toggle("backdrop-blur-sm", !solid);
     if (!menu || !toggle) return;
-    menu.classList.toggle("max-h-[36rem]", open);
+    menu.classList.toggle("max-h-[calc(100dvh-4.5rem)]", open);
     menu.classList.toggle("opacity-100", open);
     menu.classList.toggle("max-h-0", !open);
     menu.classList.toggle("opacity-0", !open);

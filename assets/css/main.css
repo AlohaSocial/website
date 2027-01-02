@@ -2332,8 +2332,10 @@
     display: none;
   }
   /* Added by hand (2026-11-22): the header switches to the desktop navigation at lg. */
-  .max-h-\[36rem\] {
-    max-height: 36rem;
+  /* The open mobile menu: as tall as the screen below the header, scrolling when it is longer. */
+  .max-h-\[calc\(100dvh-4\.5rem\)\] {
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
   }
   @media (width >= 64rem) {
     .lg\:flex {
